@@ -1,8 +1,10 @@
 /* Le voyage en 3D : on suit le message comme si on était lui, d'une machine à l'autre.
    Chaque machine est une tour, un étage par couche (7 en haut, 1 en bas) ; entre la couche 7 et la couche 4,
-   la frontière entre le programme et le noyau. Le message est un petit cube avec un visage, emballé d'enveloppes
-   (une par en-tête) qui se ferment à la descente et s'ouvrent à la montée ; sur le support, il devient une file
-   de petits personnages, un par bit (les 1 en rose, les 0 en bleu), groupés par octet.
+   la frontière entre le programme et le noyau. Le message est un cube lumineux, emballé d'enveloppes (une par
+   en-tête) qui se ferment à la descente et s'ouvrent à la montée ; sur le support, il devient une file de cases,
+   une par bit (pleine pour 1, vide pour 0, posée haut ou bas comme le niveau du signal), groupées par octet.
+   À côté, deux terminaux : celui où la commande a été tapée, et celui d'en face ; chaque ligne s'y affiche au plan
+   où elle apparaît vraiment.
    Le récit (plans, commentaires) vient de RX.voyage : ce fichier ne fait que le mettre en scène.
    Deux scènes au choix : Scene3D (three.js, WebGL) et Scene2D (une toile 2D, qui marche partout). On passe de
    l'une à l'autre à la main, ou tout seul si la carte graphique manque, se perd ou peine trop. */
@@ -11,7 +13,7 @@
   const RX = globalThis.RX, el = RX.el;
   const COUL = { 7: '#b99bee', 4: '#82abf7', 3: '#4fc5a2', 2: '#e6a94f', 1: '#f0859b' };
   const NOMS = { 7: 'Application', 4: 'Transport', 3: 'Réseau', 2: 'Liaison', 1: 'Physique' };
-  const FOND = 0x0a1116, ETAGE = 2.4, LARGE = 4.6, UN = '#f0859b', ZERO = '#6fa0e6';
+  const FOND = 0x0a1116, ETAGE = 2.4, LARGE = 4.6, UN = '#f0859b';
   const POLICE = '"Red Hat Text", system-ui, sans-serif', MONO = 'Hack, ui-monospace, monospace';
   const calme = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const doux = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -22,26 +24,18 @@
   /* ---------- dessins partagés par les deux scènes (toile 2D) ---------- */
   function toile(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
   function arrondi(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  /* Un bit : un petit personnage. Le 1, rose, bras levés, sourit ; le 0, bleu, plus calme. f : pas gauche ou pas droit. */
-  function dessinBit(g, x, y, w, b, f) {
-    const h = w * 1.25, c = b === '1' ? UN : ZERO, s = w / 96; g.save(); g.translate(x, y); g.scale(s, s);
-    g.fillStyle = '#0a1116'; g.beginPath(); g.ellipse(36 + (f ? 4 : -4), 106, 11, 6, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(60 + (f ? -4 : 4), 106, 11, 6, 0, 0, 7); g.fill();
-    g.strokeStyle = c; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath();
-    if (b === '1') { g.moveTo(20, 54); g.lineTo(8, 32 + (f ? 4 : 0)); g.moveTo(76, 54); g.lineTo(88, 32 + (f ? 0 : 4)); } else { g.moveTo(20, 60); g.lineTo(10, 78); g.moveTo(76, 60); g.lineTo(86, 78); }
-    g.stroke();
-    const gr = g.createLinearGradient(0, 14, 0, 100); gr.addColorStop(0, b === '1' ? '#ffb3c3' : '#a9c8f5'); gr.addColorStop(1, c); g.fillStyle = gr; arrondi(g, 18, 14, 60, 88, 28); g.fill();
-    g.fillStyle = '#fff'; g.beginPath(); g.ellipse(38, 42, 8, 9, 0, 0, 7); g.ellipse(58, 42, 8, 9, 0, 0, 7); g.fill();
-    g.fillStyle = '#10181e'; g.beginPath(); g.arc(39, 43, 4, 0, 7); g.arc(59, 43, 4, 0, 7); g.fill();
-    g.strokeStyle = '#10181e'; g.lineWidth = 3; g.beginPath(); if (b === '1') g.arc(48, 54, 8, .15 * Math.PI, .85 * Math.PI); else { g.moveTo(42, 60); g.lineTo(54, 60); } g.stroke();
-    g.fillStyle = '#ffffffee'; g.font = `700 26px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b, 48, 82);
+  /* Un bit : une case nette. Le 1 est plein (niveau haut), le 0 est vide (niveau bas), à la couleur de la couche 1. */
+  function dessinBit(g, x, y, w, b) {
+    const h = w * 1.25, un = b === '1'; g.save(); arrondi(g, x + w * .08, y + h * .08, w * .84, h * .84, w * .16);
+    if (un) { const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#ffc6d2'); gr.addColorStop(1, UN); g.fillStyle = gr; } else g.fillStyle = 'rgba(14,24,31,.94)';
+    g.fill(); g.lineWidth = Math.max(1, w * .06); g.strokeStyle = un ? '#ffe3ea' : UN; g.stroke();
+    g.fillStyle = un ? '#3a1220' : '#ffc6d2'; g.font = `700 ${Math.round(w * .55)}px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b, x + w / 2, y + h / 2 + w * .04);
     g.restore(); return h;
   }
-  /* Le visage du message : deux yeux et un sourire, ou les yeux fermés le temps d'un clignement. */
-  function dessinVisage(g, cx, cy, r, ferme) {
-    g.save(); g.fillStyle = '#fff'; g.strokeStyle = '#10181e'; g.lineCap = 'round';
-    if (ferme) { g.lineWidth = r * .12; g.beginPath(); g.moveTo(cx - r * .55, cy - r * .2); g.lineTo(cx - r * .2, cy - r * .2); g.moveTo(cx + r * .2, cy - r * .2); g.lineTo(cx + r * .55, cy - r * .2); g.stroke(); }
-    else { g.beginPath(); g.ellipse(cx - r * .36, cy - r * .2, r * .2, r * .24, 0, 0, 7); g.ellipse(cx + r * .36, cy - r * .2, r * .2, r * .24, 0, 0, 7); g.fill(); g.fillStyle = '#10181e'; g.beginPath(); g.arc(cx - r * .32, cy - r * .16, r * .1, 0, 7); g.arc(cx + r * .4, cy - r * .16, r * .1, 0, 7); g.fill(); }
-    g.lineWidth = r * .1; g.beginPath(); g.arc(cx, cy + r * .12, r * .3, .15 * Math.PI, .85 * Math.PI); g.stroke(); g.restore();
+  /* Le cœur du message, en vue simple : un point blanc dans un halo qui respire. */
+  function dessinNoyau(g, cx, cy, r, t) {
+    g.save(); const k = 1 + Math.sin(t * 2.4) * .08, gr = g.createRadialGradient(cx, cy, 0, cx, cy, r * 2.4 * k); gr.addColorStop(0, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(cx - r * 3, cy - r * 3, r * 6, r * 6); g.fillStyle = '#fff'; arrondi(g, cx - r * .45, cy - r * .45, r * .9, r * .9, r * .15); g.fill(); g.restore();
   }
   /* Un panneau (une table) : titre, colonnes, lignes ; la ligne choisie en vert, la ligne qui manque en rose. */
   function dessinPanneau(g, x, y, W, titre, lignes, o = {}) {
@@ -77,30 +71,31 @@
   }
 
   /* ---------- objets 3D faits de toile ---------- */
-  function texte3D(T, c) { const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4; return tx; }
+  let ANISO = 4;
+  function texte3D(T, c) { const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = ANISO; return tx; }
   function etiquette(T, texte, o = {}) {
-    const fs = o.fs || 30, pad = 14, [c0, g0] = toile(8, 8); g0.font = `${o.gras ? 700 : 500} ${fs}px ${o.mono ? MONO : POLICE}`;
+    /* Dessinée deux fois plus fine qu'affichée : le texte reste net quand on s'approche. */
+    const Q = 2, fs = (o.fs || 30) * Q, pad = 14 * Q, [c0, g0] = toile(8, 8); g0.font = `${o.gras ? 700 : 500} ${fs}px ${o.mono ? MONO : POLICE}`;
     const L = String(texte).split('\n'), w = Math.ceil(Math.max(...L.map(l => g0.measureText(l).width))) + pad * 2 + (o.pastille ? fs : 0), h = L.length * fs * 1.25 + pad * 1.4;
     const [c, g] = toile(w, Math.ceil(h)); g.font = g0.font; g.textBaseline = 'middle';
-    arrondi(g, 1, 1, w - 2, h - 2, 10); g.fillStyle = o.fond || 'rgba(10,17,22,.86)'; g.fill(); if (o.bord) { g.lineWidth = 3; g.strokeStyle = o.bord; g.stroke(); }
+    arrondi(g, Q, Q, w - 2 * Q, h - 2 * Q, 10 * Q); g.fillStyle = o.fond || 'rgba(10,17,22,.86)'; g.fill(); if (o.bord) { g.lineWidth = 3 * Q; g.strokeStyle = o.bord; g.stroke(); }
     if (o.pastille) { g.fillStyle = o.pastille; g.beginPath(); g.arc(pad + fs * .3, h / 2, fs * .26, 0, 7); g.fill(); }
     g.fillStyle = o.coul || '#e2eaec'; L.forEach((l, i) => g.fillText(l, pad + (o.pastille ? fs * .8 : 0), pad * .7 + fs * .62 + i * fs * 1.25));
     const s = new T.Sprite(new T.SpriteMaterial({ map: texte3D(T, c), transparent: true, depthWrite: false, depthTest: o.devant ? false : true }));
     const k = (o.taille || .5) / fs; s.scale.set(w * k, h * k, 1); if (o.devant) s.renderOrder = 10; s.userData.w = w * k; s.userData.h = h * k; return s;
   }
   function panneau(T, titre, lignes, o = {}) {
-    const W = 760, H = Math.ceil((70 + 18) + (lignes.length + (o.cols ? 1 : 0)) * 38), [c, g] = toile(W, H); dessinPanneau(g, 0, 0, W, titre, lignes, o);
+    const W = 1520, H = Math.ceil(((70 + 18) + (lignes.length + (o.cols ? 1 : 0)) * 38) * 2), [c, g] = toile(W, H); dessinPanneau(g, 0, 0, W, titre, lignes, o);
     const m = new T.Mesh(new T.PlaneGeometry(1, H / W), new T.MeshBasicMaterial({ map: texte3D(T, c), transparent: true, depthWrite: false, side: T.DoubleSide }));
     m.scale.setScalar(o.largeur || 6); m.userData.face = true; return m;
   }
   /* Textures partagées (jamais libérées avant la fin de la scène). */
   const PARTAGE = new Set();
   const garde = t => { PARTAGE.add(t); return t; };
-  let halo = null, bitsT = {}, visageT = [], marqueT = {};
+  let halo = null, bitsT = {}, marqueT = {};
   function texHalo(T) { if (halo) return halo; const [c, g] = toile(128, 128), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return halo = garde(new T.CanvasTexture(c)); }
   const lueur = (T, coul, t) => { const s = new T.Sprite(new T.SpriteMaterial({ map: texHalo(T), color: coul, transparent: true, blending: T.AdditiveBlending, depthWrite: false })); s.scale.setScalar(t); return s; };
-  function texBit(T, b, f) { const k = b + f; if (bitsT[k]) return bitsT[k]; const [c, g] = toile(96, 120); dessinBit(g, 0, 0, 96, b, f); return bitsT[k] = garde(texte3D(T, c)); }
-  function texVisage(T, ferme) { if (visageT[+ferme]) return visageT[+ferme]; const [c, g] = toile(128, 128); dessinVisage(g, 64, 64, 56, ferme); return visageT[+ferme] = garde(texte3D(T, c)); }
+  function texBit(T, b) { if (bitsT[b]) return bitsT[b]; const [c, g] = toile(128, 160); dessinBit(g, 0, 0, 128, b); return bitsT[b] = garde(texte3D(T, c)); }
   function texMarque(T, k) { if (marqueT[k]) return marqueT[k]; const [c, g] = toile(128, 128), coul = k === 'ok' ? '#4fc5a2' : k === 'gris' ? '#7f949d' : '#e8607e'; g.fillStyle = coul; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 14; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); if (k === 'ok') { g.moveTo(36, 66); g.lineTo(56, 86); g.lineTo(94, 44); } else { g.moveTo(42, 42); g.lineTo(86, 86); g.moveTo(86, 42); g.lineTo(42, 86); } g.stroke(); return marqueT[k] = garde(texte3D(T, c)); }
   /* Libérer la mémoire de la carte graphique (sauf les textures partagées). */
   const jeter = o => o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) { const m = x.material; if (m.map && !PARTAGE.has(m.map)) m.map.dispose(); m.dispose(); } });
@@ -113,17 +108,18 @@
   class Scene3D {
     constructor(hote, sim, V, o = {}) {
       const T = this.T = globalThis.THREE; this.sim = sim; this.V = V; this.hote = hote; this.o = o; this.x = !!o.expert;
-      this.r = new T.WebGLRenderer({ antialias: !o.leger, powerPreference: 'high-performance' }); this.dpr = Math.min(devicePixelRatio || 1, o.leger ? 1 : 1.75); this.r.setPixelRatio(this.dpr); this.r.setClearColor(FOND, 1); this.r.outputColorSpace = T.SRGBColorSpace;
+      this.r = new T.WebGLRenderer({ antialias: !o.leger, powerPreference: 'high-performance' }); this.dpr = Math.min(devicePixelRatio || 1, o.leger ? 1 : 2); this.r.setPixelRatio(this.dpr); try { ANISO = Math.min(8, this.r.capabilities.getMaxAnisotropy()) || 4; } catch (e) { ANISO = 4; } this.r.setClearColor(FOND, 1); this.r.outputColorSpace = T.SRGBColorSpace;
       hote.prepend(this.r.domElement); this.r.domElement.className = 'v3-toile';
       /* La carte graphique peut se perdre (téléphone mis en veille, pilote qui redémarre) : on passe alors à la vue simple. */
       this.r.domElement.addEventListener('webglcontextlost', ev => { ev.preventDefault(); if (!this.mort && this.o.panne) this.o.panne('perdu'); });
-      const S = this.s = new T.Scene(); S.fog = new T.FogExp2(FOND, .0065);
+      const S = this.s = new T.Scene(); S.fog = new T.FogExp2(FOND, .0032);
       this.cam = new T.PerspectiveCamera(50, 1, .1, 1500);
       S.add(new T.HemisphereLight(0x9fc4ff, 0x0b1218, .9)); const d = new T.DirectionalLight(0xffffff, 1.1); d.position.set(30, 60, 40); S.add(d);
       this.monde(); this.tours = new Map(); this.cables = new Map(); this.modules = new Map();
       for (const id of this.ids) this.tour(id); for (const l of sim.liens.values()) if (this.pos.has(l.a.n.id) && this.pos.has(l.b.n.id)) this.cable(l);
       this.paquet = new T.Group(); this.paquet.visible = false; S.add(this.paquet); this.coquilles = []; this.sortantes = []; this.bits = new T.Group(); S.add(this.bits); this.effets = new T.Group(); S.add(this.effets);
-      this.visage = new T.Sprite(new T.SpriteMaterial({ map: texVisage(T, false), transparent: true, depthTest: false, depthWrite: false })); this.visage.renderOrder = 12; this.visage.scale.setScalar(.62); this.paquet.add(this.visage);
+      /* Le message doit se voir de loin : un halo qui traverse les étages, et une petite lumière qui éclaire ce qu'il touche. */
+      this.K = 1.3; this.halo = lueur(T, 0xffffff, 3.6); this.halo.material.depthTest = false; this.halo.renderOrder = 2; this.paquet.add(this.halo); const pl = new T.PointLight(0xffffff, 1.3, 7); this.paquet.add(pl);
       this.oeil = { pos: new T.Vector3(0, 60, 80), cible: new T.Vector3() }; this.cam.position.copy(this.oeil.pos); this.zoom = 1; this.az = 0; this.el = 0; this.anim = []; this.t0 = performance.now(); this.mesure = { n: 0, t: 0, d: 0, etape: 0 };
       this._souris(); if (globalThis.ResizeObserver) { this.ro = new ResizeObserver(() => this.taille()); this.ro.observe(hote); } else { this.surTaille = () => this.taille(); addEventListener('resize', this.surTaille); } this.taille();
       const [p, c] = this.ensemble(); this.oeil.pos.copy(p); this.oeil.cible.copy(c); this.cam.position.copy(p);
@@ -139,9 +135,10 @@
       this.pos = new Map(P.map(([id, x, y]) => [id, new T.Vector3((x - cx) * k, 0, (y - cy) * k)])); this.centre = new T.Vector3();
       this.etendue = Math.max(20, ...[...this.pos.values()].map(v => v.length())) + 8;
       const N = 1400, g = new T.BufferGeometry(), a = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const u = Math.random() * 2 - 1, f = Math.random() * 6.283, r = 260 + Math.random() * 300, q = Math.sqrt(1 - u * u); a.set([r * q * Math.cos(f), Math.abs(r * u) * .9 + 10, r * q * Math.sin(f)], i * 3); }
-      g.setAttribute('position', new T.BufferAttribute(a, 3)); S.add(new T.Points(g, new T.PointsMaterial({ color: 0x9cc3d8, size: 1.3, sizeAttenuation: true, transparent: true, opacity: .75, fog: false })));
-      const gr = new T.GridHelper(this.etendue * 3, Math.round(this.etendue * 3 / 4), 0x1d3340, 0x14232c); gr.material.transparent = true; gr.material.opacity = .55; S.add(gr);
-      const disque = new T.Mesh(new T.CircleGeometry(this.etendue * 1.6, 64), new T.MeshBasicMaterial({ color: 0x0d1820, transparent: true, opacity: .6 })); disque.rotation.x = -Math.PI / 2; disque.position.y = -.02; S.add(disque);
+      g.setAttribute('position', new T.BufferAttribute(a, 3)); const ciel = new T.Points(g, new T.PointsMaterial({ color: 0x9cc3d8, size: 1.3, sizeAttenuation: true, transparent: true, opacity: .75, fog: false })); ciel.renderOrder = -3; S.add(ciel);
+      const gr = new T.GridHelper(this.etendue * 3, Math.round(this.etendue * 3 / 4), 0x1d3340, 0x14232c); gr.material.transparent = true; gr.material.opacity = .55; gr.material.depthWrite = false; gr.renderOrder = -2; S.add(gr);
+      /* Le sol se dessine avant tout le reste : sinon, transparent, il assombrirait ce qui passe au-dessus. */
+      const disque = new T.Mesh(new T.CircleGeometry(this.etendue * 1.6, 64), new T.MeshBasicMaterial({ color: 0x0d1820, transparent: true, opacity: .6, depthWrite: false })); disque.renderOrder = -3; disque.rotation.x = -Math.PI / 2; disque.position.y = -.02; S.add(disque);
     }
     hauteur(id, L) { const n = this.sim.noeuds.get(id), C = RX.chemins.couchesDe(n), i = [...C].reverse().indexOf(L); return 1.1 + (i < 0 ? 0 : i) * ETAGE; }
     /* Vers où regarde la tour : vers l'extérieur du réseau, pour que la caméra voie le reste derrière elle. */
@@ -156,7 +153,7 @@
         const y = this.hauteur(id, L), c = new T.Color(COUL[L]), E = new T.Group(); E.position.y = y; G.add(E);
         const dalle = new T.Mesh(new T.BoxGeometry(LARGE, .14, LARGE), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .15, transparent: true, opacity: sur ? .16 : .07, depthWrite: false })); E.add(dalle);
         const bord = new T.LineSegments(new T.EdgesGeometry(dalle.geometry), new T.LineBasicMaterial({ color: c, transparent: true, opacity: sur ? .9 : .35 })); E.add(bord);
-        const lab = etiquette(T, `${L} · ${NOMS[L]}`, { fs: 26, taille: .3, coul: COUL[L], fond: 'rgba(10,17,22,.7)' }); lab.position.set(0, .45, 0).add(this.face(id).multiplyScalar(LARGE / 2 + .2)).add(this.cote(id).multiplyScalar(-LARGE / 2 + lab.userData.w / 2)); lab.visible = sur; E.add(lab);
+        const lab = etiquette(T, `${L} · ${NOMS[L]}`, { fs: 26, taille: .3, coul: COUL[L], fond: 'rgba(10,17,22,.7)' }); lab.position.set(0, .45, 0).add(this.face(id).multiplyScalar(LARGE / 2 + .2)).add(this.cote(id).multiplyScalar(-LARGE / 2 + lab.userData.w / 2)); lab.visible = false; E.add(lab);
         etages[L] = { E, dalle, bord, lab, c };
       }
       const haut = this.hauteur(id, C[0]);
@@ -171,7 +168,7 @@
       const T = this.T, G = new T.Group(), corps = new T.MeshStandardMaterial({ color: 0x23343f, roughness: .5, metalness: .4 }), led = c => new T.MeshBasicMaterial({ color: c });
       if (g === 'pc' || g === 'tel') {
         const ec = new T.Mesh(new T.BoxGeometry(g === 'tel' ? 1.1 : 3.4, g === 'tel' ? 2 : 2.1, .18), corps); ec.position.y = g === 'tel' ? 1 : 1.5; G.add(ec);
-        const [c, x] = toile(512, 320); x.fillStyle = '#0f1b22'; x.fillRect(0, 0, 512, 320); x.fillStyle = '#57c9a8'; x.font = `600 34px ${MONO}`; x.fillText('>_', 24, 60);
+        const [c, x] = toile(1024, 640); x.fillStyle = '#0f1b22'; x.fillRect(0, 0, 1024, 640); x.fillStyle = '#57c9a8'; x.font = `600 68px ${MONO}`; x.fillText('>_', 48, 120);
         this.texEcran = this.texEcran || new Map(); const tx = texte3D(T, c); this.texEcran.set(n.id, [c, tx]);
         const vit = new T.Mesh(new T.PlaneGeometry(g === 'tel' ? .9 : 3.1, g === 'tel' ? 1.7 : 1.8), new T.MeshBasicMaterial({ map: tx })); vit.position.copy(this.face(n.id).multiplyScalar(.11)).setY(ec.position.y); G.add(vit);
         if (g === 'pc') { const pied = new T.Mesh(new T.BoxGeometry(.3, .5, .3), corps); pied.position.y = .25; G.add(pied); }
@@ -208,18 +205,18 @@
         const lab = etiquette(T, D[1] + (D[3] ? '\n' + D[3] : ''), { fs: 28, taille: .32, bord: '#' + new T.Color(D[2]).getHexString(), gras: false }); lab.position.y = -(comp === 'carte' ? .55 : .95) - lab.userData.h / 2; lab.position.add(s.clone().multiplyScalar(-1.2)); G.add(lab);
       }
       if (comp === 'appel') { const lab = etiquette(T, '↑ espace des programmes\n↓ noyau (le système)', { fs: 26, taille: .32, bord: '#dfe8ea' }); lab.position.copy(s.clone().multiplyScalar((this.recul || 1) > 1 ? -LARGE / 2 + lab.userData.w / 2 : -LARGE / 2 - 1.8)); if ((this.recul || 1) > 1) lab.position.y -= .8; G.add(lab); }
-      const m = { G, pos: G.position.clone().add(new T.Vector3(0, comp === 'carte' ? .7 : comp === 'appel' ? 0 : 1.1, 0)), comp }; G.visible = false; this.modules.set(k, m); return m;
+      const m = { G, pos: G.position.clone().add(new T.Vector3(0, comp === 'carte' ? 1.5 : comp === 'appel' ? 0 : comp === 'ecran' ? 1.2 : 2, 0)), comp }; G.visible = false; this.modules.set(k, m); return m;
     }
 
-    /* ---- le message : un petit cube avec un visage, dans ses enveloppes ---- */
+    /* ---- le message : un cube lumineux, dans ses enveloppes ---- */
     habiller(couches, vieilles) {
       const T = this.T, avant = new Map(this.coquilles.map(c => [c.k, c])), garder = [], nouvelles = []; couches = couches || [];
       couches.forEach((c, i) => {
         let q = avant.get(c.k); const w = 1 + i * .5, h = .62 + i * .34, d = .62 + i * .34;
         if (!q) {
-          const coul = new T.Color(c.k === 'crc' ? '#d9a148' : c.k === 'wifi' ? '#a9bcff' : COUL[c.L] || '#ffffff'), m = c.k === 'crc' ? new T.Mesh(new T.BoxGeometry(.26, .5, .5), new T.MeshStandardMaterial({ color: coul, emissive: coul, emissiveIntensity: .8 })) : new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: coul, emissive: coul, emissiveIntensity: i === 0 ? .9 : .35, transparent: true, opacity: i === 0 ? .78 : .2, depthWrite: i === 0 }));
+          const coul = new T.Color(c.k === 'crc' ? '#d9a148' : c.k === 'wifi' ? '#a9bcff' : COUL[c.L] || '#ffffff'), m = c.k === 'crc' ? new T.Mesh(new T.BoxGeometry(.26, .5, .5), new T.MeshStandardMaterial({ color: coul, emissive: coul, emissiveIntensity: .8 })) : new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: coul, emissive: coul, emissiveIntensity: i === 0 ? 1.1 : .35, transparent: true, opacity: i === 0 ? .96 : .15, depthWrite: i === 0 }));
           const ar = c.k === 'crc' ? null : new T.LineSegments(new T.EdgesGeometry(m.geometry), new T.LineBasicMaterial({ color: coul, transparent: true, opacity: .95 })); if (ar) m.add(ar);
-          q = { k: c.k, m, coul, t: c.t, lab: null, neuf: !!vieilles }; this.paquet.add(m); m.scale.set(.01, .01, .01); if (vieilles && c.k !== 'crc') nouvelles.push(q);
+          q = { k: c.k, m, coul, t: c.t, lab: null, neuf: !!vieilles }; m.renderOrder = 6 - i * .1; this.paquet.add(m); m.scale.set(.01, .01, .01); if (vieilles && c.k !== 'crc') nouvelles.push(q);
         } else if (q.t !== c.t) q.change = true;
         q.t = c.t; q.L = c.L; q.i = i; q.cible = c.k === 'crc' ? new T.Vector3(1, 1, 1) : new T.Vector3(w, h, d); garder.push(q); avant.delete(c.k);
       });
@@ -242,7 +239,7 @@
     /* ---- jouer un plan ---- */
     jouer(p, prec, duree) {
       const T = this.T, v = p.vue || {}, id = p.node, now = performance.now(); this.sortantes = []; this.anim = this.anim.filter(a => a.k === 'oeil');
-      for (const [k, t] of this.tours) { const ici = k === id; for (const L in t.etages) { const e = t.etages[L], actif = ici && +L === (v.L || 0) && v.type !== 'cable'; e.bord.material.opacity = actif ? 1 : t.sur ? .55 : .25; e.dalle.material.emissiveIntensity = actif ? .9 : .15; e.dalle.material.opacity = actif ? .4 : t.sur ? .16 : .07; } if (t.front) { const on = ici && v.comp === 'appel'; t.front.material.opacity = on ? .22 : .05; t.front.userData.bord.material.opacity = on ? 1 : .4; } }
+      for (const [k, t] of this.tours) { const ici = k === id; for (const L in t.etages) { const e = t.etages[L], actif = ici && +L === (v.L || 0) && v.type !== 'cable'; e.lab.visible = ici && v.type !== 'cable'; e.bord.material.opacity = actif ? 1 : t.sur ? .55 : .25; e.dalle.material.emissiveIntensity = actif ? .9 : .15; e.dalle.material.opacity = actif ? .4 : t.sur ? .16 : .07; } if (t.front) { const on = ici && v.comp === 'appel'; t.front.material.opacity = on ? .22 : .05; t.front.userData.bord.material.opacity = on ? 1 : .4; } }
       for (const m of this.modules.values()) m.G.visible = false; vider(this.effets);
       for (const c of this.cables.values()) { const on = v.type === 'cable' && (v.liens || [v.lien]).includes(c.l.id); if (c.o.material) c.o.material.emissiveIntensity = on ? 1.2 : c.t === 'fibre' ? .55 : .18; }
       if (v.type === 'composant' && v.comp) { const m = this.module(id, v.comp); if (m) m.G.visible = true; }
@@ -253,17 +250,16 @@
       let but = null; if (v.type === 'composant' && v.comp) but = this.module(id, v.comp).pos.clone(); else if (v.type === 'signal') but = this.module(id, 'phy').pos.clone(); else but = this.pos.get(id).clone().setY(this.hauteur(id, v.L || 1) + .9);
       if (dans) {
         const vis = this.paquet.visible, nouv = this.habiller(p.couches, vis); this.paquet.visible = true; const p0 = vis ? this.paquet.position.clone() : but.clone().add(new T.Vector3(0, .01, 0)), mort = p.fin;
-        this.visage.visible = true; this.visage.material.opacity = 1;
+        this.mourant = !!mort; this.halo.material.opacity = .5;
         this.anim.push({ d: duree * .7, t: now, f: x => { this.paquet.position.lerpVectors(p0, but, doux(x)); for (const q of this.coquilles) q.m.scale.lerp(q.cible, Math.min(1, .08 + x * .5)); for (const q of this.sortantes) { q.m.scale.multiplyScalar(1.025); q.m.position.y += .02; q.m.material.opacity = Math.max(0, (q.m.material.opacity || .2) * (1 - x)); if (q.lab) q.lab.material.opacity = 1 - x; if (x >= 1 && q.m.parent) { this.paquet.remove(q.m); jeter(q.m); if (q.lab) { this.paquet.remove(q.lab); jeter(q.lab); } } } } });
         /* Une enveloppe qui se ferme : un anneau de sa couleur s'élargit autour du message. */
         nouv.forEach((q, i) => this.anneau(but, q.coul, now + duree * .45 + i * 160, 2.6));
-        if (mort) this.anim.push({ d: duree, t: now + duree * .6, f: x => { for (const q of this.coquilles) { q.m.material.color.lerp(new T.Color(mort === 'ignore' ? 0x56656d : 0xb92f4a), x * .2); } this.paquet.scale.setScalar(1 - x * .55); this.visage.material.opacity = 1 - x; } }); else this.paquet.scale.setScalar(1);
+        if (mort) this.anim.push({ d: duree, t: now + duree * .6, f: x => { for (const q of this.coquilles) { q.m.material.color.lerp(new T.Color(mort === 'ignore' ? 0x56656d : 0xb92f4a), x * .2); } this.paquet.scale.setScalar(this.K * (1 - x * .55)); this.halo.material.opacity = .5 * (1 - x); } }); else this.paquet.scale.setScalar(this.K);
         vider(this.bits);
       } else if (v.type !== 'cable') { this.paquet.visible = false; vider(this.bits); }
       if (v.type === 'cable') this.voyage(p, duree);
       if (v.type === 'signal') this.signal(id, v, duree);
       if (p.table && p.table.lignes.length) { const pn = panneau(T, p.table.titre, p.table.lignes.slice(0, 9), { cols: p.table.cols, coul: COUL[v.L || 3] }); const P = this.pos.get(id), s = this.cote(id); pn.position.copy(P).setY(this.hauteur(id, v.L || 3) + 2.2).add(s.clone().multiplyScalar(-LARGE / 2 - 3.6)).add(this.face(id).multiplyScalar(1)); this.effets.add(pn); this.anim.push({ d: 500, t: now + 200, f: x => pn.scale.setScalar(6 * (.6 + .4 * rebond(x))) }); }
-      if (p.tty !== undefined && p.tty !== null) this.ecran(id, p.tty);
       if (v.type === 'etage' && v.L) { const r = new T.Mesh(new T.RingGeometry(2.6, 2.75, 48), new T.MeshBasicMaterial({ color: COUL[v.L], transparent: true, side: T.DoubleSide, depthWrite: false })); r.rotation.x = -Math.PI / 2; r.position.copy(this.pos.get(id)).setY(this.hauteur(id, v.L) + .1); this.effets.add(r); this.anim.push({ d: 1400, t: now, boucle: true, f: x => { r.scale.setScalar(1 + x * .6); r.material.opacity = 1 - x; } }); }
       if (p.effet) this.effet(p, id, but, duree);
       let cam; if (v.type === 'cable') cam = null; else if (v.type === 'composant') cam = this.plan(id, v.L, v.comp); else if (v.type === 'signal') cam = this.plan(id, 1, 'phy'); else cam = this.plan(id, v.L || 3);
@@ -273,35 +269,39 @@
     anneau(pos, coul, t, taille) { const T = this.T, r = new T.Mesh(new T.RingGeometry(.9, 1, 48), new T.MeshBasicMaterial({ color: coul, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false, depthTest: false })); r.renderOrder = 9; r.userData.face = true; r.position.copy(pos); this.effets.add(r); this.anim.push({ d: 700, t, f: x => { r.scale.setScalar(.6 + x * taille); r.material.opacity = (1 - x) * .9; } }); }
     /* Les petites mises en scène : vérifié, refusé, interruption, frontière franchie, tampon, fête. */
     effet(p, id, but, duree) {
-      const T = this.T, now = performance.now(), k = p.effet, haut = but.clone().add(new T.Vector3(0, 1.7, 0));
-      if (k === 'ok' || k === 'non') { const s = new T.Sprite(new T.SpriteMaterial({ map: texMarque(T, k === 'ok' ? 'ok' : p.fin === 'ignore' ? 'gris' : 'non'), transparent: true, depthTest: false })); s.renderOrder = 13; s.position.copy(haut); s.scale.setScalar(.01); this.effets.add(s); const t0 = now + duree * .55; this.anim.push({ d: 450, t: t0, f: x => s.scale.setScalar(.9 * rebond(x)) }); this.anim.push({ d: 600, t: t0 + 1700, f: x => { s.material.opacity = 1 - x; s.position.y = haut.y + x * .5; } }); }
+      const T = this.T, now = performance.now(), k = p.effet, haut = but.clone().add(new T.Vector3(0, 2.3, 0));
+      if (k === 'ok' || k === 'non') { const s = new T.Sprite(new T.SpriteMaterial({ map: texMarque(T, k === 'ok' ? 'ok' : p.fin === 'ignore' ? 'gris' : 'non'), transparent: true, depthTest: false })); s.renderOrder = 13; s.position.copy(haut); s.scale.setScalar(.01); this.effets.add(s); const t0 = now + duree * .55; this.anim.push({ d: 450, t: t0, f: x => s.scale.setScalar(.55 * doux(x)) }); this.anim.push({ d: 600, t: t0 + 1700, f: x => { s.material.opacity = 1 - x; s.position.y = haut.y + x * .5; } }); }
       if (k === 'naissance') { this.anneau(but, new T.Color('#ffffff'), now + duree * .4, 3.2); this.anneau(but, new T.Color(COUL[7]), now + duree * .55, 2.2); }
       if (k === 'porte') { const t = this.tours.get(id); if (t && t.front) { const f = t.front; this.anim.push({ d: 900, t: now + duree * .3, f: x => { f.material.opacity = .05 + Math.sin(x * Math.PI) * .45; } }); } this.anneau(but, new T.Color('#dfe8ea'), now + duree * .5, 3); }
-      if (k === 'eclair') { const a = this.module(id, 'carte').pos.clone(), b = this.module(id, 'pilote').pos.clone(), N = 14, pts = []; for (let i = 0; i <= N; i++) { const q = a.clone().lerp(b, i / N); if (i && i < N) q.add(new T.Vector3((Math.random() - .5) * .9, (Math.random() - .5) * .5, (Math.random() - .5) * .9)); pts.push(q); } const g = new T.BufferGeometry().setFromPoints(pts), l = new T.Line(g, new T.LineBasicMaterial({ color: 0xffe066, transparent: true })); g.setDrawRange(0, 0); this.effets.add(l); const h = lueur(T, 0xffe066, 2.4); h.position.copy(a); this.effets.add(h); this.anim.push({ d: 500, t: now + duree * .4, f: x => { g.setDrawRange(0, Math.ceil(x * (N + 1))); h.position.copy(a.clone().lerp(b, x)); } }); this.anim.push({ d: 900, t: now + duree * .4 + 600, f: x => { l.material.opacity = 1 - x; h.material.opacity = 1 - x; } }); }
-      if (k === 'tampon' && p.tampon) { const s = etiquette(T, p.tampon, { fs: 40, gras: true, taille: .5, coul: '#ffd27a', bord: '#ffd27a', fond: 'rgba(40,24,10,.9)', devant: true }); s.material.rotation = -.12; s.renderOrder = 13; this.effets.add(s); const y0 = haut.y + 2.5; s.position.copy(haut); this.anim.push({ d: 600, t: now + duree * .5, f: x => { s.position.y = y0 - (y0 - haut.y) * rebond(x); } }); }
-      if (k === 'fete' && !calme()) {
-        const N = 160, g = new T.BufferGeometry(), a = new Float32Array(N * 3), c = new Float32Array(N * 3), V = [], C = Object.values(COUL).map(x => new T.Color(x)), o = this.module(id, 'ecran').pos.clone().add(new T.Vector3(0, .6, 0));
-        for (let i = 0; i < N; i++) { a.set([o.x, o.y, o.z], i * 3); const q = C[i % C.length]; c.set([q.r, q.g, q.b], i * 3); const th = Math.random() * 6.283, ph = Math.random() * 1.2; V.push([Math.cos(th) * Math.sin(ph) * 7, 5 + Math.random() * 6, Math.sin(th) * Math.sin(ph) * 7]); }
-        g.setAttribute('position', new T.BufferAttribute(a, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); const pt = new T.Points(g, new T.PointsMaterial({ size: .28, vertexColors: true, transparent: true })); this.effets.add(pt);
-        this.anim.push({ d: 2800, t: now + 500, f: x => { const t = x * 2.8; for (let i = 0; i < N; i++) a.set([o.x + V[i][0] * t, o.y + V[i][1] * t - 4.9 * t * t, o.z + V[i][2] * t], i * 3); g.attributes.position.needsUpdate = true; pt.material.opacity = 1 - x * x; } });
-      }
+      /* L'interruption : une ligne droite de la carte au pilote, parcourue par une impulsion. */
+      if (k === 'eclair') { const a = this.module(id, 'carte').pos.clone(), b = this.module(id, 'pilote').pos.clone(), N = 14, pts = []; for (let i = 0; i <= N; i++) pts.push(a.clone().lerp(b, i / N)); const g = new T.BufferGeometry().setFromPoints(pts), l = new T.Line(g, new T.LineBasicMaterial({ color: 0xffd27a, transparent: true })); g.setDrawRange(0, 0); this.effets.add(l); const h = lueur(T, 0xffd27a, 2); h.position.copy(a); this.effets.add(h); this.anim.push({ d: 500, t: now + duree * .4, f: x => { g.setDrawRange(0, Math.ceil(x * (N + 1))); h.position.copy(a.clone().lerp(b, x)); } }); this.anim.push({ d: 900, t: now + duree * .4 + 600, f: x => { l.material.opacity = 1 - x; h.material.opacity = 1 - x; } }); }
+      /* Une valeur réécrite (le compteur de sauts, une adresse) : une étiquette qui glisse en place. */
+      if (k === 'tampon' && p.tampon) { const s = etiquette(T, p.tampon, { fs: 34, gras: true, taille: .42, coul: '#ffd27a', bord: 'rgba(255,210,122,.8)', fond: 'rgba(24,18,8,.94)', mono: true, devant: true }); s.renderOrder = 13; s.material.opacity = 0; this.effets.add(s); const y0 = haut.y + .7; s.position.copy(haut); this.anim.push({ d: 550, t: now + duree * .5, f: x => { s.position.y = y0 - (y0 - haut.y) * doux(x); s.material.opacity = x; } }); }
+      /* La fin : deux ondes calmes autour de l'écran, et une lueur verte. */
+      if (k === 'fete') { const o = this.module(id, 'ecran').pos.clone(); this.anneau(o, new T.Color('#4fc5a2'), now + 300, 4.2); this.anneau(o, new T.Color('#ffffff'), now + 560, 2.8); const h = lueur(T, 0x4fc5a2, 7); h.position.copy(o); h.material.opacity = 0; this.effets.add(h); this.anim.push({ d: 1800, t: now + 300, f: x => { h.material.opacity = Math.sin(x * Math.PI) * .55; } }); }
     }
-    /* Sur le support : le message devient une file de petits bits qui courent, groupés par octet. */
+    /* Sur le support : le message devient une file de cases, une par bit, posées haut (1) ou bas (0) ; dessous, la trace
+       du signal, en marches d'escalier. */
     voyage(p, duree) {
       const T = this.T, v = p.vue, now = performance.now(); this.paquet.visible = false; vider(this.bits);
       const liens = (v.liens || [v.lien]).map(id => this.cables.get(id)).filter(Boolean); if (!liens.length) return;
       const nb = 3, bits = bitsDe(p, nb), N = bits.length, D = Math.max(1400, duree * 1.9), perdu = v.perdu;
       const trains = liens.map(c => {
         const sens = c.a === p.node ? 1 : -1, g = new T.Group(), pas = .62 / c.long, ecart = .42 / c.long; this.bits.add(g); const S = [], off = [];
-        for (let i = 0; i < N; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: texBit(T, bits[i], 0), transparent: true, depthWrite: false, color: c.t === 'fibre' ? 0xd8f6ff : 0xffffff })); s.scale.set(.5, .625, 1); s.userData.bit = bits[i]; s.userData.i = i; g.add(s); S.push(s); off.push(i * pas + Math.floor(i / 8) * ecart); }
+        for (let i = 0; i < N; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: texBit(T, bits[i]), transparent: true, depthWrite: false, color: c.t === 'fibre' ? 0xd8f6ff : 0xffffff })); s.scale.set(.44, .55, 1); s.renderOrder = 5; s.userData.bit = bits[i]; g.add(s); S.push(s); off.push(i * pas + Math.floor(i / 8) * ecart); }
+        const tg = new T.BufferGeometry(), ta = new Float32Array(N * 6); tg.setAttribute('position', new T.BufferAttribute(ta, 3)); tg.setDrawRange(0, 0); const trace = new T.Line(tg, new T.LineBasicMaterial({ color: c.t === 'fibre' ? 0x7fdcff : c.t === 'wifi' ? 0xa9bcff : 0xf0859b, transparent: true, opacity: .8 })); trace.renderOrder = 4; g.add(trace);
         const O = []; for (let k = 0; k < nb && k * 8 < N; k++) { const val = p.bytes ? p.bytes[k] : 0, lab = etiquette(T, this.x ? `0x${val.toString(16).padStart(2, '0')}` : `octet ${k + 1}`, { fs: 24, gras: true, taille: .24, coul: '#dfe8ea', fond: 'rgba(0,0,0,0)', devant: true }); g.add(lab); O.push([lab, k * 8 + 3.5]); }
         const h = lueur(T, c.t === 'fibre' ? 0x7fdcff : c.t === 'wifi' ? 0xa9bcff : 0xf0859b, 2.2); g.add(h);
-        return { c, sens, S, off, O, h, tot: off[N - 1] || 0 };
+        return { c, sens, S, off, O, h, tg, ta, trace, pas, tot: off[N - 1] || 0 };
       });
       this.trains = trains;
       const posU = (tr, u) => tr.c.courbe.getPointAt(Math.max(0, Math.min(1, tr.sens > 0 ? u : 1 - u)));
-      this.anim.push({ d: D + (perdu ? 0 : 700), t: now, boucle: !perdu, f: x0 => { const x = Math.min(1, x0 * (D + (perdu ? 0 : 700)) / D); for (const tr of trains) { const tete = (perdu ? x * .55 : x) * (1 + tr.tot), w = tr.c.t === 'wifi', bond = w ? .35 : .12;
-        tr.S.forEach((s, i) => { const u = tete - tr.off[i]; s.visible = u > 0 && u < 1; if (!s.visible) return; const q = posU(tr, u); s.position.copy(q).add(new T.Vector3(0, .5 + Math.abs(Math.sin(i * .9 + x * (w ? 14 : 34))) * bond, 0)); s.material.opacity = perdu && x > .45 ? Math.max(0, 1 - (x - .45) * 3) : w ? .92 : 1; });
+      this.anim.push({ d: D + (perdu ? 0 : 700), t: now, boucle: !perdu, f: x0 => { const x = Math.min(1, x0 * (D + (perdu ? 0 : 700)) / D); for (const tr of trains) { const tete = (perdu ? x * .55 : x) * (1 + tr.tot), w = tr.c.t === 'wifi';
+        const fondu = perdu && x > .45 ? Math.max(0, 1 - (x - .45) * 3) : 1; let k = 0;
+        tr.S.forEach((s, i) => { const u = tete - tr.off[i]; s.visible = u > 0 && u < 1; if (!s.visible) return; const q = posU(tr, u), niv = s.userData.bit === '1' ? .42 : 0; s.position.copy(q).add(new T.Vector3(0, .5 + niv, 0)); s.material.opacity = fondu * (w ? .94 : 1);
+          /* La trace : un palier sous chaque case, à sa hauteur ; d'une case à l'autre, une marche. */
+          const a = posU(tr, u + tr.pas / 2), b = posU(tr, u - tr.pas / 2), y = .14 + niv; tr.ta.set([a.x, a.y + y, a.z, b.x, b.y + y, b.z], k * 6); k++; });
+        tr.tg.setDrawRange(0, k * 2); tr.tg.attributes.position.needsUpdate = true; tr.trace.material.opacity = .8 * fondu;
         tr.O.forEach(([lab, m]) => { const u = tete - (tr.off[Math.floor(m)] || 0); lab.visible = u > 0 && u < 1 && !perdu; if (lab.visible) lab.position.copy(posU(tr, u)).add(new T.Vector3(0, 1.35, 0)); });
         tr.h.position.copy(posU(tr, Math.min(1, tete))).add(new T.Vector3(0, .5, 0)); tr.h.material.opacity = perdu && x > .5 ? 1 - (x - .5) * 2 : tete > 1 ? Math.max(0, 1 - (tete - 1) * 4) : 1; } } });
       /* Le Wi-Fi : des ondes partent de la tête du train. */
@@ -317,9 +317,11 @@
       const ligne = new T.Line(g, new T.LineBasicMaterial({ color: v.sup === 'fibre' ? 0xbff0ff : 0xffb38a })); this.effets.add(ligne);
       this.anim.push({ d: 2400, t: now, boucle: true, f: x => { for (let i = 0; i < n; i++) { const u = i / n * .35, q = C.getPointAt(sens > 0 ? u : 1 - u), ph = i * .7 - x * 40, niv = v.sup === 'fibre' ? (Math.sin(ph) > .3 ? .55 : 0) : [-.4, 0, .4][((Math.floor(ph / 3) % 3) + 3) % 3]; a.set([q.x, q.y + .55 + niv, q.z], i * 3); } g.attributes.position.needsUpdate = true; } });
     }
+    ecranTexte(txt) { this.ecran(this.V.origine, txt); }
     ecran(id, txt) {
-      const e = this.texEcran && this.texEcran.get(id); if (!e) return; const [c, tx] = e, g = c.getContext('2d'); g.fillStyle = '#0f1b22'; g.fillRect(0, 0, c.width, c.height); g.font = `500 21px ${MONO}`;
-      const L = [('$ ' + (this.V.cmd || '')).slice(0, 40), ...String(txt || '').split('\n').map(l => l.slice(0, 42))].slice(0, 12); L.forEach((l, i) => { g.fillStyle = i === 0 ? '#57c9a8' : '#d5e0e3'; g.fillText(l, 14, 30 + i * 24); }); tx.needsUpdate = true;
+      const e = this.texEcran && this.texEcran.get(id); if (!e) return; const cle = String(txt); if (e[2] === cle) return; e[2] = cle; const [c, tx] = e, g = c.getContext('2d'); g.fillStyle = '#0f1b22'; g.fillRect(0, 0, c.width, c.height); g.font = `500 40px ${MONO}`; g.textBaseline = 'alphabetic';
+      /* Les dernières lignes, comme un vrai terminal qui défile. */
+      const C = String(txt || '').replace(/\n$/, '').split('\n').map(l => l.slice(0, 44)), L = [('$ ' + (this.V.cmd || '')).slice(0, 44), ...(txt ? C : [])], vus = L.slice(-12); vus.forEach((l, i) => { g.fillStyle = i === 0 && L.length <= 12 ? '#57c9a8' : '#d5e0e3'; g.fillText(l, 28, 62 + i * 48); }); tx.needsUpdate = true;
     }
     /* ---- la souris et le doigt : tourner autour de ce qu'on regarde, s'approcher ---- */
     _souris() {
@@ -332,7 +334,8 @@
     }
     taille() { const w = this.hote.clientWidth, h = this.hote.clientHeight; if (!w || !h) return; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 64 : 48; this.recul = w < h ? Math.min(1.45, .75 / Math.sqrt(w / h)) : 1;
       /* La carte du commentaire occupe la gauche (en bas sur téléphone) : on décale l'image pour que ce qu'on regarde reste à découvert. */
-      if (w > 700) this.cam.setViewOffset(w, h, -Math.min(260, w * .16), h * .04, w, h); else this.cam.setViewOffset(w, h, 0, h * .2, w, h); this.cam.updateProjectionMatrix(); }
+      const m = w > 700 && this.o.marges ? this.o.marges() : null;
+      if (w > 700) this.cam.setViewOffset(w, h, m ? -(m[0] - m[1]) / 2 : -Math.min(260, w * .16), h * .04, w, h); else this.cam.setViewOffset(w, h, 0, h * .2, w, h); this.cam.updateProjectionMatrix(); }
     image() {
       const T = this.T, now = performance.now();
       /* Un appareil qui peine : on allège d'abord (moins de pixels), puis on propose la vue simple. */
@@ -344,20 +347,24 @@
       if (!calme()) { const t = (now - this.t0) / 1000; but.x += Math.sin(t * .3) * .25; but.y += Math.sin(t * .23) * .15; }
       this.cam.position.lerp(but, .18); this.cam.lookAt(this.oeil.cible);
       for (const o of this.effets.children) if (o.userData.face) o.quaternion.copy(this.cam.quaternion);
-      /* Les bits marchent : deux images, un pas à gauche, un pas à droite. */
-      const pas = Math.floor(now / 130) % 2; if (pas !== this.pas) { this.pas = pas; this.bits.traverse(s => { if (s.userData.bit) s.material.map = texBit(T, s.userData.bit, (pas + s.userData.i) % 2); }); }
       if (this.paquet.visible) {
         const t = (now - this.t0) / 1000, d = this.cam.position.clone().sub(this.paquet.position); this.paquet.rotation.y = Math.atan2(d.x, d.z) + Math.sin(t * .6) * .1;
-        const cl = (t % 3.7) < .14; if (cl !== this.cligne) { this.cligne = cl; this.visage.material.map = texVisage(T, cl); }
+        if (!this.mourant) this.halo.material.opacity = .42 + Math.sin(t * 2.2) * .12;
         /* Les étiquettes passent à gauche du message quand il est trop à droite de l'écran ; sur un écran en hauteur, elles s'empilent au-dessus. */
-        this.paquet.updateMatrixWorld(); const v = this.paquet.position.clone().project(this.cam), c = this.coteLab || 1, n = c > 0 && v.x > .2 ? -1 : c < 0 && v.x < -.05 ? 1 : c;
-        if (n !== c) this.coteLab = n; const haut = (this.recul || 1) > 1;
+        /* (la limite tient compte des terminaux, à droite) */
+        this.paquet.updateMatrixWorld(); const v = this.paquet.position.clone().project(this.cam), c = this.coteLab || 1, W = this.hote.clientWidth || 1, m = this.o.marges && W > 700 ? this.o.marges() : [0, 0];
+        /* Le côté où il reste le plus de place entre la carte (à gauche) et les terminaux (à droite) ; on ne change qu'avec une vraie différence. */
+        const dr = (1 - 2 * m[1] / W) - v.x, ga = v.x - (-1 + 2 * m[0] / W), lw = Math.max(0, ...this.coquilles.filter(q => q.lab && q.lab.userData.dx).map(q => q.lab.userData.dx + q.lab.userData.w / 2)) * this.K;
+        const besoin = Math.abs(this.paquet.position.clone().add(new T.Vector3().setFromMatrixColumn(this.cam.matrixWorld, 0).multiplyScalar(lw)).project(this.cam).x - v.x);
+        let n = c > 0 && ga > dr + .2 ? -1 : c < 0 && dr > ga + .2 ? 1 : c; if ((n > 0 ? dr : ga) < besoin && (n > 0 ? ga : dr) >= besoin) n = -n;
+        /* Ni à droite ni à gauche : les étiquettes s'empilent au-dessus du message. */
+        if (n !== c) this.coteLab = n; const haut = (this.recul || 1) > 1 || Math.max(dr, ga) < besoin;
         for (const q of this.coquilles) if (q.lab && q.lab.userData.dx) { q.lab.position.x = haut ? 0 : n * q.lab.userData.dx; q.lab.position.y = haut ? q.lab.userData.yh : q.lab.userData.y0; }
       }
       this.r.render(this.s, this.cam);
     }
     vueEnsemble() { const [p, c] = this.ensemble(); this.viser(p, c, 1500); }
-    detruire() { this.mort = true; cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); if (this.surTaille) removeEventListener('resize', this.surTaille); this.s.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && !PARTAGE.has(o.material.map)) o.material.map.dispose(); o.material.dispose(); } }); for (const t of PARTAGE) t.dispose(); PARTAGE.clear(); halo = null; bitsT = {}; visageT = []; marqueT = {}; this.r.dispose(); this.r.forceContextLoss && this.r.forceContextLoss(); this.r.domElement.remove(); }
+    detruire() { this.mort = true; cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); if (this.surTaille) removeEventListener('resize', this.surTaille); this.s.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map && !PARTAGE.has(o.material.map)) o.material.map.dispose(); o.material.dispose(); } }); for (const t of PARTAGE) t.dispose(); PARTAGE.clear(); halo = null; bitsT = {}; marqueT = {}; this.r.dispose(); this.r.forceContextLoss && this.r.forceContextLoss(); this.r.domElement.remove(); }
   }
 
   /* =====================================================================
@@ -376,7 +383,7 @@
     jouer(p, prec, duree) { this.prec = this.p; this.p = p; this.debut = performance.now(); this.duree = duree; }
     vueEnsemble() { }
     /* La zone libre : à droite de la carte (ordinateur), au-dessus d'elle (téléphone). */
-    zone() { const w = this.w, h = this.h; return w > 700 ? [Math.min(500, w * .36), 70, w - Math.min(500, w * .36) - 20, h - 90] : [10, 96, w - 20, h * .5 - 100]; }
+    zone() { const w = this.w, h = this.h; if (w <= 700) return [10, 96, w - 20, h * .5 - 100]; const m = this.o.marges ? this.o.marges() : null, g = m ? m[0] : Math.min(500, w * .36), d = m ? m[1] : 0; return [g, 70, Math.max(240, w - g - d - 20), h - 90]; }
     image() {
       const g = this.g, p = this.p, now = performance.now(); if (!this.w) return; g.setTransform(this.k, 0, 0, this.k, 0, 0); g.fillStyle = '#0a1116'; g.fillRect(0, 0, this.w, this.h);
       if (!p) return; const [X, Y, W, H] = this.zone(), v = p.vue || {}, x = Math.min(1, (now - this.debut) / (this.duree || 1));
@@ -392,10 +399,10 @@
       /* La pièce qui travaille, à droite de son étage. */
       const comp = v.type === 'signal' ? 'phy' : v.comp, D = comp && piece(this.sim, this.V, p.node, comp, this.x), ym = comp === 'appel' ? yDe.appel : comp === 'ecran' ? yDe[7] : yDe[L] || ty, px = tx + tw + 24;
       let bas = 0; if (D && comp !== 'ecran') { const t = D[1] + (D[3] ? ' · ' + D[3] : ''); g.font = `600 13px ${POLICE}`; const lw = g.measureText(t).width + 20; let qx = px, qy = ym; if (px + lw > X + W) { qx = tx; qy = ty + C.length * eh + 18; bas = 36; } arrondi(g, qx, qy - 15, lw, 30, 8); g.fillStyle = '#14222b'; g.fill(); g.strokeStyle = '#' + D[2].toString(16).padStart(6, '0'); g.lineWidth = 2; g.stroke(); g.fillStyle = '#e2eaec'; g.textBaseline = 'middle'; g.fillText(t, qx + 10, qy); }
-      /* Le message : des rectangles emboîtés, le cube au centre avec son visage. */
+      /* Le message : des rectangles emboîtés, le cœur au centre. */
       const cs = p.couches || [], mx = tx + tw / 2, my = (comp === 'appel' ? yDe.appel : yDe[L] || ty) + (D && comp !== 'ecran' ? 0 : 0);
       if (cs.length) { const pop = Math.min(1, x * 1.6); for (let i = cs.length - 1; i >= 0; i--) { const c = cs[i]; if (c.k === 'crc') continue; const w = 26 + i * 16, h = 22 + i * 10, s = i === cs.length - 1 ? rebond(pop) : 1; g.save(); g.translate(mx, my); g.scale(s, s); arrondi(g, -w / 2, -h / 2, w, h, 5); g.fillStyle = (c.k === 'wifi' ? '#a9bcff' : COUL[c.L] || '#fff') + (i === 0 ? 'dd' : '33'); g.fill(); g.strokeStyle = c.k === 'wifi' ? '#a9bcff' : COUL[c.L] || '#fff'; g.lineWidth = 1.5; g.stroke(); g.restore(); }
-        dessinVisage(g, mx, my, 10, ((now - this.t0) / 1000 % 3.7) < .14);
+        dessinNoyau(g, mx, my, 10, (now - this.t0) / 1000);
         /* Les étiquettes des enveloppes, sous la coupe. */
         g.font = `500 12.5px ${POLICE}`; g.textBaseline = 'middle'; let ly = ty + C.length * eh + 16 + bas; for (const c of cs) { if (c.k === 'crc') continue; g.fillStyle = c.k === 'wifi' ? '#a9bcff' : COUL[c.L]; g.beginPath(); g.arc(tx + 6, ly, 4, 0, 7); g.fill(); g.fillStyle = '#d5e0e3'; let s = c.t; while (s.length > 3 && g.measureText(s).width > W - 30) s = s.slice(0, -2) + '…'; g.fillText(s, tx + 16, ly); ly += 18; } }
       /* La table consultée. */
@@ -403,8 +410,8 @@
       if (comp === 'ecran' && p.tty) { g.font = `500 12px ${MONO}`; g.fillStyle = '#0f1b22'; const lines = String(p.tty).split('\n').slice(0, 10); arrondi(g, px, ty, Math.min(W - tw - 40, 420), lines.length * 16 + 20, 8); g.fill(); g.fillStyle = '#d5e0e3'; g.textBaseline = 'top'; lines.forEach((l, i) => g.fillText(l.slice(0, 56), px + 10, ty + 10 + i * 16)); }
       /* Les marques : vérifié, refusé, tampon, éclair. */
       const ex = mx + 46, ey = my - 26, e = p.effet, apres = Math.min(1, Math.max(0, (x - .5) * 3));
-      if ((e === 'ok' || e === 'non') && apres > 0) { g.save(); g.translate(ex, ey); g.scale(rebond(apres), rebond(apres)); g.fillStyle = e === 'ok' ? '#4fc5a2' : p.fin === 'ignore' ? '#7f949d' : '#e8607e'; g.beginPath(); g.arc(0, 0, 14, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3.5; g.lineCap = 'round'; g.beginPath(); if (e === 'ok') { g.moveTo(-6, 0); g.lineTo(-1, 5); g.lineTo(7, -5); } else { g.moveTo(-5, -5); g.lineTo(5, 5); g.moveTo(5, -5); g.lineTo(-5, 5); } g.stroke(); g.restore(); }
-      if (e === 'tampon' && p.tampon && apres > 0) { g.save(); g.translate(ex + 30, ey - 30 * (1 - rebond(apres))); g.rotate(-.12); g.font = `700 15px ${POLICE}`; const tw2 = g.measureText(p.tampon).width + 18; arrondi(g, -tw2 / 2, -14, tw2, 28, 6); g.fillStyle = '#28180ae6'; g.fill(); g.strokeStyle = '#ffd27a'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#ffd27a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.tampon, 0, 1); g.restore(); }
+      if ((e === 'ok' || e === 'non') && apres > 0) { g.save(); g.translate(ex, ey); g.scale(doux(apres), doux(apres)); g.fillStyle = e === 'ok' ? '#4fc5a2' : p.fin === 'ignore' ? '#7f949d' : '#e8607e'; g.beginPath(); g.arc(0, 0, 14, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3.5; g.lineCap = 'round'; g.beginPath(); if (e === 'ok') { g.moveTo(-6, 0); g.lineTo(-1, 5); g.lineTo(7, -5); } else { g.moveTo(-5, -5); g.lineTo(5, 5); g.moveTo(5, -5); g.lineTo(-5, 5); } g.stroke(); g.restore(); }
+      if (e === 'tampon' && p.tampon && apres > 0) { g.save(); g.translate(ex + 30, ey - 14 * (1 - doux(apres))); g.globalAlpha = apres; g.font = `700 15px ${POLICE}`; const tw2 = g.measureText(p.tampon).width + 18; arrondi(g, -tw2 / 2, -14, tw2, 28, 6); g.fillStyle = '#28180ae6'; g.fill(); g.strokeStyle = '#ffd27a'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#ffd27a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.tampon, 0, 1); g.globalAlpha = 1; g.restore(); }
       if (e === 'eclair' && x > .3 && x < .9) { g.strokeStyle = '#ffe066'; g.lineWidth = 2.5; g.beginPath(); let yy = yDe[1] || my + 60; g.moveTo(mx + 30, yy); for (let i = 1; i <= 6; i++) { yy += ((yDe[2] || my) - (yDe[1] || my + 60)) / 6; g.lineTo(mx + 30 + (i % 2 ? 10 : -6), yy); } g.stroke(); }
     }
     /* Sur le support : deux machines, et les bits qui courent de l'une à l'autre. */
@@ -415,7 +422,9 @@
       const sup = v.sup || 'cuivre', t = (now - this.debut) / 1000;
       if (sup === 'wifi') { g.setLineDash([7, 6]); g.strokeStyle = '#a9bcff99'; } else g.strokeStyle = sup === 'fibre' ? '#7fdcff' : '#d08b52'; g.lineWidth = sup === 'wifi' ? 1.5 : 4; g.beginPath(); g.moveTo(xa + 52, y); if (sup === 'wifi') g.quadraticCurveTo((xa + xb) / 2, y - 80, xb - 52, y); else g.lineTo(xb - 52, y); g.stroke(); g.setLineDash([]);
       const bits = bitsDe(p, 3), D = Math.max(1.4, (this.duree || 1500) * 1.9 / 1000), L = xb - xa - 104, pas = 30, tot = bits.length * pas + 2 * 16, tt = v.perdu ? t : t % (D + .7), tete = Math.min(1, tt / D) * (L + tot) * (v.perdu ? .55 : 1);
-      for (let i = 0; i < bits.length; i++) { const d = tete - i * pas - Math.floor(i / 8) * 16; if (d < 0 || d > L) continue; const u = d / L, bx = xa + 52 + d, by = sup === 'wifi' ? y - 160 * u * (1 - u) : y; g.globalAlpha = v.perdu && u > .45 ? Math.max(0, 1 - (u - .45) * 4) : 1; dessinBit(g, bx - 13, by - 44 - Math.abs(Math.sin(i * .9 + t * 9)) * 6, 26, bits[i], (Math.floor(t * 7.7) + i) % 2); }
+      const trace = [];
+      for (let i = 0; i < bits.length; i++) { const d = tete - i * pas - Math.floor(i / 8) * 16; if (d < 0 || d > L) continue; const u = d / L, bx = xa + 52 + d, by = sup === 'wifi' ? y - 160 * u * (1 - u) : y, niv = bits[i] === '1' ? 12 : 0; g.globalAlpha = v.perdu && u > .45 ? Math.max(0, 1 - (u - .45) * 4) : 1; dessinBit(g, bx - 11, by - 42 - niv, 22, bits[i]); trace.push([bx + pas / 2, by - 10 - niv], [bx - pas / 2, by - 10 - niv]); }
+      if (trace.length) { g.strokeStyle = (sup === 'fibre' ? '#7fdcff' : sup === 'wifi' ? '#a9bcff' : UN) + 'cc'; g.lineWidth = 1.5; g.beginPath(); trace.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); }
       g.font = `500 13px ${POLICE}`; g.fillStyle = '#7f949d'; g.textAlign = 'center'; g.fillText(`${p.bytes ? p.bytes.length : '?'} octets = ${p.bytes ? p.bytes.length * 8 : '?'} bits, à la file`, (xa + xb) / 2, y + 40);
       g.globalAlpha = 1;
     }
@@ -442,8 +451,11 @@
     L.sort((a, b) => b.cle.length - a.cle.length); return motsCache = L;
   }
 
+  /* Les lignes d'un terminal, une par une (un morceau d'écriture peut en contenir plusieurs). */
+  const decoupe = L => (L || []).flatMap(l => (String(l.txt).match(/[^\n]*\n|[^\n]+$/g) || []).map(t => Object.assign({}, l, { txt: t })));
+
   /* =====================================================================
-     La fenêtre du voyage : la scène, et la carte qui commente chaque plan.
+     La fenêtre du voyage : la scène, la carte qui commente chaque plan, et les deux terminaux.
      ===================================================================== */
   RX.Voyage3D = class {
     constructor(sim, V, o = {}) {
@@ -453,37 +465,84 @@
       this.cTout = el('input', { type: 'checkbox', checked: this.tout, onchange: ev => { this.tout = ev.target.checked; if (P) P.set('v3-tout', this.tout); } });
       this.ou = el('p', { class: 'v3-ou' }); this.trajet = el('p', { class: 'v3-tj', 'aria-label': 'Le trajet' }); this.titre = el('h2', { class: 'v3-t', tabindex: '-1' }); this.texte = el('div', { class: 'v3-x', 'aria-live': 'polite' }); this.barre = el('div', { class: 'v3-av' }, el('i'));
       this.phases = el('ol', { class: 'v3-ph' }, V.phases.map(ph => el('li', {}, el('button', { type: 'button', onclick: () => this.aller(ph.plan) }, ph.nom))));
-      this.carte = el('aside', { class: 'v3-carte' }, this.barre, this.ou, this.trajet, this.titre, this.texte, el('nav', { class: 'v3-nav' }, this.bPrec, this.bSuite, this.bAuto, el('label', { class: 'v3-tout', title: 'Sinon, ce qui a déjà été expliqué passe en accéléré' }, this.cTout, 'S\'arrêter partout')));
+      this.carte = el('aside', { class: 'v3-carte' }, this.barre, this.ou, this.trajet, this.titre, this.lig, this.texte, el('nav', { class: 'v3-nav' }, this.bPrec, this.bSuite, this.bAuto, el('label', { class: 'v3-tout', title: 'Sinon, ce qui a déjà été expliqué passe en accéléré' }, this.cTout, 'S\'arrêter partout')));
       this.scene = el('div', { class: 'v3-scene' }); this.bMode = bt('Vue simple', () => this.monter(this.mode === '3d' ? '2d' : '3d', true), 'petit v3-mode', 'Passer de la 3D à une vue simple, et inversement');
       this.aide = el('p', { class: 'v3-aide' }, 'Glissez pour tourner autour, molette ou deux doigts pour vous approcher, double-clic pour revenir.');
+      /* Les deux terminaux : celui où la commande a été tapée, et celui d'en face. Chaque ligne y paraît au plan où elle s'affiche vraiment. */
+      const org = sim.noeuds.get(V.origine), D = V.dest && V.dest.lignes && V.dest.lignes.length ? V.dest : null;
+      this.nomS = org ? org.nom : 'votre machine'; this.nomD = D ? D.nom : ''; this.capture = !!D && D.mode === 'capture';
+      this.lS = decoupe(V.ecran); this.lD = D ? decoupe(D.lignes) : [];
+      this.vTerm = !(P && P.get('v3-terms', true) === false);
+      this.tS = this.terminal('src', `Terminal de ${this.nomS}`, 'votre commande', null);
+      this.tD = D ? this.terminal('dst', this.capture ? D.nom : `Terminal de ${D.nom}`, this.capture ? 'sa carte réseau, vue par tcpdump' : 'ce qui s\'y affiche', this.capture ? `Chez ${D.nom}, personne ne tape rien : le système répond tout seul. Voici ce qu'afficherait tcpdump, un outil qui écoute sa carte réseau.` : null) : null;
+      this.terms = el('div', { class: 'v3-terms', hidden: !this.vTerm }, this.tS.e, this.tD ? this.tD.e : null);
+      this.lig = el('div', { class: 'v3-lig', hidden: true, 'aria-live': 'polite' });
+      this.bTerm = bt('Terminaux', () => this.basculerTerms(), 'petit v3-bt', 'Afficher ou cacher les terminaux (T)'); this.bTerm.setAttribute('aria-pressed', String(this.vTerm));
       this.e = el('div', { class: 'v3d', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Voyage en 3D : ' + V.cmd },
         this.scene,
         el('header', { class: 'v3-haut' }, el('div', { class: 'v3-nom' }, el('b', {}, 'Voyage du message'), el('code', {}, V.cmd)), this.phases,
-          el('div', { class: 'v3-out' }, bt('Vue d\'ensemble', () => this.s && this.s.vueEnsemble(), 'petit v3-ens', 'Voir tout le réseau d\'en haut (V)'), this.bMode, bt('Fermer ✕', () => this.fermer(), 'petit', 'Revenir au labo (Échap)'))),
-        this.aide, this.carte);
+          el('div', { class: 'v3-out' }, bt('Vue d\'ensemble', () => this.s && this.s.vueEnsemble(), 'petit v3-ens', 'Voir tout le réseau d\'en haut (V)'), this.bTerm, this.bMode, bt('Fermer ✕', () => this.fermer(), 'petit', 'Revenir au labo (Échap)'))),
+        this.aide, this.terms, this.carte);
       /* Le trajet : les machines dans l'ordre où le message les traverse. */
       this.tj = []; this.tjDe = V.plans.map(p => { if (!this.tj.length || this.tj[this.tj.length - 1] !== p.node) this.tj.push(p.node); return this.tj.length - 1; });
       document.body.append(this.e); document.documentElement.classList.add('fige'); this.avant = document.activeElement; RX.voyageOuvert = this;
-      this.clavier = ev => { if (ev.target.tagName === 'INPUT') return; if (ev.key === 'Escape') { ev.preventDefault(); this.fermer(); } else if (ev.key === 'ArrowRight' || (ev.key === ' ' && ev.target.tagName !== 'BUTTON') || ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { ev.preventDefault(); this.suivant(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.aller(this.i - 1); } else if (ev.key === 'a' || ev.key === 'A') this.basculer(); else if (ev.key === 'v' || ev.key === 'V') this.s && this.s.vueEnsemble(); };
+      this.clavier = ev => { if (ev.target.tagName === 'INPUT') return; if (ev.key === 'Escape') { ev.preventDefault(); this.fermer(); } else if (ev.key === 'ArrowRight' || (ev.key === ' ' && ev.target.tagName !== 'BUTTON') || ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { ev.preventDefault(); this.suivant(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.aller(this.i - 1); } else if (ev.key === 'a' || ev.key === 'A') this.basculer(); else if (ev.key === 'v' || ev.key === 'V') this.s && this.s.vueEnsemble(); else if (ev.key === 't' || ev.key === 'T') this.basculerTerms(); };
       this.e.addEventListener('keydown', this.clavier);
+      /* Sur téléphone, les terminaux passent dans la carte, celui d'en face replié. */
+      this.placer = () => { const etroit = this.e.clientWidth <= 700, ici = etroit ? this.carte : this.e; if (this.terms.parentNode === ici) return; if (etroit) { this.carte.insertBefore(this.terms, this.titre); if (this.tD) this.plier(this.tD, true); } else { this.e.insertBefore(this.terms, this.carte); if (this.tD) this.plier(this.tD, false); } if (this.s && this.s.taille) this.s.taille(); };
+      addEventListener('resize', this.placer); this.placer();
       const voulu = P && P.get('v3-mode', '3d') === '2d' ? '2d' : '3d'; this.monter(voulu);
       setTimeout(() => this.aller(0), this.mode === '3d' ? 700 : 0); this.bSuite.focus();
     }
     /* Monter une scène : la 3D si l'appareil la permet, sinon (ou sur demande) la vue simple. */
     monter(mode, choix) {
       if (this.s) { this.s.detruire(); this.s = null; } if (mode === '3d' && !RX.webgl()) mode = '2d';
-      const o = { expert: this.x, panne: raison => this.panne(raison) };
+      const o = { expert: this.x, panne: raison => this.panne(raison), marges: () => this.marges() };
       if (mode === '3d') { try { this.s = new Scene3D(this.scene, this.sim, this.V, o); } catch (e) { console.error(e); this.s = null; mode = '2d'; } }
       if (!this.s) this.s = new Scene2D(this.scene, this.sim, this.V, o);
       this.mode = mode; this.e.classList.toggle('plat', mode === '2d'); this.bMode.textContent = mode === '3d' ? 'Vue simple' : 'Vue 3D'; this.bMode.hidden = mode === '2d' && !RX.webgl();
       if (choix && RX.prefs) RX.prefs.set('v3-mode', mode);
       if (choix || this.lance) { const p = this.V.plans[this.i]; if (p) this.s.jouer(p, null, 900); }
     }
+    /* La place prise à gauche (la carte) et à droite (les terminaux) : la scène se centre entre les deux. */
+    marges() { const w = this.e.clientWidth; if (w <= 700) return null; return [this.carte.offsetWidth + 26, !this.terms.hidden && this.terms.parentNode === this.e ? this.terms.offsetWidth + 24 : 0]; }
+    terminal(q, titre, sous, note) {
+      const T = { q, rendu: -2 }; T.pre = el('pre', { class: 'v3-term-p' });
+      T.h = el('button', { type: 'button', class: 'v3-term-h', 'aria-expanded': 'true', onclick: () => this.plier(T, !T.e.classList.contains('plie')) }, el('b', {}, titre), el('span', {}, sous));
+      T.e = el('section', { class: 'v3-term ' + q, 'aria-label': titre }, T.h, note ? el('p', { class: 'v3-term-n' }, note) : null, T.pre); return T;
+    }
+    plier(T, oui) { T.e.classList.toggle('plie', oui); T.h.setAttribute('aria-expanded', String(!oui)); if (!oui) T.pre.scrollTop = T.pre.scrollHeight; }
+    basculerTerms() { this.vTerm = !this.vTerm; this.terms.hidden = !this.vTerm; this.bTerm.setAttribute('aria-pressed', String(this.vTerm)); if (RX.prefs) RX.prefs.set('v3-terms', this.vTerm); if (this.s && this.s.taille) this.s.taille(); }
+    /* Un terminal au plan i : les lignes déjà affichées ; celles de ce plan-ci en surbrillance. */
+    majTerm(T, L, i, tete, pied) {
+      if (!T || T.rendu === i) return; T.rendu = i;
+      RX.mettre(T.pre, tete, L.filter(l => l.n <= i).map(l => l.txt.trim() ? el('span', { class: 'v3-l' + (l.n === i ? ' neuf' : ''), role: 'button', tabindex: '0', title: 'Pourquoi cette ligne ?', onclick: () => this.montrerLigne(l, T), onkeydown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); this.montrerLigne(l, T); } } }, l.txt) : l.txt), pied);
+      T.pre.scrollTop = T.pre.scrollHeight;
+    }
+    /* « Pourquoi cette ligne ? » (labo/pourquoi.js), sans les boutons qui renvoient au lecteur du labo. */
+    expliquer(l) {
+      const texte = String(l.txt).replace(/\n$/, ''); if (!texte.trim() || !l.ex || !RX.pourquoi) return null; let d = null;
+      try { if (RX.pourquoi.sait(l.ex, texte, this.sim)) d = RX.pourquoi(l.ex, { sim: this.sim }, texte); } catch (e) { d = null; }
+      if (!d) return null; d.querySelectorAll('.pq-b').forEach(x => { if (x.querySelector('button')) x.remove(); }); d.querySelectorAll('.pq-p').forEach(x => { if (/Pas à pas/.test(x.textContent)) x.textContent = x.textContent.replace(/ ?Le Pas à pas le dessine à la fin de la commande\./, ''); });
+      return d;
+    }
+    montrerLigne(l, T) {
+      clearTimeout(this.minut); const d = this.expliquer(l), qui = T.q === 'src' ? `le terminal de ${this.nomS}` : this.capture ? `la capture chez ${this.nomD}` : `le terminal de ${this.nomD}`;
+      RX.mettre(this.lig, el('div', { class: 'v3-lig-h' }, el('b', {}, `Une ligne dans ${qui}`), el('button', { type: 'button', class: 'v3-lig-x', 'aria-label': 'Fermer l\'explication', onclick: () => { this.lig.hidden = true; } }, '✕')),
+        d || el('pre', { class: 'v3-tty' }, l.txt), d ? null : el('p', { class: 'v3-def' }, 'Pas d\'explication détaillée pour cette ligne-là.'),
+        l.n !== this.i ? el('button', { type: 'button', class: 'btn petit', onclick: () => this.aller(l.n) }, `Revoir le moment où elle s'affiche (plan ${l.n + 1})`) : el('p', { class: 'v3-lig-ici' }, 'Elle s\'affiche à ce plan-ci.'));
+      this.lig.hidden = false; this.carte.scrollTop = 0;
+    }
     panne(raison) { if (this.mode !== '3d') return; setTimeout(() => { this.monter('2d'); if (RX.avis) RX.avis(raison === 'perdu' ? 'La carte graphique a lâché la 3D : la suite du voyage passe en vue simple.' : 'Cet appareil peine avec la 3D : la suite passe en vue simple. Le bouton « Vue 3D », en haut, la remet.', null, null, 6000); }, 0); }
     aller(i) {
       const P = this.V.plans; if (i < 0 || i >= P.length) return; const prec = this.i !== i ? P[this.i] : null; this.i = i; this.lance = true; const p = P[i], n = this.sim.noeuds.get(p.node);
-      clearTimeout(this.minut); const vite = !p.nouveau && !this.tout, duree = vite ? 650 : 1500;
-      if (this.s) this.s.jouer(p, prec, duree);
+      clearTimeout(this.minut); this.lig.hidden = true; const fin = i === P.length - 1, inv = this.o.invite || '$ ';
+      /* Une ligne qui s'affiche mérite qu'on s'y arrête, même sur un plan déjà vu. */
+      const nS = this.lS.filter(l => l.n === i && l.txt.trim()), nD = this.lD.filter(l => l.n === i && l.txt.trim());
+      const vite = !p.nouveau && !this.tout && !nS.length, duree = vite ? 650 : 1500;
+      this.majTerm(this.tS, this.lS, i, [el('span', { class: 'v3-inv' }, inv), this.V.cmd + '\n'], fin ? [el('span', { class: 'v3-inv' }, inv), el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍')] : el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍'));
+      if (this.tD) { this.majTerm(this.tD, this.lD, i, null, null); if (nD.length && this.e.clientWidth <= 700 && !nS.length) { this.plier(this.tD, false); this.plier(this.tS, true); } else if (nS.length && this.e.clientWidth <= 700) { this.plier(this.tS, false); this.plier(this.tD, true); } }
+      if (this.s) { this.s.jouer(p, prec, duree); if (this.s.ecranTexte) this.s.ecranTexte(this.lS.filter(l => l.n <= i).map(l => l.txt).join('')); }
       const L = p.vue && p.vue.L, ph = (p.phase && this.V.phases.find(x => x.k === p.phase)) || this.V.phases.filter(x => x.plan <= i).pop();
       this.barre.firstChild.style.width = ((i + 1) / P.length * 100).toFixed(1) + '%';
       const dt = (p.t || 0) - (P[0].t || 0);
@@ -495,7 +554,9 @@
       const plus = [];
       if (p.champs && p.champs.length) plus.push(el('details', { class: 'v3-ch' }, el('summary', {}, 'Ce qu\'il y a dedans, champ par champ'), p.champs.map(c => el('div', { class: 'v3-cc', style: { '--c': `var(--c${c.L})` } }, el('b', {}, c.titre), el('dl', {}, c.champs.map(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]))))));
       if (p.table && this.mode === '2d' && this.w < 700) plus.push(el('p', { class: 'v3-tb' }, p.table.titre + ' : ' + p.table.lignes.map(l => l.v.join(' · ') + (l.oui ? ' ←' : '')).join(' ; ')));
-      if (p.tty) plus.push(el('pre', { class: 'v3-tty' }, p.tty));
+      if (nS.length) { const ex = nS.slice(0, 2).map(l => this.expliquer(l)).filter(Boolean); plus.unshift(el('div', { class: 'v3-ecr' }, el('p', { class: 'v3-ecr-t' }, nS.length > 1 ? `${nS.length} lignes s'affichent dans le terminal de ${this.nomS}` : `Une ligne s'affiche dans le terminal de ${this.nomS}`), ex.length ? ex : el('pre', { class: 'v3-tty' }, nS.map(l => l.txt).join('')), nS.length > 2 || !ex.length ? el('p', { class: 'v3-ecr-n' }, 'Touchez une ligne du terminal pour la faire expliquer.') : null)); }
+      if (nD.length) plus.push(el('details', { class: 'v3-ex v3-ecr-d' }, el('summary', {}, this.capture ? `Chez ${this.nomD}, tcpdump note ${nD.length > 1 ? 'ces lignes' : 'cette ligne'}` : `Le terminal de ${this.nomD} affiche ${nD.length > 1 ? 'ces lignes' : 'cette ligne'}`), nD.map(l => this.expliquer(l) || el('pre', { class: 'v3-tty' }, l.txt))));
+      if (p.tty && !this.vTerm) plus.push(el('pre', { class: 'v3-tty' }, p.tty));
       if (p.plus) plus.push(el('details', { class: 'v3-ex', open: this.x }, el('summary', {}, 'Pour les curieux'), el('p', {}, p.plus)));
       if (i === P.length - 1 && this.V.bilan && this.V.bilan.trames) { const B = this.V.bilan; plus.push(el('div', { class: 'v3-bilan' }, el('b', {}, 'Votre voyage'), el('ul', {}, el('li', {}, el('strong', {}, String(B.machines)), ` machine${B.machines > 1 ? 's' : ''}`), el('li', {}, el('strong', {}, String(B.trames)), ` passage${B.trames > 1 ? 's' : ''} sur un support`), el('li', {}, el('strong', {}, RX.voyage.ms(B.duree)), ' en vrai')), el('button', { type: 'button', class: 'btn petit', onclick: () => this.aller(0) }, '↺ Revoir depuis le début'))); }
       RX.mettre(this.texte, p.texte ? this.phrase(p.texte) : null, plus);
@@ -520,7 +581,7 @@
     }
     suivant() { if (this.i >= this.V.plans.length - 1) { this.fermer(); return; } this.aller(this.i + 1); }
     basculer() { this.auto = !this.auto; this.bAuto.setAttribute('aria-pressed', String(this.auto)); this.bAuto.textContent = this.auto ? '⏸ Pause' : 'Lecture auto'; if (this.auto) this.aller(this.i); else clearTimeout(this.minut); }
-    fermer() { clearTimeout(this.minut); if (RX.voyageOuvert === this) RX.voyageOuvert = null; if (this.s) this.s.detruire(); this.e.remove(); document.documentElement.classList.remove('fige'); if (this.avant && this.avant.focus) this.avant.focus(); if (this.o.surFin) this.o.surFin(); }
+    fermer() { clearTimeout(this.minut); removeEventListener('resize', this.placer); if (RX.voyageOuvert === this) RX.voyageOuvert = null; if (this.s) this.s.detruire(); this.e.remove(); document.documentElement.classList.remove('fige'); if (this.avant && this.avant.focus) this.avant.focus(); if (this.o.surFin) this.o.surFin(); }
   };
 
   /* Ouvrir le voyage de la dernière commande d'un labo. */
@@ -534,6 +595,7 @@
     while (!fini() && sim.occupe() && g++ < 40000 && sim.ji - d < 9000) sim.pas();
     const V = RX.voyage.construire(sim, d, { expert: !!labo.expert }); if (!V) { if (RX.avis) RX.avis('Cette commande a déclenché trop d\'événements : son début n\'est plus dans la mémoire du simulateur. Relancez-la pour la suivre en 3D.', null, null, 6000); return false; }
     const L = labo.lect, joue = !L.pause; if (joue) L.basculer();
-    new RX.Voyage3D(sim, V, { expert: !!labo.expert, surFin: () => { if (joue && L.pause && !labo.mort) L.basculer(); } }); return true;
+    const T = (labo.terms || []).find(x => x.t && x.t.sh && x.t.sh.id === c.term); let invite = null; try { invite = T && T.t.sh.invite ? T.t.sh.invite() : null; } catch (e) { invite = null; }
+    new RX.Voyage3D(sim, V, { expert: !!labo.expert, invite, surFin: () => { if (joue && L.pause && !labo.mort) L.basculer(); } }); return true;
   };
 })();

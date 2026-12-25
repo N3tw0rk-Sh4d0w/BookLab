@@ -143,8 +143,17 @@ archive/                                             ancien prototype, conservé
   carte de commentaire, trajet, chronomètre, bilan, mots du glossaire cliquables (RX.LIVRE.glossaire + LEXIQUE),
   ← →, Espace, A, V, Échap). Scene2D : la même interface (jouer, vueEnsemble, detruire) sur une toile 2D, pour les
   appareils sans WebGL, après une perte de contexte (webglcontextlost) ou une image trop lente (> 90 ms en moyenne,
-  après un premier essai à 1 pixel par point) ; préférence v3-mode. Les bits sont des personnages dessinés sur
-  toile (dessinBit), partagés par les deux scènes. RX.ouvrirVoyage(labo) calcule
+  après un premier essai à 1 pixel par point) ; préférence v3-mode. Les bits sont des cases dessinées sur toile
+  (dessinBit : pleine pour 1, vide pour 0), partagées par les deux scènes ; en 3D, posées à deux hauteurs avec la trace du
+  signal. Netteté : textes et panneaux dessinés à 2×, densité de pixels jusqu'à 2, anisotropie maximale ; le sol et la
+  grille se dessinent en premier (renderOrder) pour ne pas assombrir les objets transparents.
+- Les terminaux du voyage : construire() rend V.ecran (les lignes du terminal de départ) et V.dest (la machine d'en
+  face : la plus contactée, sinon la première qui répond ; mode 'terminal' si un terminal y a écrit quelque chose à
+  cause de la commande, sinon 'capture' avec RX.ligneTcpdump). Chaque ligne porte n, le plan où elle s'affiche : le
+  dernier plan déjà joué de son trajet (e.jid = sim.cause du tty), à défaut le dernier plan qui la précède ; n ne
+  recule jamais. Voyage3D affiche les deux terminaux (à droite ; dans la carte sous 700 px) et explique les lignes
+  avec RX.pourquoi, sans ses boutons qui pilotent le lecteur du labo. RX.executer(…, { tty: true }) écrit les sorties
+  au journal comme un vrai terminal, pour les tests. RX.ouvrirVoyage(labo) calcule
   d'avance la fin de la commande (sim.pas() jusqu'à l'invite), met le lecteur en pause et le relance à la fermeture.
 - tests/cas-voyage.js : chaque commande « Essayez » de chaque réseau doit donner un récit propre (pas d'undefined,
   vues valides, câbles existants, enveloppes nommées).

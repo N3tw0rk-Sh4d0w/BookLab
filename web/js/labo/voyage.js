@@ -139,7 +139,7 @@
       if (nv('signal|' + sup + '|' + (l ? l.debit : 0))) P.push(plan({ cle: 'signal', titre: sup === 'wifi' ? 'Vos bits deviennent des ondes radio' : sup === 'fibre' ? 'Vos bits deviennent de la lumière' : 'Vos bits deviennent de l\'électricité', texte: sig[0], plus: sig[1] || undefined, bits: true, couches: r ? air : undefined, vue: { type: 'signal', L: 1, lien: E.e.lien, sup } }));
       const tr = l ? b.length * 8 / (l.debit * 1000) : 0, vitesse = sup === 'wifi' ? 'à la vitesse de la lumière, 300 000 km par seconde' : 'à environ 200 000 km par seconde, les deux tiers de la vitesse de la lumière';
       const perdu = E.evs.every(y => y.perdue) || E.k === 'perdu', support = sup === 'wifi' ? 'dans l\'air' : sup === 'fibre' ? 'dans la fibre' : 'sur le câble';
-      const intro = nv('bits-perso') ? ' Les petits personnages qui courent, ce sont vos bits : les 1 en rose, les 0 en bleu.' : '';
+      const intro = nv('bits-perso') ? ' Chaque case qui défile est un bit : pleine pour un 1, vide pour un 0, haute ou basse comme le signal. Huit cases font un octet.' : '';
       P.push(plan({ cle: 'cable|' + sup, titre: perdu ? 'Le signal se perd' : E.vers.length > 1 ? `Des copies partent vers ${dest}` : `En route vers ${dest}`, texte: (perdu ? E.e.s + ' ' : '') + (nv('propage|' + sup) ? `Le signal file ${vitesse}. Poser vos ${b.length} octets ${support} prend ${ms(tr)} ; ce lien ajoute ensuite ${ms(l ? l.lat : 0)} de délai${sup === 'wifi' ? ', surtout l\'attente de son tour pour parler' : ' (la distance et les équipements traversés)'}.` : `${b.length} octets, soit ${b.length * 8} bits, les uns derrière les autres.`) + (E.vers.length > 1 ? ` La même trame part sur ${E.vers.length} câbles à la fois.` : '') + (sup === 'wifi' && nv('wifi-ack') ? ` À l'arrivée, ${dest} renverra aussitôt un petit accusé de réception radio ; sans lui, l'émetteur aurait recommencé.` : '') + intro, bits: true, bytes: b, vue: { type: 'cable', lien: E.e.lien, liens: E.evs.map(y => y.lien).filter(Boolean), de: E.node, vers: E.vers, sup, perdu } }));
       return P;
     };
@@ -222,11 +222,13 @@
     const racine = jid => { let x = sim.trajets.get(jid), r = jid, g = 0; while (x && x.parent && g++ < 500) { r = x.parent; x = sim.trajets.get(r); } return r; };
     const V = { cmd: c.cmd, origine: c.node, prog: programme(c.cmd), term: c.term, plans: [], phases: [], sortie: [], noeuds: new Set([c.node]), liens: new Set(), voyages: 0 };
     /* Les événements de la commande : jusqu'à la nouvelle invite du terminal, et tout ce qui descend d'elle. */
-    const mes = [], fils = new Map(); let fin = false, n = 0;
+    const mes = [], fils = new Map(), autres = []; let fin = false, n = 0;
     for (let i = debut + 1; i < b0 + j.length && n < (o.max || 6000); i++) {
       const e = ev(i); if (!e) continue;
       if (e.k === 'cmd' && e.term === c.term) break;
-      if (e.k === 'tty' && e.term === c.term) { if (e.invite) fin = true; else if (!fin) V.sortie.push({ txt: e.txt, ex: e.ex }); continue; }
+      if (e.k === 'tty' && e.term === c.term) { if (e.invite) fin = true; else if (!fin) V.sortie.push({ txt: e.txt, ex: e.ex, i: e.i, t: e.t, jid: e.jid }); continue; }
+      /* Ce que la commande fait écrire dans un autre terminal (un serveur qui affiche ce qu'il reçoit, par exemple). */
+      if (e.k === 'tty') { if (e.txt && e.jid && racine(e.jid) === c.jid) autres.push(e); continue; }
       if (SILENCE.has(e.k) || e.k === 'cmd' || !e.jid) continue;
       if (racine(e.jid) !== c.jid) continue;
       mes.push(e); n++;
@@ -258,17 +260,20 @@
     let premier = true;
     const pousser = (P, E) => { for (const q of P) { q.node = E ? E.node : V.origine; q.phase = E ? E.phase : 'cmd'; q.jid = E ? E.jid : 0; q.i = E ? E.e.i : c.i; q.t = E ? E.e.t : c.t; if (!q.couches && E) q.couches = E.couches;
       /* La première fois que le message existe : on présente au lecteur celui qu'il va suivre. */
-      if (premier && q.couches && q.couches.length && q.vue.type !== 'cable') { premier = false; q.texte = (q.texte ? q.texte + ' ' : '') + 'Le petit cube lumineux qui vient d\'apparaître, c\'est ce message. C\'est vous, désormais : suivez-le jusqu\'au bout.'; q.effet = q.effet || 'naissance'; }
+      if (premier && q.couches && q.couches.length && q.vue.type !== 'cable') { premier = false; q.texte = (q.texte ? q.texte + ' ' : '') + 'Le cube lumineux qui vient d\'apparaître, c\'est ce message. Vous allez le suivre jusqu\'au bout.'; q.effet = q.effet || 'naissance'; }
       plans.push(q); } };
     const ajoutePhase = (k, idx) => { if (!k || ph[k] !== undefined) return; ph[k] = idx; V.phases.push({ k, nom: PHASES[k] || k, plan: idx }); };
     ajoutePhase('cmd', 0); pousser(N.cmd({ node: c.node, e: c }), null);
     const dejaAppel = new Set(), ipFait = new Set(), sortieJ = new Map(), arriveJ = new Set();
-    let precApp = false;
+    let precApp = false, repondant = null; const vers = new Map();
     for (const g of ordre) {
       const e = g.e, node = sim.noeuds.get(e.node); if (!node) continue; V.noeuds.add(e.node);
       const bytes = e.bytes || (() => { for (const x of mes) if (x.jid === e.jid && x.bytes && x.i >= e.i) return x.bytes; for (let q = mes.length - 1; q >= 0; q--) if (mes[q].jid === e.jid && mes[q].bytes && mes[q].i <= e.i) return mes[q].bytes; return null; })();
       const p = lire(bytes), k = phase(p) || (e.k === 'app' ? 'donnees' : null);
       const E = { e, evs: g.evs, node: e.node, k: e.k, L: e.L, dir: e.dir, jid: e.jid, b: bytes, p, phase: k, vers: g.evs.map(x => x.vers).filter(Boolean) };
+      /* À qui parle-t-on surtout ? On compte les paquets qui quittent la machine de départ, par adresse de destination. */
+      if (e.k === 'tx' && e.node === V.origine && p && p.ip && !/^(255\.|22[4-9]\.|23\d\.|ff)/i.test(p.ip.dst)) vers.set(p.ip.dst, (vers.get(p.ip.dst) || 0) + 1);
+      if (!repondant && e.k === 'recue' && e.node === V.origine && p && p.ip) repondant = p.ip.src;
       if (e.lien) { E.lien = sim.liens.get(e.lien); V.liens.add(e.lien); for (const v of E.vers) V.noeuds.add(v); }
       /* Les enveloppes visibles : à la descente, de la couche de l'étape vers le haut ; à la montée, ce qui n'est pas encore ouvert. */
       const sw = !hote(node);
@@ -314,7 +319,41 @@
     const deja = new Set();
     plans.forEach((x, i) => { x.n = i; if (x.titre && !(V.prog && x.titre.startsWith(V.prog + ' '))) x.titre = x.titre[0].toUpperCase() + x.titre.slice(1); /* sauf un nom de commande, qui garde sa minuscule */ if (x.nouveau !== false) { const cl = x.cle + '|' + (x.texte ? 't' : ''); x.nouveau = !deja.has(cl) || !!(x.table && x.table.lignes.length) && !deja.has(cl + '|table'); deja.add(cl); if (x.table) deja.add(cl + '|table'); } });
     V.machines = [...V.noeuds]; V.liens = [...V.liens];
+    terminaux(sim, V, mes, autres, vers, repondant);
     return V;
+  }
+
+  /* =====================================================================
+     Les deux terminaux du voyage : celui où vous avez tapé la commande, et, en face, celui du destinataire.
+     Chaque ligne est rattachée au plan où elle s'affiche vraiment : celui où arrive le paquet qui l'a fait écrire.
+     ===================================================================== */
+  const sansCouleurs = t => String(t || '').replace(/\x1b\[[\d;]*[A-Za-z]/g, '');
+  function quiA(sim, ip) { for (const n of sim.noeuds.values()) if (n.ifs) for (const f of n.ifs.values()) if ((f.addrs || []).some(a => a.ip === ip)) return n; return null; }
+  function heure(sim, t) { const d = new Date((sim.date0 || 0) + t), d2 = v => String(v).padStart(2, '0'), f = ((t % 1000) + 1000) % 1000 / 1000; return `${d2(d.getUTCHours())}:${d2(d.getUTCMinutes())}:${d2(d.getUTCSeconds())}${f.toFixed(6).slice(1)}`; }
+  function terminaux(sim, V, mes, autres, vers, repondant) {
+    const P = V.plans.filter(q => q.cle !== 'sortie'), dernier = V.plans.length - 1;
+    /* Le plan où une ligne apparaît : le dernier plan de son paquet déjà joué ; à défaut, le dernier plan qui la précède. */
+    const plan = (i, jid, t) => { let best = null; for (const q of P) if (jid && q.jid === jid && (q.i <= i || q.t <= t) && (!best || q.n > best.n)) best = q;
+      if (!best) for (const q of P) if (q.i < i && (!best || q.i > best.i || q.i === best.i && q.n > best.n)) best = q;
+      return best ? best.n : 0; };
+    const ranger = L => { let m = 0; for (const l of L) { l.n = Math.min(dernier, Math.max(m, l.n)); m = l.n; } return L; };
+    V.ecran = ranger(V.sortie.filter(x => x.txt).map(x => ({ txt: sansCouleurs(x.txt), ex: x.ex, n: plan(x.i, x.jid, x.t) })));
+    /* En face : la machine à qui la commande a surtout parlé, sinon la première qui a répondu. */
+    let ip = null, max = 0; for (const [a, k] of vers) if (k > max) { max = k; ip = a; }
+    let d = ip && quiA(sim, ip); if (!d || d.id === V.origine) d = repondant && quiA(sim, repondant);
+    V.dest = null; if (!d || d.id === V.origine || !V.noeuds.has(d.id)) return;
+    const sien = autres.filter(e => e.node === d.id);
+    if (sien.length) { V.dest = { id: d.id, nom: d.nom, mode: 'terminal', lignes: ranger(sien.map(e => ({ txt: sansCouleurs(e.txt), ex: e.ex, n: plan(e.i, e.jid, e.t) }))) }; return; }
+    /* Personne ne tape rien chez lui : on montre ce que verrait tcpdump sur sa carte, trame par trame. */
+    if (!RX.ligneTcpdump) return; const L = [], vu = new Set();
+    for (const e of mes.slice().sort((a, b) => a.i - b.i)) {
+      if (e.node !== d.id || !e.bytes) continue; const entre = (e.k === 'recue' || e.k === 'ignore') && e.dir !== 'down', sort = e.k === 'tx';
+      if (!entre && !sort) continue; const cle = (sort ? 'tx' : 'rx') + e.jid + '|' + e.i; if (vu.has(cle) || entre && vu.has('rx' + e.jid)) continue; vu.add(cle); if (entre) vu.add('rx' + e.jid);
+      let t; try { t = RX.ligneTcpdump(e.bytes, { n: true }); } catch (x) { t = null; } if (!t) continue;
+      const q = V.plans.find(x => x.i === e.i && x.node === d.id && x.cle !== 'sortie'); if (!q) continue;
+      L.push({ txt: `${heure(sim, e.t || 0)} ${t}\n`, ex: { k: 'ligne', prog: 'tcpdump', cmd: 'tcpdump -n', node: d.id }, n: q.n, sens: sort ? 'part' : 'arrive' });
+    }
+    if (L.length) V.dest = { id: d.id, nom: d.nom, mode: 'capture', lignes: ranger(L) };
   }
 
   /* Les commandes qui ne sortent pas de la machine : où vont-elles chercher leur réponse ? */

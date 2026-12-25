@@ -94,10 +94,17 @@ comme si vous étiez le message lui-même. Entrée garde son comportement habitu
   système), puis chaque couche ajoute son en-tête. Vous voyez la carte réseau, puis le signal sur le câble, la fibre
   ou le Wi-Fi, le passage dans les switchs et les routeurs, l'arrivée chez le destinataire, sa réponse, et le retour
   jusqu'à la ligne affichée dans votre terminal.
-- Votre message est le petit cube avec un visage ; ses enveloppes (une par en-tête) se ferment à la descente et
-  s'ouvrent à la montée. Sur le support, il devient une file de petits personnages, un par bit : les 1 en rose, les 0
-  en bleu, groupés par octet. Une coche verte quand une vérification réussit, un éclair pour l'interruption qui
-  réveille le processeur, un tampon quand un routeur baisse le compteur de sauts.
+- Votre message est le cube lumineux ; ses enveloppes (une par en-tête) se ferment à la descente et s'ouvrent à la
+  montée. Sur le support, il devient une file de cases, une par bit : pleine pour un 1, vide pour un 0, posée haute ou
+  basse comme le niveau du signal, avec la trace du signal dessous ; huit cases forment un octet. Une coche quand une
+  vérification réussit, une impulsion de la carte au pilote pour l'interruption, une étiquette « 64 → 63 » quand un
+  routeur baisse le compteur de sauts.
+- Deux terminaux accompagnent le voyage (bouton **Terminaux**, ou la touche T) : le vôtre, où la commande a été tapée,
+  et celui d'en face. Chaque ligne s'y affiche au moment où elle apparaît vraiment : la réponse d'un ping s'écrit
+  quand la réponse revient à ping, et son `ttl=63` se lit juste après avoir vu le routeur baisser le compteur. La
+  carte explique la ligne morceau par morceau ; toucher une ligne du terminal l'explique aussi, et propose de revoir
+  le moment où elle s'est affichée. En face, quand personne n'a rien tapé, on voit ce que montrerait tcpdump sur sa
+  carte réseau, trame par trame. Sur téléphone, les terminaux passent dans la carte du commentaire.
 - Les commentaires sont écrits pour qui débute : les noms techniques (sendto, DMA, CRC, OFDM…) sont rangés dans
   « Pour les curieux », ouvert d'office en mode Expert. Un mot souligné en pointillés se touche : sa définition
   s'affiche juste en dessous.

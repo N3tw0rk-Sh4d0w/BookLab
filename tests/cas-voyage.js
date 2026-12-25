@@ -7,7 +7,7 @@
   /* Pour qui débute : ces noms techniques n'ont leur place que dans « Pour les curieux ». */
   const JARGON = /\b(DMA|qdisc|PID|ASIC|PHY|OFDM|CSMA|MLT-3|PAM-5|4B5B|1000BASE-T|100BASE-TX|AF_PACKET|Netlink|Netfilter|fork|exec|syscall|IRQ|NAPI|socket|recvmsg|sendto|recv|CRC|FCS|BSSID|CCMP|MIC|CAM|SIFS|TX ring|802\.11)\b|\w+\(\)/;
   for (const [t, n, c] of essais) test(`voyage : ${t} / ${c}`, () => {
-    if (!RX.TOPOS[t]) return; const sim = RX.construire(t), d = sim.ji, h = sim.noeuds.get(n); RX.executer(sim, n, c, { max: 120000, sh: h && h.type === 'switch' ? new RX.Console(h) : undefined });
+    if (!RX.TOPOS[t]) return; const sim = RX.construire(t), d = sim.ji, h = sim.noeuds.get(n); RX.executer(sim, n, c, { max: 120000, tty: true, sh: h && h.type === 'switch' ? new RX.Console(h) : undefined });
     const V = RX.voyage.construire(sim, d); if (!V && sim.journal[0].i > d) return; /* une tempête a déjà effacé le début du journal */ vrai(V, 'pas de voyage');
     vrai(V.plans.length >= 2, 'trop court');
     vrai(V.plans[V.plans.length - 1].cle === 'sortie', 'pas de fin');
@@ -21,6 +21,9 @@
       if (p.vue.type === 'cable') vrai(p.vue.liens.length && p.vue.liens.every(l => sim.liens.has(l)), `plan ${p.n} : câble inconnu`);
       if (p.couches) for (const e of p.couches) vrai(e.t && e.L, `plan ${p.n} : enveloppe sans nom`);
     }
+    /* Les terminaux : chaque ligne rattachée à un plan qui existe, dans l'ordre où elles s'affichent. */
+    for (const [nom, L] of [['départ', V.ecran], ['en face', V.dest ? V.dest.lignes : []]]) { let m = 0; for (const l of L) { vrai(Number.isInteger(l.n) && l.n >= m && l.n < V.plans.length, `terminal ${nom} : ligne mal placée (${l.n}) : ${l.txt}`); vrai(!/undefined|NaN|\[object/.test(l.txt), `terminal ${nom} : ${l.txt}`); m = l.n; } }
+    if (V.dest) vrai(V.dest.id !== V.origine && sim.noeuds.has(V.dest.id), 'en face : ' + V.dest.id);
     /* Un message qui sort de la machine : on doit le voir partir sur le support et arriver. */
     if (V.plans.some(p => /^trame/.test(p.cle))) vrai(V.plans.some(p => p.vue.type === 'cable') || V.plans.some(p => p.fin), 'une trame faite, mais rien sur le support');
   });
@@ -39,6 +42,17 @@
     const tx = sim.journal.find(e => e.k === 'tx' && e.i > d && sim.liens.get(e.lien).type === 'wifi'), r = RX.radio(sim, tx);
     vrai(r && RX.codec.crcOk(r.b) && r.b[0] === 0x88 && r.protege, 'trame 802.11');
     const D = RX.codec.dissequerRadio(r.b); vrai(D.couches[0].id === 'wlan' && D.couches.some(c => c.id === 'ccmp'), 'dissection');
+  });
+  test('voyage : les terminaux suivent le voyage (le TTL baissé par le routeur se lit à l\'écran)', () => {
+    const sim = RX.construire('routageok'), d = sim.ji; RX.executer(sim, 'debian01', 'ping -c 1 192.168.11.1', { tty: true }); const V = RX.voyage.construire(sim, d), P = V.plans;
+    const tete = V.ecran.find(l => /^PING /.test(l.txt)), rep = V.ecran.find(l => /ttl=63/.test(l.txt)), tampon = P.find(p => p.effet === 'tampon' && /64 → 63/.test(p.tampon || ''));
+    vrai(tete && rep && tampon, 'lignes ou tampon manquants : ' + V.ecran.map(l => l.txt).join(''));
+    vrai(tete.n < tampon.n && tampon.n < rep.n, `ordre : en-tête ${tete.n}, routeur ${tampon.n}, réponse ${rep.n}`);
+    dans(P[rep.n].titre, 'La réponse revient à ping');
+    vrai(RX.pourquoi.sait(rep.ex, rep.txt.trim(), sim), 'la ligne de réponse doit s\'expliquer');
+    vrai(V.dest && V.dest.mode === 'capture' && P.find(p => p.node === V.dest.id), 'en face : ' + JSON.stringify(V.dest && V.dest.id));
+    const q = V.dest.lignes.find(l => /echo request/.test(l.txt)), r = V.dest.lignes.find(l => /echo reply/.test(l.txt));
+    vrai(q && r && P[q.n].node === V.dest.id && q.n < r.n && r.n < rep.n, 'capture en face : ' + V.dest.lignes.map(l => l.n + ' ' + l.txt).join(''));
   });
   test('voyage : une commande qui reste dans la machine', () => { const sim = RX.construire('deux'), d = sim.ji; RX.executer(sim, 'koffi', 'ip route'); const V = RX.voyage.construire(sim, d); dans(V.plans.map(p => p.titre).join('\n'), 'interroge le noyau', 'la table de routage'); });
 })();
