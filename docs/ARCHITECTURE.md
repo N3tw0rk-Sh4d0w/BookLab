@@ -24,7 +24,7 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
   et n'est jamais rechargée d'office en pleine lecture ou en plein TP.
 - `web/js/livre/installer.js` : enregistrement (seulement en http(s) ET si la page a un manifeste, donc ni en file:// ni dans web/),
   avis (RX.avis), couleur de la barre selon le thème, bouton « Installer » (Chrome/Edge/Android ; consigne Partager sur iPhone).
-- Icône : `python3 outils/icones.py` (un livre dont la couverture porte un B fait de sept couches ; la couche 1, en bas, sort du livre et devient le câble, terminé par une fiche RJ45). Fond sombre du thème (#10181e). Rendu des PNG par `rsvg-convert`. Le logo de l'en-tête est la même icône (`icons/icon.svg`).
+- Icône : `python3 outils/icones.py` (un livre dont la couverture porte un B fait de sept couches ; la couche 1, en bas, sort du livre et devient le câble, terminé par une fiche RJ45). Fond sombre du thème (#10181e). Rendu des PNG par `rsvg-convert`. Le logo de l'en-tête (38 px) et la grande icône de l'accueil, à côté de l'accroche, sont la même image (`icons/icon.svg`).
 - La progression du lecteur reste dans localStorage (`rx-prefs`), propre à chaque appareil : `projets`, `tp`, `defis`,
   `lecture` (`{séance: {section: secondes}}`) et `labos` (`{« séance#n »: [numéros des commandes lancées]}`). `lus`
   (séances terminées) en est DÉDUIT par web/js/livre/suivi.js, jamais coché à la main ; l'ancien `avance` (défilement) n'est plus lu.

@@ -15,6 +15,7 @@ TIGE = '#ece6d6'
 COUCHES = ['#b99bee', '#e391cf', '#82abf7', '#5bc3df', '#4fc5a2', '#e6a94f']   # couches 7 à 2
 CABLE = '#e8728b'      # couche 1 : la barre du bas et le câble ont la même couleur
 LONG = [86, 112, 86, 64, 98, 122]   # le dessin du B : deux ventres, une taille
+GRAND = 1.1          # le dessin remplit presque tout le carré : l'icône se lit mieux en petit
 
 
 def dessin():
@@ -36,17 +37,14 @@ def dessin():
     return ''.join(s)
 
 
-def svg(rx, zoom=1.0):
+def svg(rx, zoom=GRAND):
     """Le fond (coins arrondis `rx`, sur 512) et le dessin, réduit de `zoom` autour du centre."""
     g = dessin()
-    if zoom != 1.0:
-        g = f'<g transform="translate(256 256) scale({zoom}) translate(-260 -263)">{g}</g>'
-    else:
-        g = f'<g transform="translate(-4 -7)">{g}</g>'
+    g = f'<g transform="translate(256 256) scale({zoom}) translate(-260 -263)">{g}</g>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="{rx}" fill="{FOND}"/>{g}</svg>\n'
 
 
-def png(cote, nom, rx, zoom=1.0):
+def png(cote, nom, rx, zoom=GRAND):
     subprocess.run(['rsvg-convert', '-w', str(cote), '-h', str(cote), '-o', R + nom],
                    input=svg(rx, zoom).encode(), check=True)
 
@@ -55,6 +53,6 @@ os.makedirs(R, exist_ok=True)
 open(R + 'icon.svg', 'w').write(svg(112))
 png(192, 'icon-192.png', 112)
 png(512, 'icon-512.png', 112)
-png(512, 'maskable-512.png', 0, .74)       # zone sûre : le système peut rogner en cercle
-png(180, 'apple-touch-icon.png', 0, .92)   # iOS arrondit lui-même
+png(512, 'maskable-512.png', 0, .82)       # zone sûre : le système peut rogner en cercle
+png(180, 'apple-touch-icon.png', 0, 1.06)   # iOS arrondit lui-même
 print(sorted(os.listdir(R)))

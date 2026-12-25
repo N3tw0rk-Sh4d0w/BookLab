@@ -86,8 +86,11 @@
 
 /* ---------- Page d'accueil ---------- */
 .ld { max-width: 1180px; margin: 0 auto; padding: 0 24px 24px; }
-.ld-hero { padding: 64px 0 40px; max-width: 900px; }
+.ld-hero { padding: 64px 0 40px; max-width: 1060px; }
 .ld-sur { margin: 0 0 14px; font-size: .86rem; font-weight: 600; letter-spacing: .02em; color: var(--encre2); }
+.ld-titre { display: flex; align-items: center; gap: 28px 40px; }
+.ld-logo { flex: none; width: clamp(120px, 15vw, 176px); height: auto; border-radius: 22%; box-shadow: 0 14px 34px -12px rgba(16, 24, 30, .45); }
+@media (max-width: 640px) { .ld-titre { flex-direction: column-reverse; align-items: flex-start; gap: 18px; } .ld-logo { width: 84px; } }
 .ld-hero h1 { margin: 0; font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; }
 .ld-hero h1 span { background: linear-gradient(90deg, var(--c7), var(--c4) 30%, var(--c3) 55%, var(--c2) 78%, var(--c1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ld-chapo { font-size: 1.16rem; line-height: 1.6; max-width: 720px; margin: 22px 0 26px; color: var(--encre); }
@@ -249,3 +252,5 @@ body[data-page=accueil] .rech, body[data-page=accueil] .haut nav, body[data-page
 .prg-nh { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
 .prg-aide { font-size: .9rem; color: var(--encre2); max-width: 40rem; }
 .ld-auteur p { max-width: 44rem; }
+/* En sombre, le fond de l'icône est celui de la page : un liseré garde sa forme. */
+:root[data-theme=sombre] .ld-logo, :root[data-theme=sombre] .haut .marque .logo { box-shadow: 0 0 0 1px rgba(226, 234, 236, .16); }

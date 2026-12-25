@@ -37,7 +37,9 @@
     RX.mettre(page, el('div', { class: 'ld' },
       el('section', { class: 'ld-hero' },
         el('p', { class: 'ld-sur' }, el('b', {}, RX.MARQUE.complet), ' · ', RX.MARQUE.signature),
-        el('h1', {}, RX.MARQUE.accroche[0], el('br'), el('span', {}, RX.MARQUE.accroche[1])),
+        el('div', { class: 'ld-titre' }, el('h1', {}, RX.MARQUE.accroche[0], el('br'), el('span', {}, RX.MARQUE.accroche[1])),
+          /* L'icône en grand : même image que le logo de l'en-tête (déjà intégrée au fichier unique). */
+          el('img', { class: 'ld-logo', src: (document.querySelector('.marque .logo') || {}).src || 'icons/icon.svg', alt: '', width: 168, height: 168 })),
         el('p', { class: 'ld-sous' }, RX.MARQUE.sousTitre),
         el('p', { class: 'ld-chapo' }, 'Sur une vraie machine, ', el('code', {}, 'ping'), ' vous répond en une ligne. Ici, vous voyez tout le reste : le paquet qui se fabrique couche par couche, les câbles, les switchs, les routeurs qui le font suivre, la réponse qui revient… et pourquoi chaque ligne s\'affiche dans votre terminal.'),
         el('p', { class: 'ld-b' }, c ? [btn('#/livre/' + c.id, 'Reprendre le cours', 'fort grand'), el('small', {}, `Vous en étiez à « ${c.titre} »`)] : btn(premier ? '#/livre/' + premier.id : '#/livre', 'Commencer le cours', 'fort grand'), btn('#/labo', 'Entrer dans le salon de simulation', 'grand'), btn('#/tp', Object.keys(P.get('tp', {})).length ? 'Reprendre les TP' : 'Commencer les TP', 'grand')),
