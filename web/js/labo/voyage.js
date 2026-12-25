@@ -320,6 +320,7 @@
     plans.forEach((x, i) => { x.n = i; if (x.titre && !(V.prog && x.titre.startsWith(V.prog + ' '))) x.titre = x.titre[0].toUpperCase() + x.titre.slice(1); /* sauf un nom de commande, qui garde sa minuscule */ if (x.nouveau !== false) { const cl = x.cle + '|' + (x.texte ? 't' : ''); x.nouveau = !deja.has(cl) || !!(x.table && x.table.lignes.length) && !deja.has(cl + '|table'); deja.add(cl); if (x.table) deja.add(cl + '|table'); } });
     V.machines = [...V.noeuds]; V.liens = [...V.liens];
     terminaux(sim, V, mes, autres, vers, repondant);
+    V.essentiel = essentiel(V);
     return V;
   }
 
@@ -354,6 +355,34 @@
       L.push({ txt: `${heure(sim, e.t || 0)} ${t}\n`, ex: { k: 'ligne', prog: 'tcpdump', cmd: 'tcpdump -n', node: d.id }, n: q.n, sens: sort ? 'part' : 'arrive' });
     }
     if (L.length) V.dest = { id: d.id, nom: d.nom, mode: 'capture', lignes: ranger(L) };
+  }
+
+  /* L'essentiel d'un long voyage : le départ et l'arrivée, le début de chaque phase et chaque plan où une ligne s'affiche
+     à l'écran (toujours gardés) ; le reste des places est partagé entre les phases (DNS, connexion, page…), pour que
+     chacune garde ses moments forts : l'arrivée chez le destinataire, le retour, une valeur réécrite par un routeur,
+     le premier passage sur le support, la première explication de chaque chose. Une quarantaine de plans au plus. */
+  function essentiel(V) {
+    const P = V.plans, N = P.length, sc = new Array(N).fill(0), oblige = new Set([0, N - 1]), vus = new Set(), dest = V.dest && V.dest.id, une = c => !vus.has(c) && !!vus.add(c);
+    for (const ph of V.phases) oblige.add(ph.plan);
+    for (const l of V.ecran || []) if (String(l.txt).trim()) oblige.add(l.n);
+    const G = new Map();
+    P.forEach((p, i) => {
+      const k = String(p.cle).split('|')[0], ph = p.phase || 'cmd', arrive = /^(local|port|app|icmp)/.test(k);
+      if (!G.has(ph)) G.set(ph, []); G.get(ph).push(i);
+      if (une(k)) sc[i] += 30; if (une(ph + '|' + k)) sc[i] += 10;
+      if (p.node === dest && arrive && une('arrivee|' + ph)) sc[i] += 60;
+      if (p.node === V.origine && arrive && i > 0 && P.slice(0, i).some(q => q.node !== V.origine) && une('retour|' + ph)) sc[i] += 40;
+      if ((p.effet === 'tampon' || p.effet === 'non' || p.fin) && une('!' + k + '|' + p.node + '|' + ph)) sc[i] += 45;
+      if (p.vue && p.vue.type === 'cable') sc[i] += une('support|' + ph) ? 40 : 3;
+      if (p.table && p.table.lignes.length) sc[i] += 10;
+      sc[i] -= i / N * 5;
+    });
+    const max = Math.min(N, Math.max(oblige.size, 12, Math.min(40, Math.round(N * .35)))), garde = new Set(oblige);
+    const parSc = L => L.filter(i => !garde.has(i)).sort((a, b) => sc[b] - sc[a]);
+    const poids = [...G.values()].map(L => Math.sqrt(L.length)), tot = poids.reduce((a, x) => a + x, 0) || 1, libres = max - garde.size;
+    [...G.values()].forEach((L, j) => { for (const i of parSc(L).slice(0, Math.floor(libres * poids[j] / tot))) garde.add(i); });
+    for (const i of parSc([...P.keys()])) { if (garde.size >= max) break; garde.add(i); }
+    return [...garde].filter(i => i >= 0 && i < N).sort((a, b) => a - b);
   }
 
   /* Les commandes qui ne sortent pas de la machine : où vont-elles chercher leur réponse ? */

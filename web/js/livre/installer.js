@@ -30,9 +30,15 @@
     addEventListener('load', () => {
       const premiere = !navigator.serviceWorker.controller;
       navigator.serviceWorker.register('sw.js').then(reg => {
-        const prete = w => { if (!navigator.serviceWorker.controller) return; avis('Une nouvelle version de BookLab est prête.', 'Recharger', () => { w.postMessage('maintenant'); location.reload(); }); };
-        if (reg.waiting) prete(reg.waiting);
-        reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') prete(w); if (w.state === 'activated' && premiere) avis('BookLab est maintenant disponible sans connexion, laboratoires compris.', null, null, 6000); }); });
+        /* Une nouvelle version vient de s'installer en arrière-plan. On ne le dit que si la page ouverte est plus ancienne :
+           à l'ouverture, la page vient déjà du réseau (donc à jour), et il n'y a rien à recharger. */
+        let dit = false;
+        const prete = () => { if (dit || !navigator.serviceWorker.controller) return; fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
+          if (dit || !v || (RX.VERSION && v.version === RX.VERSION.version)) return; dit = true;
+          avis('Une nouvelle version de BookLab est prête.', 'Recharger', () => { if (reg.waiting) reg.waiting.postMessage('maintenant'); location.reload(); });
+        }).catch(() => { }); };
+        const suivre = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed' || w.state === 'activated') prete(); if (w.state === 'activated' && premiere) avis('BookLab est maintenant disponible sans connexion, laboratoires compris.', null, null, 6000); });
+        if (reg.waiting) prete(); suivre(reg.installing); reg.addEventListener('updatefound', () => suivre(reg.installing));
         /* On vérifie de temps en temps s'il existe une nouvelle version, sans jamais l'imposer. */
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => { }); });
         setInterval(() => reg.update().catch(() => { }), 3600e3);
@@ -40,6 +46,13 @@
       if (installee() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
     });
   }
+
+  /* Après une mise à jour : on le dit une fois, avec les nouveautés (le site se met à jour tout seul, sans rien demander). */
+  const vue = RX.prefs && RX.prefs.get('version-vue', null), ici = RX.VERSION && RX.VERSION.version, N = (RX.MARQUE && RX.MARQUE.nouveautes) || [];
+  RX.nouveautes = () => RX.fenetre('Quoi de neuf dans BookLab ?', el('ul', { class: 'nouv' }, N.map(t => el('li', {}, t))), el('p', {}, 'Les mises à jour arrivent toutes seules : connecté, vous ouvrez toujours la dernière version.'));
+  /* (sans version notée mais avec des réglages : quelqu'un qui revient d'avant cet avis) */
+  const revient = vue || Object.keys(RX.prefs ? RX.prefs.d || {} : {}).some(k => !['theme', 'version-vue'].includes(k));
+  if (ici && RX.prefs) { if (revient && vue !== ici && N.length) addEventListener('load', () => setTimeout(() => avis(`BookLab a été mis à jour${RX.VERSION.date ? ' (' + RX.VERSION.date.split('-').reverse().join('/') + ')' : ''}. Nouveau : ${N[0].split(' : ')[0]}.`, 'Voir les nouveautés', RX.nouveautes, 15000), 1500)); RX.prefs.set('version-vue', ici); }
 
   /* Installer. Chrome, Edge et Android proposent une vraie fenêtre ; ailleurs, on explique le geste propre au navigateur,
      et on propose toujours le fichier unique, qui s'ouvre partout sans connexion. */

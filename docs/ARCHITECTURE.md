@@ -21,7 +21,11 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
   l'icône et le nom de l'app installée. Icônes : cache d'abord ; leur adresse porte l'empreinte de l'image (`?v=…`), donc
   une icône redessinée change le manifeste. Une nouvelle version prend la main
   dès son installation (skipWaiting) ; une page déjà ouverte affiche « Une nouvelle version de BookLab est prête. Recharger »
-  et n'est jamais rechargée d'office en pleine lecture ou en plein TP.
+  et n'est jamais rechargée d'office en pleine lecture ou en plein TP. Ce message s'appuie sur `version.json` (comparé à
+  RX.VERSION) et non sur le seul événement `updatefound`, qu'on rate quand la nouvelle version s'active d'elle-même.
+- Après une mise à jour : la préférence `version-vue` garde la dernière version vue ; un lecteur qui revient (il a des
+  préférences autres que le thème) voit « BookLab a été mis à jour » avec **Voir les nouveautés**, qui ouvre
+  RX.nouveautes() (la liste `nouveautes` de marque.js, aussi derrière « Quoi de neuf ? » sur l'accueil).
 - `web/js/livre/installer.js` : enregistrement (seulement en http(s) ET si la page a un manifeste, donc ni en file:// ni dans web/),
   avis (RX.avis), couleur de la barre selon le thème, bouton « Installer » (Chrome/Edge/Android ; consigne Partager sur iPhone).
 - Icône : `python3 outils/icones.py` (un livre dont la couverture porte un B fait de sept couches ; la couche 1, en bas, sort du livre et devient le câble, terminé par une fiche RJ45). Fond sombre du thème (#10181e). Rendu des PNG par `rsvg-convert`. Le logo de l'en-tête (38 px) et la grande icône de l'accueil, à côté de l'accroche, sont la même image (`icons/icon.svg`).
@@ -99,6 +103,8 @@ archive/                                             ancien prototype, conservé
 - `#/` accueil (accueil.js) : explique le concept et le public, ne donne PAS le simulateur. L'aperçu est un vrai
   simulateur en lecture seule (Lecteur + VueFilm + Terminal sans saisie) qui tape `ping` puis `traceroute` sur `simple`,
   recommence 14 s après la fin, et se met en pause hors de l'écran (IntersectionObserver).
+  La section « Le voyage en 3D » présente la 3D ; demo3D() construit `routageok`, y lance `ping -c 1 192.168.11.1`
+  avec RX.executer(…, { tty: true, sh }) puis ouvre RX.Voyage3D directement, sans passer par un labo.
 - `#/livre/…` le cours : les laboratoires, questions et schémas n'apparaissent qu'aux endroits où le chapitre les place.
 - `#/labo/<réseau>` le salon de simulation : accès libre à tous les réseaux (RX.TOPOS), comme un bac à sable de code.
 - `#/tp/<id>` les TP guidés.
@@ -155,6 +161,13 @@ archive/                                             ancien prototype, conservé
   avec RX.pourquoi, sans ses boutons qui pilotent le lecteur du labo. RX.executer(…, { tty: true }) écrit les sorties
   au journal comme un vrai terminal, pour les tests. RX.ouvrirVoyage(labo) calcule
   d'avance la fin de la commande (sim.pas() jusqu'à l'invite), met le lecteur en pause et le relance à la fermeture.
+- L'essentiel : voyage.js calcule aussi V.essentiel, la liste triée des plans à garder. Obligatoires : le premier, le
+  dernier, le début de chaque phase et chaque plan où une ligne s'affiche. Le reste des places (au moins 12, 35 % du
+  voyage, au plus 40) est réparti entre les phases selon la racine de leur taille, puis donné aux meilleurs scores :
+  premier passage d'un genre d'étape, arrivée chez le destinataire, retour à l'origine, refus ou mise en attente,
+  premier passage sur un support, table consultée. Voyage3D l'active d'office au-delà de 60 plans (bouton
+  « L'essentiel », touche E, bandeau au départ au-delà de 30) ; Continuer, Retour et la lecture auto sautent alors
+  d'un plan gardé au suivant, la frise reste libre.
 - tests/cas-voyage.js : chaque commande « Essayez » de chaque réseau doit donner un récit propre (pas d'undefined,
   vues valides, câbles existants, enveloppes nommées).
 

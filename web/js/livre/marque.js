@@ -14,5 +14,11 @@
     "depot": "https://github.com/N3tw0rk-Sh4d0w/BookLab",
     "contact": "https://github.com/N3tw0rk-Sh4d0w/BookLab/issues"
   },
-  "description": "Un cours interactif pour comprendre les réseaux, couche par couche : tapez une vraie commande et voyez tout ce qui se passe, de votre machine au destinataire et retour."
+  "description": "Un cours interactif pour comprendre les réseaux, couche par couche : tapez une vraie commande et suivez-la de l'intérieur, en 3D, de votre machine au destinataire et retour, avec votre terminal qui s'affiche au même rythme.",
+  "nouveautes": [
+    "Le voyage en 3D : après une commande, « Suivre en 3D » vous fait vivre son trajet de l'intérieur des machines, du clavier jusqu'à la réponse.",
+    "Deux terminaux dans la 3D : le vôtre, et celui d'en face ; chaque ligne s'affiche au moment où elle apparaît vraiment, et s'explique d'un clic.",
+    "Le mode « l'essentiel » : pour les longues commandes, seulement les moments clés.",
+    "Une vue simple, sans 3D, qui marche sur tous les appareils."
+  ]
 };

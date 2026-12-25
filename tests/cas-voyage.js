@@ -54,5 +54,14 @@
     const q = V.dest.lignes.find(l => /echo request/.test(l.txt)), r = V.dest.lignes.find(l => /echo reply/.test(l.txt));
     vrai(q && r && P[q.n].node === V.dest.id && q.n < r.n && r.n < rep.n, 'capture en face : ' + V.dest.lignes.map(l => l.n + ' ' + l.txt).join(''));
   });
+  test('voyage : l\'essentiel garde les moments clés d\'un long voyage', () => {
+    const sim = RX.construire('maison'), d = sim.ji; RX.executer(sim, 'moi', 'curl http://www.reseau.fr/', { tty: true }); const V = RX.voyage.construire(sim, d), P = V.plans, E = V.essentiel;
+    vrai(P.length > 300 && Array.isArray(E), 'plans : ' + P.length);
+    vrai(E.every((n, i) => Number.isInteger(n) && n >= 0 && n < P.length && (!i || n > E[i - 1])), 'liste triée, sans doublon');
+    const oblige = new Set([0, P.length - 1, ...V.phases.map(ph => ph.plan), ...V.ecran.filter(l => String(l.txt).trim()).map(l => l.n)]);
+    for (const n of oblige) vrai(E.includes(n), 'plan obligatoire oublié : ' + n + ' ' + (P[n] && P[n].titre));
+    vrai(E.length <= Math.max(40, oblige.size) && E.length * 5 < P.length, 'trop long : ' + E.length + ' / ' + P.length);
+    vrai(E.some(n => P[n].node === V.dest.id), 'l\'arrivée chez le serveur doit en faire partie');
+  });
   test('voyage : une commande qui reste dans la machine', () => { const sim = RX.construire('deux'), d = sim.ji; RX.executer(sim, 'koffi', 'ip route'); const V = RX.voyage.construire(sim, d); dans(V.plans.map(p => p.titre).join('\n'), 'interroge le noyau', 'la table de routage'); });
 })();

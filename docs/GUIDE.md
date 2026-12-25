@@ -15,6 +15,10 @@ petit réseau, étape par étape. Vous n'avez rien à toucher. Deux portes s'ouv
 - **Commencer le cours** (ou **Reprendre le cours**, si vous avez déjà lu) : les chapitres, un par un, dans l'ordre.
 - **Entrer dans le salon de simulation** : le bac à sable libre, pour essayer ce que vous voulez.
 
+Plus bas, la section **Le voyage en 3D** présente la visite de l'intérieur décrite plus loin ; son bouton **Voir la
+démonstration en 3D** l'ouvre tout de suite sur un ping qui traverse un routeur, sans avoir rien tapé. Le lien
+**Quoi de neuf ?**, sous les boutons, liste les nouveautés de la dernière version.
+
 Le menu du haut donne aussi accès à tout : **Cours**, **Salon de simulation**, **TP**, la recherche et le thème clair / sombre (◐).
 
 ### Le cours
@@ -122,6 +126,13 @@ comme si vous étiez le message lui-même. Entrée garde son comportement habitu
 - **Vue simple** (en haut) remplace la 3D par une vue à plat : une machine en coupe, ou deux machines et les bits
   entre elles. Elle marche sur tous les appareils. Elle prend le relais toute seule si la carte graphique manque, se
   perd ou peine trop ; le bouton **Vue 3D** revient à la 3D. Le choix est retenu.
+- **L'essentiel** (bouton en haut, ou la touche E) : une commande comme `curl` compte plusieurs centaines d'étapes.
+  L'essentiel n'en garde que les moments clés : le départ, le début de chaque phase (le nom à résoudre, la connexion à
+  ouvrir, la page demandée…), le premier passage sur chaque support, l'arrivée chez le destinataire, le retour, chaque
+  refus ou mise en attente, et chaque moment où une ligne s'affiche dans un terminal. Un `curl` passe ainsi de 807 à
+  40 étapes, un ping à travers un routeur de 66 à 23. Il s'active de lui-même au-delà de 60 étapes ; un bandeau le
+  signale au départ de tout voyage un peu long (plus de 30 étapes), avec le bouton pour passer de l'un à l'autre. Le
+  compteur indique « 5 / 40 · l'essentiel ». Rien n'est perdu : la frise et **Voir tout le voyage** rendent le détail.
 - La fin du **Pas à pas** propose aussi « Suivre en 3D, de l'intérieur ».
 
 ### Les TP
@@ -189,8 +200,14 @@ Après la première visite, le cours fonctionne même en mode avion.
 
 Quand vous publiez une nouvelle version, toute personne connectée qui ouvre le site la reçoit aussitôt : la page est
 d'abord demandée au réseau, et la copie gardée ne sert que hors connexion (ou si le réseau met plus de 3 s à répondre).
-Une page déjà ouverte affiche « Une nouvelle version de BookLab est prête. Recharger » : rien n'est imposé en pleine
-lecture ou en plein TP.
+C'est pour cela que le message « Recharger » se fait rare : ouvert avec une connexion, BookLab est déjà à jour.
+Il n'apparaît que sur une page restée ouverte pendant la publication : « Une nouvelle version de BookLab est prête.
+Recharger ». Rien n'est imposé en pleine lecture ou en plein TP. (La page le vérifie en comparant sa version à
+`version.json`, ce qui évite d'annoncer une version qu'on a déjà.)
+
+Après une mise à jour, la première ouverture le dit : « BookLab a été mis à jour (date). Nouveau : … », avec le bouton
+**Voir les nouveautés**. Cette liste se modifie dans `web/js/livre/marque.js` (champ `nouveautes`) ; elle reste
+consultable par le lien **Quoi de neuf ?** de la page d'accueil. Un premier visiteur ne voit pas ce message.
 
 **L'icône de l'app installée.** Si l'icône change, l'adresse de chaque image d'icône change avec elle (elle porte
 l'empreinte du dessin), et le manifeste est toujours demandé au réseau d'abord. Le navigateur voit donc la nouvelle icône

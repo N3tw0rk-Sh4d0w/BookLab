@@ -26,6 +26,16 @@
     return { detruire() { fin = true; clearTimeout(minuteur); io.disconnect(); if (lect) lect.detruire(); } };
   }
 
+  /* La démonstration 3D : un vrai ping à travers un routeur, calculé en un instant, puis ouvert dans le voyage en 3D. */
+  function demo3D() {
+    try {
+      const sim = RX.construire('routageok'), d = sim.ji, h = sim.noeuds.get('debian01'), sh = new RX.Shell(h);
+      RX.executer(sim, 'debian01', 'ping -c 1 192.168.11.1', { tty: true, sh });
+      const V = RX.voyage.construire(sim, d, {}); if (!V) throw new Error('voyage vide');
+      new RX.Voyage3D(sim, V, { invite: sh.invite() });
+    } catch (e) { console.error(e); if (RX.avis) RX.avis('La démonstration n\'a pas pu démarrer sur cet appareil. Le salon de simulation, lui, reste ouvert.', null, null, 6000); }
+  }
+
   RX.pageAccueil = function (page, { CH, LIVRE, garder, pied }) {
     const lus = P.get('lus', {}), pj = P.get('projets', {}), d = P.get('dernier'), c = d && CH.find(x => x.id === d), premier = CH[0];
     const nLus = Object.keys(lus).filter(k => CH.some(x => x.id === k)).length, nPj = Object.keys(pj).filter(k => CH.some(x => x.id === k)).length;
@@ -41,12 +51,20 @@
           /* L'icône en grand : même image que le logo de l'en-tête (déjà intégrée au fichier unique). */
           el('img', { class: 'ld-logo', src: (document.querySelector('.marque .logo') || {}).src || 'icons/icon.svg', alt: '', width: 168, height: 168 })),
         el('p', { class: 'ld-sous' }, RX.MARQUE.sousTitre),
-        el('p', { class: 'ld-chapo' }, 'Sur une vraie machine, ', el('code', {}, 'ping'), ' vous répond en une ligne. Ici, vous voyez tout le reste : le paquet qui se fabrique couche par couche, les câbles, les switchs, les routeurs qui le font suivre, la réponse qui revient… et pourquoi chaque ligne s\'affiche dans votre terminal.'),
+        el('p', { class: 'ld-chapo' }, 'Sur une vraie machine, ', el('code', {}, 'ping'), ' vous répond en une ligne. Ici, vous voyez tout le reste : le paquet qui se fabrique couche par couche, les câbles, les switchs, les routeurs qui le font suivre, la réponse qui revient… et pourquoi chaque ligne s\'affiche dans votre terminal. Et quand vous le voulez, vous suivez le message ', el('strong', {}, 'en 3D'), ', de l\'intérieur des machines.'),
         el('p', { class: 'ld-b' }, c ? [btn('#/livre/' + c.id, 'Reprendre le cours', 'fort grand'), el('small', {}, `Vous en étiez à « ${c.titre} »`)] : btn(premier ? '#/livre/' + premier.id : '#/livre', 'Commencer le cours', 'fort grand'), btn('#/labo', 'Entrer dans le salon de simulation', 'grand'), btn('#/tp', Object.keys(P.get('tp', {})).length ? 'Reprendre les TP' : 'Commencer les TP', 'grand')),
-        el('p', { class: 'ld-mini' }, 'Gratuit, sans inscription. Fonctionne sans connexion, sur ordinateur comme sur téléphone.', RX.installable && RX.installable() ? [' ', el('button', { class: 'ld-lien', onclick: () => RX.installer() }, 'Installer l\'application')] : null),
+        el('p', { class: 'ld-mini' }, 'Gratuit, sans inscription. Fonctionne sans connexion, sur ordinateur comme sur téléphone.', RX.installable && RX.installable() ? [' ', el('button', { class: 'ld-lien', onclick: () => RX.installer() }, 'Installer l\'application')] : null, RX.nouveautes && RX.MARQUE.nouveautes ? [' · ', el('button', { class: 'ld-lien', onclick: () => RX.nouveautes() }, 'Quoi de neuf ?')] : null),
         nLus || nPj ? el('p', { class: 'ld-prog' }, [nLus ? `${nLus} séance${nLus > 1 ? 's' : ''} terminée${nLus > 1 ? 's' : ''} sur ${CH.length}` : '', nPj ? ` · ${nPj} projet${nPj > 1 ? 's' : ''} réussi${nPj > 1 ? 's' : ''} ★` : ''].join('')) : null),
 
       el('section', { class: 'ld-sec' }, el('h2', {}, 'Un aperçu, sans rien toucher'), el('p', { class: 'ld-intro' }, 'Une vraie commande, sur un vrai petit réseau simulé : regardez-la partir de l\'ordinateur, traverser le switch et le routeur, et revenir. À la fin, chaque morceau de la réponse est relié au paquet d\'où il vient.'), boite),
+
+      el('section', { class: 'ld-sec ld-salon ld-3d' },
+        el('div', {}, el('h2', {}, 'Le voyage en 3D : vivez votre commande de l\'intérieur'),
+          el('p', {}, 'Après chaque commande, le bouton ', el('b', {}, 'Suivre en 3D'), ' vous met à la place du message. Vous partez du clavier, vous traversez le programme, le système, la carte réseau, le câble ou les ondes, les switchs et les routeurs, jusqu\'à la machine d\'en face, puis vous revenez avec la réponse. À chaque arrêt, un commentaire clair dit ce qui se passe et pourquoi.'),
+          el('p', {}, 'À côté, votre terminal se remplit au moment exact où chaque ligne s\'affiche en vrai, et celui d\'en face montre ce qui arrive chez le destinataire. Vous voyez le routeur baisser le compteur de sauts de 64 à 63, puis ce même ', el('code', {}, 'ttl=63'), ' apparaître à l\'écran : la ligne n\'est plus un mystère, c\'est la trace d\'un voyage que vous avez suivi.'),
+          el('p', {}, 'Une commande longue ? Le mode ', el('b', {}, 'l\'essentiel'), ' ne garde que les moments clés. Pas de carte graphique ? Une vue simple prend le relais, sur tous les appareils.'),
+          el('p', { class: 'ld-b' }, el('button', { class: 'btn fort', onclick: demo3D }, 'Voir la démonstration en 3D'), btn('#/labo', 'L\'essayer dans le salon'))),
+        el('ul', { class: 'ld-liste', 'aria-label': 'Ce que montre le voyage en 3D' }, ['Chaque couche qui ferme, puis rouvre, son enveloppe', 'Les bits sur le support, un par un, avec leur signal', 'Les tables consultées en chemin : routage, voisins, switch', 'Votre terminal et celui d\'en face, au même rythme', 'Chaque ligne affichée, expliquée morceau par morceau'].map(t => el('li', {}, t)))),
 
       el('section', { class: 'ld-sec' }, el('h2', {}, 'Pour qui ?'),
         el('div', { class: 'ld-cartes' },
@@ -66,7 +84,7 @@
         el('div', {}, el('h2', {}, 'Le salon de simulation'), el('p', {}, 'Envie de tester tout de suite, ou de revenir sur une notion ? Le salon de simulation est un espace libre : choisissez un réseau prêt à l\'emploi, ou construisez le vôtre, tapez vos commandes, et regardez-les se dérouler pas à pas.'),
           el('p', {}, 'Les commandes essentielles y sont toutes racontées : ', ['ping', 'traceroute', 'ip', 'ifconfig', 'ss', 'netstat', 'arp', 'dig', 'host', 'nslookup', 'curl', 'wget', 'ssh', 'nc', 'telnet', 'dhclient', 'arping', 'tcpdump'].map((x, i) => [i ? ', ' : '', el('code', {}, x)]), ', et côté Windows ', ['ipconfig', 'tracert', 'arp -a', 'route print', 'netstat'].map((x, i) => [i ? ', ' : '', el('code', {}, x)]), '.'),
           el('p', { class: 'ld-b' }, btn('#/labo', 'Entrer dans le salon', 'fort'), btn('#/tp', 'Voir les travaux pratiques'))),
-        el('ul', { class: 'ld-liste', 'aria-label': 'Ce que montre le salon' }, ['Le chemin dessiné, appareil par appareil', 'Chaque couche qui ajoute ou retire son enveloppe', 'Les tables consultées : routage, ARP, switch, NAT', 'La trame octet par octet, en mode Expert', 'Chaque ligne du terminal, expliquée et reliée à sa source'].map(t => el('li', {}, t)))),
+        el('ul', { class: 'ld-liste', 'aria-label': 'Ce que montre le salon' }, ['Le chemin dessiné, appareil par appareil', 'Chaque couche qui ajoute ou retire son enveloppe', 'Les tables consultées : routage, ARP, switch, NAT', 'La trame octet par octet, en mode Expert', 'Chaque ligne du terminal, expliquée et reliée à sa source', 'Et, sur demande, le voyage en 3D'].map(t => el('li', {}, t)))),
 
       el('section', { class: 'ld-sec' }, el('h2', {}, 'Le parcours, de zéro à très bon'), el('p', { class: 'ld-intro' }, `${LIVRE.parties.length} niveaux, ${tout.length} séances courtes. Vous commencez sans rien savoir ; à la fin, vous concevez, sécurisez et dépannez le réseau d'une entreprise.`),
         el('ol', { class: 'ld-niv' }, LIVRE.parties.map(p => { const S = p.chapitres, f = S.filter(x => lus[x.id]).length; return el('li', {}, el('span', { class: 'ld-nn' }, String(p.n)), el('div', {}, el('h3', {}, p.titre), el('p', { html: p.desc || '' }), el('small', {}, `${S.length} séances · ${duree(S)}` + (f ? ` · ${f} terminée${f > 1 ? 's' : ''}` : '') + (S.every(x => x.avenir) ? ' · à venir' : '')))); })),

@@ -461,7 +461,7 @@
     constructor(sim, V, o = {}) {
       this.sim = sim; this.V = V; this.o = o; this.x = !!o.expert; this.i = 0; this.auto = false; const P = RX.prefs; this.tout = !!(P && P.get('v3-tout', false)); this.motsVus = new Set();
       const bt = (t, f, cl = '', titre) => el('button', { type: 'button', class: 'btn ' + cl, onclick: f, title: titre || null }, t);
-      this.bPrec = bt('◀ Retour', () => this.aller(this.i - 1), '', 'Plan précédent (←)'); this.bSuite = bt('Continuer ▶', () => this.suivant(), 'fort', 'Continuer (Espace ou →)'); this.bAuto = bt('Lecture auto', () => this.basculer(), '', 'Avancer tout seul (A)');
+      this.bPrec = bt('◀ Retour', () => this.aller(this.precedentDe(this.i)), '', 'Plan précédent (←)'); this.bSuite = bt('Continuer ▶', () => this.suivant(), 'fort', 'Continuer (Espace ou →)'); this.bAuto = bt('Lecture auto', () => this.basculer(), '', 'Avancer tout seul (A)');
       this.cTout = el('input', { type: 'checkbox', checked: this.tout, onchange: ev => { this.tout = ev.target.checked; if (P) P.set('v3-tout', this.tout); } });
       this.ou = el('p', { class: 'v3-ou' }); this.trajet = el('p', { class: 'v3-tj', 'aria-label': 'Le trajet' }); this.titre = el('h2', { class: 'v3-t', tabindex: '-1' }); this.texte = el('div', { class: 'v3-x', 'aria-live': 'polite' }); this.barre = el('div', { class: 'v3-av' }, el('i'));
       this.phases = el('ol', { class: 'v3-ph' }, V.phases.map(ph => el('li', {}, el('button', { type: 'button', onclick: () => this.aller(ph.plan) }, ph.nom))));
@@ -477,16 +477,19 @@
       this.tD = D ? this.terminal('dst', this.capture ? D.nom : `Terminal de ${D.nom}`, this.capture ? 'sa carte réseau, vue par tcpdump' : 'ce qui s\'y affiche', this.capture ? `Chez ${D.nom}, personne ne tape rien : le système répond tout seul. Voici ce qu'afficherait tcpdump, un outil qui écoute sa carte réseau.` : null) : null;
       this.terms = el('div', { class: 'v3-terms', hidden: !this.vTerm }, this.tS.e, this.tD ? this.tD.e : null);
       this.lig = el('div', { class: 'v3-lig', hidden: true, 'aria-live': 'polite' });
+      /* L'essentiel : les moments clés seulement. D'office pour un long voyage ; un bandeau le propose dès le départ. */
+      this.ess = !!(V.essentiel && V.plans.length > 60); this.majListe();
+      this.bEss = bt('L\'essentiel', () => this.basculerEss(), 'petit v3-bt', 'Ne garder que les moments clés du voyage (E)'); this.bEss.setAttribute('aria-pressed', String(this.ess)); this.bEss.hidden = !V.essentiel || V.essentiel.length >= V.plans.length;
       this.bTerm = bt('Terminaux', () => this.basculerTerms(), 'petit v3-bt', 'Afficher ou cacher les terminaux (T)'); this.bTerm.setAttribute('aria-pressed', String(this.vTerm));
       this.e = el('div', { class: 'v3d', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Voyage en 3D : ' + V.cmd },
         this.scene,
         el('header', { class: 'v3-haut' }, el('div', { class: 'v3-nom' }, el('b', {}, 'Voyage du message'), el('code', {}, V.cmd)), this.phases,
-          el('div', { class: 'v3-out' }, bt('Vue d\'ensemble', () => this.s && this.s.vueEnsemble(), 'petit v3-ens', 'Voir tout le réseau d\'en haut (V)'), this.bTerm, this.bMode, bt('Fermer ✕', () => this.fermer(), 'petit', 'Revenir au labo (Échap)'))),
+          el('div', { class: 'v3-out' }, bt('Vue d\'ensemble', () => this.s && this.s.vueEnsemble(), 'petit v3-ens', 'Voir tout le réseau d\'en haut (V)'), this.bEss, this.bTerm, this.bMode, bt('Fermer ✕', () => this.fermer(), 'petit', 'Revenir au labo (Échap)'))),
         this.aide, this.terms, this.carte);
       /* Le trajet : les machines dans l'ordre où le message les traverse. */
       this.tj = []; this.tjDe = V.plans.map(p => { if (!this.tj.length || this.tj[this.tj.length - 1] !== p.node) this.tj.push(p.node); return this.tj.length - 1; });
       document.body.append(this.e); document.documentElement.classList.add('fige'); this.avant = document.activeElement; RX.voyageOuvert = this;
-      this.clavier = ev => { if (ev.target.tagName === 'INPUT') return; if (ev.key === 'Escape') { ev.preventDefault(); this.fermer(); } else if (ev.key === 'ArrowRight' || (ev.key === ' ' && ev.target.tagName !== 'BUTTON') || ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { ev.preventDefault(); this.suivant(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.aller(this.i - 1); } else if (ev.key === 'a' || ev.key === 'A') this.basculer(); else if (ev.key === 'v' || ev.key === 'V') this.s && this.s.vueEnsemble(); else if (ev.key === 't' || ev.key === 'T') this.basculerTerms(); };
+      this.clavier = ev => { if (ev.target.tagName === 'INPUT') return; if (ev.key === 'Escape') { ev.preventDefault(); this.fermer(); } else if (ev.key === 'ArrowRight' || (ev.key === ' ' && ev.target.tagName !== 'BUTTON') || ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { ev.preventDefault(); this.suivant(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.aller(this.precedentDe(this.i)); } else if (ev.key === 'a' || ev.key === 'A') this.basculer(); else if (ev.key === 'v' || ev.key === 'V') this.s && this.s.vueEnsemble(); else if (ev.key === 't' || ev.key === 'T') this.basculerTerms(); else if ((ev.key === 'e' || ev.key === 'E') && !this.bEss.hidden) this.basculerEss(); };
       this.e.addEventListener('keydown', this.clavier);
       /* Sur téléphone, les terminaux passent dans la carte, celui d'en face replié. */
       this.placer = () => { const etroit = this.e.clientWidth <= 700, ici = etroit ? this.carte : this.e; if (this.terms.parentNode === ici) return; if (etroit) { this.carte.insertBefore(this.terms, this.titre); if (this.tD) this.plier(this.tD, true); } else { this.e.insertBefore(this.terms, this.carte); if (this.tD) this.plier(this.tD, false); } if (this.s && this.s.taille) this.s.taille(); };
@@ -504,6 +507,14 @@
       if (choix && RX.prefs) RX.prefs.set('v3-mode', mode);
       if (choix || this.lance) { const p = this.V.plans[this.i]; if (p) this.s.jouer(p, null, 900); }
     }
+    majListe() { this.liste = this.ess && this.V.essentiel ? this.V.essentiel : null; }
+    suivantDe(i) { if (!this.liste) return i + 1; const k = this.liste.find(j => j > i); return k === undefined ? this.V.plans.length - 1 : k; }
+    precedentDe(i) { if (!this.liste) return i - 1; let k = -1; for (const j of this.liste) if (j < i) k = j; return k; }
+    basculerEss() {
+      this.ess = !this.ess; this.majListe(); this.bEss.setAttribute('aria-pressed', String(this.ess));
+      if (this.liste && !this.liste.includes(this.i)) { const k = this.liste.find(j => j >= this.i); this.aller(k === undefined ? this.liste[this.liste.length - 1] : k); } else this.aller(this.i);
+      if (RX.avis) RX.avis(this.ess ? `L'essentiel : ${this.liste.length} moments clés sur ${this.V.plans.length} étapes.` : `Tout le voyage : ${this.V.plans.length} étapes.`, null, null, 3000);
+    }
     /* La place prise à gauche (la carte) et à droite (les terminaux) : la scène se centre entre les deux. */
     marges() { const w = this.e.clientWidth; if (w <= 700) return null; return [this.carte.offsetWidth + 26, !this.terms.hidden && this.terms.parentNode === this.e ? this.terms.offsetWidth + 24 : 0]; }
     terminal(q, titre, sous, note) {
@@ -514,9 +525,9 @@
     plier(T, oui) { T.e.classList.toggle('plie', oui); T.h.setAttribute('aria-expanded', String(!oui)); if (!oui) T.pre.scrollTop = T.pre.scrollHeight; }
     basculerTerms() { this.vTerm = !this.vTerm; this.terms.hidden = !this.vTerm; this.bTerm.setAttribute('aria-pressed', String(this.vTerm)); if (RX.prefs) RX.prefs.set('v3-terms', this.vTerm); if (this.s && this.s.taille) this.s.taille(); }
     /* Un terminal au plan i : les lignes déjà affichées ; celles de ce plan-ci en surbrillance. */
-    majTerm(T, L, i, tete, pied) {
+    majTerm(T, L, i, neuf, tete, pied) {
       if (!T || T.rendu === i) return; T.rendu = i;
-      RX.mettre(T.pre, tete, L.filter(l => l.n <= i).map(l => l.txt.trim() ? el('span', { class: 'v3-l' + (l.n === i ? ' neuf' : ''), role: 'button', tabindex: '0', title: 'Pourquoi cette ligne ?', onclick: () => this.montrerLigne(l, T), onkeydown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); this.montrerLigne(l, T); } } }, l.txt) : l.txt), pied);
+      RX.mettre(T.pre, tete, L.filter(l => l.n <= i).map(l => l.txt.trim() ? el('span', { class: 'v3-l' + (neuf(l) ? ' neuf' : ''), role: 'button', tabindex: '0', title: 'Pourquoi cette ligne ?', onclick: () => this.montrerLigne(l, T), onkeydown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); this.montrerLigne(l, T); } } }, l.txt) : l.txt), pied);
       T.pre.scrollTop = T.pre.scrollHeight;
     }
     /* « Pourquoi cette ligne ? » (labo/pourquoi.js), sans les boutons qui renvoient au lecteur du labo. */
@@ -538,15 +549,17 @@
       const P = this.V.plans; if (i < 0 || i >= P.length) return; const prec = this.i !== i ? P[this.i] : null; this.i = i; this.lance = true; const p = P[i], n = this.sim.noeuds.get(p.node);
       clearTimeout(this.minut); this.lig.hidden = true; const fin = i === P.length - 1, inv = this.o.invite || '$ ';
       /* Une ligne qui s'affiche mérite qu'on s'y arrête, même sur un plan déjà vu. */
-      const nS = this.lS.filter(l => l.n === i && l.txt.trim()), nD = this.lD.filter(l => l.n === i && l.txt.trim());
-      const vite = !p.nouveau && !this.tout && !nS.length, duree = vite ? 650 : 1500;
-      this.majTerm(this.tS, this.lS, i, [el('span', { class: 'v3-inv' }, inv), this.V.cmd + '\n'], fin ? [el('span', { class: 'v3-inv' }, inv), el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍')] : el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍'));
-      if (this.tD) { this.majTerm(this.tD, this.lD, i, null, null); if (nD.length && this.e.clientWidth <= 700 && !nS.length) { this.plier(this.tD, false); this.plier(this.tS, true); } else if (nS.length && this.e.clientWidth <= 700) { this.plier(this.tS, false); this.plier(this.tD, true); } }
+      const avant = this.iPrec !== undefined && this.iPrec < i ? this.iPrec : i - 1, neuf = l => l.n > avant && l.n <= i; this.iPrec = i;
+      const nS = this.lS.filter(l => neuf(l) && l.txt.trim()), nD = this.lD.filter(l => neuf(l) && l.txt.trim());
+      const vite = !this.ess && !p.nouveau && !this.tout && !nS.length, duree = vite ? 650 : 1500;
+      this.majTerm(this.tS, this.lS, i, neuf, [el('span', { class: 'v3-inv' }, inv), this.V.cmd + '\n'], fin ? [el('span', { class: 'v3-inv' }, inv), el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍')] : el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍'));
+      if (this.tD) { this.majTerm(this.tD, this.lD, i, neuf, null, null); if (nD.length && this.e.clientWidth <= 700 && !nS.length) { this.plier(this.tD, false); this.plier(this.tS, true); } else if (nS.length && this.e.clientWidth <= 700) { this.plier(this.tS, false); this.plier(this.tD, true); } }
       if (this.s) { this.s.jouer(p, prec, duree); if (this.s.ecranTexte) this.s.ecranTexte(this.lS.filter(l => l.n <= i).map(l => l.txt).join('')); }
       const L = p.vue && p.vue.L, ph = (p.phase && this.V.phases.find(x => x.k === p.phase)) || this.V.phases.filter(x => x.plan <= i).pop();
-      this.barre.firstChild.style.width = ((i + 1) / P.length * 100).toFixed(1) + '%';
+      const pos = this.liste ? this.liste.indexOf(i) : -1, nb = pos >= 0 ? this.liste.length : P.length, rang = pos >= 0 ? pos + 1 : i + 1;
+      this.barre.firstChild.style.width = (rang / nb * 100).toFixed(1) + '%';
       const dt = (p.t || 0) - (P[0].t || 0);
-      RX.mettre(this.ou, el('span', {}, `${i + 1} / ${P.length}`), n ? el('span', {}, n.nom) : null, L && p.vue.type !== 'cable' ? el('span', { class: 'pastille', style: { '--c': `var(--c${L})` } }, `${L} · ${NOMS[L]}`) : p.vue && p.vue.type === 'cable' ? el('span', { class: 'pastille', style: { '--c': 'var(--c1)' } }, p.vue.sup === 'wifi' ? 'dans l\'air' : p.vue.sup === 'fibre' ? 'dans la fibre' : 'sur le câble') : null, dt > 0 ? el('span', { class: 'v3-chrono', title: 'Le temps réel écoulé depuis Entrée, dans le réseau simulé' }, '⏱ ' + RX.voyage.ms(dt)) : null, !p.nouveau ? el('span', { class: 'v3-deja' }, 'déjà vu, en accéléré') : null);
+      RX.mettre(this.ou, el('span', {}, `${rang} / ${nb}`), pos >= 0 ? el('span', { class: 'v3-mode-e' }, 'l\'essentiel') : null, n ? el('span', {}, n.nom) : null, L && p.vue.type !== 'cable' ? el('span', { class: 'pastille', style: { '--c': `var(--c${L})` } }, `${L} · ${NOMS[L]}`) : p.vue && p.vue.type === 'cable' ? el('span', { class: 'pastille', style: { '--c': 'var(--c1)' } }, p.vue.sup === 'wifi' ? 'dans l\'air' : p.vue.sup === 'fibre' ? 'dans la fibre' : 'sur le câble') : null, dt > 0 ? el('span', { class: 'v3-chrono', title: 'Le temps réel écoulé depuis Entrée, dans le réseau simulé' }, '⏱ ' + RX.voyage.ms(dt)) : null, !p.nouveau ? el('span', { class: 'v3-deja' }, 'déjà vu, en accéléré') : null);
       /* Le trajet, autour de la machine où l'on est. */
       const k = this.tjDe[i], a = Math.max(0, k - 3), b = Math.min(this.tj.length, k + 4), nomDe = id => (this.sim.noeuds.get(id) || {}).nom || id;
       RX.mettre(this.trajet, a > 0 ? el('span', { class: 'v3-tj-p' }, '…') : null, this.tj.slice(a, b).map((id, j) => [j ? el('span', { class: 'v3-tj-f', 'aria-hidden': 'true' }, '›') : null, el('span', { class: a + j === k ? 'ici' : a + j < k ? 'fait' : '' }, nomDe(id))]), b < this.tj.length ? el('span', { class: 'v3-tj-p' }, '…') : null);
@@ -554,17 +567,21 @@
       const plus = [];
       if (p.champs && p.champs.length) plus.push(el('details', { class: 'v3-ch' }, el('summary', {}, 'Ce qu\'il y a dedans, champ par champ'), p.champs.map(c => el('div', { class: 'v3-cc', style: { '--c': `var(--c${c.L})` } }, el('b', {}, c.titre), el('dl', {}, c.champs.map(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]))))));
       if (p.table && this.mode === '2d' && this.w < 700) plus.push(el('p', { class: 'v3-tb' }, p.table.titre + ' : ' + p.table.lignes.map(l => l.v.join(' · ') + (l.oui ? ' ←' : '')).join(' ; ')));
-      if (nS.length) { const ex = nS.slice(0, 2).map(l => this.expliquer(l)).filter(Boolean); plus.unshift(el('div', { class: 'v3-ecr' }, el('p', { class: 'v3-ecr-t' }, nS.length > 1 ? `${nS.length} lignes s'affichent dans le terminal de ${this.nomS}` : `Une ligne s'affiche dans le terminal de ${this.nomS}`), ex.length ? ex : el('pre', { class: 'v3-tty' }, nS.map(l => l.txt).join('')), nS.length > 2 || !ex.length ? el('p', { class: 'v3-ecr-n' }, 'Touchez une ligne du terminal pour la faire expliquer.') : null)); }
+      if (nS.length) { const der = Math.max(...nS.map(l => l.n)), ex = nS.filter(l => l.n === der).slice(0, 2).map(l => this.expliquer(l)).filter(Boolean); plus.unshift(el('div', { class: 'v3-ecr' }, el('p', { class: 'v3-ecr-t' }, nS.length > 1 ? `${nS.length} lignes s'affichent dans le terminal de ${this.nomS}` : `Une ligne s'affiche dans le terminal de ${this.nomS}`), ex.length ? ex : el('pre', { class: 'v3-tty' }, nS.map(l => l.txt).join('')), nS.length > 2 || !ex.length ? el('p', { class: 'v3-ecr-n' }, 'Touchez une ligne du terminal pour la faire expliquer.') : null)); }
       if (nD.length) plus.push(el('details', { class: 'v3-ex v3-ecr-d' }, el('summary', {}, this.capture ? `Chez ${this.nomD}, tcpdump note ${nD.length > 1 ? 'ces lignes' : 'cette ligne'}` : `Le terminal de ${this.nomD} affiche ${nD.length > 1 ? 'ces lignes' : 'cette ligne'}`), nD.map(l => this.expliquer(l) || el('pre', { class: 'v3-tty' }, l.txt))));
       if (p.tty && !this.vTerm) plus.push(el('pre', { class: 'v3-tty' }, p.tty));
       if (p.plus) plus.push(el('details', { class: 'v3-ex', open: this.x }, el('summary', {}, 'Pour les curieux'), el('p', {}, p.plus)));
       if (i === P.length - 1 && this.V.bilan && this.V.bilan.trames) { const B = this.V.bilan; plus.push(el('div', { class: 'v3-bilan' }, el('b', {}, 'Votre voyage'), el('ul', {}, el('li', {}, el('strong', {}, String(B.machines)), ` machine${B.machines > 1 ? 's' : ''}`), el('li', {}, el('strong', {}, String(B.trames)), ` passage${B.trames > 1 ? 's' : ''} sur un support`), el('li', {}, el('strong', {}, RX.voyage.ms(B.duree)), ' en vrai')), el('button', { type: 'button', class: 'btn petit', onclick: () => this.aller(0) }, '↺ Revoir depuis le début'))); }
-      RX.mettre(this.texte, p.texte ? this.phrase(p.texte) : null, plus);
+      /* Au départ d'un voyage un peu long : on signale le mode l'essentiel (ou on dit qu'il est en marche). */
+      const E = this.V.essentiel, bandeau = i === 0 && E && P.length > 30 && E.length < P.length ? el('div', { class: 'v3-ess' },
+        el('p', {}, this.ess ? `Ce voyage compte ${P.length} étapes. Vous suivez l'essentiel : ${E.length} moments clés, dont chaque ligne qui s'affiche à l'écran.` : `Ce voyage compte ${P.length} étapes. Pour aller droit aux moments clés, passez en mode « l'essentiel » : ${E.length} étapes, dont chaque ligne qui s'affiche à l'écran.`),
+        el('button', { type: 'button', class: 'btn petit', onclick: () => this.basculerEss() }, this.ess ? 'Voir tout le voyage' : 'Voir l\'essentiel')) : null;
+      RX.mettre(this.texte, bandeau, p.texte ? this.phrase(p.texte) : null, plus);
       this.phases.querySelectorAll('li').forEach((li, k2) => li.classList.toggle('ici', this.V.phases[k2] === ph));
       const lip = this.phases.querySelector('.ici'); if (lip && lip.scrollIntoView) lip.scrollIntoView({ block: 'nearest', inline: 'center' });
-      this.bPrec.disabled = i === 0; this.bSuite.textContent = i === P.length - 1 ? 'Terminer ✓' : 'Continuer ▶';
+      this.bPrec.disabled = this.precedentDe(i) < 0; this.bSuite.textContent = i === P.length - 1 ? 'Terminer ✓' : 'Continuer ▶';
       this.carte.classList.toggle('vite', vite);
-      if (i < P.length - 1 && (vite || this.auto)) this.minut = setTimeout(() => this.aller(this.i + 1), vite ? (this.auto ? 900 : 1100) : Math.min(14000, 2600 + (p.texte || '').length * 38));
+      if (i < P.length - 1 && (vite || this.auto)) this.minut = setTimeout(() => this.aller(this.suivantDe(this.i)), vite ? (this.auto ? 900 : 1100) : Math.min(14000, 2600 + (p.texte || '').length * 38));
     }
     get w() { return this.e.clientWidth; }
     /* Le commentaire, avec les mots du glossaire qu'on peut toucher pour avoir leur définition (une fois par voyage). */
@@ -579,7 +596,7 @@
       }
       out.append(reste); return [out, def];
     }
-    suivant() { if (this.i >= this.V.plans.length - 1) { this.fermer(); return; } this.aller(this.i + 1); }
+    suivant() { if (this.i >= this.V.plans.length - 1) { this.fermer(); return; } this.aller(this.suivantDe(this.i)); }
     basculer() { this.auto = !this.auto; this.bAuto.setAttribute('aria-pressed', String(this.auto)); this.bAuto.textContent = this.auto ? '⏸ Pause' : 'Lecture auto'; if (this.auto) this.aller(this.i); else clearTimeout(this.minut); }
     fermer() { clearTimeout(this.minut); removeEventListener('resize', this.placer); if (RX.voyageOuvert === this) RX.voyageOuvert = null; if (this.s) this.s.detruire(); this.e.remove(); document.documentElement.classList.remove('fige'); if (this.avant && this.avant.focus) this.avant.focus(); if (this.o.surFin) this.o.surFin(); }
   };

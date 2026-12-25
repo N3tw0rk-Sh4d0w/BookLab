@@ -18,6 +18,31 @@ et pourquoi chaque ligne s'affiche dans votre terminal.
 - **Sans rien installer.** Une page web qui fonctionne hors ligne, sur ordinateur comme sur téléphone, et s'installe comme une application.
 - **Rien ne sort de votre machine.** Les réseaux sont simulés dans la page.
 
+## Le voyage en 3D
+
+Après n'importe quelle commande, le bouton **Suivre en 3D** vous met à la place du message. Vous partez du clavier,
+vous traversez le programme, le système et la carte réseau, puis le câble ou les ondes, les switchs et les routeurs,
+jusqu'à la machine d'en face. Ensuite vous revenez avec la réponse. Chaque machine est une tour à sept étages, un par
+couche, et le message s'y emballe en descendant puis s'y déballe en remontant. À chaque arrêt, une carte dit ce qui
+se passe et pourquoi, sans sigle laissé sans explication. Le détail technique est rangé dans « Pour les curieux ».
+
+![Le routeur baisse le compteur de sauts de 64 à 63 pendant que le message le traverse](docs/images/voyage-3d-routeur.webp)
+
+Pendant ce temps, deux terminaux suivent le même rythme. Le vôtre se remplit au moment exact où chaque ligne
+s'afficherait en vrai. Celui d'en face montre ce qui arrive chez le destinataire. On voit le routeur passer le TTL
+de 64 à 63, puis ce même `ttl=63` s'afficher dans votre terminal, avec l'explication de chaque morceau de la ligne.
+
+![La réponse revient : la ligne de ping s'affiche, expliquée morceau par morceau, et le destinataire montre ce qu'il a reçu](docs/images/voyage-3d-reponse.webp)
+
+- **Toutes les commandes**, pas une démonstration figée : `ping`, `curl`, `dig`, `ssh`, `dhclient`, `traceroute`, un client Python…
+- **Le mode l'essentiel** pour les longues commandes. Un `curl` compte plus de 800 étapes ; l'essentiel en garde une
+  quarantaine : la résolution du nom, l'ouverture de la connexion, la page demandée et reçue, chaque ligne affichée.
+  Il s'active seul sur les longs voyages, et un bouton (ou la touche E) rend tout le détail.
+- **Partout** : à la souris, au doigt ou au clavier. Sans carte graphique, une vue simple en 2D raconte le même voyage.
+- **Sur demande** : la touche Entrée garde le comportement habituel, la 3D ne s'ouvre que si vous la demandez.
+
+Pour le voir tout de suite : sur la page d'accueil, **Voir la démonstration en 3D**.
+
 ## Ce qu'il y a dedans
 
 | | |
