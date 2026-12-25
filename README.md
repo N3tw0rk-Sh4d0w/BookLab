@@ -35,6 +35,8 @@ de 64 à 63, puis ce même `ttl=63` s'afficher dans votre terminal, avec l'expli
 ![La réponse revient : la ligne de ping s'affiche, expliquée morceau par morceau, et le destinataire montre ce qu'il a reçu](docs/images/voyage-3d-reponse.webp)
 
 - **Toutes les commandes**, pas une démonstration figée : `ping`, `curl`, `dig`, `ssh`, `dhclient`, `traceroute`, un client Python…
+- **On tape sans quitter la 3D.** Le terminal de la fenêtre accepte une nouvelle commande : Entrée, et son voyage
+  commence aussitôt. Dans le salon, elle part dans le vrai terminal du labo, et les TP la comptent.
 - **Le mode l'essentiel** pour les longues commandes. Un `curl` compte plus de 800 étapes ; l'essentiel en garde une
   quarantaine : la résolution du nom, l'ouverture de la connexion, la page demandée et reçue, chaque ligne affichée.
   Il s'active seul sur les longs voyages, et un bouton (ou la touche E) rend tout le détail.

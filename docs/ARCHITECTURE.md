@@ -161,6 +161,13 @@ archive/                                             ancien prototype, conservé
   avec RX.pourquoi, sans ses boutons qui pilotent le lecteur du labo. RX.executer(…, { tty: true }) écrit les sorties
   au journal comme un vrai terminal, pour les tests. RX.ouvrirVoyage(labo) calcule
   d'avance la fin de la commande (sim.pas() jusqu'à l'invite), met le lecteur en pause et le relance à la fermeture.
+- Taper dans la 3D : Voyage3D reçoit o.lancer(cmd) (et o.sh pour l'historique et la complétion) et ajoute un champ au
+  terminal de départ ; Entrée appelle o.lancer, qui rend { V, invite, arrete } ou { err }, puis la fenêtre se ferme
+  sans rendre la main (fermer(true)) et un nouveau Voyage3D s'ouvre avec les mêmes options et le même mode. Dans le
+  labo, lancerLabo passe par Terminal.lancer (le vrai terminal, donc les TP le voient), calcule la suite avec
+  preparer(labo, d, 10000) puis rattrape le lecteur pour que le terminal du labo affiche tout. Hors labo (démonstration
+  de l'accueil), RX.lancerPourVoyage passe par RX.executer(…, { max: 10000 }). Au-delà de 10 s simulées, ou si le
+  programme attend une saisie, la commande est interrompue comme avec Ctrl+C (o.arrete, puis un avis).
 - L'essentiel : voyage.js calcule aussi V.essentiel, la liste triée des plans à garder. Obligatoires : le premier, le
   dernier, le début de chaque phase et chaque plan où une ligne s'affiche. Le reste des places (au moins 12, 35 % du
   voyage, au plus 40) est réparti entre les phases selon la racine de leur taille, puis donné aux meilleurs scores :

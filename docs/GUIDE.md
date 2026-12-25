@@ -109,6 +109,13 @@ comme si vous étiez le message lui-même. Entrée garde son comportement habitu
   carte explique la ligne morceau par morceau ; toucher une ligne du terminal l'explique aussi, et propose de revoir
   le moment où elle s'est affichée. En face, quand personne n'a rien tapé, on voit ce que montrerait tcpdump sur sa
   carte réseau, trame par trame. Sur téléphone, les terminaux passent dans la carte du commentaire.
+- **Taper une autre commande sans quitter la 3D** : la dernière ligne de votre terminal est un champ de saisie. Tapez
+  une commande, Entrée, et son voyage remplace celui-ci (↑ et ↓ rappellent les commandes précédentes, Tab complète,
+  Échap rend la main au voyage). Depuis le salon, la commande part dans le vrai terminal du labo : vous la retrouvez
+  en fermant la 3D, et les TP la comptent. Une commande qui ne s'arrête pas d'elle-même (`ping` sans `-c`) est
+  arrêtée comme avec Ctrl+C au bout de 10 secondes ; un programme qui attend qu'on lui parle (`python3`, `nc -l`) est
+  arrêté aussitôt, et un éditeur (`nano`) reste réservé au terminal du salon. À la fin de chaque voyage, le bouton
+  **Taper une commande** mène directement au champ.
 - Les commentaires sont écrits pour qui débute : les noms techniques (sendto, DMA, CRC, OFDM…) sont rangés dans
   « Pour les curieux », ouvert d'office en mode Expert. Un mot souligné en pointillés se touche : sa définition
   s'affiche juste en dessous.

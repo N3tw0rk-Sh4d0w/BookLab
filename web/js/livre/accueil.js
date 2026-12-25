@@ -32,7 +32,7 @@
       const sim = RX.construire('routageok'), d = sim.ji, h = sim.noeuds.get('debian01'), sh = new RX.Shell(h);
       RX.executer(sim, 'debian01', 'ping -c 1 192.168.11.1', { tty: true, sh });
       const V = RX.voyage.construire(sim, d, {}); if (!V) throw new Error('voyage vide');
-      new RX.Voyage3D(sim, V, { invite: sh.invite() });
+      new RX.Voyage3D(sim, V, { invite: sh.invite(), sh, lancer: cmd => RX.lancerPourVoyage(sim, 'debian01', sh, cmd) });
     } catch (e) { console.error(e); if (RX.avis) RX.avis('La démonstration n\'a pas pu démarrer sur cet appareil. Le salon de simulation, lui, reste ouvert.', null, null, 6000); }
   }
 
@@ -62,7 +62,7 @@
         el('div', {}, el('h2', {}, 'Le voyage en 3D : vivez votre commande de l\'intérieur'),
           el('p', {}, 'Après chaque commande, le bouton ', el('b', {}, 'Suivre en 3D'), ' vous met à la place du message. Vous partez du clavier, vous traversez le programme, le système, la carte réseau, le câble ou les ondes, les switchs et les routeurs, jusqu\'à la machine d\'en face, puis vous revenez avec la réponse. À chaque arrêt, un commentaire clair dit ce qui se passe et pourquoi.'),
           el('p', {}, 'À côté, votre terminal se remplit au moment exact où chaque ligne s\'affiche en vrai, et celui d\'en face montre ce qui arrive chez le destinataire. Vous voyez le routeur baisser le compteur de sauts de 64 à 63, puis ce même ', el('code', {}, 'ttl=63'), ' apparaître à l\'écran : la ligne n\'est plus un mystère, c\'est la trace d\'un voyage que vous avez suivi.'),
-          el('p', {}, 'Une commande longue ? Le mode ', el('b', {}, 'l\'essentiel'), ' ne garde que les moments clés. Pas de carte graphique ? Une vue simple prend le relais, sur tous les appareils.'),
+          el('p', {}, 'Une commande longue ? Le mode ', el('b', {}, 'l\'essentiel'), ' ne garde que les moments clés. Pas de carte graphique ? Une vue simple prend le relais, sur tous les appareils. Et la commande suivante se tape sans quitter la 3D, dans le terminal de la fenêtre.'),
           el('p', { class: 'ld-b' }, el('button', { class: 'btn fort', onclick: demo3D }, 'Voir la démonstration en 3D'), btn('#/labo', 'L\'essayer dans le salon'))),
         el('ul', { class: 'ld-liste', 'aria-label': 'Ce que montre le voyage en 3D' }, ['Chaque couche qui ferme, puis rouvre, son enveloppe', 'Les bits sur le support, un par un, avec leur signal', 'Les tables consultées en chemin : routage, voisins, switch', 'Votre terminal et celui d\'en face, au même rythme', 'Chaque ligne affichée, expliquée morceau par morceau'].map(t => el('li', {}, t)))),
 

@@ -153,7 +153,7 @@
         const y = this.hauteur(id, L), c = new T.Color(COUL[L]), E = new T.Group(); E.position.y = y; G.add(E);
         const dalle = new T.Mesh(new T.BoxGeometry(LARGE, .14, LARGE), new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .15, transparent: true, opacity: sur ? .16 : .07, depthWrite: false })); E.add(dalle);
         const bord = new T.LineSegments(new T.EdgesGeometry(dalle.geometry), new T.LineBasicMaterial({ color: c, transparent: true, opacity: sur ? .9 : .35 })); E.add(bord);
-        const lab = etiquette(T, `${L} · ${NOMS[L]}`, { fs: 26, taille: .3, coul: COUL[L], fond: 'rgba(10,17,22,.7)' }); lab.position.set(0, .45, 0).add(this.face(id).multiplyScalar(LARGE / 2 + .2)).add(this.cote(id).multiplyScalar(-LARGE / 2 + lab.userData.w / 2)); lab.visible = false; E.add(lab);
+        const lab = etiquette(T, `${L} · ${NOMS[L]}`, { fs: 26, taille: .3, coul: COUL[L], fond: 'rgba(10,17,22,.7)' }); lab.position.set(0, .45, 0).add(this.face(id).multiplyScalar(LARGE / 2 + .2)).add(this.cote(id).multiplyScalar(-LARGE / 2 + lab.userData.w / 2)); lab.visible = false; lab.renderOrder = 7; E.add(lab);
         etages[L] = { E, dalle, bord, lab, c };
       }
       const haut = this.hauteur(id, C[0]);
@@ -161,7 +161,7 @@
       let front = null; if (C.includes(7) && C.includes(4)) { const y = (this.hauteur(id, 7) + this.hauteur(id, 4)) / 2; front = new T.Mesh(new T.BoxGeometry(LARGE + .6, .04, LARGE + .6), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .05, depthWrite: false })); front.position.y = y; G.add(front); const fb = new T.LineSegments(new T.EdgesGeometry(front.geometry), new T.LineDashedMaterial({ color: 0xdfe8ea, dashSize: .3, gapSize: .2, transparent: true, opacity: .4 })); fb.computeLineDistances(); fb.position.y = y; G.add(fb); front.userData.bord = fb; }
       const tete = this.appareil(g, n); tete.position.y = haut + .9; G.add(tete);
       const ip = (() => { if (!n.ifs) return ''; for (const f of n.ifs.values()) for (const a of f.addrs || []) if (a.ip && !a.ip.startsWith('127.') && a.ip !== '::1' && !a.ip.startsWith('fe80')) return a.ip; return ''; })();
-      const nom = etiquette(T, n.nom + (n.interne ? '\n(dans la box)' : '') + (ip ? '\n' + ip : ''), { fs: 34, gras: true, taille: .42, coul: sur ? '#e2eaec' : '#7f949d', bord: sur ? 'rgba(130,171,247,.6)' : null }); nom.position.y = haut + 3.6 + (g === 'pc' || g === 'serveur' ? .8 : 0); G.add(nom);
+      const nom = etiquette(T, n.nom + (n.interne ? '\n(dans la box)' : '') + (ip ? '\n' + ip : ''), { fs: 34, gras: true, taille: .42, coul: sur ? '#e2eaec' : '#7f949d', bord: sur ? 'rgba(130,171,247,.6)' : null }); nom.position.y = haut + 3.6 + (g === 'pc' || g === 'serveur' ? .8 : 0); nom.renderOrder = 7; G.add(nom);
       this.tours.set(id, { G, etages, front, tete, haut, nom, sur });
     }
     appareil(g, n) {
@@ -238,8 +238,11 @@
 
     /* ---- jouer un plan ---- */
     jouer(p, prec, duree) {
-      const T = this.T, v = p.vue || {}, id = p.node, now = performance.now(); this.sortantes = []; this.anim = this.anim.filter(a => a.k === 'oeil');
-      for (const [k, t] of this.tours) { const ici = k === id; for (const L in t.etages) { const e = t.etages[L], actif = ici && +L === (v.L || 0) && v.type !== 'cable'; e.lab.visible = ici && v.type !== 'cable'; e.bord.material.opacity = actif ? 1 : t.sur ? .55 : .25; e.dalle.material.emissiveIntensity = actif ? .9 : .15; e.dalle.material.opacity = actif ? .4 : t.sur ? .16 : .07; } if (t.front) { const on = ici && v.comp === 'appel'; t.front.material.opacity = on ? .22 : .05; t.front.userData.bord.material.opacity = on ? 1 : .4; } }
+      const T = this.T, v = p.vue || {}, id = p.node, now = performance.now();
+      /* Les enveloppes qui partaient encore (on a avancé avant la fin de leur animation) : on les retire tout de suite. */
+      for (const q of this.sortantes) if (q.m.parent) { this.paquet.remove(q.m); jeter(q.m); if (q.lab) { this.paquet.remove(q.lab); jeter(q.lab); } } this.sortantes = []; this.anim = this.anim.filter(a => a.k === 'oeil');
+      for (const [k, t] of this.tours) { const ici = k === id; for (const L in t.etages) { const e = t.etages[L], actif = ici && +L === (v.L || 0) && v.type !== 'cable'; e.lab.visible = ici && v.type !== 'cable'; e.bord.material.opacity = actif ? 1 : t.sur ? .55 : .25; e.dalle.material.emissiveIntensity = actif ? .9 : .15; e.dalle.material.opacity = actif ? .4 : t.sur ? .16 : .07; } t.nom.visible = !(ici && v.comp === 'ecran'); if (t.front) { const on = ici && v.comp === 'appel'; t.front.material.opacity = on ? .22 : .05; t.front.userData.bord.material.opacity = on ? 1 : .4; } }
+      this.ici = v.type !== 'cable' ? this.tours.get(id) || null : null;
       for (const m of this.modules.values()) m.G.visible = false; vider(this.effets);
       for (const c of this.cables.values()) { const on = v.type === 'cable' && (v.liens || [v.lien]).includes(c.l.id); if (c.o.material) c.o.material.emissiveIntensity = on ? 1.2 : c.t === 'fibre' ? .55 : .18; }
       if (v.type === 'composant' && v.comp) { const m = this.module(id, v.comp); if (m) m.G.visible = true; }
@@ -352,7 +355,7 @@
         if (!this.mourant) this.halo.material.opacity = .42 + Math.sin(t * 2.2) * .12;
         /* Les étiquettes passent à gauche du message quand il est trop à droite de l'écran ; sur un écran en hauteur, elles s'empilent au-dessus. */
         /* (la limite tient compte des terminaux, à droite) */
-        this.paquet.updateMatrixWorld(); const v = this.paquet.position.clone().project(this.cam), c = this.coteLab || 1, W = this.hote.clientWidth || 1, m = this.o.marges && W > 700 ? this.o.marges() : [0, 0];
+        this.paquet.updateMatrixWorld(); const v = this.paquet.position.clone().project(this.cam), c = this.coteLab || 1, W = this.hote.clientWidth || 1, H = this.hote.clientHeight || 1, yp = (1 - v.y) / 2 * H, m = (this.o.marges && W > 700 ? this.o.marges(yp - 90, yp + 90) : null) || [0, 0];
         /* Le côté où il reste le plus de place entre la carte (à gauche) et les terminaux (à droite) ; on ne change qu'avec une vraie différence. */
         const dr = (1 - 2 * m[1] / W) - v.x, ga = v.x - (-1 + 2 * m[0] / W), lw = Math.max(0, ...this.coquilles.filter(q => q.lab && q.lab.userData.dx).map(q => q.lab.userData.dx + q.lab.userData.w / 2)) * this.K;
         const besoin = Math.abs(this.paquet.position.clone().add(new T.Vector3().setFromMatrixColumn(this.cam.matrixWorld, 0).multiplyScalar(lw)).project(this.cam).x - v.x);
@@ -360,6 +363,8 @@
         /* Ni à droite ni à gauche : les étiquettes s'empilent au-dessus du message. */
         if (n !== c) this.coteLab = n; const haut = (this.recul || 1) > 1 || Math.max(dr, ga) < besoin;
         for (const q of this.coquilles) if (q.lab && q.lab.userData.dx) { q.lab.position.x = haut ? 0 : n * q.lab.userData.dx; q.lab.position.y = haut ? q.lab.userData.yh : q.lab.userData.y0; }
+        /* Empilées au-dessus, elles passeraient devant le nom d'un étage : celui-là s'efface le temps du plan. */
+        if (this.ici) { const y0 = this.paquet.position.y, top = y0 + (Math.max(0, ...this.coquilles.filter(q => q.lab).map(q => q.lab.userData.yh || 0)) + .4) * this.K, w = this._w || (this._w = new T.Vector3()); for (const L in this.ici.etages) { const lab = this.ici.etages[L].lab, y = lab.getWorldPosition(w).y; lab.visible = !(haut && y > y0 - .2 && y < top); } }
       }
       this.r.render(this.s, this.cam);
     }
@@ -383,7 +388,7 @@
     jouer(p, prec, duree) { this.prec = this.p; this.p = p; this.debut = performance.now(); this.duree = duree; }
     vueEnsemble() { }
     /* La zone libre : à droite de la carte (ordinateur), au-dessus d'elle (téléphone). */
-    zone() { const w = this.w, h = this.h; if (w <= 700) return [10, 96, w - 20, h * .5 - 100]; const m = this.o.marges ? this.o.marges() : null, g = m ? m[0] : Math.min(500, w * .36), d = m ? m[1] : 0; return [g, 70, Math.max(240, w - g - d - 20), h - 90]; }
+    zone() { const w = this.w, h = this.h; if (w <= 700) { const t = (this.o.haut ? this.o.haut() : 86) + 8; return [10, t, w - 20, Math.max(150, h * .5 - 6 - t)]; } const m = this.o.marges ? this.o.marges() : null, g = m ? m[0] : Math.min(500, w * .36), d = m ? m[1] : 0; return [g, 70, Math.max(240, w - g - d - 20), h - 90]; }
     image() {
       const g = this.g, p = this.p, now = performance.now(); if (!this.w) return; g.setTransform(this.k, 0, 0, this.k, 0, 0); g.fillStyle = '#0a1116'; g.fillRect(0, 0, this.w, this.h);
       if (!p) return; const [X, Y, W, H] = this.zone(), v = p.vue || {}, x = Math.min(1, (now - this.debut) / (this.duree || 1));
@@ -392,7 +397,7 @@
     /* Une machine en coupe : un étage par couche, la frontière programme/noyau, la pièce qui travaille, le message. */
     machine(p, X, Y, W, H, x, now) {
       const g = this.g, n = this.sim.noeuds.get(p.node), C = RX.chemins.couchesDe(n), v = p.vue || {}, L = v.type === 'signal' ? 1 : v.L || (v.comp === 'appel' ? 7 : 3);
-      const tw = Math.min(W * .42, 260), eh = Math.min(64, (H - 60) / C.length), tx = X + 10, ty = Y + 40;
+      const nl = (p.couches || []).filter(c => c.k !== 'crc').length, tw = Math.min(W * .42, 260), eh = Math.max(20, Math.min(64, (H - 50 - nl * 18) / C.length)), tx = X + 10, ty = Y + 40;
       g.font = `700 18px ${POLICE}`; g.fillStyle = '#e2eaec'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(n ? n.nom : '', tx, Y + 22);
       const yDe = {}; C.forEach((c, i) => { const y = ty + i * eh, on = c === L && v.comp !== 'appel'; yDe[c] = y + eh / 2; arrondi(g, tx, y + 3, tw, eh - 6, 8); g.fillStyle = on ? COUL[c] + '55' : COUL[c] + '18'; g.fill(); g.lineWidth = on ? 2.5 : 1; g.strokeStyle = COUL[c] + (on ? 'ff' : '88'); g.stroke(); g.font = `${on ? 700 : 500} 14px ${POLICE}`; g.fillStyle = COUL[c]; g.textBaseline = 'middle'; g.fillText(`${c} · ${NOMS[c]}`, tx + 12, y + eh / 2); });
       if (C.includes(7) && C.includes(4)) { const y = (yDe[7] + yDe[4]) / 2; g.setLineDash([6, 5]); g.strokeStyle = v.comp === 'appel' ? '#ffffff' : '#dfe8ea66'; g.lineWidth = v.comp === 'appel' ? 2.5 : 1; g.beginPath(); g.moveTo(tx - 6, y); g.lineTo(tx + tw + 6, y); g.stroke(); g.setLineDash([]); yDe.appel = y; }
@@ -475,6 +480,13 @@
       this.vTerm = !(P && P.get('v3-terms', true) === false);
       this.tS = this.terminal('src', `Terminal de ${this.nomS}`, 'votre commande', null);
       this.tD = D ? this.terminal('dst', this.capture ? D.nom : `Terminal de ${D.nom}`, this.capture ? 'sa carte réseau, vue par tcpdump' : 'ce qui s\'y affiche', this.capture ? `Chez ${D.nom}, personne ne tape rien : le système répond tout seul. Voici ce qu'afficherait tcpdump, un outil qui écoute sa carte réseau.` : null) : null;
+      /* Le terminal de départ accepte une nouvelle commande : Entrée, et son voyage remplace celui-ci. */
+      this.sh = o.sh || null;
+      if (o.lancer) {
+        this.champ = el('input', { class: 'v3-term-c', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'go', placeholder: innerWidth <= 700 ? 'nouvelle commande…' : 'une autre commande, puis Entrée', 'aria-label': `Taper une commande sur ${this.nomS} et la suivre en 3D` });
+        this.champ.addEventListener('keydown', ev => this.touche(ev)); this.hi = -1;
+        this.ligneC = el('label', { class: 'v3-term-l' }, el('span', { class: 'v3-inv' }, o.invite || '$ '), this.champ); this.tS.e.append(this.ligneC);
+      }
       this.terms = el('div', { class: 'v3-terms', hidden: !this.vTerm }, this.tS.e, this.tD ? this.tD.e : null);
       this.lig = el('div', { class: 'v3-lig', hidden: true, 'aria-live': 'polite' });
       /* L'essentiel : les moments clés seulement. D'office pour un long voyage ; un bandeau le propose dès le départ. */
@@ -494,13 +506,13 @@
       /* Sur téléphone, les terminaux passent dans la carte, celui d'en face replié. */
       this.placer = () => { const etroit = this.e.clientWidth <= 700, ici = etroit ? this.carte : this.e; if (this.terms.parentNode === ici) return; if (etroit) { this.carte.insertBefore(this.terms, this.titre); if (this.tD) this.plier(this.tD, true); } else { this.e.insertBefore(this.terms, this.carte); if (this.tD) this.plier(this.tD, false); } if (this.s && this.s.taille) this.s.taille(); };
       addEventListener('resize', this.placer); this.placer();
-      const voulu = P && P.get('v3-mode', '3d') === '2d' ? '2d' : '3d'; this.monter(voulu);
+      const voulu = o.mode || (P && P.get('v3-mode', '3d') === '2d' ? '2d' : '3d'); this.monter(voulu);
       setTimeout(() => this.aller(0), this.mode === '3d' ? 700 : 0); this.bSuite.focus();
     }
     /* Monter une scène : la 3D si l'appareil la permet, sinon (ou sur demande) la vue simple. */
     monter(mode, choix) {
       if (this.s) { this.s.detruire(); this.s = null; } if (mode === '3d' && !RX.webgl()) mode = '2d';
-      const o = { expert: this.x, panne: raison => this.panne(raison), marges: () => this.marges() };
+      const o = { expert: this.x, panne: raison => this.panne(raison), marges: (a, b) => this.marges(a, b), haut: () => { const h = this.e.querySelector('.v3-haut'); return h ? h.offsetHeight : 86; } };
       if (mode === '3d') { try { this.s = new Scene3D(this.scene, this.sim, this.V, o); } catch (e) { console.error(e); this.s = null; mode = '2d'; } }
       if (!this.s) this.s = new Scene2D(this.scene, this.sim, this.V, o);
       this.mode = mode; this.e.classList.toggle('plat', mode === '2d'); this.bMode.textContent = mode === '3d' ? 'Vue simple' : 'Vue 3D'; this.bMode.hidden = mode === '2d' && !RX.webgl();
@@ -516,7 +528,12 @@
       if (RX.avis) RX.avis(this.ess ? `L'essentiel : ${this.liste.length} moments clés sur ${this.V.plans.length} étapes.` : `Tout le voyage : ${this.V.plans.length} étapes.`, null, null, 3000);
     }
     /* La place prise à gauche (la carte) et à droite (les terminaux) : la scène se centre entre les deux. */
-    marges() { const w = this.e.clientWidth; if (w <= 700) return null; return [this.carte.offsetWidth + 26, !this.terms.hidden && this.terms.parentNode === this.e ? this.terms.offsetWidth + 24 : 0]; }
+    /* (entre a et b, en pixels depuis le haut : seulement ce qui occupe vraiment cette bande-là) */
+    marges(a, b) {
+      const w = this.e.clientWidth; if (w <= 700) return null; const t = !this.terms.hidden && this.terms.parentNode === this.e ? this.terms : null, h0 = this.e.getBoundingClientRect().top;
+      const dans = x => { if (a === undefined) return true; const r = x.getBoundingClientRect(); return r.bottom - h0 > a && r.top - h0 < b; };
+      return [dans(this.carte) ? this.carte.offsetWidth + 26 : 0, t && dans(t) ? t.offsetWidth + 24 : 0];
+    }
     terminal(q, titre, sous, note) {
       const T = { q, rendu: -2 }; T.pre = el('pre', { class: 'v3-term-p' });
       T.h = el('button', { type: 'button', class: 'v3-term-h', 'aria-expanded': 'true', onclick: () => this.plier(T, !T.e.classList.contains('plie')) }, el('b', {}, titre), el('span', {}, sous));
@@ -552,7 +569,7 @@
       const avant = this.iPrec !== undefined && this.iPrec < i ? this.iPrec : i - 1, neuf = l => l.n > avant && l.n <= i; this.iPrec = i;
       const nS = this.lS.filter(l => neuf(l) && l.txt.trim()), nD = this.lD.filter(l => neuf(l) && l.txt.trim());
       const vite = !this.ess && !p.nouveau && !this.tout && !nS.length, duree = vite ? 650 : 1500;
-      this.majTerm(this.tS, this.lS, i, neuf, [el('span', { class: 'v3-inv' }, inv), this.V.cmd + '\n'], fin ? [el('span', { class: 'v3-inv' }, inv), el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍')] : el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍'));
+      this.majTerm(this.tS, this.lS, i, neuf, [el('span', { class: 'v3-inv' }, inv), this.V.cmd + '\n'], fin ? (this.champ ? null : [el('span', { class: 'v3-inv' }, inv), el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍')]) : el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍'));
       if (this.tD) { this.majTerm(this.tD, this.lD, i, neuf, null, null); if (nD.length && this.e.clientWidth <= 700 && !nS.length) { this.plier(this.tD, false); this.plier(this.tS, true); } else if (nS.length && this.e.clientWidth <= 700) { this.plier(this.tS, false); this.plier(this.tD, true); } }
       if (this.s) { this.s.jouer(p, prec, duree); if (this.s.ecranTexte) this.s.ecranTexte(this.lS.filter(l => l.n <= i).map(l => l.txt).join('')); }
       const L = p.vue && p.vue.L, ph = (p.phase && this.V.phases.find(x => x.k === p.phase)) || this.V.phases.filter(x => x.plan <= i).pop();
@@ -572,6 +589,7 @@
       if (p.tty && !this.vTerm) plus.push(el('pre', { class: 'v3-tty' }, p.tty));
       if (p.plus) plus.push(el('details', { class: 'v3-ex', open: this.x }, el('summary', {}, 'Pour les curieux'), el('p', {}, p.plus)));
       if (i === P.length - 1 && this.V.bilan && this.V.bilan.trames) { const B = this.V.bilan; plus.push(el('div', { class: 'v3-bilan' }, el('b', {}, 'Votre voyage'), el('ul', {}, el('li', {}, el('strong', {}, String(B.machines)), ` machine${B.machines > 1 ? 's' : ''}`), el('li', {}, el('strong', {}, String(B.trames)), ` passage${B.trames > 1 ? 's' : ''} sur un support`), el('li', {}, el('strong', {}, RX.voyage.ms(B.duree)), ' en vrai')), el('button', { type: 'button', class: 'btn petit', onclick: () => this.aller(0) }, '↺ Revoir depuis le début'))); }
+      if (i === P.length - 1 && this.champ) plus.push(el('div', { class: 'v3-encore' }, el('p', {}, `À vous : tapez une autre commande dans le terminal de ${this.nomS}, et suivez-la à son tour.`), el('button', { type: 'button', class: 'btn petit', onclick: () => this.versChamp() }, 'Taper une commande')));
       /* Au départ d'un voyage un peu long : on signale le mode l'essentiel (ou on dit qu'il est en marche). */
       const E = this.V.essentiel, bandeau = i === 0 && E && P.length > 30 && E.length < P.length ? el('div', { class: 'v3-ess' },
         el('p', {}, this.ess ? `Ce voyage compte ${P.length} étapes. Vous suivez l'essentiel : ${E.length} moments clés, dont chaque ligne qui s'affiche à l'écran.` : `Ce voyage compte ${P.length} étapes. Pour aller droit aux moments clés, passez en mode « l'essentiel » : ${E.length} étapes, dont chaque ligne qui s'affiche à l'écran.`),
@@ -598,21 +616,73 @@
     }
     suivant() { if (this.i >= this.V.plans.length - 1) { this.fermer(); return; } this.aller(this.suivantDe(this.i)); }
     basculer() { this.auto = !this.auto; this.bAuto.setAttribute('aria-pressed', String(this.auto)); this.bAuto.textContent = this.auto ? '⏸ Pause' : 'Lecture auto'; if (this.auto) this.aller(this.i); else clearTimeout(this.minut); }
-    fermer() { clearTimeout(this.minut); removeEventListener('resize', this.placer); if (RX.voyageOuvert === this) RX.voyageOuvert = null; if (this.s) this.s.detruire(); this.e.remove(); document.documentElement.classList.remove('fige'); if (this.avant && this.avant.focus) this.avant.focus(); if (this.o.surFin) this.o.surFin(); }
+    /* (garde : un autre voyage prend la place, le labo reste en pause) */
+    fermer(garde) { clearTimeout(this.minut); removeEventListener('resize', this.placer); if (RX.voyageOuvert === this) RX.voyageOuvert = null; if (this.s) this.s.detruire(); this.e.remove(); if (garde) return; document.documentElement.classList.remove('fige'); if (this.avant && this.avant.focus) this.avant.focus(); if (this.o.surFin) this.o.surFin(); }
+    versChamp() { if (!this.champ) return; clearTimeout(this.minut); if (!this.vTerm) this.basculerTerms(); if (this.e.clientWidth <= 700) { this.plier(this.tS, false); if (this.tD) this.plier(this.tD, true); } this.champ.focus(); this.champ.scrollIntoView({ block: 'nearest' }); }
+    /* Le champ du terminal : Entrée lance, ↑ ↓ l'historique, Tab complète, Échap rend la main au voyage. */
+    touche(ev) {
+      const c = this.champ, H = (this.sh && this.sh.hist) || []; ev.stopPropagation();
+      if (ev.key === 'Enter') { ev.preventDefault(); this.relancer(c.value); }
+      else if (ev.key === 'Escape') { ev.preventDefault(); c.blur(); this.bSuite.focus(); }
+      else if ((ev.key === 'ArrowUp' || ev.key === 'ArrowDown') && H.length) { ev.preventDefault(); if (this.hi < 0) this.brouillon = c.value; this.hi = ev.key === 'ArrowUp' ? (this.hi < 0 ? H.length - 1 : Math.max(0, this.hi - 1)) : (this.hi < 0 ? -1 : this.hi + 1); if (this.hi >= H.length) this.hi = -1; c.value = this.hi < 0 ? this.brouillon || '' : H[this.hi]; }
+      else if (ev.key === 'Tab' && !ev.shiftKey && c.value && this.sh && this.sh.completer) {
+        ev.preventDefault(); let r; try { r = this.sh.completer(c.value.slice(0, c.selectionStart)); } catch (e) { return; } const { debut, choix } = r; if (!choix || !choix.length) return;
+        let q = choix[0]; for (const x of choix) while (!x.startsWith(q)) q = q.slice(0, -1); if (choix.length === 1 && !/[/\\]$/.test(q)) q += ' ';
+        if (q.length > debut.length) { const st = c.selectionStart, a = c.value.slice(0, st - debut.length) + q; c.value = a + c.value.slice(st); c.setSelectionRange(a.length, a.length); }
+      }
+    }
+    relancer(v) {
+      const cmd = String(v || '').trim(); if (!cmd || this.calcul || !this.o.lancer) return;
+      if (/^(sudo\s+)?(nano|vim?|edit)\b/.test(cmd)) { if (RX.avis) RX.avis(`« ${cmd.split(/\s+/)[0] === 'sudo' ? cmd.split(/\s+/)[1] : cmd.split(/\s+/)[0]} » occupe tout l'écran : lancez-le dans le terminal du salon.`, null, null, 6000); return; }
+      this.calcul = true; clearTimeout(this.minut); this.champ.readOnly = true; this.ligneC.classList.add('calcule');
+      setTimeout(() => {
+        let r; try { r = this.o.lancer(cmd); } catch (e) { console.error(e); r = { err: 'Cette commande n\'a pas pu être suivie.' }; }
+        if (!r || r.err || !r.V || !r.V.plans.length) { this.calcul = false; this.champ.readOnly = false; this.ligneC.classList.remove('calcule'); this.champ.value = ''; this.champ.focus(); if (RX.avis) RX.avis((r && r.err) || 'Rien à suivre pour cette commande.', null, null, 6000); return; }
+        const avant = this.avant; this.fermer(true);
+        const n = new RX.Voyage3D(this.sim, r.V, Object.assign({}, this.o, { invite: r.invite || this.o.invite, mode: this.mode })); n.avant = avant;
+        if (r.arrete && RX.avis) RX.avis(r.arrete === 'long' ? `« ${cmd} » ne s'arrête pas tout seul : il a été arrêté comme avec Ctrl+C au bout de 10 secondes.` : `« ${cmd} » attendait que vous tapiez quelque chose : il a été arrêté comme avec Ctrl+C. Pour dialoguer avec un programme, utilisez le terminal du salon.`, null, null, 8000);
+      }, 30);
+    }
   };
 
-  /* Ouvrir le voyage de la dernière commande d'un labo. */
-  RX.ouvrirVoyage = function (labo, quelle) {
+  /* Le voyage d'une commande du labo : on calcule (sans l'animer) la suite qui manque, jusqu'à la nouvelle invite. */
+  const BORNE = 10000;
+  function preparer(labo, quelle, borne) {
     const sim = labo.sim, j = sim.journal, b0 = j.length ? j[0].i : 0; let d = -1;
     if (quelle !== undefined && j[quelle - b0] && j[quelle - b0].k === 'cmd') d = quelle;
     else for (let k = j.length - 1; k >= 0; k--) if (j[k].k === 'cmd') { d = j[k].i; break; }
-    if (d < 0) return false; const c = j[d - b0];
-    /* La suite n'est peut-être pas encore calculée : on la calcule (sans l'animer), jusqu'à la nouvelle invite. */
-    let g = 0; const fini = () => j.some(x => x.i > d && x.k === 'tty' && x.term === c.term && x.invite);
-    while (!fini() && sim.occupe() && g++ < 40000 && sim.ji - d < 9000) sim.pas();
-    const V = RX.voyage.construire(sim, d, { expert: !!labo.expert }); if (!V) { if (RX.avis) RX.avis('Cette commande a déclenché trop d\'événements : son début n\'est plus dans la mémoire du simulateur. Relancez-la pour la suivre en 3D.', null, null, 6000); return false; }
+    if (d < 0) return null; const c = j[d - b0], t0 = sim.now; let g = 0, arrete = null;
+    const fini = () => j.some(x => x.i > d && x.k === 'tty' && x.term === c.term && x.invite), calcule = lim => { while (!fini() && sim.occupe() && g++ < 40000 && sim.ji - d < 9000 && !(lim && sim.now - t0 >= lim)) sim.pas(); };
+    calcule(borne);
+    /* Depuis la 3D : une commande sans fin (ping) ou qui attend une saisie (python3) est arrêtée comme avec Ctrl+C. */
+    if (borne && !fini()) { const T = termDe(labo, c.term); if (T && T.t.interrompre) { arrete = sim.now - t0 >= borne ? 'long' : 'attend'; T.t.interrompre(); g = 0; calcule(0); } }
+    const V = RX.voyage.construire(sim, d, { expert: !!labo.expert });
+    return V ? { V, c, arrete } : { err: 'Cette commande a déclenché trop d\'événements : son début n\'est plus dans la mémoire du simulateur. Relancez-la pour la suivre en 3D.' };
+  }
+  const termDe = (labo, term) => (labo.terms || []).find(x => x.t && x.t.sh && x.t.sh.id === term);
+  const inviteDe = T => { try { return T && T.t.sh.invite ? T.t.sh.invite() : null; } catch (e) { return null; } };
+  /* Une commande tapée dans la fenêtre 3D part dans le vrai terminal du labo (les TP la voient), puis on suit son voyage. */
+  function lancerLabo(labo, term, cmd) {
+    const T = termDe(labo, term), L = labo.lect; if (!T || labo.mort) return { err: 'Ce terminal n\'est plus ouvert.' };
+    if (L.rattraper) L.rattraper();
+    if (T.t.occupe) return { err: `Le terminal de ${T.t.n.nom} attend encore la fin de la commande précédente. Terminez-la dans le salon (Ctrl+C), puis revenez.` };
+    const sim = labo.sim, j0 = sim.ji; T.t.lancer(cmd);
+    const j = sim.journal; let d = -1; for (let k = j.length - 1; k >= 0 && j[k].i >= j0; k--) if (j[k].k === 'cmd' && j[k].term === term) d = j[k].i;
+    if (d < 0) { if (L.rattraper) L.rattraper(); return { err: 'Rien à suivre pour cette commande.' }; }
+    const r = preparer(labo, d, BORNE); if (L.rattraper) L.rattraper(); if (r) r.invite = inviteDe(T); return r;
+  }
+  /* Hors labo (la démonstration de l'accueil) : la commande tourne sur le shell donné. */
+  RX.lancerPourVoyage = function (sim, id, sh, cmd) {
+    const j0 = sim.ji, o = { tty: true, sh, max: BORNE }, t0 = sim.now; RX.executer(sim, id, cmd, o);
+    const j = sim.journal; let d = -1; for (let k = j.length - 1; k >= 0 && j[k].i >= j0; k--) if (j[k].k === 'cmd') d = j[k].i;
+    if (d < 0) return { err: 'Rien à suivre pour cette commande.' };
+    const V = RX.voyage.construire(sim, d, {}); return V ? { V, invite: sh.invite(), arrete: o.arrete ? (sim.now - t0 >= BORNE ? 'long' : 'attend') : null } : { err: 'Cette commande n\'a pas pu être suivie.' };
+  };
+  /* Ouvrir le voyage de la dernière commande d'un labo. */
+  RX.ouvrirVoyage = function (labo, quelle) {
+    const r = preparer(labo, quelle); if (!r) return false; if (r.err) { if (RX.avis) RX.avis(r.err, null, null, 6000); return false; }
     const L = labo.lect, joue = !L.pause; if (joue) L.basculer();
-    const T = (labo.terms || []).find(x => x.t && x.t.sh && x.t.sh.id === c.term); let invite = null; try { invite = T && T.t.sh.invite ? T.t.sh.invite() : null; } catch (e) { invite = null; }
-    new RX.Voyage3D(sim, V, { expert: !!labo.expert, invite, surFin: () => { if (joue && L.pause && !labo.mort) L.basculer(); } }); return true;
+    const T = termDe(labo, r.c.term), term = r.c.term;
+    new RX.Voyage3D(labo.sim, r.V, { expert: !!labo.expert, invite: inviteDe(T), sh: T ? T.t.sh : null, lancer: T ? cmd => lancerLabo(labo, term, cmd) : null, surFin: () => { if (joue && L.pause && !labo.mort) L.basculer(); } }); return true;
   };
 })();

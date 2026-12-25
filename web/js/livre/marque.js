@@ -18,6 +18,7 @@
   "nouveautes": [
     "Le voyage en 3D : après une commande, « Suivre en 3D » vous fait vivre son trajet de l'intérieur des machines, du clavier jusqu'à la réponse.",
     "Deux terminaux dans la 3D : le vôtre, et celui d'en face ; chaque ligne s'affiche au moment où elle apparaît vraiment, et s'explique d'un clic.",
+    "Tapez vos commandes directement dans la 3D : le terminal de la fenêtre accepte une nouvelle commande, et son voyage s'ouvre aussitôt.",
     "Le mode « l'essentiel » : pour les longues commandes, seulement les moments clés.",
     "Une vue simple, sans 3D, qui marche sur tous les appareils."
   ]

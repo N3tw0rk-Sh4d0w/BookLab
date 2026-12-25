@@ -189,6 +189,13 @@
 .v3-term-n { margin: 0; padding: 7px 12px 0; font-size: .76rem; line-height: 1.45; color: #8ea2aa; }
 .v3-term-p { margin: 0; padding: 8px 12px 10px; font: 12px/1.55 var(--mono); color: #c3d0d5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 25vh; overflow: auto; }
 .v3-term.plie .v3-term-p, .v3-term.plie .v3-term-n { display: none; }
+.v3-term-l { display: flex; align-items: center; gap: 0; padding: 6px 12px 8px; border-top: 1px dashed var(--trait); font: 12px/1.55 var(--mono); cursor: text; }
+.v3-term-l .v3-inv { flex: none; white-space: pre; } .v3-term.plie .v3-term-l { display: none; }
+.v3-term-c { flex: 1; min-width: 0; margin: 0; padding: 2px 0; border: 0; outline: 0; background: transparent; color: var(--encre); font: inherit; caret-color: var(--c3); }
+.v3-term-c::placeholder { color: #5d7079; } .v3-term-l:focus-within { background: #0f1c22; } .v3-term-l:focus-within .v3-term-c::placeholder { color: transparent; }
+.v3-term-l.calcule::after { content: 'calcul du voyage…'; flex: none; margin-left: 8px; color: #8ea2aa; font-family: var(--txt); font-size: .72rem; animation: v3-cli 1.1s steps(1) infinite; }
+.v3-encore { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px dashed color-mix(in srgb, var(--c3) 50%, transparent); }
+.v3-encore p { margin: 0 !important; flex: 1 1 15rem; font-size: .9rem !important; line-height: 1.5 !important; }
 .v3-inv { color: var(--c3); } .v3-curseur { color: var(--c3); animation: v3-cli 1.1s steps(1) infinite; } @keyframes v3-cli { 50% { opacity: 0; } }
 .v3-l { cursor: pointer; border-radius: 3px; } .v3-l:hover { background: #ffffff14; } .v3-l:focus-visible { outline: 1px solid var(--c4); }
 .v3-l.neuf { color: #fff; background: color-mix(in srgb, var(--c4) 24%, transparent); animation: v3-neuf 1.4s ease-out; }
@@ -207,5 +214,5 @@
   .v3-haut { flex-wrap: wrap; gap: 8px; padding: 8px 10px; } .v3-nom code { font-size: .85rem; } .v3-ph { order: 3; flex-basis: 100%; } .v3-ens { display: none; }
   .v3-carte { left: 0; right: 0; bottom: 0; width: auto; max-height: 50vh; border-radius: 14px 14px 0 0; padding: 12px 14px 10px; } .v3-t { font-size: 1.05rem; } .v3-x p { font-size: .93rem; } .v3-aide { display: none; }
   .v3-tout { margin-left: 0; }
-  .v3-terms { position: static; width: auto; margin: 0 0 10px; gap: 6px; } .v3-term { box-shadow: none; } .v3-term-p { max-height: 7.4em; font-size: 11px; } .v3-term-n { display: none; }
+  .v3-terms { position: static; width: auto; margin: 0 0 10px; gap: 6px; } .v3-term-l { font-size: 11px; } .v3-term-c { font-size: 16px; } .v3-term { box-shadow: none; } .v3-term-p { max-height: 7.4em; font-size: 11px; } .v3-term-n { display: none; }
 }
