@@ -6,6 +6,8 @@ Un cours interactif pour comprendre les réseaux, couche par couche.
 
 > Tapez une commande. Voyez ce qu'elle fait vraiment.
 
+**Lire en ligne : [n3tw0rk-sh4d0w.github.io/BookLab](https://n3tw0rk-sh4d0w.github.io/BookLab/)** (installable sur ordinateur et téléphone, utilisable sans connexion).
+
 Un cours complet sur les réseaux TCP/IP, en français, qui se lit comme un livre et se pratique comme un vrai système.
 Quand vous tapez `ping`, `curl`, `dig`, `ssh`, `dhclient` ou `ipconfig`, vous voyez tout ce qu'une vraie machine vous cache :
 le paquet qui se fabrique couche par couche, les câbles, les switchs, les routeurs et leurs tables, la réponse qui revient,
