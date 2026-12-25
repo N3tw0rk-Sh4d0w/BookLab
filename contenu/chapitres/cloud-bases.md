@@ -1,6 +1,6 @@
 # Le cloud, l'essentiel
 
-résumé: Avant d'entrer dans le réseau d'un cloud, il faut savoir ce qu'on loue. Cette séance pose les bases : les cinq traits qui font un cloud, ce qu'on achète vraiment avec IaaS, PaaS, SaaS et le serverless, la frontière des responsabilités, les régions et ce que la distance coûte depuis Cotonou, la facture et ses pièges, puis les façons de relier une entreprise à son cloud. Vous mesurez cinq hébergements depuis la boutique de Dossou, et vous rejoignez le réseau privé d'un cloud par un tunnel.
+résumé: Avant d'entrer dans le réseau d'un cloud, il faut savoir ce qu'on loue. Cette séance pose les bases : les cinq traits qui font un cloud, ce qu'on achète vraiment avec IaaS, PaaS, SaaS et le serverless, la frontière des responsabilités, les régions et ce que la distance coûte à vos utilisateurs, où qu'ils soient, la facture et ses pièges, puis les façons de relier une entreprise à son cloud. Vous mesurez cinq hébergements depuis la boutique de Dossou, et vous rejoignez le réseau privé d'un cloud par un tunnel.
 
 La boutique de Dossou vend des pièces détachées de motos à Cotonou, et depuis deux ans, elle vend aussi en ligne. Le site tourne sur un vieux PC posé sous le comptoir. Il a tenu, avec quelques frayeurs : une coupure de courant un samedi matin, un disque qui a commencé à faire du bruit, et une soirée de promotion où le site a mis trente secondes à afficher chaque page.
 
@@ -89,9 +89,9 @@ Une précaution vaut pour tous ces cas : pensez dès le départ à la sortie. Un
 
 Un cloud public a des centres de données dans certains pays et pas dans d'autres. Vos données sont donc stockées quelque part, et ce quelque part a des lois.
 
-Au Bénin, le **Code du numérique**, en vigueur depuis 2018, encadre les données personnelles, sous le contrôle de l'**APDP**, l'Autorité de protection des données à caractère personnel. Il encadre aussi leur transfert hors du pays. Le fichier des clients de Dossou, avec noms, téléphones et adresses de livraison, est exactement ce genre de données. Avant de les envoyer dans un centre de données en Europe ou en Afrique du Sud, il faut savoir ce que la loi demande, et pouvoir le montrer. D'autres pays de la région ont des règles comparables, et les administrations ont souvent des obligations plus strictes encore.
+Chaque pays a ses règles. Dans l'Union européenne, le **RGPD** encadre les données personnelles et leur transfert hors de l'Union. Au Bénin, c'est le **Code du numérique**, sous le contrôle de l'**APDP**, l'Autorité de protection des données à caractère personnel. La plupart des pays ont aujourd'hui une loi comparable, avec son autorité de contrôle. Le fichier des clients de Dossou, avec noms, téléphones et adresses de livraison, est exactement ce genre de données. Avant de l'envoyer dans un centre de données à l'étranger, il faut savoir ce que la loi de son pays demande, et pouvoir le montrer. La santé, la banque et les administrations ont souvent des obligations plus strictes encore.
 
-On parle de **souveraineté** des données quand on veut qu'elles restent sous le droit, et parfois sur le sol, d'un pays donné. C'est une des raisons pour lesquelles des centres de données et des clouds locaux se développent en Afrique de l'Ouest.
+On parle de **souveraineté** des données quand on veut qu'elles restent sous le droit, et parfois sur le sol, d'un pays donné. C'est une des raisons pour lesquelles des centres de données et des clouds nationaux se développent un peu partout, en Europe comme en Afrique ou en Asie.
 
 ## Régions et zones : la géographie compte
 
@@ -99,13 +99,15 @@ Chaque grand fournisseur découpe le monde en **régions** : une région, c'est 
 
 Quand on crée une machine, on choisit sa région. Ce choix a trois conséquences : la loi qui s'applique (on vient de le voir), le prix (il varie d'une région à l'autre), et surtout la **distance** entre vos utilisateurs et vos machines.
 
-En 2026, les régions des plus grands fournisseurs les plus proches du Bénin sont en Afrique du Sud et en Europe. Des centres de données neutres, des hébergeurs et des clouds régionaux existent aussi à Lagos, Accra, Abidjan ou Dakar, et la carte change vite. Le jour où vous choisissez, vérifiez la liste à jour. Et surtout, mesurez.
+Les grands fournisseurs ont chacun plusieurs dizaines de régions, très inégalement réparties : beaucoup en Amérique du Nord, en Europe et en Asie, bien moins en Afrique, au Moyen-Orient ou en Amérique du Sud. Des hébergeurs nationaux et des clouds régionaux complètent la carte presque partout, et elle change vite. Le jour où vous choisissez, regardez la liste à jour. Et surtout, mesurez.
 
 ### Mesurer plutôt que regarder la carte
 
-Sur une carte, Johannesburg paraît plus proche de Cotonou que Paris, et bien plus proche que la Virginie, sur la côte est des États-Unis. Mais les paquets ne volent pas en ligne droite. Ils suivent les câbles, et une bonne partie du trafic d'Afrique de l'Ouest remonte encore par les câbles sous-marins jusqu'en Europe, au Portugal ou en France, avant de repartir ailleurs.
+Sur une carte, la région la plus proche paraît évidente. Mais les paquets ne volent pas en ligne droite : ils suivent les câbles et les accords entre opérateurs. Depuis Lyon, une région à Paris ou à Francfort répond en une dizaine de millisecondes, et le choix est vite fait. Depuis une ville moins bien reliée, le trafic fait parfois de longs détours, et la région « voisine » n'est pas forcément la plus rapide.
 
-Le réseau simulé de cette séance reproduit cette situation avec des ordres de grandeur réalistes. Depuis la boutique de Dossou, à Cotonou, cinq destinations : un hébergeur local, un point de présence de CDN à Lagos, et trois régions d'un même fournisseur de cloud, à Paris, Johannesburg et en Virginie. Tage, le routeur, représente l'arrivée des câbles à Lisbonne.
+La boutique de Dossou en donne un bon exemple. Sur une carte, Johannesburg paraît plus proche de Cotonou que Paris, et bien plus proche que la Virginie, sur la côte est des États-Unis. Mais une bonne partie du trafic d'Afrique de l'Ouest remonte encore par les câbles sous-marins jusqu'en Europe, au Portugal ou en France, avant de repartir ailleurs.
+
+Le réseau simulé de cette séance reproduit cette situation avec des ordres de grandeur réalistes. Remplacez Cotonou par votre ville et les destinations par celles qui vous concernent : la méthode est la même. Depuis la boutique de Dossou, à Cotonou, cinq destinations : un hébergeur local, un point de présence de CDN à Lagos, et trois régions d'un même fournisseur de cloud, à Paris, Johannesburg et en Virginie. Tage, le routeur, représente l'arrivée des câbles à Lisbonne.
 
 @labo regions vue=reseau node=dossou titre="Cinq hébergements, cinq distances"
 dossou: ping -c 3 cotonou.hebergeur.example => un hébergeur de la ville
@@ -117,7 +119,7 @@ dossou: mtr -r -c 3 johannesburg.nuage.example => où passe le chemin
 
 Notez les moyennes : environ 17 ms pour Cotonou, 27 ms pour Lagos, 100 ms pour Paris, 160 ms pour la Virginie, et 240 ms pour Johannesburg. `mtr` donne l'explication : au saut 4, Tage, à Lisbonne, on a déjà dépensé près de 80 ms. Le paquet pour l'Afrique du Sud est d'abord monté en Europe.
 
-Ces chiffres ne sont pas une vérité universelle. Des câbles longent toute la côte africaine, de l'Europe jusqu'au Cap, et certains opérateurs les utilisent pour aller directement vers le sud. Chez eux, Johannesburg peut tomber bien en dessous des 240 ms. Tout dépend des accords entre opérateurs, qui changent. La seule mesure qui compte, c'est celle que vous faites depuis le réseau de vos vrais utilisateurs, avec leur opérateur, aujourd'hui.
+Ces chiffres ne sont pas une vérité universelle. Des câbles longent toute la côte africaine, de l'Europe jusqu'au Cap, et certains opérateurs les utilisent pour aller directement vers le sud. Chez eux, Johannesburg peut tomber bien en dessous des 240 ms. Tout dépend des accords entre opérateurs, qui changent. Le même phénomène existe partout : deux pays voisins dont les opérateurs ne s'échangent pas directement leur trafic se parlent parfois à travers un troisième. La seule mesure qui compte, c'est celle que vous faites depuis le réseau de vos vrais utilisateurs, avec leur opérateur, aujourd'hui.
 
 ### Pourquoi 100 ms de plus, ça se sent
 
@@ -169,7 +171,7 @@ Dossou ne va pas tout mettre dans le cloud. La caisse, l'imprimante des bons de 
 
 **Par un tunnel VPN.** Le réseau de la boutique et le réseau privé du cloud se rejoignent par un tunnel chiffré, IPsec ou WireGuard, qui passe par Internet. Les machines du cloud n'ont plus besoin d'adresse publique : elles restent dans leur plage privée, et on y accède par le tunnel comme si elles étaient au fond du magasin. Tous les fournisseurs proposent une passerelle VPN gérée. On peut aussi monter la sienne, sur une petite machine Linux, comme dans le TP.
 
-**Par une interconnexion dédiée.** Une vraie liaison privée, louée à un opérateur, entre l'entreprise et un point de présence du fournisseur. Le trafic ne passe plus du tout par Internet : la latence est stable, le débit garanti, et le trafic sortant souvent moins cher. Chaque grand fournisseur a son offre, sous un nom commercial différent. Depuis Cotonou, cette solution passe en général par un opérateur jusqu'à un point de présence à Lagos, en Europe ou en Afrique du Sud. C'est une affaire de banques, de grandes entreprises et d'opérateurs, rarement d'une boutique.
+**Par une interconnexion dédiée.** Une vraie liaison privée, louée à un opérateur, entre l'entreprise et un point de présence du fournisseur. Le trafic ne passe plus du tout par Internet : la latence est stable, le débit garanti, et le trafic sortant souvent moins cher. Chaque grand fournisseur a son offre, sous un nom commercial différent. Selon l'endroit où l'on est, le point de présence le plus proche est dans un centre de données de la même ville, ou à des centaines de kilomètres, et il faut alors louer la liaison jusque-là. C'est une affaire de banques, de grandes entreprises et d'opérateurs, rarement d'une boutique.
 
 Dans les trois cas, une règle vaut de l'or : **les plages d'adresses ne doivent pas se chevaucher**. Si la boutique utilise 10.40.0.0/24 et que le réseau privé du cloud aussi, le tunnel ne saura pas de quel côté envoyer les paquets. Choisissez vos plages pour le cloud comme vous les choisiriez pour une nouvelle agence.
 
@@ -187,7 +189,7 @@ Le ping échoue, et c'est voulu : la réponse « Destination Net Unreachable » 
 
 Le cloud est un outil, pas une destination. Quelques situations où il faut y regarder à deux fois :
 
-- **La connexion est fragile.** Si toute l'activité dépend d'un service dans le cloud, une coupure d'Internet arrête tout. En mars 2024, plusieurs câbles sous-marins ont été endommagés au large de la Côte d'Ivoire ; pendant des heures, parfois des jours, une dizaine de pays d'Afrique de l'Ouest, dont le Bénin, ont eu un Internet très ralenti ou coupé. Une boutique qui garde une caisse capable de travailler hors ligne, et deux accès à Internet chez deux opérateurs différents, traverse ce genre de journée bien mieux.
+- **La connexion est fragile.** Si toute l'activité dépend d'un service dans le cloud, une coupure d'Internet arrête tout. Des câbles sous-marins sont endommagés plusieurs fois par an quelque part dans le monde. En 2024, par exemple, des câbles ont été coupés en mer Rouge en février, puis au large de la Côte d'Ivoire en mars ; pendant des heures, parfois des jours, l'Internet de plusieurs pays a été très ralenti ou coupé. Un engin de chantier qui arrache une fibre dans la rue fait le même effet, à l'échelle d'un quartier. Une boutique qui garde une caisse capable de travailler hors ligne, et deux accès à Internet chez deux opérateurs différents, traverse ce genre de journée bien mieux.
 - **La charge est stable et prévisible.** Un serveur qui tourne jour et nuit à la même cadence est souvent moins cher acheté ou loué au mois.
 - **Les données ne doivent pas sortir.** La loi, un contrat ou la prudence peuvent imposer de garder certaines données dans le pays, ou dans les murs.
 - **La latence compte plus que tout.** Une machine qui pilote un équipement industriel, ou un service temps réel pour des utilisateurs tous situés dans la même ville, gagne à être tout près d'eux.
@@ -208,7 +210,7 @@ Dans le TP, vous mesurez les cinq hébergements depuis la boutique, vous trouvez
 - IaaS : on loue des machines et on gère tout ce qui est dessus. PaaS : on dépose son application. SaaS : on utilise un service fini. Serverless : on dépose une fonction, lancée seulement quand il le faut.
 - Quel que soit le modèle, les données et les accès restent votre responsabilité. La plupart des incidents viennent d'erreurs de réglage.
 - Public, privé, hybride, multicloud : pensez dès le départ à la sortie, et préférez les briques standards quand c'est possible.
-- Les données ont une adresse, et cette adresse a des lois. Au Bénin, le Code du numérique et l'APDP encadrent les données personnelles et leur transfert.
+- Les données ont une adresse, et cette adresse a des lois : le RGPD en Europe, le Code du numérique au Bénin, et des règles comparables presque partout.
 - Une région se choisit en mesurant depuis le réseau des utilisateurs : les paquets suivent les câbles, pas la carte.
 - Le trafic sortant se paie, souvent cher. Un CDN rapproche le contenu des visiteurs et allège cette facture.
 - Pour relier une entreprise à son cloud : HTTPS, tunnel VPN ou interconnexion dédiée. Jamais de plages d'adresses qui se chevauchent.
@@ -227,7 +229,7 @@ Dans le TP, vous mesurez les cinq hébergements depuis la boutique, vous trouvez
 + Dossou : les comptes et les accès restent toujours à la charge du client
 - Personne, le mot de passe expirera tout seul
 = Dans le modèle de responsabilité partagée, la gestion des accès ne change jamais de côté. Comptes nominatifs, double authentification, fermeture des accès au départ.
-? Depuis Cotonou, Johannesburg répond en 240 ms et Paris en 100 ms. Quelle est l'explication la plus probable ?
+? Depuis la boutique de Dossou, à Cotonou, Johannesburg répond en 240 ms et Paris en 100 ms. Quelle est l'explication la plus probable ?
 - Les serveurs de Johannesburg sont plus lents
 + Le trafic remonte d'abord jusqu'en Europe par les câbles sous-marins, puis redescend vers l'Afrique du Sud
 - Le ping est bloqué à Johannesburg

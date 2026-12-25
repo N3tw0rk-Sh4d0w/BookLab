@@ -22,7 +22,7 @@ Yélian a suivi une démarche que vous pourrez réutiliser telle quelle.
 4. **Vérifier à chaque étape.** Un ping, un `dig`, un `curl`. On ne passe à la suite qu'une fois l'étape validée. C'est exactement la démarche de [Dépanner un réseau](#/livre/depannage), appliquée à l'envers : on construit dans l'ordre où l'on chercherait les pannes.
 5. **Écrire la recette avant de commencer.** La liste de ce qui doit marcher, et de ce qui doit échouer. On y reviendra à la fin.
 
-Une contrainte pèse sur tout le reste, et elle est très béninoise : le courant. Les coupures arrivent, parfois plusieurs fois par semaine. Yélian a donc prévu un onduleur pour le switch, le routeur et le serveur, et il veut que tout redémarre seul, dans le bon état, quand le courant revient. Une configuration tapée à la main et jamais enregistrée ne survit pas à une coupure.
+Une contrainte pèse sur tout le reste, comme dans beaucoup de pays : le courant. Les coupures arrivent, parfois plusieurs fois par semaine. Yélian a donc prévu un onduleur pour le switch, le routeur et le serveur, et il veut que tout redémarre seul, dans le bon état, quand le courant revient. Une configuration tapée à la main et jamais enregistrée ne survit pas à une coupure.
 
 Voici le terrain le jour où Yélian commence. Le plan est déjà posé sur Zou, le futur routeur.
 

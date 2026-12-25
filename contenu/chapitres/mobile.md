@@ -169,7 +169,7 @@ Comparez les colonnes `Avg`. Chez Ayaba, le saut 1 (la parabole, juste à côté
 
 Deux nouveautés changent encore le paysage. Les satellites récents se parlent entre eux par **laser** : un paquet peut sauter de satellite en satellite au-dessus d'un océan ou d'un désert, là où il n'y a pas de station au sol. Et des satellites commencent à parler **directement aux téléphones ordinaires**, sans antenne spéciale, pour des SMS d'abord, puis un peu de données. La norme 5G prévoit ces réseaux « non terrestres » depuis quelques années.
 
-En Afrique de l'Ouest, les constellations en orbite basse ont ouvert l'accès à des zones que ni la fibre ni les antennes mobiles n'atteignaient, avec des autorisations qui varient d'un pays à l'autre. Le géostationnaire n'a pas disparu pour autant : il reste utile pour la télévision, et pour des liaisons où quelques centaines de millisecondes ne gênent personne.
+Partout dans le monde, de la brousse africaine aux villages de montagne d'Europe et au grand nord canadien, les constellations en orbite basse ont ouvert l'accès à des zones que ni la fibre ni les antennes mobiles n'atteignaient, avec des autorisations qui varient d'un pays à l'autre. Le géostationnaire n'a pas disparu pour autant : il reste utile pour la télévision, et pour des liaisons où quelques centaines de millisecondes ne gênent personne.
 
 ## Ce que la latence coûte à une page Web
 

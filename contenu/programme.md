@@ -297,7 +297,7 @@ id: cloud-bases · durée: 45 min
 - savoir ce qu'on loue vraiment : IaaS, PaaS, SaaS et serverless, et qui répond de quoi
 - choisir une région en mesurant, et lire une facture de cloud sans oublier le trafic sortant
 - connaître les façons de relier une entreprise à son cloud
-Pratique : mesurer cinq hébergements depuis Cotonou, puis rejoindre le réseau privé d'un cloud par WireGuard
+Pratique : comparer cinq hébergements par la mesure, puis rejoindre le réseau privé d'un cloud par WireGuard
 
 ### Le réseau dans le cloud
 id: cloud · durée: 60 min

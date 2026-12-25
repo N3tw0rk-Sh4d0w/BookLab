@@ -75,11 +75,11 @@ Deux licences, détaillées dans [LICENSE](LICENSE) :
 
 - **le cours** (textes, schémas, quiz, énoncés de TP) : [Creative Commons BY-NC-SA 2.0 France](https://creativecommons.org/licenses/by-nc-sa/2.0/fr/),
   comme le cours d'origine : partage libre, en citant les auteurs, sans but commercial, et sous la même licence ;
-- **le code** (simulateur, terminal, application, outils) : MIT, © 2026 Oguchi Nelson (Network Shadow).
+- **le code** (simulateur, terminal, application, outils) : MIT, © 2026 OGOUNCHI Nelson (Network Shadow).
 
 ## Auteur
 
-**Oguchi Nelson**, alias **Network Shadow** : étudiant en systèmes embarqués et Internet des objets, passionné de réseaux
+**OGOUNCHI Nelson**, alias **Network Shadow** : étudiant en systèmes embarqués et Internet des objets, passionné de réseaux
 et de cybersécurité. [Profil GitHub](https://github.com/N3tw0rk-Sh4d0w).
 
 Une erreur, une commande qui ne réagit pas comme sur une vraie machine, une idée ?
