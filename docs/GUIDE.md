@@ -108,7 +108,7 @@ comme si vous étiez le message lui-même. Entrée garde son comportement habitu
   quand la réponse revient à ping, et son `ttl=63` se lit juste après avoir vu le routeur baisser le compteur. La
   carte explique la ligne morceau par morceau ; toucher une ligne du terminal l'explique aussi, et propose de revoir
   le moment où elle s'est affichée. En face, quand personne n'a rien tapé, on voit ce que montrerait tcpdump sur sa
-  carte réseau, trame par trame. Sur téléphone, les terminaux passent dans la carte du commentaire.
+  carte réseau, trame par trame. Sur téléphone, les terminaux passent dans le panneau, sous l'onglet **Terminal**.
 - **Taper une autre commande sans quitter la 3D** : la dernière ligne de votre terminal est un champ de saisie. Tapez
   une commande, Entrée, et son voyage remplace celui-ci (↑ et ↓ rappellent les commandes précédentes, Tab complète,
   Échap rend la main au voyage). Depuis le salon, la commande part dans le vrai terminal du labo : vous la retrouvez
@@ -140,6 +140,15 @@ comme si vous étiez le message lui-même. Entrée garde son comportement habitu
   40 étapes, un ping à travers un routeur de 66 à 23. Il s'active de lui-même au-delà de 60 étapes ; un bandeau le
   signale au départ de tout voyage un peu long (plus de 30 étapes), avec le bouton pour passer de l'un à l'autre. Le
   compteur indique « 5 / 40 · l'essentiel ». Rien n'est perdu : la frise et **Voir tout le voyage** rendent le détail.
+- **Sur téléphone** (et dans toute fenêtre basse), la fenêtre se fait compacte :
+  - en haut, une seule ligne : la commande, **⋯** et **✕**. Le menu **⋯** réunit l'essentiel, la vue d'ensemble, la
+    vue simple, « S'arrêter à chaque étape » et la liste des étapes où sauter ;
+  - en bas, un panneau à deux onglets, **Explication** et **Terminal** (un petit nombre, sur l'onglet, signale les
+    lignes qui viennent de s'afficher). Les boutons ◀, **Continuer** et **Auto** restent toujours visibles ;
+  - faites glisser le panneau vers la gauche pour avancer, vers la droite pour revenir ; la poignée (ou un geste
+    vers le bas) le replie, et il ne garde que le titre et les boutons : la scène prend presque tout l'écran ;
+  - téléphone couché, le panneau passe sur le côté ;
+  - le mode l'essentiel s'active dès 30 étapes, au lieu de 60 sur ordinateur.
 - La fin du **Pas à pas** propose aussi « Suivre en 3D, de l'intérieur ».
 
 ### Les TP

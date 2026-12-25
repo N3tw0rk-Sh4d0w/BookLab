@@ -210,9 +210,37 @@
 .v3-ess { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--c3) 45%, transparent); background: color-mix(in srgb, var(--c3) 9%, #10181e); }
 .v3-ess p { margin: 0 !important; flex: 1 1 16rem; font-size: .9rem !important; line-height: 1.5 !important; } .v3-mode-e { color: var(--c3); font-weight: 600; }
 @media (max-width: 1100px) { .v3-terms { width: min(340px, 30vw); } .v3-term-p { font-size: 11.5px; } }
-@media (max-width: 700px) {
-  .v3-haut { flex-wrap: wrap; gap: 8px; padding: 8px 10px; } .v3-nom code { font-size: .85rem; } .v3-ph { order: 3; flex-basis: 100%; } .v3-ens { display: none; }
-  .v3-carte { left: 0; right: 0; bottom: 0; width: auto; max-height: 50vh; border-radius: 14px 14px 0 0; padding: 12px 14px 10px; } .v3-t { font-size: 1.05rem; } .v3-x p { font-size: .93rem; } .v3-aide { display: none; }
-  .v3-tout { margin-left: 0; }
-  .v3-terms { position: static; width: auto; margin: 0 0 10px; gap: 6px; } .v3-term-l { font-size: 11px; } .v3-term-c { font-size: 16px; } .v3-term { box-shadow: none; } .v3-term-p { max-height: 7.4em; font-size: 11px; } .v3-term-n { display: none; }
-}
+/* Disposition compacte (téléphone, ou fenêtre basse) : posée par Voyage3D.placer(). */
+.v3-poignee, .v3-ong, .v3-menu-b { display: none; }
+.v3d.compact .v3-haut { flex-wrap: nowrap; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left)); background: #0a1116e6; }
+.v3d.compact .v3-nom { flex: 1; min-width: 0; } .v3d.compact .v3-nom b { display: none; } .v3d.compact .v3-nom code { font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v3d.compact .v3-ph, .v3d.compact .v3-out > :not(.v3-menu-b):not(.v3-fermer), .v3d.compact .v3-aide, .v3d.compact .v3-lb, .v3d.compact .v3-tout { display: none; }
+.v3d.compact .v3-menu-b { display: inline-flex; font-size: 1.15rem; line-height: 1; letter-spacing: .05em; }
+.v3d.compact .v3-out .btn { min-width: 42px; min-height: 38px; justify-content: center; }
+.v3d.compact .v3-carte { left: 0; right: 0; bottom: 0; width: auto; max-height: 52dvh; border-radius: 16px 16px 0 0; border-bottom: 0; padding: 0 14px 0; touch-action: pan-y; overscroll-behavior: contain; }
+.v3d.compact .v3-poignee { all: unset; box-sizing: border-box; display: block; width: calc(100% + 28px); position: sticky; top: 0; z-index: 2; margin: 0 -14px; height: 22px; cursor: grab; touch-action: none; background: #10181ef2; }
+.v3d.compact .v3-poignee::before { content: ''; display: block; width: 42px; height: 5px; margin: 9px auto 0; border-radius: 3px; background: var(--trait2); }
+.v3d.compact .v3-poignee:focus-visible::before { background: var(--c4); }
+.v3d.compact .v3-ong { display: flex; gap: 4px; margin: 0 0 10px; padding: 3px; border-radius: 10px; background: var(--creux); }
+.v3-o { all: unset; flex: 1; display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; font-size: .86rem; font-weight: 600; color: var(--encre2); cursor: pointer; }
+.v3-o[aria-selected="true"] { background: var(--papier); color: var(--encre); box-shadow: 0 1px 0 var(--trait2); } .v3-o:focus-visible { outline: 2px solid var(--c4); }
+.v3-o-n { min-width: 1.3em; padding: 0 .35em; border-radius: 99px; background: var(--c4); color: #0a1116; font-size: .72rem; line-height: 1.5; text-align: center; }
+.v3d.compact .v3-carte:not(.ong-t) .v3-terms, .v3d.compact .v3-carte.ong-t > :is(.v3-ou, .v3-tj, .v3-t, .v3-lig, .v3-x) { display: none; }
+.v3d.compact .v3-terms { position: static; width: auto; margin: 0 0 10px; gap: 8px; } .v3d.compact .v3-term { box-shadow: none; } .v3d.compact .v3-term-p { max-height: 30dvh; font-size: 11.5px; }
+.v3d.compact .v3-term-l { font-size: 11.5px; } .v3d.compact .v3-term-c { font-size: 16px; } .v3d.compact .v3-term-n { font-size: .74rem; }
+.v3d.compact .v3-t { font-size: 1.05rem; } .v3d.compact .v3-x p { font-size: .94rem; line-height: 1.55; } .v3d.compact .v3-tj { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+.v3d.compact .v3-nav { position: sticky; bottom: 0; z-index: 2; flex-wrap: nowrap; margin: 6px -14px 0; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: #10181ef7; border-top: 1px solid var(--trait); }
+.v3d.compact .v3-nav .btn { min-height: 44px; } .v3d.compact .v3-nav .btn.fort { flex: 1; min-width: 0; }
+.v3d.compact .v3-carte.reduit > :is(.v3-tj, .v3-ong, .v3-terms, .v3-lig, .v3-x) { display: none; } .v3d.compact .v3-carte.reduit .v3-t { margin: 0; font-size: .98rem; }
+/* En largeur (téléphone couché) : le panneau sur le côté, toute la hauteur. */
+.v3d.compact.paysage .v3-carte { top: var(--v3-haut, 48px); right: auto; width: min(46vw, 420px); max-height: none; border-radius: 0 14px 0 0; border-left: 0; padding-left: calc(14px + env(safe-area-inset-left)); }
+.v3d.compact.paysage .v3-poignee { display: none; } .v3d.compact.paysage .v3-ong { margin-top: 10px; } .v3d.compact.paysage .v3-nav { margin-left: calc(-14px - env(safe-area-inset-left)); padding-left: calc(14px + env(safe-area-inset-left)); }
+/* Le menu ⋯ */
+.v3-menu { position: absolute; z-index: 5; top: calc(var(--v3-haut, 50px) + 4px); right: calc(8px + env(safe-area-inset-right)); width: min(300px, calc(100vw - 16px)); max-height: calc(100dvh - 70px); overflow: auto; padding: 6px; border-radius: 12px; background: #131e25; border: 1px solid var(--trait2); box-shadow: 0 18px 40px -10px #000; }
+.v3-mt { margin: 8px 10px 4px; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #7f949d; }
+.v3-mi { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 8px 10px; border-radius: 8px; font-size: .93rem; color: var(--encre); cursor: pointer; }
+.v3-mi:hover, .v3-mi:focus-visible { background: #ffffff10; } .v3-mi.ici { color: var(--c4); font-weight: 600; }
+.v3-mi[aria-checked]::after { content: ''; margin-left: auto; flex: none; width: 34px; height: 20px; border-radius: 99px; background: var(--trait2) radial-gradient(circle at 10px 50%, #cfdade 6px, transparent 6.5px); }
+.v3-mi[aria-checked="true"]::after { background: var(--c3) radial-gradient(circle at 24px 50%, #0a1116 6px, transparent 6.5px); }
+/* Les avis, en haut de l'écran pendant le voyage sur téléphone (en bas, ils cacheraient les boutons). */
+.v3-compact .avis { bottom: auto; top: calc(56px + env(safe-area-inset-top)); transform: translate(-50%, -260%); } .v3-compact .avis.vu { transform: translate(-50%, 0); }

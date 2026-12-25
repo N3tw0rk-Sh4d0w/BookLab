@@ -337,8 +337,9 @@
     }
     taille() { const w = this.hote.clientWidth, h = this.hote.clientHeight; if (!w || !h) return; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 64 : 48; this.recul = w < h ? Math.min(1.45, .75 / Math.sqrt(w / h)) : 1;
       /* La carte du commentaire occupe la gauche (en bas sur téléphone) : on décale l'image pour que ce qu'on regarde reste à découvert. */
-      const m = w > 700 && this.o.marges ? this.o.marges() : null;
-      if (w > 700) this.cam.setViewOffset(w, h, m ? -(m[0] - m[1]) / 2 : -Math.min(260, w * .16), h * .04, w, h); else this.cam.setViewOffset(w, h, 0, h * .2, w, h); this.cam.updateProjectionMatrix(); }
+      const d = this.o.disp ? this.o.disp() : w > 700 ? 'large' : 'portrait', m = d !== 'portrait' && this.o.marges ? this.o.marges() : null;
+      if (d !== 'portrait') this.cam.setViewOffset(w, h, m ? -(m[0] - m[1]) / 2 : -Math.min(260, w * .16), h * .04, w, h);
+      else { const [a, b] = this.o.libre ? this.o.libre() : [0, h * .6]; this.cam.setViewOffset(w, h, 0, h / 2 - (a + b) / 2, w, h); } this.cam.updateProjectionMatrix(); }
     image() {
       const T = this.T, now = performance.now();
       /* Un appareil qui peine : on allège d'abord (moins de pixels), puis on propose la vue simple. */
@@ -355,7 +356,7 @@
         if (!this.mourant) this.halo.material.opacity = .42 + Math.sin(t * 2.2) * .12;
         /* Les étiquettes passent à gauche du message quand il est trop à droite de l'écran ; sur un écran en hauteur, elles s'empilent au-dessus. */
         /* (la limite tient compte des terminaux, à droite) */
-        this.paquet.updateMatrixWorld(); const v = this.paquet.position.clone().project(this.cam), c = this.coteLab || 1, W = this.hote.clientWidth || 1, H = this.hote.clientHeight || 1, yp = (1 - v.y) / 2 * H, m = (this.o.marges && W > 700 ? this.o.marges(yp - 90, yp + 90) : null) || [0, 0];
+        this.paquet.updateMatrixWorld(); const v = this.paquet.position.clone().project(this.cam), c = this.coteLab || 1, W = this.hote.clientWidth || 1, H = this.hote.clientHeight || 1, yp = (1 - v.y) / 2 * H, m = (this.o.marges ? this.o.marges(yp - 90, yp + 90) : null) || [0, 0];
         /* Le côté où il reste le plus de place entre la carte (à gauche) et les terminaux (à droite) ; on ne change qu'avec une vraie différence. */
         const dr = (1 - 2 * m[1] / W) - v.x, ga = v.x - (-1 + 2 * m[0] / W), lw = Math.max(0, ...this.coquilles.filter(q => q.lab && q.lab.userData.dx).map(q => q.lab.userData.dx + q.lab.userData.w / 2)) * this.K;
         const besoin = Math.abs(this.paquet.position.clone().add(new T.Vector3().setFromMatrixColumn(this.cam.matrixWorld, 0).multiplyScalar(lw)).project(this.cam).x - v.x);
@@ -388,7 +389,7 @@
     jouer(p, prec, duree) { this.prec = this.p; this.p = p; this.debut = performance.now(); this.duree = duree; }
     vueEnsemble() { }
     /* La zone libre : à droite de la carte (ordinateur), au-dessus d'elle (téléphone). */
-    zone() { const w = this.w, h = this.h; if (w <= 700) { const t = (this.o.haut ? this.o.haut() : 86) + 8; return [10, t, w - 20, Math.max(150, h * .5 - 6 - t)]; } const m = this.o.marges ? this.o.marges() : null, g = m ? m[0] : Math.min(500, w * .36), d = m ? m[1] : 0; return [g, 70, Math.max(240, w - g - d - 20), h - 90]; }
+    zone() { const w = this.w, h = this.h, dp = this.o.disp ? this.o.disp() : w > 700 ? 'large' : 'portrait'; if (dp === 'portrait') { const [a, b] = this.o.libre ? this.o.libre() : [96, h * .5]; return [10, a + 8, w - 20, Math.max(120, b - a - 16)]; } const m = this.o.marges ? this.o.marges() : null, g = m ? m[0] : Math.min(500, w * .36), d = m ? m[1] : 0, t = dp === 'paysage' && this.o.haut ? this.o.haut() + 6 : 70; return [g, t, Math.max(200, w - g - d - 20), h - t - 20]; }
     image() {
       const g = this.g, p = this.p, now = performance.now(); if (!this.w) return; g.setTransform(this.k, 0, 0, this.k, 0, 0); g.fillStyle = '#0a1116'; g.fillRect(0, 0, this.w, this.h);
       if (!p) return; const [X, Y, W, H] = this.zone(), v = p.vue || {}, x = Math.min(1, (now - this.debut) / (this.duree || 1));
@@ -466,11 +467,18 @@
     constructor(sim, V, o = {}) {
       this.sim = sim; this.V = V; this.o = o; this.x = !!o.expert; this.i = 0; this.auto = false; const P = RX.prefs; this.tout = !!(P && P.get('v3-tout', false)); this.motsVus = new Set();
       const bt = (t, f, cl = '', titre) => el('button', { type: 'button', class: 'btn ' + cl, onclick: f, title: titre || null }, t);
-      this.bPrec = bt('◀ Retour', () => this.aller(this.precedentDe(this.i)), '', 'Plan précédent (←)'); this.bSuite = bt('Continuer ▶', () => this.suivant(), 'fort', 'Continuer (Espace ou →)'); this.bAuto = bt('Lecture auto', () => this.basculer(), '', 'Avancer tout seul (A)');
+      this.bPrec = bt(['◀', el('span', { class: 'v3-lb' }, ' Retour')], () => this.aller(this.precedentDe(this.i)), '', 'Plan précédent (←)'); this.bPrec.setAttribute('aria-label', 'Retour'); this.bSuite = bt('Continuer ▶', () => this.suivant(), 'fort', 'Continuer (Espace ou →)'); this.bAuto = bt('Lecture auto', () => this.basculer(), '', 'Avancer tout seul (A)');
       this.cTout = el('input', { type: 'checkbox', checked: this.tout, onchange: ev => { this.tout = ev.target.checked; if (P) P.set('v3-tout', this.tout); } });
       this.ou = el('p', { class: 'v3-ou' }); this.trajet = el('p', { class: 'v3-tj', 'aria-label': 'Le trajet' }); this.titre = el('h2', { class: 'v3-t', tabindex: '-1' }); this.texte = el('div', { class: 'v3-x', 'aria-live': 'polite' }); this.barre = el('div', { class: 'v3-av' }, el('i'));
       this.phases = el('ol', { class: 'v3-ph' }, V.phases.map(ph => el('li', {}, el('button', { type: 'button', onclick: () => this.aller(ph.plan) }, ph.nom))));
-      this.carte = el('aside', { class: 'v3-carte' }, this.barre, this.ou, this.trajet, this.titre, this.lig, this.texte, el('nav', { class: 'v3-nav' }, this.bPrec, this.bSuite, this.bAuto, el('label', { class: 'v3-tout', title: 'Sinon, ce qui a déjà été expliqué passe en accéléré' }, this.cTout, 'S\'arrêter partout')));
+      this.lig = el('div', { class: 'v3-lig', hidden: true, 'aria-live': 'polite' });
+      /* Sur téléphone, la carte est un panneau qu'on replie (poignée), avec deux onglets : l'explication et les terminaux. */
+      this.poignee = el('button', { type: 'button', class: 'v3-poignee', 'aria-expanded': 'true', 'aria-label': 'Replier ou déplier le commentaire', onclick: () => this.replier(!this.reduit) });
+      this.oX = el('button', { type: 'button', role: 'tab', class: 'v3-o', 'aria-selected': 'true', onclick: () => this.onglet('x') }, 'Explication');
+      this.nT = el('span', { class: 'v3-o-n', hidden: true }); this.oT = el('button', { type: 'button', role: 'tab', class: 'v3-o', 'aria-selected': 'false', onclick: () => this.onglet('t') }, 'Terminal', this.nT);
+      this.ong = el('div', { class: 'v3-ong', role: 'tablist', 'aria-label': 'Ce que montre le panneau' }, this.oX, this.oT);
+      this.nav = el('nav', { class: 'v3-nav' }, this.bPrec, this.bSuite, this.bAuto, el('label', { class: 'v3-tout', title: 'Sinon, ce qui a déjà été expliqué passe en accéléré' }, this.cTout, 'S\'arrêter partout'));
+      this.carte = el('aside', { class: 'v3-carte' }, this.poignee, this.barre, this.ong, this.ou, this.trajet, this.titre, this.lig, this.texte, this.nav);
       this.scene = el('div', { class: 'v3-scene' }); this.bMode = bt('Vue simple', () => this.monter(this.mode === '3d' ? '2d' : '3d', true), 'petit v3-mode', 'Passer de la 3D à une vue simple, et inversement');
       this.aide = el('p', { class: 'v3-aide' }, 'Glissez pour tourner autour, molette ou deux doigts pour vous approcher, double-clic pour revenir.');
       /* Les deux terminaux : celui où la commande a été tapée, et celui d'en face. Chaque ligne y paraît au plan où elle s'affiche vraiment. */
@@ -488,31 +496,80 @@
         this.ligneC = el('label', { class: 'v3-term-l' }, el('span', { class: 'v3-inv' }, o.invite || '$ '), this.champ); this.tS.e.append(this.ligneC);
       }
       this.terms = el('div', { class: 'v3-terms', hidden: !this.vTerm }, this.tS.e, this.tD ? this.tD.e : null);
-      this.lig = el('div', { class: 'v3-lig', hidden: true, 'aria-live': 'polite' });
       /* L'essentiel : les moments clés seulement. D'office pour un long voyage ; un bandeau le propose dès le départ. */
-      this.ess = !!(V.essentiel && V.plans.length > 60); this.majListe();
+      this.ess = !!(V.essentiel && V.plans.length > (innerWidth <= 700 || innerHeight <= 520 ? 30 : 60)); this.majListe();
       this.bEss = bt('L\'essentiel', () => this.basculerEss(), 'petit v3-bt', 'Ne garder que les moments clés du voyage (E)'); this.bEss.setAttribute('aria-pressed', String(this.ess)); this.bEss.hidden = !V.essentiel || V.essentiel.length >= V.plans.length;
       this.bTerm = bt('Terminaux', () => this.basculerTerms(), 'petit v3-bt', 'Afficher ou cacher les terminaux (T)'); this.bTerm.setAttribute('aria-pressed', String(this.vTerm));
       this.e = el('div', { class: 'v3d', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Voyage en 3D : ' + V.cmd },
         this.scene,
         el('header', { class: 'v3-haut' }, el('div', { class: 'v3-nom' }, el('b', {}, 'Voyage du message'), el('code', {}, V.cmd)), this.phases,
-          el('div', { class: 'v3-out' }, bt('Vue d\'ensemble', () => this.s && this.s.vueEnsemble(), 'petit v3-ens', 'Voir tout le réseau d\'en haut (V)'), this.bEss, this.bTerm, this.bMode, bt('Fermer ✕', () => this.fermer(), 'petit', 'Revenir au labo (Échap)'))),
+          el('div', { class: 'v3-out' }, bt('Vue d\'ensemble', () => this.s && this.s.vueEnsemble(), 'petit v3-ens', 'Voir tout le réseau d\'en haut (V)'), this.bEss, this.bTerm, this.bMode, this.bMenu = bt('⋯', () => this.menu ? this.fermerMenu() : this.ouvrirMenu(), 'petit v3-menu-b', 'Options et étapes du voyage'), this.bFermer = bt([el('span', { class: 'v3-lb' }, 'Fermer '), '✕'], () => this.fermer(), 'petit v3-fermer', 'Revenir au labo (Échap)'))),
         this.aide, this.terms, this.carte);
       /* Le trajet : les machines dans l'ordre où le message les traverse. */
       this.tj = []; this.tjDe = V.plans.map(p => { if (!this.tj.length || this.tj[this.tj.length - 1] !== p.node) this.tj.push(p.node); return this.tj.length - 1; });
       document.body.append(this.e); document.documentElement.classList.add('fige'); this.avant = document.activeElement; RX.voyageOuvert = this;
-      this.clavier = ev => { if (ev.target.tagName === 'INPUT') return; if (ev.key === 'Escape') { ev.preventDefault(); this.fermer(); } else if (ev.key === 'ArrowRight' || (ev.key === ' ' && ev.target.tagName !== 'BUTTON') || ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { ev.preventDefault(); this.suivant(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.aller(this.precedentDe(this.i)); } else if (ev.key === 'a' || ev.key === 'A') this.basculer(); else if (ev.key === 'v' || ev.key === 'V') this.s && this.s.vueEnsemble(); else if (ev.key === 't' || ev.key === 'T') this.basculerTerms(); else if ((ev.key === 'e' || ev.key === 'E') && !this.bEss.hidden) this.basculerEss(); };
+      this.clavier = ev => { if (ev.target.tagName === 'INPUT') return; if (this.menu && ev.key === 'Escape') { ev.preventDefault(); this.fermerMenu(); this.bMenu.focus(); return; } if (ev.key === 'Escape') { ev.preventDefault(); this.fermer(); } else if (ev.key === 'ArrowRight' || (ev.key === ' ' && ev.target.tagName !== 'BUTTON') || ev.key === 'Enter' && ev.target.tagName !== 'BUTTON') { ev.preventDefault(); this.suivant(); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.aller(this.precedentDe(this.i)); } else if (ev.key === 'a' || ev.key === 'A') this.basculer(); else if (ev.key === 'v' || ev.key === 'V') this.s && this.s.vueEnsemble(); else if (ev.key === 't' || ev.key === 'T') this.basculerTerms(); else if ((ev.key === 'e' || ev.key === 'E') && !this.bEss.hidden) this.basculerEss(); };
       this.e.addEventListener('keydown', this.clavier);
-      /* Sur téléphone, les terminaux passent dans la carte, celui d'en face replié. */
-      this.placer = () => { const etroit = this.e.clientWidth <= 700, ici = etroit ? this.carte : this.e; if (this.terms.parentNode === ici) return; if (etroit) { this.carte.insertBefore(this.terms, this.titre); if (this.tD) this.plier(this.tD, true); } else { this.e.insertBefore(this.terms, this.carte); if (this.tD) this.plier(this.tD, false); } if (this.s && this.s.taille) this.s.taille(); };
+      /* Petit écran (téléphone, ou fenêtre basse) : la disposition compacte. En hauteur, le panneau est en bas ; en largeur, sur le côté.
+         Les terminaux passent alors dans le panneau, sous l'onglet « Terminal ». */
+      this.placer = () => {
+        const w = this.e.clientWidth, h = this.e.clientHeight, c = w <= 700 || h <= 520, pa = c && w > h, d = !c ? 'large' : pa ? 'paysage' : 'portrait', avant = this.disp; this.disp = d;
+        this.e.classList.toggle('compact', c); this.e.classList.toggle('paysage', pa); document.documentElement.classList.toggle('v3-compact', c); this.e.style.setProperty('--v3-haut', this.e.querySelector('.v3-haut').offsetHeight + 'px');
+        if (c) { if (this.terms.parentNode !== this.carte) { this.carte.insertBefore(this.terms, this.ou); this.plier(this.tS, false); if (this.tD) this.plier(this.tD, true); } this.terms.hidden = false; }
+        else { if (this.terms.parentNode !== this.e) { this.e.insertBefore(this.terms, this.carte); this.plier(this.tS, false); if (this.tD) this.plier(this.tD, false); } this.terms.hidden = !this.vTerm; if (this.menu) this.fermerMenu(); }
+        this.majAuto(); if (this.champ) this.champ.placeholder = c ? 'nouvelle commande…' : 'une autre commande, puis Entrée';
+        if (avant !== d) this.replier(c && !pa && !!(P && P.get('v3-replie', false)), true);
+        if (this.s && this.s.taille) this.s.taille();
+      };
+      /* Glisser le panneau du doigt : vers la gauche pour avancer, vers la droite pour revenir ; la poignée, vers le bas pour replier. */
+      this.carte.addEventListener('pointerdown', ev => { this.gl = ev.pointerType !== 'mouse' && this.disp !== 'large' ? { x: ev.clientX, y: ev.clientY, t: ev.target } : null; });
+      this.carte.addEventListener('pointercancel', () => { this.gl = null; });
+      this.carte.addEventListener('pointerup', ev => {
+        const g = this.gl; this.gl = null; if (!g) return; const dx = ev.clientX - g.x, dy = ev.clientY - g.y;
+        if (g.t.closest && g.t.closest('.v3-poignee')) { if (dy > 30) this.replier(true); else if (dy < -30) this.replier(false); return; }
+        if (g.t.closest && g.t.closest('input, pre, .v3-ph')) return;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > 1.8 * Math.abs(dy)) { if (dx < 0) { if (this.i < this.V.plans.length - 1) this.aller(this.suivantDe(this.i)); } else if (this.precedentDe(this.i) >= 0) this.aller(this.precedentDe(this.i)); }
+      });
       addEventListener('resize', this.placer); this.placer();
       const voulu = o.mode || (P && P.get('v3-mode', '3d') === '2d' ? '2d' : '3d'); this.monter(voulu);
       setTimeout(() => this.aller(0), this.mode === '3d' ? 700 : 0); this.bSuite.focus();
+      /* La première fois sur téléphone : comment s'y retrouver. */
+      if (this.disp !== 'large' && P && !P.get('v3-astuce-tel', false) && RX.avis) { P.set('v3-astuce-tel', true); setTimeout(() => RX.avis('Glissez le panneau vers la gauche pour avancer, vers la droite pour revenir. La poignée le replie ; ⋯ réunit les options.', null, null, 7000), 1200); }
     }
+    /* Le panneau replié : juste le titre et les boutons, pour voir la scène en grand. */
+    replier(oui, discret) {
+      this.reduit = !!oui && this.disp === 'portrait'; this.carte.classList.toggle('reduit', this.reduit); this.poignee.setAttribute('aria-expanded', String(!this.reduit));
+      if (!discret && RX.prefs) RX.prefs.set('v3-replie', this.reduit); this.recadrer(true);
+    }
+    onglet(k) {
+      this.ongT = k === 't'; this.carte.classList.toggle('ong-t', this.ongT); this.oX.setAttribute('aria-selected', String(!this.ongT)); this.oT.setAttribute('aria-selected', String(this.ongT));
+      if (this.ongT) { this.nT.hidden = true; if (this.reduit) this.replier(false); this.tS.pre.scrollTop = this.tS.pre.scrollHeight; } this.carte.scrollTop = 0;
+    }
+    /* La scène se recentre sur la place libre quand le panneau change vraiment de hauteur. */
+    recadrer(force) { const t = this.carte.getBoundingClientRect().top; if (!force && Math.abs(t - (this.hautCarte || 0)) < 28) return; this.hautCarte = t; requestAnimationFrame(() => { if (this.s && this.s.taille) this.s.taille(); }); }
+    /* La place libre pour la scène, en pixels depuis le haut : sous l'en-tête, au-dessus du panneau. */
+    libre() { const r = this.e.getBoundingClientRect(), hd = this.e.querySelector('.v3-haut').getBoundingClientRect().bottom - r.top, st = this.carte.getBoundingClientRect().top - r.top; return [hd, Math.max(hd + 120, st)]; }
+    majAuto() { this.bAuto.textContent = this.auto ? '⏸ Pause' : this.disp && this.disp !== 'large' ? '▶ Auto' : 'Lecture auto'; }
+    /* Le menu ⋯ (téléphone) : l'affichage, et les étapes du voyage. */
+    ouvrirMenu() {
+      const P = RX.prefs, E = this.V.essentiel, p = this.V.plans[this.i] || {}, ici = (p.phase && this.V.phases.find(x => x.k === p.phase)) || this.V.phases.filter(x => x.plan <= this.i).pop();
+      const item = (t, f, on, cl) => el('button', { type: 'button', role: on === undefined ? 'menuitem' : 'menuitemcheckbox', class: 'v3-mi' + (cl ? ' ' + cl : ''), 'aria-checked': on === undefined ? null : String(on), onclick: () => { this.fermerMenu(); f(); } }, t);
+      this.menu = el('div', { class: 'v3-menu', role: 'menu', 'aria-label': 'Options du voyage' },
+        el('p', { class: 'v3-mt' }, 'Affichage'),
+        !this.bEss.hidden ? item(`L'essentiel (${E.length} étapes sur ${this.V.plans.length})`, () => this.basculerEss(), this.ess) : null,
+        this.mode === '3d' ? item('Vue d\'ensemble du réseau', () => this.s && this.s.vueEnsemble()) : null,
+        !this.bMode.hidden ? item(this.mode === '3d' ? 'Vue simple, sans 3D' : 'Revenir à la 3D', () => this.monter(this.mode === '3d' ? '2d' : '3d', true)) : null,
+        item('S\'arrêter à chaque étape', () => { this.tout = !this.tout; this.cTout.checked = this.tout; if (P) P.set('v3-tout', this.tout); }, this.tout),
+        el('p', { class: 'v3-mt' }, 'Aller à'), this.V.phases.map(ph => item(ph.nom, () => this.aller(ph.plan), undefined, ph === ici ? 'ici' : '')));
+      this.e.append(this.menu); this.bMenu.setAttribute('aria-expanded', 'true');
+      this.horsMenu = ev => { if (this.menu && !this.menu.contains(ev.target) && ev.target !== this.bMenu) this.fermerMenu(); }; setTimeout(() => addEventListener('pointerdown', this.horsMenu, true), 0);
+      const f = this.menu.querySelector('.v3-mi'); if (f) f.focus();
+    }
+    fermerMenu() { if (!this.menu) return; this.menu.remove(); this.menu = null; this.bMenu.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', this.horsMenu, true); }
     /* Monter une scène : la 3D si l'appareil la permet, sinon (ou sur demande) la vue simple. */
     monter(mode, choix) {
       if (this.s) { this.s.detruire(); this.s = null; } if (mode === '3d' && !RX.webgl()) mode = '2d';
-      const o = { expert: this.x, panne: raison => this.panne(raison), marges: (a, b) => this.marges(a, b), haut: () => { const h = this.e.querySelector('.v3-haut'); return h ? h.offsetHeight : 86; } };
+      const o = { expert: this.x, panne: raison => this.panne(raison), marges: (a, b) => this.marges(a, b), disp: () => this.disp || 'large', libre: () => this.libre(), haut: () => { const h = this.e.querySelector('.v3-haut'); return h ? h.offsetHeight : 86; } };
       if (mode === '3d') { try { this.s = new Scene3D(this.scene, this.sim, this.V, o); } catch (e) { console.error(e); this.s = null; mode = '2d'; } }
       if (!this.s) this.s = new Scene2D(this.scene, this.sim, this.V, o);
       this.mode = mode; this.e.classList.toggle('plat', mode === '2d'); this.bMode.textContent = mode === '3d' ? 'Vue simple' : 'Vue 3D'; this.bMode.hidden = mode === '2d' && !RX.webgl();
@@ -530,7 +587,7 @@
     /* La place prise à gauche (la carte) et à droite (les terminaux) : la scène se centre entre les deux. */
     /* (entre a et b, en pixels depuis le haut : seulement ce qui occupe vraiment cette bande-là) */
     marges(a, b) {
-      const w = this.e.clientWidth; if (w <= 700) return null; const t = !this.terms.hidden && this.terms.parentNode === this.e ? this.terms : null, h0 = this.e.getBoundingClientRect().top;
+      if (this.disp === 'portrait') return null; const t = !this.terms.hidden && this.terms.parentNode === this.e ? this.terms : null, h0 = this.e.getBoundingClientRect().top;
       const dans = x => { if (a === undefined) return true; const r = x.getBoundingClientRect(); return r.bottom - h0 > a && r.top - h0 < b; };
       return [dans(this.carte) ? this.carte.offsetWidth + 26 : 0, t && dans(t) ? t.offsetWidth + 24 : 0];
     }
@@ -555,7 +612,7 @@
       return d;
     }
     montrerLigne(l, T) {
-      clearTimeout(this.minut); const d = this.expliquer(l), qui = T.q === 'src' ? `le terminal de ${this.nomS}` : this.capture ? `la capture chez ${this.nomD}` : `le terminal de ${this.nomD}`;
+      clearTimeout(this.minut); if (this.disp !== 'large') { this.onglet('x'); if (this.reduit) this.replier(false); } const d = this.expliquer(l), qui = T.q === 'src' ? `le terminal de ${this.nomS}` : this.capture ? `la capture chez ${this.nomD}` : `le terminal de ${this.nomD}`;
       RX.mettre(this.lig, el('div', { class: 'v3-lig-h' }, el('b', {}, `Une ligne dans ${qui}`), el('button', { type: 'button', class: 'v3-lig-x', 'aria-label': 'Fermer l\'explication', onclick: () => { this.lig.hidden = true; } }, '✕')),
         d || el('pre', { class: 'v3-tty' }, l.txt), d ? null : el('p', { class: 'v3-def' }, 'Pas d\'explication détaillée pour cette ligne-là.'),
         l.n !== this.i ? el('button', { type: 'button', class: 'btn petit', onclick: () => this.aller(l.n) }, `Revoir le moment où elle s'affiche (plan ${l.n + 1})`) : el('p', { class: 'v3-lig-ici' }, 'Elle s\'affiche à ce plan-ci.'));
@@ -570,7 +627,7 @@
       const nS = this.lS.filter(l => neuf(l) && l.txt.trim()), nD = this.lD.filter(l => neuf(l) && l.txt.trim());
       const vite = !this.ess && !p.nouveau && !this.tout && !nS.length, duree = vite ? 650 : 1500;
       this.majTerm(this.tS, this.lS, i, neuf, [el('span', { class: 'v3-inv' }, inv), this.V.cmd + '\n'], fin ? (this.champ ? null : [el('span', { class: 'v3-inv' }, inv), el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍')]) : el('span', { class: 'v3-curseur', 'aria-hidden': 'true' }, '▍'));
-      if (this.tD) { this.majTerm(this.tD, this.lD, i, neuf, null, null); if (nD.length && this.e.clientWidth <= 700 && !nS.length) { this.plier(this.tD, false); this.plier(this.tS, true); } else if (nS.length && this.e.clientWidth <= 700) { this.plier(this.tS, false); this.plier(this.tD, true); } }
+      if (this.tD) { this.majTerm(this.tD, this.lD, i, neuf, null, null); if (nD.length && this.disp !== 'large' && !nS.length && !this.ongT) { this.plier(this.tD, false); this.plier(this.tS, true); } else if (nS.length && this.disp !== 'large') { this.plier(this.tS, false); this.plier(this.tD, true); } }
       if (this.s) { this.s.jouer(p, prec, duree); if (this.s.ecranTexte) this.s.ecranTexte(this.lS.filter(l => l.n <= i).map(l => l.txt).join('')); }
       const L = p.vue && p.vue.L, ph = (p.phase && this.V.phases.find(x => x.k === p.phase)) || this.V.phases.filter(x => x.plan <= i).pop();
       const pos = this.liste ? this.liste.indexOf(i) : -1, nb = pos >= 0 ? this.liste.length : P.length, rang = pos >= 0 ? pos + 1 : i + 1;
@@ -597,8 +654,10 @@
       RX.mettre(this.texte, bandeau, p.texte ? this.phrase(p.texte) : null, plus);
       this.phases.querySelectorAll('li').forEach((li, k2) => li.classList.toggle('ici', this.V.phases[k2] === ph));
       const lip = this.phases.querySelector('.ici'); if (lip && lip.scrollIntoView) lip.scrollIntoView({ block: 'nearest', inline: 'center' });
-      this.bPrec.disabled = this.precedentDe(i) < 0; this.bSuite.textContent = i === P.length - 1 ? 'Terminer ✓' : 'Continuer ▶';
+      this.bPrec.disabled = this.precedentDe(i) < 0; this.bAuto.disabled = i === P.length - 1 && !this.auto; this.bSuite.textContent = i === P.length - 1 ? 'Terminer ✓' : 'Continuer ▶';
       this.carte.classList.toggle('vite', vite);
+      /* Téléphone : l'onglet « Terminal » signale les lignes qui viennent de s'afficher ; la scène suit la hauteur du panneau. */
+      if (this.disp !== 'large') { if (nS.length && !this.ongT) { this.nT.textContent = '+' + nS.length; this.nT.hidden = false; } this.recadrer(); }
       if (i < P.length - 1 && (vite || this.auto)) this.minut = setTimeout(() => this.aller(this.suivantDe(this.i)), vite ? (this.auto ? 900 : 1100) : Math.min(14000, 2600 + (p.texte || '').length * 38));
     }
     get w() { return this.e.clientWidth; }
@@ -615,10 +674,10 @@
       out.append(reste); return [out, def];
     }
     suivant() { if (this.i >= this.V.plans.length - 1) { this.fermer(); return; } this.aller(this.suivantDe(this.i)); }
-    basculer() { this.auto = !this.auto; this.bAuto.setAttribute('aria-pressed', String(this.auto)); this.bAuto.textContent = this.auto ? '⏸ Pause' : 'Lecture auto'; if (this.auto) this.aller(this.i); else clearTimeout(this.minut); }
+    basculer() { this.auto = !this.auto; this.bAuto.setAttribute('aria-pressed', String(this.auto)); this.majAuto(); if (this.auto) this.aller(this.i); else clearTimeout(this.minut); }
     /* (garde : un autre voyage prend la place, le labo reste en pause) */
-    fermer(garde) { clearTimeout(this.minut); removeEventListener('resize', this.placer); if (RX.voyageOuvert === this) RX.voyageOuvert = null; if (this.s) this.s.detruire(); this.e.remove(); if (garde) return; document.documentElement.classList.remove('fige'); if (this.avant && this.avant.focus) this.avant.focus(); if (this.o.surFin) this.o.surFin(); }
-    versChamp() { if (!this.champ) return; clearTimeout(this.minut); if (!this.vTerm) this.basculerTerms(); if (this.e.clientWidth <= 700) { this.plier(this.tS, false); if (this.tD) this.plier(this.tD, true); } this.champ.focus(); this.champ.scrollIntoView({ block: 'nearest' }); }
+    fermer(garde) { clearTimeout(this.minut); this.fermerMenu(); document.documentElement.classList.remove('v3-compact'); removeEventListener('resize', this.placer); if (RX.voyageOuvert === this) RX.voyageOuvert = null; if (this.s) this.s.detruire(); this.e.remove(); if (garde) return; document.documentElement.classList.remove('fige'); if (this.avant && this.avant.focus) this.avant.focus(); if (this.o.surFin) this.o.surFin(); }
+    versChamp() { if (!this.champ) return; clearTimeout(this.minut); if (this.disp !== 'large') this.onglet('t'); else if (!this.vTerm) this.basculerTerms(); if (this.disp !== 'large') { this.plier(this.tS, false); if (this.tD) this.plier(this.tD, true); } this.champ.focus(); this.champ.scrollIntoView({ block: 'nearest' }); }
     /* Le champ du terminal : Entrée lance, ↑ ↓ l'historique, Tab complète, Échap rend la main au voyage. */
     touche(ev) {
       const c = this.champ, H = (this.sh && this.sh.hist) || []; ev.stopPropagation();

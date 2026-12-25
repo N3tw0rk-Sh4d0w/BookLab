@@ -40,7 +40,9 @@ de 64 à 63, puis ce même `ttl=63` s'afficher dans votre terminal, avec l'expli
 - **Le mode l'essentiel** pour les longues commandes. Un `curl` compte plus de 800 étapes ; l'essentiel en garde une
   quarantaine : la résolution du nom, l'ouverture de la connexion, la page demandée et reçue, chaque ligne affichée.
   Il s'active seul sur les longs voyages, et un bouton (ou la touche E) rend tout le détail.
-- **Partout** : à la souris, au doigt ou au clavier. Sans carte graphique, une vue simple en 2D raconte le même voyage.
+- **Partout** : à la souris, au doigt ou au clavier. Sur téléphone, la fenêtre se fait légère : une barre d'une ligne,
+  un panneau qu'on replie pour voir la scène en grand, un onglet pour le terminal, et le doigt qui fait glisser
+  le panneau pour avancer. Sans carte graphique, une vue simple en 2D raconte le même voyage.
 - **Sur demande** : la touche Entrée garde le comportement habituel, la 3D ne s'ouvre que si vous la demandez.
 
 Pour le voir tout de suite : sur la page d'accueil, **Voir la démonstration en 3D**.

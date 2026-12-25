@@ -168,6 +168,12 @@ archive/                                             ancien prototype, conservé
   preparer(labo, d, 10000) puis rattrape le lecteur pour que le terminal du labo affiche tout. Hors labo (démonstration
   de l'accueil), RX.lancerPourVoyage passe par RX.executer(…, { max: 10000 }). Au-delà de 10 s simulées, ou si le
   programme attend une saisie, la commande est interrompue comme avec Ctrl+C (o.arrete, puis un avis).
+- Disposition : Voyage3D.placer() choisit this.disp = 'large', 'portrait' (largeur ≤ 700 px) ou 'paysage' (hauteur
+  ≤ 520 px et plus large que haute), et pose .compact / .paysage sur .v3d (le CSS ne dépend pas d'une media query).
+  En compact : en-tête d'une ligne et menu ⋯ (ouvrirMenu), panneau à onglets (onglet), repliable (replier, préférence
+  v3-replie), gestes sur le panneau (pointer events, touch-action: pan-y). Les scènes reçoivent o.disp() et o.libre()
+  (la bande libre entre l'en-tête et le panneau) : Scene3D décale la caméra (setViewOffset) pour centrer cette bande,
+  Scene2D y dessine ; recadrer() relance taille() quand le panneau change vraiment de hauteur.
 - L'essentiel : voyage.js calcule aussi V.essentiel, la liste triée des plans à garder. Obligatoires : le premier, le
   dernier, le début de chaque phase et chaque plan où une ligne s'affiche. Le reste des places (au moins 12, 35 % du
   voyage, au plus 40) est réparti entre les phases selon la racine de leur taille, puis donné aux meilleurs scores :
