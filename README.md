@@ -22,9 +22,9 @@ et pourquoi chaque ligne s'affiche dans votre terminal.
 
 | | |
 |---|---|
-| **Le cours** | Un parcours de 41 séances en 7 niveaux, des premiers pas au projet final (le réseau complet d'une PME) : réseau local et Wi-Fi, IPv4 et IPv6, VLAN, routage statique et OSPF, TCP, UDP et QUIC, DHCP, DNS et DNSSEC, Web, TLS, SSH, courrier, pare-feu (nftables), VPN (WireGuard), attaques et défenses, conteneurs, cloud, automatisation, et programmation réseau en Python. Chaque séance a ses objectifs, ses schémas pas à pas, sa pratique et son projet. Le plan complet : [contenu/programme.md](contenu/programme.md). |
-| **Le salon de simulation** | Un bac à sable libre : 29 réseaux prêts à l'emploi (ou le vôtre), des terminaux Linux, Windows et Cisco, un petit Python pour écrire ses propres clients et serveurs, et six façons de regarder une commande (Pas à pas, Coupe, Réseau, Échelle, Trame, Récit). |
-| **Les TP** | 63 travaux pratiques guidés, vérifiés automatiquement, jusqu'au grand projet final en neuf étapes. |
+| **Le cours** | Un parcours de 42 séances en 7 niveaux, des premiers pas au projet final (le réseau complet d'une PME) : réseau local et Wi-Fi, IPv4 et IPv6, VLAN, routage statique et OSPF, TCP, UDP et QUIC, DHCP, DNS et DNSSEC, Web, TLS, SSH, courrier, pare-feu (nftables), VPN (WireGuard), attaques et défenses, conteneurs, cloud, automatisation, et programmation réseau en Python. Chaque séance a ses objectifs, ses schémas pas à pas, sa pratique et son projet. Le plan complet : [contenu/programme.md](contenu/programme.md). |
+| **Le salon de simulation** | Un bac à sable libre : 30 réseaux prêts à l'emploi (ou le vôtre), des terminaux Linux, Windows et Cisco, un petit Python pour écrire ses propres clients et serveurs, et six façons de regarder une commande (Pas à pas, Coupe, Réseau, Échelle, Trame, Récit). |
+| **Les TP** | 64 travaux pratiques guidés, vérifiés automatiquement, jusqu'au grand projet final en neuf étapes. |
 | **« Pourquoi cette ligne ? »** | Chaque ligne affichée par les commandes réseau courantes est expliquée et reliée à sa source : le paquet reçu, la table ou le fichier lu. |
 
 Les commandes racontées : `ping`, `traceroute`, `ip` (addr, link, route, neigh), `ifconfig`, `route`, `arp`, `ss`, `netstat`,

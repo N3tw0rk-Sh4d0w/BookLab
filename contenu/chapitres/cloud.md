@@ -8,7 +8,7 @@ Il n'a branché aucun câble. Il n'a même pas vu le bâtiment. Il a tapé des c
 
 Cette séance vous montre ces pièces une par une, dans un projet de cloud simulé. On le pilote avec le vrai client `openstack`. OpenStack est le logiciel libre qui fait tourner de nombreux clouds publics et privés. Ses idées sont celles de tous les grands fournisseurs, et un tableau vous donnera les noms qu'ils emploient.
 
-!! [Avant de commencer] Vous aurez besoin de la traduction d'adresses ([NAT](#/livre/nat)), du pare-feu à états ([Le pare-feu](#/livre/parefeu)) et des ponts et câbles virtuels de la séance précédente ([Les réseaux des conteneurs](#/livre/conteneurs)). Le routage BGP ([Routage dynamique](#/livre/routage-dynamique)) reviendra à la fin, avec l'anycast.
+!! [Avant de commencer] Les bases du cloud (ce qu'on loue, les régions, la facture) sont dans la séance précédente, [Le cloud, l'essentiel](#/livre/cloud-bases). Vous aurez aussi besoin de la traduction d'adresses ([NAT](#/livre/nat)), du pare-feu à états ([Le pare-feu](#/livre/parefeu)) et des ponts et câbles virtuels de [Les réseaux des conteneurs](#/livre/conteneurs). Le routage BGP ([Routage dynamique](#/livre/routage-dynamique)) reviendra à la fin, avec l'anycast.
 
 ## Un réseau qu'on commande
 

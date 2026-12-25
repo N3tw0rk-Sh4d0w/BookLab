@@ -19,7 +19,7 @@ Le menu du haut donne aussi accès à tout : **Cours**, **Salon de simulation**,
 
 ### Le cours
 
-- 41 séances en 7 niveaux, de zéro au projet final. La page **Programme** (lien en haut du sommaire, ou sur l'accueil) donne pour chacune ses objectifs, sa durée et sa pratique.
+- 42 séances en 7 niveaux, de zéro au projet final. La page **Programme** (lien en haut du sommaire, ou sur l'accueil) donne pour chacune ses objectifs, sa durée et sa pratique.
 - Le sommaire (☰ sur téléphone) montre où vous en êtes : une séance lue est cochée,
   un projet réussi gagne son étoile ★.
 - Chaque idée arrive avec un schéma qui se déroule étape par étape. Vous avancez à votre rythme avec les boutons du schéma.
@@ -77,7 +77,7 @@ montre ce qui s'est passé à l'intérieur de la machine.
 
 ### Les TP
 
-Le menu **TP** liste 63 travaux pratiques guidés (adresses, routage, NAT, DHCP, DNS, serveur Web, pare-feu, VPN, conteneurs, programmation, pannes à réparer…), jusqu'au projet final : monter de bout en bout le réseau d'une PME.
+Le menu **TP** liste 64 travaux pratiques guidés (adresses, routage, NAT, DHCP, DNS, serveur Web, pare-feu, VPN, conteneurs, cloud, programmation, pannes à réparer…), jusqu'au projet final : monter de bout en bout le réseau d'une PME.
 Chaque étape dit ce qu'il faut obtenir ; l'application vérifie toute seule quand c'est réussi. Si vous bloquez,
 le bouton « Montrer » joue la solution de l'étape.
 

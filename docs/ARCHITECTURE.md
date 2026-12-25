@@ -70,7 +70,7 @@ archive/                                             ancien prototype, conservé
 ## Le cours : un programme, pas une copie du PDF
 - Le PDF du Site du Zéro n'est qu'une INSPIRATION (ton, façon d'aborder). Chaque séance est écrite avec nos mots, à jour
   pour 2026 (IPv6, Wi-Fi 6/7, QUIC, TLS 1.3, iproute2…), et `outils/reprise.py` doit rester proche de 0 % pour elle.
-- contenu/programme.md : 7 niveaux, 41 séances. construire.py le lit (`programme()`), ordonne les séances, numérote,
+- contenu/programme.md : 7 niveaux, 42 séances. construire.py le lit (`programme()`), ordonne les séances, numérote,
   et publie les « à venir » (sans fichier) avec leurs objectifs : RX.LIVRE = { intro, parties: [{ n, titre, desc,
   chapitres: [{ id, n, titre, duree, objectifs, pratique, projetNiveau?, avenir? , html… }] }] }.
 - Le titre d'une séance vient du programme ; le fichier n'apporte que « résumé: » et le corps.
