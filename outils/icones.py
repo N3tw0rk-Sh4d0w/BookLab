@@ -1,47 +1,60 @@
-"""Dessine l'icône de l'application : cinq strates, une par couche (7, 4, 3, 2, 1), aux couleurs du thème sombre,
-de plus en plus larges vers le bas comme un paquet qu'on encapsule.
+"""Dessine l'icône de l'application : un livre fermé dont la couverture porte un B fait de sept couches,
+une par couche du modèle OSI (7 en haut, 1 en bas). La couche du bas, la couche physique, sort du livre
+et devient le câble, qui finit en fiche RJ45.
 Produit web/icons/icon.svg, icon-192.png, icon-512.png, maskable-512.png et apple-touch-icon.png (180).
+Les PNG sont rendus par rsvg-convert (paquet librsvg2-bin).
 À relancer seulement si l'on change l'icône : les fichiers produits sont gardés dans le projet."""
 import os
-from PIL import Image, ImageDraw
+import subprocess
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/web/icons/'
-FOND = '#10181e'
-COUL = ['#b99bee', '#82abf7', '#4fc5a2', '#e6a94f', '#f0859b']
+FOND = '#f3efe4'       # papier
+COUV = '#15212b'       # couverture
+PAGES = '#d9d2c0'
+TIGE = '#ece6d6'
+COUCHES = ['#b99bee', '#e391cf', '#82abf7', '#5bc3df', '#4fc5a2', '#e6a94f']   # couches 7 à 2
+CABLE = '#e8728b'      # couche 1 : la barre du bas et le câble ont la même couleur
+LONG = [86, 112, 86, 64, 98, 122]   # le dessin du B : deux ventres, une taille
 
 
-def bandes(cote, zone):
-    """Les cinq bandes (x0, y0, x1, y1) centrées dans un carré de `zone` (fraction du côté)."""
-    w = cote * zone
-    h = w / (5 + 4 * 0.42)                 # une bande, puis un espace de 0,42 bande
-    x0 = (cote - w) / 2
-    y = (cote - (5 * h + 4 * 0.42 * h)) / 2
-    for i in range(5):                      # de plus en plus large vers le bas : chaque couche ajoute son en-tête
-        m = w * (4 - i) * .09
-        yield x0 + m, y, x0 + w - m, y + h
-        y += h * 1.42
+def dessin():
+    """Le dessin seul, dans un carré de 512 ; son centre visuel est vers (260, 263)."""
+    s = [f'<rect x="106" y="336" width="198" height="13" rx="5" fill="{PAGES}"/>',
+         f'<rect x="92" y="60" width="226" height="284" rx="22" fill="{COUV}"/>',
+         '<rect x="128" y="60" width="7" height="284" fill="#2c3b45"/>',
+         f'<rect x="150" y="96" width="18" height="216" rx="9" fill="{TIGE}"/>']
+    y = 96
+    for c, l in zip(COUCHES, LONG):
+        s.append(f'<rect x="176" y="{y}" width="{l}" height="24" rx="12" fill="{c}"/>')
+        y += 32
+    # couche 1 : elle part de la tige, traverse la tranche du livre et descend jusqu'à la fiche
+    s.append(f'<path d="M188 300 H318 C366 300 392 326 392 392" fill="none" stroke="{CABLE}" stroke-width="24" stroke-linecap="round"/>')
+    s.append(f'<path d="M370 386 h44 l8 22 h-60 z" fill="{CABLE}"/>')
+    s.append('<rect x="356" y="404" width="72" height="62" rx="8" fill="#e6ecef" stroke="#8fa1aa" stroke-width="4"/>')
+    s.append('<rect x="370" y="414" width="44" height="12" rx="3" fill="#b8c6cd"/>')
+    s += [f'<rect x="{366 + 7 * i}" y="444" width="3.5" height="17" rx="1" fill="#c99a2e"/>' for i in range(8)]
+    return ''.join(s)
 
 
-def png(cote, nom, zone, arrondi):
-    k = 4                                   # suréchantillonnage, puis réduction : bords lisses
-    im = Image.new('RGBA', (cote * k, cote * k), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, cote * k - 1, cote * k - 1), radius=cote * k * arrondi, fill=FOND)
-    for c, (a, b, e, f) in zip(COUL, bandes(cote * k, zone)):
-        d.rounded_rectangle((a, b, e, f), radius=(f - b) * .3, fill=c)
-    im.resize((cote, cote), Image.LANCZOS).save(R + nom, optimize=True)
+def svg(rx, zoom=1.0):
+    """Le fond (coins arrondis `rx`, sur 512) et le dessin, réduit de `zoom` autour du centre."""
+    g = dessin()
+    if zoom != 1.0:
+        g = f'<g transform="translate(256 256) scale({zoom}) translate(-260 -263)">{g}</g>'
+    else:
+        g = f'<g transform="translate(-4 -7)">{g}</g>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="{rx}" fill="{FOND}"/>{g}</svg>\n'
 
 
-def svg():
-    r = ''.join(f'<rect x="{a:.1f}" y="{b:.1f}" width="{e - a:.1f}" height="{f - b:.1f}" rx="{(f - b) * .3:.1f}" fill="{c}"/>'
-                for c, (a, b, e, f) in zip(COUL, bandes(128, .62)))
-    open(R + 'icon.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="{FOND}"/>{r}</svg>\n')
+def png(cote, nom, rx, zoom=1.0):
+    subprocess.run(['rsvg-convert', '-w', str(cote), '-h', str(cote), '-o', R + nom],
+                   input=svg(rx, zoom).encode(), check=True)
 
 
 os.makedirs(R, exist_ok=True)
-svg()
-png(192, 'icon-192.png', .62, .22)
-png(512, 'icon-512.png', .62, .22)
-png(512, 'maskable-512.png', .5, 0)       # zone sûre : le système peut rogner en cercle
-png(180, 'apple-touch-icon.png', .6, 0)  # iOS arrondit lui-même
+open(R + 'icon.svg', 'w').write(svg(112))
+png(192, 'icon-192.png', 112)
+png(512, 'icon-512.png', 112)
+png(512, 'maskable-512.png', 0, .74)       # zone sûre : le système peut rogner en cercle
+png(180, 'apple-touch-icon.png', 0, .92)   # iOS arrondit lui-même
 print(sorted(os.listdir(R)))

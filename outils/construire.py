@@ -197,7 +197,7 @@ def main():
     W=R+'/web/';h=open(W+'index.html').read();data=lambda p,t:f'data:{t};base64,'+base64.b64encode(open(p,'rb').read()).decode()
     def css(m):
         s=open(W+m[1]).read();return '<style>'+re.sub(r'url\(\.\./(polices/[^)]+)\)',lambda q:f"url({data(W+q[1],'font/woff2' if q[1].endswith('2') else 'font/otf')})",s)+'</style>'
-    h=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,h);h=re.sub(r'<link rel="icon" href="([^"]+)"[^>]*>',lambda m:f'<link rel="icon" href="{data(W+m[1],"image/svg+xml")}">',h)
+    h=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,h);h=re.sub(r'<link rel="icon" href="([^"]+)"[^>]*>',lambda m:f'<link rel="icon" href="{data(W+m[1],"image/svg+xml")}">',h);h=re.sub(r'<img class="logo" src="([^"]+)"',lambda m:f'<img class="logo" src="{data(W+m[1],"image/svg+xml")}"',h)
     def js(m):
         s=open(W+m[1]).read()
         if 'contenu.js' in m[1]: s=re.sub(r'img/([\w-]+)\.(jpg|webp)',lambda q:data(f'{W}img/{q[1]}.{q[2]}','image/jpeg' if q[2]=='jpg' else 'image/webp'),s)
