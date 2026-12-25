@@ -54,7 +54,7 @@ Avec `tcpdump -e`, chaque ligne commence par l'adresse de l'expéditeur, puis ce
 
 Le hub de la séance sur la couche 1 répétait tout à tout le monde. Le **switch** lit l'adresse de destination de chaque trame, et ne l'envoie **que sur la prise où se trouve le destinataire**.
 
-@photo 23_3 | Un switch. Rien ne le distingue d'un hub, sauf ce qu'il fait des trames
+@photo switch-cables | Un switch et ses câbles. Chacun va vers une seule machine ; les couleurs n'ont aucun sens technique, elles aident seulement à s'y retrouver
 
 Pour ça, il lui faut une table qui associe chaque adresse MAC à une prise. On l'appelle la **table d'adresses MAC**, ou **table CAM** (du nom de la mémoire spéciale qui la contient). Le plus remarquable, c'est que personne ne la remplit : le switch **apprend tout seul**.
 
@@ -111,6 +111,8 @@ ii [Le pont, cousin du switch] Vous croiserez le mot **pont** (_bridge_). Histor
 
 - Le **switch non administrable**, celui de la maison : une boîte avec des prises, sans réglage. Il apprend et aiguille, rien de plus. Ceux qui se vendent en 2026 ont souvent des prises à 2,5 Gbit/s, et parfois du PoE pour alimenter une caméra ou une borne Wi-Fi.
 - Le **switch administrable**, celui des entreprises : on s'y connecte (en ligne de commande ou par une page web) pour régler chaque prise, créer des VLAN, limiter le nombre d'adresses par prise, surveiller le trafic. Celui du simulateur en est un, et vous l'administrerez dès la séance suivante.
+
+@photo armoire-rangee | Dans une armoire d'entreprise, les switchs alternent avec des panneaux de brassage : les câbles des bureaux arrivent sur le panneau, et de courts cordons les relient au switch
 
 xx [Remplir la table pour la faire déborder] Une table d'adresses a une taille limitée, quelques milliers ou dizaines de milliers de lignes. Un attaquant branché sur une prise peut envoyer des milliers de trames avec des adresses d'expéditeur inventées : la table se remplit, le switch ne trouve plus de place pour les vraies machines, et se met à inonder toutes leurs trames, comme un hub. La parade existe sur les switchs administrables : limiter le nombre d'adresses apprises sur chaque prise (_port security_).
 

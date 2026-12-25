@@ -56,7 +56,7 @@ moi: ping -c 3 www.reseau.fr => la latence jusqu'à un serveur sur Internet : bi
 
 Le câble que vous branchez à l'arrière de la box ou d'un ordinateur s'appelle un **câble à paires torsadées**. On l'appelle souvent « câble Ethernet », du nom de la famille de normes qui l'utilise. Ouvrez-en un : huit petits fils, enroulés deux par deux.
 
-@photo 19_6 | Quatre paires de fils, torsadées deux à deux
+@photo paires-torsadees | Un câble Ethernet dont on a retiré la gaine : quatre paires, chacune avec un fil de couleur et un fil blanc rayé de la même couleur
 
 ### Pourquoi torsader ?
 
@@ -67,6 +67,8 @@ Chaque paire transporte le même signal deux fois : une fois à l'endroit, une f
 À 100 Mbit/s, deux paires suffisent : une pour parler, une pour écouter. À partir du gigabit, les **quatre paires** servent en même temps, dans les deux sens à la fois. Conséquence pratique : un câble dont un seul fil est abîmé ne tombe pas forcément en panne, il retombe à 100 Mbit/s. Si `ethtool` affiche `Speed: 100Mb/s` sur un équipement gigabit, changez d'abord le câble.
 
 La longueur maximale d'un câble Ethernet en cuivre est de **100 mètres**. Au-delà, le signal est trop affaibli pour être relu.
+
+@photo cable-dans-l-iss | Même à bord de la Station spatiale internationale, on tire des câbles Ethernet à la main
 
 ### Choisir un câble en 2026
 
@@ -86,9 +88,23 @@ Les noms des normes suivent une logique : **débit**, **BASE**, puis le **suppor
 
 Au bout du câble, une prise en plastique transparent à huit contacts : la **RJ45**. Elle a un petit ergot qui clique quand on la branche, et qui casse quand on tire le câble au lieu d'appuyer dessus.
 
-@photo 20_4 | Une prise RJ45 et ses huit contacts
+@photo prise-rj45 | Une prise RJ45 au bout de son câble : les huit contacts dorés à l'avant, l'ergot de plastique au-dessus
 
-@photo 21_3 | Une prise RJ45 femelle, ici sur un raccord entre deux câbles
+Le câble est souvent vendu tout fait, mais les installateurs le coupent à la longueur et posent la prise eux-mêmes. C'est un geste d'atelier qui s'apprend en une après-midi :
+
+1. retirer la gaine sur deux ou trois centimètres, sans entailler les fils ;
+2. détorsader les paires, puis ranger les huit fils dans un ordre précis. Le plus courant, nommé **T568B**, est : blanc-orange, orange, blanc-vert, bleu, blanc-bleu, vert, blanc-marron, marron ;
+3. couper les fils bien droit, et les pousser jusqu'au fond de la prise ;
+4. **sertir** : une pince écrase la prise, et chaque contact doré traverse l'isolant de son fil ;
+5. tester, avec un petit boîtier qui allume les huit fils un par un, de chaque côté.
+
+@photo fils-dans-l-ordre | Les huit fils détorsadés et rangés dans l'ordre, prêts à entrer dans la prise
+
+@photo pince-a-sertir | La pince à sertir écrase la prise sur les fils
+
+@photo testeur-de-cable | Le testeur : les voyants s'allument dans le même ordre aux deux bouts si les huit fils sont bien reliés
+
+Peu importe l'ordre choisi, pourvu que ce soit le même aux deux bouts. Un fil inversé ne se voit pas à l'œil, et c'est exactement le genre de panne qui fait tomber un lien gigabit à 100 Mbit/s.
 
 xx [Le « câble RJ45 »] On entend partout parler de « câble RJ45 ». C'est un abus de langage : RJ45 est le nom de la prise, pas du câble. Le câble, c'est la paire torsadée, et sa catégorie compte bien plus que la prise. Un câble de catégorie 5e et un câble de catégorie 6A ont exactement la même prise.
 
@@ -116,11 +132,13 @@ ee [Aujourd'hui] Toutes les cartes réseau gigabit savent détecter le problème
 
 Avant la paire torsadée, les premiers réseaux Ethernet, dans les années 1980, utilisaient un **câble coaxial**, comme celui de l'antenne de télévision : un fil au centre, entouré d'une tresse métallique qui le protège. Toutes les machines se branchaient sur le même câble, qui courait d'un bureau à l'autre. Il fallait des bouchons à chaque bout, et si le câble était coupé n'importe où, plus personne ne parlait. Vous allez bientôt voir pourquoi.
 
-@photo 16_3 | Un câble coaxial : le signal passe au centre, la tresse le protège
+@photo cable-coaxial | Des câbles coaxiaux dénudés en escalier : l'âme de cuivre au centre, l'isolant blanc, le blindage métallique, puis la gaine. Ceux-ci, épais, relient aujourd'hui des antennes
 
 ## La fibre optique
 
 Une fibre optique est un fil de verre plus fin qu'un cheveu. La lumière y entre à un bout et rebondit sur les parois sans jamais en sortir, comme dans un toboggan aux murs parfaitement réfléchissants. Elle transporte de la lumière, pas du courant : les parasites électriques ne l'atteignent pas, elle ne s'affaiblit presque pas, et un seul brin peut porter des centaines de gigabits.
+
+@photo fibres-fines | Douze fibres optiques, chacune avec son vernis de couleur, à côté d'un trombone. Le verre lui-même ne fait que 125 micromètres d'épaisseur
 
 Il en existe deux grandes familles :
 
@@ -132,6 +150,15 @@ Pourquoi le nombre de trajets compte-t-il ? Envoyez un éclair, et allongez la f
 @anim fibre
 
 « Mode » veut dire trajet, pas couleur : dans les deux cas, on utilise une lumière infrarouge, invisible, d'une seule couleur.
+
+@photo fibre-sortie-modes | La lumière à la sortie d'une fibre monomode (à gauche) forme une tache lisse et régulière. À la sortie d'une multimode (à droite), les trajets se mélangent en une tache granuleuse
+
+Dans la pratique, une fibre ne voyage jamais nue : elle est protégée par une gaine, et terminée par des connecteurs qu'on enfiche comme une prise RJ45.
+
+@photo fibre-jarretiere | Une jarretière optique, le cordon de fibre qu'on branche entre deux équipements. La gaine jaune signale une fibre monomode ; les capuchons noirs protègent les connecteurs de la poussière
+
+@photo fibre-connecteur-sc | Deux connecteurs SC et le raccord qui les aligne. Le vert signale un polissage en biais (APC), celui des fibres qui arrivent dans les logements
+
 
 xx [Ne regardez jamais dans une fibre] La lumière est invisible, mais elle est bien là, et un laser de fibre peut abîmer la rétine. Si un bout de fibre est débranché, on ne le regarde pas pour « voir s'il y a de la lumière » : on utilise un appareil de mesure, ou la caméra d'un téléphone, qui voit l'infrarouge.
 
@@ -145,7 +172,15 @@ Quand on dit « avoir la fibre », on parle de **FTTH** (_Fiber To The Home_) : 
 | XGS-PON | 10 / 10 Gbit/s | Les offres récentes à plusieurs gigabits |
 | 50G-PON | 50 Gbit/s | Les premiers réseaux, à partir de 2026 |
 
-Chez vous, la fibre arrive dans un boîtier qui transforme la lumière en signal électrique : l'**ONT** (_Optical Network Terminal_), parfois intégré à la box. Et à l'échelle de la planète, plus de 500 câbles sous-marins, totalisant plus d'un million de kilomètres de fibre, transportent la quasi-totalité du trafic entre les continents. L'Afrique de l'Ouest en reçoit plusieurs, qui accostent notamment à Cotonou, à Lagos, à Accra ou à Dakar.
+Le chemin de la fibre est fait de matériel bien concret. On creuse, ou on suit les fourreaux et les poteaux qui existent déjà ; dans la rue, des boîtiers étanches abritent les soudures entre les fibres ; au bout, une petite prise optique au mur du logement.
+
+@photo fibre-travaux | Pose de fibre : une tranchée étroite dans la chaussée, et la gaine enroulée qui va y être couchée
+
+@photo fibre-boitier-rue | Un boîtier d'épissure, fixé au mur d'une galerie. À l'intérieur, chaque fibre d'un câble est soudée à une fibre de l'autre
+
+@photo fibre-prise-murale | La prise optique, dans le logement : c'est là qu'on branche la fibre qui va vers la box
+
+Chez vous, la fibre arrive dans un boîtier qui transforme la lumière en signal électrique : l'**ONT** (_Optical Network Terminal_), parfois intégré à la box. Et à l'échelle de la planète, plus de 500 câbles sous-marins, totalisant plus d'un million de kilomètres de fibre, transportent la quasi-totalité du trafic entre les continents. Ils accostent sur toutes les côtes : à Marseille, à Lisbonne, à Mumbai, à Singapour, à Cotonou, à Lagos ou à Fortaleza.
 
 ee [Le cuivre s'en va] Dans beaucoup de pays, l'ancien réseau téléphonique en cuivre, qui transportait l'ADSL, est en train d'être démonté. La fibre le remplace pour les maisons, et la 4G, la 5G ou le satellite là où la fibre n'arrive pas encore.
 
@@ -176,7 +211,7 @@ Le verdict est sans appel : dans un bus ou un anneau, un seul câble coupé peut
 
 Au centre de l'étoile, il faut un boîtier. Le tout premier s'appelait le **hub** (ou concentrateur). Le hub ne lit rien : il reçoit un signal sur une prise et le **répète sur toutes les autres**. Si Sèna parle à Codjo, Afi reçoit tout aussi, et doit jeter ce qui ne la concerne pas.
 
-@photo 23_4 | Un hub
+@photo hub-ethernet | Un hub à cinq prises, comme on en vendait encore au début des années 2000. Le voyant COL, à côté des numéros de prise, s'allume à chaque collision
 
 @labo hub vue=reseau titre="Le hub répète tout à tout le monde"
 pc1: ping -c 1 192.168.0.2 => Sèna parle à Codjo… et Afi reçoit tout, elle aussi
@@ -184,7 +219,7 @@ pc3: ip -s link => Afi a bien reçu des trames qui ne lui étaient pas destinée
 
 Un hub est un peu bête, mais il marche. Il a pourtant disparu des magasins, remplacé par le **switch**, qui sait lire les adresses et n'envoie chaque message qu'au bon destinataire. De l'extérieur, les deux se ressemblent comme deux gouttes d'eau. Vous comparerez les deux en vrai à l'atelier de fin de niveau.
 
-@photo 23_3 | Un switch. De l'extérieur, rien ne le distingue d'un hub
+@photo switch-24-ports | Un switch de vingt-quatre prises, fait pour être vissé dans une armoire. De l'extérieur, rien ne le distingue d'un hub
 
 ### Un seul câble pour tous : le CSMA/CD
 

@@ -174,6 +174,12 @@ Pour que ça ne revienne pas : vérifier sysctl.conf après chaque changement su
 
 Ce compte rendu ne cherche pas de coupable. Il décrit ce qui s'est passé et ce qu'on change pour que ça ne se reproduise pas. Les équipes qui travaillent bien appellent ça un *post-mortem* sans reproche : si chacun craint d'être accusé, plus personne ne dit ce qu'il a touché, et toutes les enquêtes deviennent longues.
 
+**Rangez et étiquetez les câbles.** C'est la même discipline, appliquée au matériel. Dans une armoire où personne n'a noté quel câble va où, retrouver la prise d'un bureau prend une heure, et on débranche parfois le mauvais. Dans une armoire rangée, chaque câble porte une étiquette, la même aux deux bouts, et le plan est scotché à l'intérieur de la porte.
+
+@photo armoire-en-desordre | Une armoire que tout le monde a modifiée et que personne n'a documentée
+
+@photo panneau-de-brassage | La même chose, câblée avec soin : les câbles sont regroupés en faisceaux et suivent tous le même chemin
+
 cc Pour aller plus loin. **nftrace** suit un paquet règle par règle dans nftables : ajoutez `meta nftrace set 1` à une règle, puis lancez `nft monitor trace`. **dropwatch** et **pwru** disent où, dans le noyau Linux, un paquet a été jeté. Wireshark a un panneau « Expert Information » qui signale les retransmissions, les fenêtres pleines et les réponses sans question. Enfin, cherchez « PMTUD black hole » : c'est la panne où les petits paquets passent et les gros disparaissent, parce qu'un pare-feu jette les messages ICMP « Fragmentation needed ». C'est l'une des plus difficiles à diagnostiquer.
 
 ## Une semaine de pannes

@@ -21,6 +21,15 @@ def ident(s,vus):
     vus.add(t);return t
 TITRE={'cc':'Corrigé','ee':'Et en 2026 ?'};CL={'ii':'info','!!':'att','xx':'err','cc':'corr','ee':'evo'}
 def attrs(s): return ''.join(f' data-{k}="{html.escape(v)}"' for k,v in (x.split('=',1) if '=' in x else (x,'') for x in shlex.split(s)))
+CREDITS=json.load(open(R+'/web/img/credits.json')) if os.path.exists(R+'/web/img/credits.json') else {}
+def credit(d,x):
+    """Le crédit affiché sous une photo. Les .jpg viennent du cours d'origine ; les .webp, de Wikimedia Commons (outils/photos.py)."""
+    if x=='jpg': return '<small class="cr">Image : cours d\u2019origine d\u2019\u00c9. Lalitte et R. Guichard, CC BY-NC-SA 2.0</small>'
+    c=CREDITS.get(d)
+    if not c: raise SystemExit(f'photo {d} : crédit absent de web/img/credits.json (lancer outils/photos.py)')
+    a=html.escape(c['auteur']);l=html.escape(re.sub(r'(?i)^public domain$','domaine public',c['licence']));s=html.escape(c['source'])
+    if a=='auteur inconnu': a='auteur non indiqué'
+    return f'<small class="cr">Photo : {a}, <a href="{html.escape(c["lien"] or s)}" target="_blank" rel="noopener license">{l}</a>, via <a href="{s}" target="_blank" rel="noopener">Wikimedia Commons</a></small>'
 def chapitre(f):
     L=open(f).read().split('\n');C={'id':os.path.basename(f)[:-3],'n':0,'titre':'','resume':'','sections':[]};out=[];vus=set();i=0;refs={'photo':set(),'anim':set(),'tp':set(),'labo':set()}
     while i<len(L):
@@ -42,7 +51,8 @@ def chapitre(f):
             if h==2: C['sections'].append({'id':d,'titre':typo(x.replace('`','').replace('*',''))})
             i+=1;continue
         if t.startswith('@photo '):
-            d,_,leg=t[7:].partition('|');d=d.strip();refs['photo'].add(d);out.append(f'<figure><img src="img/{d}.jpg" alt="{html.escape(leg.strip())}" loading="lazy"><figcaption>{ligne(leg.strip())}</figcaption></figure>');i+=1;continue
+            d,_,leg=t[7:].partition('|');d=d.strip();refs['photo'].add(d);x='webp' if os.path.exists(f'{R}/web/img/{d}.webp') else 'jpg'
+            out.append(f'<figure class="ph"><img src="img/{d}.{x}" alt="{html.escape(leg.strip())}" loading="lazy"><figcaption>{ligne(leg.strip())}{credit(d,x)}</figcaption></figure>');i+=1;continue
         if t.startswith('@anim '):
             d,_,a=t[6:].partition(' ');refs['anim'].add(d);out.append(f'<div class="an" data-anim="{d}" data-cle="{C["id"]}:{d}"{attrs(a)}></div>');i+=1;continue
         if t.startswith('@bande '):
@@ -90,7 +100,10 @@ def chapitre(f):
         b=[]  # un paragraphe s'arrête à la ligne vide, ou au début d'une liste écrite juste sous lui
         while i<len(L) and L[i].strip() and not (b and re.match(r'^(- |\d+\.\s+)',L[i])): b.append(L[i].rstrip());i+=1
         out.append('<p>'+ligne(' '.join(b))+'</p>')
-    C['html']='\n'.join(out);return C,refs
+    h='\n'.join(out)
+    # Plusieurs photos qui se suivent : côte à côte (une galerie), plutôt qu'un long ruban d'images.
+    h=re.sub(r'<figure class="ph">.*?</figure>(?:\n<figure class="ph">.*?</figure>)+',lambda m:f'<div class="phs" style="--n:{m.group(0).count("<figure")}">'+m.group(0)+'</div>',h)
+    C['html']=h;return C,refs
 def site(h):
     """dist/site/ : le même livre, prêt à publier sur un hébergement statique, installable et lisible sans connexion."""
     D=R+'/dist/site/';shutil.rmtree(D,ignore_errors=True);os.makedirs(D+'icons')
@@ -169,7 +182,7 @@ def main():
     for f in F:
         if f not in vus: raise SystemExit(f'contenu/chapitres/{f}.md : séance absente de contenu/programme.md')
     for p in REF['photo']:
-        if not os.path.exists(f'{R}/web/img/{p}.jpg'): raise SystemExit('photo absente : '+p)
+        if not any(os.path.exists(f'{R}/web/img/{p}.{x}') for x in ('webp','jpg')): raise SystemExit('photo absente : '+p)
     L={'intro':intro,'parties':NIV,'glossaire':glossaire({c['id'] for c in CH})}
     open(R+'/web/js/livre/contenu.js','w').write('/* Produit par outils/construire.py : modifier contenu/chapitres/ */\nRX.LIVRE = '+json.dumps(L,ensure_ascii=False).replace('\u2028','')+';\n')
     # fichier unique
@@ -179,7 +192,7 @@ def main():
     h=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,h);h=re.sub(r'<link rel="icon" href="([^"]+)"[^>]*>',lambda m:f'<link rel="icon" href="{data(W+m[1],"image/svg+xml")}">',h)
     def js(m):
         s=open(W+m[1]).read()
-        if 'contenu.js' in m[1]: s=re.sub(r'img/(\w+)\.jpg',lambda q:data(f'{W}img/{q[1]}.jpg','image/jpeg'),s)
+        if 'contenu.js' in m[1]: s=re.sub(r'img/([\w-]+)\.(jpg|webp)',lambda q:data(f'{W}img/{q[1]}.{q[2]}','image/jpeg' if q[2]=='jpg' else 'image/webp'),s)
         return '<script>'+s.replace('</script','<\\/script')+'</script>'
     h=re.sub(r'<script src="([^"]+)"></script>',js,h)
     # La version : empreinte du contenu, et date de construction. Le fichier téléchargé la compare à version.json, publié avec le site.

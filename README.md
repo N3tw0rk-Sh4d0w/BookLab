@@ -77,6 +77,9 @@ Deux licences, détaillées dans [LICENSE](LICENSE) :
   comme le cours d'origine : partage libre, en citant les auteurs, sans but commercial, et sous la même licence ;
 - **le code** (simulateur, terminal, application, outils) : MIT, © 2026 OGOUNCHI Nelson (Network Shadow).
 
+Les photos viennent de Wikimedia Commons, sous licence libre (CC BY, CC BY-SA, CC0, domaine public) : chacune
+porte sous elle le nom de son auteur, sa licence et le lien vers sa page. La liste est dans [contenu/photos.md](contenu/photos.md).
+
 ## Auteur
 
 **OGOUNCHI Nelson**, alias **Network Shadow** : étudiant en systèmes embarqués et Internet des objets, passionné de réseaux

@@ -10,6 +10,8 @@ Ce confort a un prix. Un câble vous appartient ; l'air, lui, est partagé avec 
 
 Votre box contient un petit émetteur radio, comme une station FM miniature. Au lieu d'émettre de la musique sur 100 MHz, elle émet des bits sur 2,4, 5 ou 6 **gigahertz**, c'est-à-dire des milliards d'oscillations par seconde. La partie Wi-Fi de la box s'appelle un **point d'accès**, ou une **borne**.
 
+@photo routeur-wifi | Un routeur Wi-Fi, avec ses antennes. Derrière, les câbles Ethernet : la radio n'est qu'une des façons d'entrer dans le même réseau
+
 Trois mots reviennent sans cesse :
 
 - **le SSID**, le nom du réseau, celui qu'affiche votre téléphone : `Sô`, `Box-7F21`, `Cafe-du-coin` ;
@@ -136,6 +138,8 @@ Une seule box ne couvre pas toujours toute la maison. Deux solutions existent.
 
 - **Le répéteur** capte le signal de la box et le réémet. Simple et bon marché, mais s'il n'a qu'une radio, il doit écouter puis répéter sur le même canal : le débit est divisé par deux, au minimum.
 - **Le système maillé**, ou **mesh** : plusieurs bornes qui travaillent ensemble, sous **un seul nom de réseau**. Elles se parlent entre elles sur une radio dédiée (ou mieux, par un câble), et aident les appareils à passer de l'une à l'autre quand vous vous déplacez, grâce aux normes 802.11k, v et r. On appelle ce passage l'**itinérance** (_roaming_).
+
+@photo borne-plafond | Une borne Wi-Fi fixée au plafond d'un bureau, reliée par un seul câble Ethernet. Souvent, ce câble lui apporte aussi le courant (PoE)
 
 Dans l'appartement simulé, Nokoué est une borne mesh. Dans la liste des réseaux, vous avez vu trois fois « Sô » : deux BSSID pour la box (2,4 et 5 GHz) et un pour Nokoué. Quand Codjo se connectera, depuis le fond de l'appartement, il choisira de lui-même la radio qu'il entend le mieux.
 

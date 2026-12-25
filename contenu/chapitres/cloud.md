@@ -14,6 +14,8 @@ Cette séance vous montre ces pièces une par une, dans un projet de cloud simul
 
 Chez un fournisseur de cloud, vos machines virtuelles tournent sur des milliers de serveurs physiques, reliés par un réseau physique que vous ne verrez jamais. Par-dessus, le fournisseur fabrique pour chaque client un réseau **virtuel**, isolé de celui des voisins. Vos paquets voyagent dans des tunnels (VXLAN ou Geneve) entre les serveurs physiques, exactement comme les paquets d'un VPN, et chaque serveur physique fait tourner un switch logiciel qui branche les cartes de ses machines virtuelles.
 
+@photo datacenter-allee | Une allée de centre de données : de chaque côté, des armoires de serveurs et de switchs. Votre machine virtuelle tourne quelque part dans une salle comme celle-ci
+
 Ce réseau, vous ne le câblez pas : vous le **décrivez** à une API, par un site Web, une ligne de commande ou un fichier (la séance [Automatiser le réseau](#/livre/automatiser) y reviendra). Le vocabulaire varie d'un fournisseur à l'autre, mais les pièces sont les mêmes.
 
 | L'idée | Chez Amazon (AWS) | Chez Azure | Chez Google Cloud | Chez OpenStack |
@@ -186,7 +188,7 @@ L'**anycast** est la technique qui envoie chaque visiteur au point de présence 
 
 L'anycast convient très bien aux échanges courts, comme une question DNS en UDP. Pour une longue connexion TCP, il y a un risque : si les routes changent en cours de route, les paquets suivants arrivent à un autre site, qui ne connaît pas la connexion. Les CDN surveillent leurs annonces BGP de près pour que cela reste rare.
 
-En Afrique, ces techniques ont changé l'expérience des internautes. Les points d'échange (IXP) de Lagos, Nairobi ou Johannesburg, et ceux, plus jeunes, d'autres capitales, accueillent des caches des grands fournisseurs de contenu. Une vidéo très regardée est alors servie depuis la ville voisine, au lieu de traverser un câble sous-marin jusqu'en Europe.
+Ces techniques ont changé l'expérience des internautes, et d'abord de ceux qui vivent loin des grands centres de données. Les points d'échange (IXP) de Francfort, São Paulo, Mumbai, Lagos ou Nairobi, et ceux, plus jeunes, de beaucoup d'autres villes, accueillent des caches des grands fournisseurs de contenu. Une vidéo très regardée est alors servie depuis la ville voisine, au lieu de traverser un océan.
 
 ## Travaux pratiques
 

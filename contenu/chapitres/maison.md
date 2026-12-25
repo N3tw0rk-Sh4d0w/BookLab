@@ -99,6 +99,8 @@ Votre ordinateur peut rejoindre le réseau par un câble ou par le Wi-Fi. Le ré
 - le **câble** est stable, rapide, et personne ne le partage avec vous : c'est le choix des consoles, des ordinateurs fixes et de tout ce qui doit répondre vite ;
 - le **Wi-Fi** est pratique, mais l'air est partagé entre tous les appareils, et entre vous et vos voisins. Les murs, la distance et le micro-ondes s'en mêlent.
 
+@photo prise-box | Un câble Ethernet branché dans l'une des prises numérotées d'une box
+
 Le niveau 1 vous expliquera pourquoi, et comment tirer le meilleur des deux.
 
 ## Ce qu'il faut retenir

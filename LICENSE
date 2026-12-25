@@ -14,12 +14,17 @@ Ce dépôt contient deux choses, sous deux licences différentes.
    OGOUNCHI Nelson (Network Shadow).
 
 2. Le code : le simulateur, le terminal, l'application et les outils
-   (dossiers web/, outils/, tests/, hors polices).
+   (dossiers web/, outils/, tests/, hors polices et photos).
    Licence MIT, texte ci-dessous.
 
 Les polices de web/polices/ gardent leur propre licence (voir
 web/polices/LICENCES.txt) : Red Hat Text sous SIL Open Font License 1.1,
 Hack sous licence MIT avec Bitstream Vera Sans Mono (licence Bitstream Vera).
+
+Les photos web/img/*.webp viennent de Wikimedia Commons et gardent la
+licence libre choisie par leur auteur (CC BY, CC BY-SA, CC0 ou domaine
+public). L'auteur, la licence et le lien de chacune sont dans
+web/img/credits.json et sont affichés sous la photo, dans le cours.
 
 ------------------------------------------------------------------------
 

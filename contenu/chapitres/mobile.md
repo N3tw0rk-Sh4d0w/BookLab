@@ -1,6 +1,6 @@
 # Mobiles et satellites
 
-résumé: La plupart des gens, en Afrique de l'Ouest comme ailleurs, vont sur Internet par un téléphone, pas par un câble. Vous suivez le chemin d'un paquet depuis un portable 5G : l'antenne, le tunnel caché vers le cœur de réseau, la SIM qui prouve l'abonnement, l'adresse partagée par l'opérateur. Puis vous montez à 550 km, et à 35 786 km, pour comprendre ce qu'un satellite change à la latence. Quatre accès, un même serveur, et des mesures pour départager.
+résumé: Dans le monde, la plupart des gens vont sur Internet par un téléphone, pas par un câble. Vous suivez le chemin d'un paquet depuis un portable 5G : l'antenne, le tunnel caché vers le cœur de réseau, la SIM qui prouve l'abonnement, l'adresse partagée par l'opérateur. Puis vous montez à 550 km, et à 35 786 km, pour comprendre ce qu'un satellite change à la latence. Quatre accès, un même serveur, et des mesures pour départager.
 
 Fifamè travaille à Cotonou, avec la fibre. Koffi fait la route entre Cotonou et Porto-Novo et vit sur la 5G de son portable. Sèna tient une boutique à Malanville, loin de toute fibre, et a posé sur son toit l'antenne plate d'une constellation en orbite basse. Ayaba, elle, gère un dispensaire en brousse, relié depuis dix ans par une parabole pointée vers un satellite géostationnaire.
 
@@ -35,6 +35,8 @@ Un réseau mobile se découpe en trois morceaux.
 Le **terminal**, d'abord : le téléphone, ou le modem d'un portable. Les normes l'appellent UE, pour *User Equipment*.
 
 Le **réseau d'accès radio** ensuite, le RAN. Ce sont les antennes posées sur les pylônes et les toits. En 4G, chaque site s'appelle un eNodeB ; en 5G, un gNodeB, ou gNB. L'antenne n'est qu'une partie du site : au pied du pylône, une armoire fait le travail radio, et une fibre ou un faisceau hertzien (ces petites paraboles sur les pylônes) la relie au reste du réseau. Ce lien s'appelle la **collecte**, ou *backhaul*.
+
+@photo antennes-5g | Le haut d'un pylône : les grands boîtiers plats sont les antennes ; les boîtiers à ailettes, plus petits, sont les radios qui les alimentent
 
 Le **cœur de réseau**, enfin, dans quelques centres de données de l'opérateur. En 5G, il est fait de fonctions logicielles aux noms de trois lettres. On en retient trois :
 
@@ -73,11 +75,13 @@ Deux numéros identifient un téléphone sur le réseau, et on les confond souve
 
 L'**IMEI** est le numéro de série de l'appareil, quinze chiffres gravés dans le modem. Il suit le téléphone, même si vous changez de SIM. C'est lui qu'on signale quand un téléphone est volé.
 
-L'**IMSI** identifie l'abonné. Il est inscrit dans la SIM et commence par le code du pays (MCC, 616 pour le Bénin) et celui de l'opérateur (MNC). C'est lui que le réseau facture.
+L'**IMSI** identifie l'abonné. Il est inscrit dans la SIM et commence par le code du pays (MCC : 208 pour la France, 262 pour l'Allemagne, 616 pour le Bénin) et celui de l'opérateur (MNC). C'est lui que le réseau facture.
 
 La SIM contient aussi une clé secrète, partagée avec la base d'abonnés de l'opérateur, et que personne ne lit jamais, pas même le téléphone. Pour vérifier qui vous êtes, le réseau envoie un défi, un nombre au hasard. La SIM le mélange avec la clé et renvoie le résultat. Le réseau fait le même calcul de son côté et compare. La clé ne voyage pas. Le réseau, lui aussi, prouve qu'il connaît la clé : c'est ce qui empêche une fausse antenne de se faire passer pour l'opérateur en 4G et en 5G (la 2G, elle, n'avait pas cette protection dans l'autre sens, une raison de plus de l'éteindre).
 
 La 5G cache même l'IMSI. Le téléphone le chiffre avec la clé publique de son opérateur avant de l'envoyer, si bien qu'une antenne espionne ne peut plus récolter les identités de tous les téléphones du quartier.
+
+@photo carte-sim | Une carte SIM neuve, encore dans son support de la taille d'une carte bancaire. On détache la puce avec son petit cadre de plastique
 
 L'**eSIM** reprend tout cela sans carte en plastique. La puce est soudée dans le téléphone, et l'abonnement (le « profil ») se télécharge depuis un serveur de l'opérateur, souvent en scannant un QR code. Une même puce peut garder plusieurs profils : celui du pays, celui d'un voyage, celui du travail. Pour l'opérateur, rien ne change, c'est toujours une SIM avec sa clé ; pour vous, plus besoin de passer en boutique.
 

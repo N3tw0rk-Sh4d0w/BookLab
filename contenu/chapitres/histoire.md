@@ -48,6 +48,10 @@ L'agence américaine de recherche pour la défense, l'ARPA, finance le premier r
 
 Le 29 octobre 1969, un étudiant de l'université de Californie à Los Angeles tente de se connecter à un ordinateur de l'institut de recherche de Stanford (SRI), à plus de 500 kilomètres de là. Il tape `L`, puis `O`… et le système plante. Le tout premier message d'Internet est donc « LO ». Une heure plus tard, la connexion fonctionne.
 
+Ce ne sont pas les ordinateurs eux-mêmes qui forment le réseau. À côté de chacun, on installe une armoire de la taille d'un réfrigérateur, l'**IMP** (_Interface Message Processor_), chargée de découper, d'envoyer et d'aiguiller les paquets : le tout premier routeur.
+
+@photo imp-arpanet | Le panneau d'un IMP, exposé aujourd'hui au Computer History Museum, en Californie
+
 En décembre 1969, ARPANET relie **quatre machines**, dans quatre universités de l'ouest des États-Unis. Le réseau grandit vite, et en 1971 apparaît son application vedette : le courrier électronique, avec son fameux `@` pour séparer le nom de la personne de celui de sa machine.
 
 ## Le réseau des réseaux
@@ -64,6 +68,8 @@ ii Les protocoles que vous allez étudier sont pour beaucoup des contemporains d
 
 En 1989, au CERN, près de Genève, Tim Berners-Lee cherche un moyen de partager des documents entre physiciens. Il invente trois choses : un format de page avec des liens (**HTML**), une façon de demander une page à un serveur (**HTTP**), et une adresse pour chaque page (l'**URL**). Le **Web** est né. En 1993, le CERN le met gratuitement à la disposition de tous, et le premier navigateur grand public capable d'afficher des images, Mosaic, sort la même année.
 
+@photo next-cube | Un ordinateur NeXT, en forme de cube : c'est sur une machine de ce modèle que Tim Berners-Lee a écrit le premier serveur et le premier navigateur Web
+
 À partir de là, Internet quitte les laboratoires. En 1995, le réseau devient commercial, les fournisseurs d'accès se multiplient, et le grand public arrive.
 
 !! **Internet et le Web, ce n'est pas la même chose.** Internet, c'est le réseau qui transporte les paquets. Le Web n'est qu'une des applications qui l'utilisent, comme le courrier électronique, les appels vidéo, les jeux en ligne ou la messagerie de votre téléphone.
@@ -74,7 +80,7 @@ Depuis, Internet n'a pas changé de principe, mais il a changé de visage.
 
 - **Le Wi-Fi** apparaît en 1997 ; aujourd'hui, la plupart des appareils n'ont même plus de prise pour un câble.
 - **Le haut débit** remplace les modems qui sifflaient sur la ligne téléphonique : l'ADSL dans les années 2000, puis la **fibre**, qui transporte la lumière jusque dans les maisons.
-- **Le smartphone**, à partir de 2007, met Internet dans toutes les poches. Dans une grande partie du monde, et notamment en Afrique, la plupart des gens découvrent Internet sur un téléphone, par le réseau mobile, sans jamais passer par un ordinateur.
+- **Le smartphone**, à partir de 2007, met Internet dans toutes les poches. Dans une grande partie du monde, en Afrique, en Asie du Sud ou en Amérique latine, la plupart des gens découvrent Internet sur un téléphone, par le réseau mobile, sans jamais passer par un ordinateur.
 - **La pénurie d'adresses.** En 2011, l'organisme qui distribue les adresses IPv4 donne ses derniers blocs : il n'y en a plus assez pour tout le monde. La relève, **IPv6**, se déploie depuis.
 - **La vidéo et le cloud.** Les vidéos représentent aujourd'hui l'essentiel du trafic, et une grande partie de ce que vous utilisez tourne dans d'immenses centres de données.
 - **Le chiffrement partout.** Il y a quinze ans, la plupart des pages circulaient en clair ; aujourd'hui, presque toutes sont chiffrées (HTTPS).
@@ -118,7 +124,7 @@ ii [La vitesse de la lumière, ça compte] Dans une fibre, la lumière parcourt 
 - ARPANET (1969) en est l'ancêtre ; Internet naît le 1er janvier 1983, quand tous passent à TCP/IP.
 - Le Web (1989-1993) n'est qu'une application d'Internet parmi d'autres.
 - Internet est fait de dizaines de milliers de réseaux indépendants, reliés par des points d'échange et des câbles sous-marins.
-- Les règles sont écrites ouvertement (RFC de l'IETF), les adresses et les noms sont distribués par l'ICANN et les registres régionaux, dont AFRINIC pour l'Afrique.
+- Les règles sont écrites ouvertement (RFC de l'IETF), les adresses et les noms sont distribués par l'ICANN et cinq registres régionaux, un par grande région du monde.
 
 ## Projet de la séance
 
@@ -155,9 +161,9 @@ Pas de piège ici, juste l'essentiel à retenir pour la suite.
 + Parce que même la lumière met du temps à parcourir 6 000 km de fibre
 - Parce que les câbles sous-marins sont en cuivre
 = Environ 200 000 km par seconde dans la fibre : 30 ms à l'aller, autant au retour, au minimum.
-? Quel organisme distribue les adresses IP en Afrique ?
+? Qui distribue les adresses IP aux opérateurs d'un continent ?
 - L'IETF
-+ AFRINIC
++ Un registre régional, comme le RIPE NCC en Europe ou AFRINIC en Afrique
 - Le W3C
 = Les adresses sont réparties entre cinq registres régionaux, un par grande région du monde.
 

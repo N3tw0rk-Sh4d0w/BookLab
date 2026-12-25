@@ -23,7 +23,7 @@ Les adresses sont distribuées en cascade :
 - ces registres les répartissent entre les opérateurs ;
 - les opérateurs, enfin, les attribuent à leurs clients.
 
-Le registre de l'Afrique s'appelle **AFRINIC**. En février 2011, l'IANA a donné ses tout derniers blocs. Puis les registres ont épuisé les leurs, un à un : l'Asie dès 2011, l'Europe et les Amériques ensuite. AFRINIC, arrivé plus tard sur Internet, a tenu plus longtemps. Il ne distribue plus aujourd'hui que des miettes, sous conditions strictes.
+En février 2011, l'IANA a donné ses tout derniers blocs. Puis les registres ont épuisé les leurs, un à un : l'Asie dès 2011, l'Europe et les Amériques ensuite. AFRINIC, le registre de l'Afrique, arrivé plus tard sur Internet, a tenu plus longtemps. Il ne distribue plus aujourd'hui que des miettes, sous conditions strictes.
 
 Une adresse IPv4 est devenue une marchandise. Elle se revend entre entreprises, autour de quelques dizaines de dollars pièce. Un opérateur qui a un million de clients ne peut pas acheter un million d'adresses.
 

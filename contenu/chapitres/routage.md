@@ -147,6 +147,8 @@ Votre box est un routeur, mais pas seulement. Dans le même boîtier, il y a sou
 - un relais **DNS** ;
 - un **NAT** et un pare-feu.
 
+@photo routeur-console | Un routeur d'entreprise. Le câble bleu clair est un câble de console : on le branche quand le réseau ne répond plus, pour parler au routeur sans passer par le réseau
+
 Les routeurs des opérateurs sont, eux, des machines spécialisées. Elles décident en quelques nanosecondes, grâce à des puces dédiées, et elles ont des centaines de ports à 100 ou 400 Gbit/s. Mais le principe est exactement le même que pour votre PC Linux.
 
 Voici ce que fait un routeur, à chaque paquet :

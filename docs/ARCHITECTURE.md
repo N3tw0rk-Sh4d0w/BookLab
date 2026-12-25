@@ -61,6 +61,9 @@ version.json (dist/site/)                            empreinte + date de constru
                                                      téléchargé, ouvert depuis le disque avec une connexion, la compare au site une fois par jour
 contenu/programme.md                                 LE PLAN DU COURS : niveaux, séances (id, durée, objectifs, pratique), dans l'ordre
 contenu/chapitres/<id>.md                            le texte d'une séance (balisage décrit en tête de construire.py) ; absent = « à venir »
+contenu/photos.md                                    les photos du cours : id | File:nom sur Wikimedia Commons | recadrage facultatif
+outils/photos.py                                     télécharge ces photos (licences libres seulement), recadre, enregistre web/img/ID.webp
+                                                     (960 px) et écrit l'auteur, la licence et le lien dans web/img/credits.json
 outils/reprise.py                                    part du texte reprise mot pour mot du PDF d'origine (objectif : 0 %)
 outils/construire.py                                 chapitres -> contenu.js + dist/booklab-reseaux-tcpip.html + dist/site/
 web/sw.js, web/js/livre/installer.js, outils/icones.py   application installable (voir plus haut)
@@ -134,6 +137,9 @@ archive/                                             ancien prototype, conservé
 - un passage : écrire dans contenu/chapitres/, puis `python3 outils/construire.py` ;
 - une animation : `A.nom = (e, d) => { … return film; }` dans un anims-*.js, puis `@anim nom clé=valeur` dans un chapitre ;
 - un laboratoire : `@labo réseau vue=… node=… titre="…"` suivi de lignes `machine: commande => explication` ;
+- une photo : une ligne dans contenu/photos.md, `python3 outils/photos.py`, regarder le résultat (recadrer au besoin, puis
+  `python3 outils/photos.py ID`), et `@photo ID | légende` dans la séance. construire.py refuse une photo sans crédit,
+  et range côte à côte (`div.phs`) les photos qui se suivent sans texte entre elles ;
 - un réseau : RX.TOPOS dans labo/topos.js ; un TP : RX.TP dans labo/tp.js (chaque étape a sa solution, testée).
 
 ## Le simulateur, au-delà des bases

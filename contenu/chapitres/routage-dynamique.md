@@ -212,7 +212,7 @@ Grâce à **BGP** (*Border Gateway Protocol*). Sa version 4, décrite dans le RF
 
 ### Les systèmes autonomes
 
-Chaque AS a un numéro, l'**ASN**, attribué par un registre régional. Pour l'Afrique, c'est **AFRINIC**, installé à Maurice. Quelques numéros connus : 15169 pour Google, 13335 pour Cloudflare, 32934 pour Facebook. Au début, les ASN tenaient sur 16 bits. Ils sont passés à 32 bits quand les 65 536 premiers numéros sont venus à manquer, un peu comme les adresses IPv4.
+Chaque AS a un numéro, l'**ASN**, attribué par l'un des cinq registres régionaux : le RIPE NCC pour l'Europe, l'ARIN pour l'Amérique du Nord, l'APNIC pour l'Asie-Pacifique, le LACNIC pour l'Amérique latine, **AFRINIC** pour l'Afrique. Quelques numéros connus : 15169 pour Google, 13335 pour Cloudflare, 32934 pour Facebook. Au début, les ASN tenaient sur 16 bits. Ils sont passés à 32 bits quand les 65 536 premiers numéros sont venus à manquer, un peu comme les adresses IPv4.
 
 Un AS annonce à ses voisins les blocs d'adresses qu'il possède : « 203.0.113.0/24, c'est chez moi ». Les voisins le répètent à leurs propres voisins, en ajoutant leur propre numéro au début. Une annonce arrive donc avec tout son voyage écrit dedans : l'**AS_PATH**.
 
@@ -234,7 +234,9 @@ Sa grande différence, c'est qu'il ne cherche pas le chemin le plus *rapide*. Il
 
 Les opérateurs règlent tout cela avec des attributs : la *local preference* pour dire quelle sortie on préfère, le MED pour suggérer à un voisin par où entrer, les communautés pour étiqueter les routes. Le chemin choisi n'est donc pas forcément le plus court. Il est celui qui respecte les contrats.
 
-Les pairs se rencontrent souvent dans des **points d'échange Internet** (IXP). Ce sont des salles où des dizaines d'opérateurs branchent leurs routeurs sur le même grand switch et échangent leur trafic local sans passer par l'Europe. L'Afrique en compte aujourd'hui plusieurs dizaines, dont NAPAfrica en Afrique du Sud, l'un des plus grands du continent. Chaque IXP garde le trafic local au pays : il va plus vite et coûte moins cher.
+Les pairs se rencontrent souvent dans des **points d'échange Internet** (IXP). Ce sont des salles où des dizaines d'opérateurs branchent leurs routeurs sur le même grand switch et échangent leur trafic local sans faire de détour par un autre pays. Il en existe plusieurs centaines dans le monde, de DE-CIX à Francfort et AMS-IX à Amsterdam jusqu'à IX.br au Brésil ou NAPAfrica en Afrique du Sud. Chaque IXP garde le trafic local au pays : il va plus vite et coûte moins cher.
+
+@photo ixp-brassage-optique | Dans un point d'échange, à Amsterdam : des dizaines de fibres jaunes, chacune vers l'équipement d'un réseau membre
 
 ### Comment deux routeurs BGP se parlent
 
