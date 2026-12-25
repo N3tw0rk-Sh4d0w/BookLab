@@ -16,8 +16,10 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
 ## Application installable (PWA)
 - Le site = le fichier unique + `manifest.webmanifest` + `sw.js` + `icons/`, produit par construire.py.
 - `web/sw.js` est le modèle du service worker : construire.py y met la VERSION (empreinte du contenu) et la liste des fichiers.
-  Cache d'abord, puis réseau. Une nouvelle version s'installe en arrière-plan et attend : la page affiche
-  « Une nouvelle version du livre est prête. Recharger » (jamais de rechargement imposé en pleine lecture ou en plein TP).
+  La page du livre : réseau d'abord (requête conditionnelle, 304 si rien n'a changé), la copie gardée si le réseau
+  ne répond pas en 3 s ou s'il est coupé. Icônes et manifeste : cache d'abord. Une nouvelle version prend la main
+  dès son installation (skipWaiting) ; une page déjà ouverte affiche « Une nouvelle version de BookLab est prête. Recharger »
+  et n'est jamais rechargée d'office en pleine lecture ou en plein TP.
 - `web/js/livre/installer.js` : enregistrement (seulement en http(s) ET si la page a un manifeste, donc ni en file:// ni dans web/),
   avis (RX.avis), couleur de la barre selon le thème, bouton « Installer » (Chrome/Edge/Android ; consigne Partager sur iPhone).
 - Icône : `python3 outils/icones.py` (cinq strates, une par couche, de plus en plus larges : l'encapsulation).

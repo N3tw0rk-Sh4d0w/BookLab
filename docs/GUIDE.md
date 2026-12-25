@@ -136,8 +136,10 @@ Après la première visite, le cours fonctionne même en mode avion.
 
 ### Les mises à jour
 
-Quand vous publiez une nouvelle version, elle se télécharge en arrière-plan. La page affiche alors
-« Une nouvelle version du livre est prête. Recharger » : rien n'est imposé en pleine lecture ou en plein TP.
+Quand vous publiez une nouvelle version, toute personne connectée qui ouvre le site la reçoit aussitôt : la page est
+d'abord demandée au réseau, et la copie gardée ne sert que hors connexion (ou si le réseau met plus de 3 s à répondre).
+Une page déjà ouverte affiche « Une nouvelle version de BookLab est prête. Recharger » : rien n'est imposé en pleine
+lecture ou en plein TP.
 
 ### Vérifier que tout fonctionne (contributeurs)
 

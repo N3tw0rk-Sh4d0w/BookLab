@@ -24,15 +24,13 @@
   const enLigne = location.protocol.startsWith('http') && 'serviceWorker' in navigator && $('link[rel=manifest]');
   const installee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-  /* Mise en cache. La première fois : « disponible sans connexion ». Ensuite : une nouvelle version attend qu'on la demande,
-     pour ne jamais recharger la page au milieu d'une lecture ou d'un TP. */
-  let demande = false;
+  /* Mise en cache. La première fois : « disponible sans connexion ». Ensuite, une nouvelle version s'installe d'elle-même
+     (la prochaine ouverture sera à jour) et la page ouverte propose « Recharger », sans jamais couper une lecture ou un TP. */
   if (enLigne) {
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (demande) location.reload(); });
     addEventListener('load', () => {
       const premiere = !navigator.serviceWorker.controller;
       navigator.serviceWorker.register('sw.js').then(reg => {
-        const prete = w => { if (!navigator.serviceWorker.controller) return; avis('Une nouvelle version de BookLab est prête.', 'Recharger', () => { demande = true; w.postMessage('maintenant'); }); };
+        const prete = w => { if (!navigator.serviceWorker.controller) return; avis('Une nouvelle version de BookLab est prête.', 'Recharger', () => { w.postMessage('maintenant'); location.reload(); }); };
         if (reg.waiting) prete(reg.waiting);
         reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed') prete(w); if (w.state === 'activated' && premiere) avis('BookLab est maintenant disponible sans connexion, laboratoires compris.', null, null, 6000); }); });
         /* On vérifie de temps en temps s'il existe une nouvelle version, sans jamais l'imposer. */
