@@ -128,10 +128,23 @@ archive/                                             ancien prototype, conservé
   (sendto, connect, write…), file d'attente, pilote et anneau TX, carte (DMA, préambule, CRC), codage sur le support
   (MLT-3, PAM-5, laser, OFDM), propagation, interruption à l'arrivée. `nouveau` marque la première fois qu'une `cle`
   apparaît : les répétitions passent en accéléré, sauf si « S'arrêter partout » est coché (préférence v3-tout).
+- Le texte principal de chaque plan se lit sans rien connaître ; les noms techniques vont dans `plus`. Le test
+  cas-voyage.js refuse une liste de sigles (JARGON) dans les titres et les textes. `effet` demande une mise en scène
+  (ok, non, eclair, porte, tampon, fete, naissance). V.bilan : machines, passages sur un support, durée réelle.
+- Wi-Fi : web/js/net/codec.js, `RX.codec.radio(trameEthernet, o)` récrit la trame pour l'air (802.11, données QoS,
+  3 adresses, 4 entre deux bornes, en-tête CCMP + sceau MIC si le réseau est protégé, FCS), `dissequerRadio(b)` en
+  donne les champs, et `RX.radio(sim, evenementTx)` trouve le sens, la borne (BSSID dans sim.ondes ou n.def.wifi) et
+  la protection. Le simulateur, lui, garde des trames Ethernet : c'est ce que voit un vrai système, la conversion
+  se faisant dans la pile Wi-Fi. Le chiffrement est simulé (octets brouillés, pas d'AES). La vue Trame (details.js)
+  montre la trame radio pour un événement tx sur un lien wifi.
 - web/js/labo/voyage3d.js : Scene3D (three.js) dessine une tour par machine (un étage par couche, la frontière
   utilisateur/noyau), les câbles, les modules (shell, processus, appel système, file, pilote, carte, signal, ASIC,
   écran), le paquet en enveloppes imbriquées et les tables en panneaux. RX.Voyage3D est la fenêtre (frise des phases,
-  carte de commentaire, ← →, Espace, A, V, Échap). Sans WebGL : le même récit en texte. RX.ouvrirVoyage(labo) calcule
+  carte de commentaire, trajet, chronomètre, bilan, mots du glossaire cliquables (RX.LIVRE.glossaire + LEXIQUE),
+  ← →, Espace, A, V, Échap). Scene2D : la même interface (jouer, vueEnsemble, detruire) sur une toile 2D, pour les
+  appareils sans WebGL, après une perte de contexte (webglcontextlost) ou une image trop lente (> 90 ms en moyenne,
+  après un premier essai à 1 pixel par point) ; préférence v3-mode. Les bits sont des personnages dessinés sur
+  toile (dessinBit), partagés par les deux scènes. RX.ouvrirVoyage(labo) calcule
   d'avance la fin de la commande (sim.pas() jusqu'à l'invite), met le lecteur en pause et le relance à la fermeture.
 - tests/cas-voyage.js : chaque commande « Essayez » de chaque réseau doit donner un récit propre (pas d'undefined,
   vues valides, câbles existants, enveloppes nommées).

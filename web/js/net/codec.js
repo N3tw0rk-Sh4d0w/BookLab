@@ -354,5 +354,65 @@
   }
   function sniDe(d) { const t = U.text(d), m = t.match(/[a-z0-9-]+(\.[a-z0-9-]+)+/i); return m ? m[0] : '?'; }
 
-  RX.codec = { TYPE, PROTO, PORTS, dns, dhcp, construire, paquet, segment, lire, lireIP, dissequer, resume, appli, crcOk, sceller, etiqueter, desetiqueter, nomICMP, nomFlags, nomTLS };
+  /* ================= Wi-Fi : la trame telle qu'elle passe dans l'air (802.11) =================
+     Le système voit une carte Wi-Fi comme une carte Ethernet : il lui donne une trame Ethernet, et c'est la pile Wi-Fi
+     (le pilote et la puce) qui la récrit pour l'air, avec trois adresses (ou quatre entre deux bornes), puis la chiffre.
+     o = { sens: 'versBorne' | 'depuisBorne' | 'relais', bssid, ra, ta, protege, seq }.
+     Le chiffrement du simulateur n'est pas un vrai AES : il brouille les octets pour montrer qu'ils sont illisibles. */
+  function radio(eth, o = {}) {
+    const p = lire(eth); if (!p || !p.eth) return null;
+    const fin = eth.length - 4, bout = p.ip ? Math.min(fin, p.l3 + p.ip.len) : p.arp ? p.l3 + 28 : fin;
+    const da = MAC.bytes(p.eth.dst), sa = MAC.bytes(p.eth.src), B = MAC.bytes(o.bssid || p.eth.src), wds = o.sens === 'relais';
+    const ds = o.sens === 'versBorne' ? 1 : o.sens === 'depuisBorne' ? 2 : 3, prot = !!o.protege, seq = (o.seq || 0) & 4095;
+    const a1 = wds ? MAC.bytes(o.ra) : ds === 1 ? B : da, a2 = wds ? MAC.bytes(o.ta) : ds === 1 ? sa : B, a3 = wds ? da : ds === 1 ? da : sa;
+    const tete = [0x88, ds | (prot ? 0x40 : 0), 44, 0, ...a1, ...a2, ...a3, (seq << 4) & 255, seq >> 4, ...(wds ? sa : []), 0, 0];
+    const corps = [0xaa, 0xaa, 0x03, 0, 0, 0, p.eth.type >> 8, p.eth.type & 255, ...eth.slice(p.l3, bout)];
+    let r;
+    if (prot) {
+      const pn = (o.seq || 0) + 1, ccmp = [pn & 255, (pn >> 8) & 255, 0, 0x20, 0, 0, 0, 0];
+      let x = (pn * 2654435761 ^ 0x9e3779b9) >>> 0; const brouille = corps.map(v => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return v ^ (x & 255); });
+      const mic = []; for (let i = 0; i < 8; i++) { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; mic.push(x & 255); }
+      r = Uint8Array.from([...tete, ...ccmp, ...brouille, ...mic]);
+    } else r = Uint8Array.from([...tete, ...corps]);
+    const t = sceller(r); t.radio = { ds, wds, prot, tete: tete.length, corps: corps.length, eth: p, seq };
+    return t;
+  }
+  /* Les champs d'une trame Wi-Fi, comme dissequer() pour Ethernet. */
+  function dissequerRadio(b) {
+    const R = b.radio, C = [], couche = (id, L, nom, s, e) => { const c = { id, L, nom, s, e, champs: [], f(i, n, v, s, e) { c.champs.push({ id: id + '.' + i, n, v: String(v), s, e }); return c; } }; C.push(c); return c; };
+    const m = o => MAC.str(b, o), hx = (n, w) => '0x' + U.hex(n, w), ds = R.ds, nomDS = ['', 'vers la borne (To DS)', 'depuis la borne (From DS)', 'de borne à borne (To DS + From DS)'][ds];
+    const w = couche('wlan', 2, 'Wi-Fi 802.11 (en-tête radio)', 0, R.tete);
+    w.f('fc', 'Contrôle de trame', `données QoS, ${nomDS}${R.prot ? ', chiffrée' : ''}`, 0, 2).f('dur', 'Durée réservée', '44 µs : le temps de l\'accusé de réception', 2, 4);
+    const N = R.wds ? ['Adresse 1 : borne qui reçoit', 'Adresse 2 : borne qui émet', 'Adresse 3 : destination finale', 'Adresse 4 : source d\'origine'] : ds === 1 ? ['Adresse 1 : la borne (BSSID)', 'Adresse 2 : l\'émetteur', 'Adresse 3 : la destination finale'] : ['Adresse 1 : le destinataire', 'Adresse 2 : la borne (BSSID)', 'Adresse 3 : la source d\'origine'];
+    w.f('a1', N[0], m(4), 4, 10).f('a2', N[1], m(10), 10, 16).f('a3', N[2], m(16), 16, 22).f('seq', 'Numéro de séquence', R.seq, 22, 24);
+    if (R.wds) w.f('a4', N[3], m(24), 24, 30);
+    w.f('qos', 'Contrôle QoS', 'priorité 0 (ordinaire)', R.tete - 2, R.tete);
+    let o = R.tete;
+    if (R.prot) { couche('ccmp', 2, 'Chiffrement (en-tête CCMP)', o, o + 8).f('pn', 'Numéro de paquet', b[o] | b[o + 1] << 8, o, o + 2).f('cle', 'Clé utilisée', 'n° 0, numéro étendu', o + 3, o + 4); o += 8;
+      couche('chif', 3, 'Contenu chiffré', o, o + R.corps).f('x', 'Données', `${R.corps} octets illisibles sans la clé du Wi-Fi (étiquette LLC, puis le paquet ${R.eth.ip ? 'IP' : R.eth.arp ? 'ARP' : ''})`, o, o + R.corps); o += R.corps;
+      couche('mic', 2, 'Sceau d\'intégrité (MIC)', o, o + 8).f('mic', 'MIC', '8 octets : prouve que personne n\'a modifié la trame', o, o + 8); o += 8;
+    } else {
+      couche('llc', 2, 'Étiquette LLC/SNAP', o, o + 8).f('snap', 'En-tête SNAP', 'aa aa 03 00 00 00', o, o + 6).f('type', 'Type (protocole au-dessus)', hx(R.eth.eth.type, 4) + ({ [TYPE.IP4]: ' = IPv4', [TYPE.ARP]: ' = ARP', [TYPE.IP6]: ' = IPv6' }[R.eth.eth.type] || ''), o + 6, o + 8); o += 8;
+      couche('wdata', 3, R.eth.ip ? 'Le paquet IP' : 'Le message ARP', o, o + R.corps - 8).f('x', 'Contenu', `${R.corps - 8} octets, en clair : ce Wi-Fi n'est pas protégé`, o, o + R.corps - 8); o += R.corps - 8;
+    }
+    couche('fcs', 2, 'Contrôle de la trame', o, b.length).f('crc', 'CRC', hx(((b[o] | b[o + 1] << 8 | b[o + 2] << 16 | b[o + 3] << 24) >>> 0), 8) + (crcOk(b) ? ' (correct)' : ' (FAUX)'), o, b.length);
+    return { p: R.eth, couches: C, resume: `Wi-Fi : ${nomDS}${R.prot ? ', chiffrée' : ''} · ${resume(R.eth)}` };
+  }
+
+  RX.codec = { TYPE, PROTO, PORTS, dns, dhcp, construire, paquet, segment, lire, lireIP, dissequer, resume, appli, crcOk, sceller, etiqueter, desetiqueter, nomICMP, nomFlags, nomTLS, radio, dissequerRadio };
+
+  /* Sur un lien Wi-Fi du réseau simulé : qui est la borne, quel réseau, chiffré ou non ? Puis la trame dans l'air. */
+  RX.radio = function (sim, e) {
+    const l = e && e.lien && sim.liens.get(e.lien); if (!l || l.type !== 'wifi' || !e.bytes) return null;
+    const moi = l.a.n.id === e.node ? l.a : l.b, lui = moi === l.a ? l.b : l.a, poste = x => !!(x.n.def && x.n.def.wifi) || /^wlan/.test(x.i) && !['switch', 'hub'].includes(x.n.type);
+    const O = sim.ondes || [], macDe = x => { const n = x.n, o = O.find(w => w.ap === n.id) || (n.def && n.def.interne ? O.find(w => w.ap === 'box') : null); if (o) return o.bssid; const f = n.ifs && n.ifs.get && n.ifs.get(x.i); return (f && f.mac) || n.mac || '02:00:00:00:00:01'; };
+    let sens, bssid, ra, ta;
+    if (poste(moi) && !poste(lui)) { sens = 'versBorne'; bssid = (moi.n.def.wifi && moi.n.def.wifi.bssid) || macDe(lui); }
+    else if (poste(lui) && !poste(moi)) { sens = 'depuisBorne'; bssid = (lui.n.def.wifi && lui.n.def.wifi.bssid) || macDe(moi); }
+    else if (!poste(moi) && !poste(lui)) { sens = 'relais'; ra = macDe(lui); ta = macDe(moi); bssid = ta; }
+    else { sens = 'versBorne'; bssid = macDe(lui); }
+    const onde = O.find(w => w.bssid === bssid), protege = onde ? onde.sec !== '--' : true;
+    const b = radio(e.bytes, { sens, bssid, ra, ta, protege, seq: (e.i || 0) % 4096 });
+    return b ? { b, sens, bssid, onde, protege, borne: sens === 'versBorne' ? lui.n.id : sens === 'depuisBorne' ? moi.n.id : null } : null;
+  };
 })();

@@ -94,13 +94,28 @@ comme si vous étiez le message lui-même. Entrée garde son comportement habitu
   système), puis chaque couche ajoute son en-tête. Vous voyez la carte réseau, puis le signal sur le câble, la fibre
   ou le Wi-Fi, le passage dans les switchs et les routeurs, l'arrivée chez le destinataire, sa réponse, et le retour
   jusqu'à la ligne affichée dans votre terminal.
+- Votre message est le petit cube avec un visage ; ses enveloppes (une par en-tête) se ferment à la descente et
+  s'ouvrent à la montée. Sur le support, il devient une file de petits personnages, un par bit : les 1 en rose, les 0
+  en bleu, groupés par octet. Une coche verte quand une vérification réussit, un éclair pour l'interruption qui
+  réveille le processeur, un tampon quand un routeur baisse le compteur de sauts.
+- Les commentaires sont écrits pour qui débute : les noms techniques (sendto, DMA, CRC, OFDM…) sont rangés dans
+  « Pour les curieux », ouvert d'office en mode Expert. Un mot souligné en pointillés se touche : sa définition
+  s'affiche juste en dessous.
+- Sur une liaison Wi-Fi, vous voyez la carte changer d'enveloppe : l'en-tête Ethernet devient un en-tête Wi-Fi à trois
+  adresses (quatre entre deux bornes), puis le contenu est chiffré. La vue **Trame** montre aussi cette trame-là,
+  telle qu'elle passe dans l'air.
+- Le chronomètre (⏱) donne le temps réel écoulé depuis Entrée ; à la fin, le bilan du voyage : machines traversées,
+  passages sur un support, durée réelle.
 - Chaque image s'arrête avec son commentaire. **Continuer** (→, Espace ou Entrée) passe à la suivante, **Retour** (←)
   revient en arrière, **Lecture auto** (A) avance seul. La frise du haut saute directement à une phase (ARP, DNS, TCP…).
 - Une étape déjà expliquée revient souvent (le même paquet repasse par la même carte) : elle défile alors en accéléré.
   Cochez **S'arrêter partout** pour qu'elle s'arrête quand même.
 - Faites glisser pour tourner autour de la scène, molette ou deux doigts pour zoomer, double-clic pour revenir.
   **Vue d'ensemble** (V) montre tout le réseau d'un coup. Échap ferme.
-- Sans carte graphique compatible (WebGL), le même récit s'affiche en texte.
+- **Vue simple** (en haut) remplace la 3D par une vue à plat : une machine en coupe, ou deux machines et les bits
+  entre elles. Elle marche sur tous les appareils. Elle prend le relais toute seule si la carte graphique manque, se
+  perd ou peine trop ; le bouton **Vue 3D** revient à la 3D. Le choix est retenu.
+- La fin du **Pas à pas** propose aussi « Suivre en 3D, de l'intérieur ».
 
 ### Les TP
 

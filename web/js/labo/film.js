@@ -274,7 +274,7 @@
         el('ol', { class: 'fl-recap' }, this.phases.map((k, i) => el('li', {}, el('b', { class: 'fl-n', style: { '--c': 'var(--encre)' } }, i + 1), el('span', {}, el('strong', {}, PHASES[k]), el('small', {}, ` ${n[k]} paquet${n[k] > 1 ? 's' : ''}`)), bt('Revoir', () => revoir(this.phI[k]))))),
         el('p', { class: 'fl-pt' }, `${vus.length} appareil${vus.length > 1 ? 's ont' : ' a'} travaillé pour cette commande`), el('div', { class: 'fl-vus' }, vus.map(m => el('figure', {}, dessin(m, 54), el('figcaption', {}, m.nom)))), copies.length ? el('p', { class: 'fl-pe' }, `Ont aussi reçu une copie, sans s'en servir : ${copies.join(', ')}. C'est le prix des messages « pour tout le monde » (ARP, DHCP).`) : null,
         el('p', { class: 'fl-pe' }, 'Le terminal n\'en montre que le résultat. Chaque appareil ci-dessus a pourtant lu, au moins, une enveloppe de chaque trame : la couche 2 pour un switch, jusqu\'à la couche 3 pour un routeur, toutes les couches pour les machines aux deux bouts.'),
-        el('div', { class: 'fl-nav' }, bt('Revoir tout le voyage', () => revoir(this.l.debut), 'fort')));
+        el('div', { class: 'fl-nav' }, bt('Revoir tout le voyage', () => revoir(this.l.debut), 'fort'), RX.ouvrirVoyage && sim.labo ? bt('Suivre en 3D, de l\'intérieur', () => RX.ouvrirVoyage(sim.labo, this.l.debut)) : null));
     }
     /* Pendant le voyage : la ligne qui vient d'apparaître (ping, traceroute), et d'où vient chacun de ses morceaux. */
     _ecran(d) {
