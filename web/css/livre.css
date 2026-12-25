@@ -175,3 +175,31 @@
 .an-svg .sn-port { font-size: 11px; } .an-svg .sn-port.ok { fill: var(--bon); font-weight: 700; } .sn-m rect { fill: var(--papier); stroke: var(--trait2); stroke-width: 1.4; } .an-svg .sn-t { font: 11.5px var(--mono, monospace); fill: var(--encre); } .sn-m.di rect { stroke: var(--c4); } .sn-m.faux rect { stroke: var(--mal); fill: color-mix(in srgb, var(--mal) 12%, var(--papier)); } .sn-m.vrai rect { stroke: var(--bon); fill: color-mix(in srgb, var(--bon) 12%, var(--papier)); } .sn-m.jete rect { stroke-dasharray: 4 3; opacity: .7; } .an-svg .sn-m.jete .sn-t { fill: var(--mal); font-weight: 700; } .an-svg .sn-mal { fill: var(--mal); font-weight: 700; } .an-svg .sn-bon { fill: var(--bon); font-weight: 700; }
 .ld-sous { margin: 16px 0 0; font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; color: var(--encre2); max-width: 720px; }
 .pied .pied-sig { color: var(--encre); }
+
+/* Liens-boutons, fenêtres de dialogue, progression */
+.ld-lien { background: none; border: 0; padding: 0; font: inherit; color: var(--c4); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dlg { border: 1px solid var(--trait2); border-radius: 14px; padding: 0; max-width: min(34rem, calc(100vw - 24px)); width: 100%; background: var(--papier); color: var(--encre); box-shadow: 0 20px 60px rgb(0 0 0 / .25); }
+.dlg::backdrop { background: rgb(0 0 0 / .45); }
+.dlg-t { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 6px 20px; } .dlg-t h2 { margin: 0; font-size: 1.2rem; } .dlg-t .ib { font-size: 1.4rem; }
+.dlg-c { padding: 0 20px 20px; max-height: calc(100dvh - 120px); overflow: auto; } .dlg-c h3 { margin: 18px 0 4px; font-size: 1rem; } .dlg-c p { line-height: 1.55; margin: 8px 0; }
+.pg-aide { color: var(--encre2); font-size: .92rem; } .pg-geste { padding: 10px 12px; border-radius: 9px; background: var(--fond); border-left: 4px solid var(--c4); }
+.pg-qr { display: grid; place-items: center; margin: 10px 0; } .pg-qr svg { width: min(260px, 70vw); height: auto; border-radius: 6px; } .pg-att { color: var(--encre2); font-size: .9rem; }
+.pg-copie { display: flex; gap: 8px; } .pg-lien { flex: 1; min-width: 0; font: .82rem var(--mono, monospace); padding: .4em .6em; border: 1px solid var(--trait2); border-radius: 7px; background: var(--fond); color: var(--encre2); }
+.pg-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px !important; }
+.rp { max-width: 44rem; padding: 40px 0 10px; } .rp h1 { margin: 0 0 12px; }
+
+/* Pas de recherche sur la page d'accueil : elle sert à fouiller le cours. */
+body[data-page=accueil] .rech { display: none; }
+
+/* La page d'accueil sur téléphone : même contenu, plus ramassé. Les cartes défilent de côté au lieu de s'empiler. */
+@media (max-width: 640px) {
+  .ld { padding: 0 16px 16px; }
+  .ld-hero { padding: 28px 0 18px; } .ld-sous { margin-top: 12px; } .ld-chapo { font-size: 1rem; margin: 14px 0 18px; }
+  .ld-sec { padding: 26px 0 4px; margin-top: 10px; } .ld-sec > h2 { font-size: 1.3rem; } .ld-intro { margin-bottom: 12px; font-size: .95rem; }
+  .ld-cartes, .ld-etapes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 12px -16px 0; padding: 0 16px 8px; scrollbar-width: thin; }
+  .ld-carte, .ld-etapes li { flex: 0 0 80%; scroll-snap-align: start; }
+  .ld-etapes li { border: 1px solid var(--trait); border-radius: 12px; padding: 14px; background: var(--papier); }
+  .ld-salon { display: block; } .ld-salon > div > p:nth-of-type(2), .ld-liste { display: none; }
+  .ap-cadre { min-height: 0; } .ap-term { max-height: 150px; } .ap-film { max-height: 380px; }
+  .ld-niv { gap: 8px; } .ld-niv li { padding: 10px 12px; } .ld-niv li p { display: none; } .ld-niv h3 { font-size: 1rem; margin: 0 0 2px; }
+}

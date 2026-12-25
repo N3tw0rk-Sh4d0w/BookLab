@@ -155,6 +155,15 @@ gjs tests/moteur.js            # tests du moteur, des TP, des explications et du
 **Ma progression a disparu.** Elle est gardée dans le navigateur, propre à chaque appareil et à chaque adresse :
 le fichier local et le site en ligne ont chacun la leur. Vider les données du site l'efface.
 
+**Comment passer ma progression sur un autre appareil ?** Sans compte : page **Programme** (ou bas de l'accueil),
+« Sauvegarder ou transférer ma progression ». Visez le QR code avec l'appareil photo de l'autre téléphone, ou enregistrez
+un fichier et ouvrez-le sur l'autre appareil. Rien n'est effacé : ce qui manque est ajouté. Le code voyage après le « # »
+de l'adresse, il n'est jamais envoyé au serveur.
+
+**Je ne trouve pas comment installer l'application.** Bouton **Installer** en haut à droite (ou « Installer ou télécharger »
+en bas de l'accueil) : il indique le geste propre à votre navigateur et propose aussi le fichier unique d'environ 4 Mo.
+Firefox sur ordinateur n'installe pas toujours les applications web : passez par Chrome, Edge ou Brave, ou prenez le fichier.
+
 **Les commandes envoient-elles quelque chose sur mon réseau ?** Non. Tout est simulé dans la page : `ping 8.8.8.8`
 ne quitte jamais votre navigateur.
 

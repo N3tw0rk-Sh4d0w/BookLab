@@ -50,6 +50,10 @@ web/js/livre/contenu.js                              PRODUIT par outils/construi
 web/js/livre/app.js                                  pages, sommaire, recherche, progression, montage paresseux
 web/js/livre/accueil.js                              page d'accueil (RX.pageAccueil) : concept, aperçu joué tout seul, parcours
 web/js/livre/projet.js                               fiche « Projet du chapitre » (voir plus bas)
+web/js/livre/marque.js                               nom, signature, sous-titre, adresse du site : SEULE source (lue aussi par construire.py)
+web/js/livre/qr.js                                   générateur de QR codes (RX.qr, RX.qrSVG), comparé à segno dans tests/cas-qr.js
+web/js/livre/progression.js                          RX.fenetre (dialogue), progression en fichier ou par QR code (#/reprise/CODE, fusion sans effacer)
+.github/workflows/pages.yml                          à chaque envoi sur main : construire, tester, publier dist/site/ sur GitHub Pages
 contenu/programme.md                                 LE PLAN DU COURS : niveaux, séances (id, durée, objectifs, pratique), dans l'ordre
 contenu/chapitres/<id>.md                            le texte d'une séance (balisage décrit en tête de construire.py) ; absent = « à venir »
 outils/reprise.py                                    part du texte reprise mot pour mot du PDF d'origine (objectif : 0 %)

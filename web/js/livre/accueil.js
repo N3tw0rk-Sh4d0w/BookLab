@@ -41,7 +41,7 @@
         el('p', { class: 'ld-sous' }, RX.MARQUE.sousTitre),
         el('p', { class: 'ld-chapo' }, 'Sur une vraie machine, ', el('code', {}, 'ping'), ' vous répond en une ligne. Ici, vous voyez tout le reste : le paquet qui se fabrique couche par couche, les câbles, les switchs, les routeurs qui le font suivre, la réponse qui revient… et pourquoi chaque ligne s\'affiche dans votre terminal.'),
         el('p', { class: 'ld-b' }, c ? [btn('#/livre/' + c.id, 'Reprendre le cours', 'fort grand'), el('small', {}, `Vous en étiez à « ${c.titre} »`)] : btn(premier ? '#/livre/' + premier.id : '#/livre', 'Commencer le cours', 'fort grand'), btn('#/labo', 'Entrer dans le salon de simulation', 'grand')),
-        el('p', { class: 'ld-mini' }, 'Gratuit, sans inscription. Fonctionne sans connexion, sur ordinateur comme sur téléphone.'),
+        el('p', { class: 'ld-mini' }, 'Gratuit, sans inscription. Fonctionne sans connexion, sur ordinateur comme sur téléphone.', RX.installable && RX.installable() ? [' ', el('button', { class: 'ld-lien', onclick: () => RX.installer() }, 'Installer l\'application')] : null),
         nLus || nPj ? el('p', { class: 'ld-prog' }, [nLus ? `${nLus} séance${nLus > 1 ? 's' : ''} terminée${nLus > 1 ? 's' : ''} sur ${CH.length}` : '', nPj ? ` · ${nPj} projet${nPj > 1 ? 's' : ''} réussi${nPj > 1 ? 's' : ''} ★` : ''].join('')) : null),
 
       el('section', { class: 'ld-sec' }, el('h2', {}, 'Un aperçu, sans rien toucher'), el('p', { class: 'ld-intro' }, 'Une vraie commande, sur un vrai petit réseau simulé : regardez-la partir de l\'ordinateur, traverser le switch et le routeur, et revenir. À la fin, chaque morceau de la réponse est relié au paquet d\'où il vient.'), boite),
@@ -70,7 +70,9 @@
         el('ol', { class: 'ld-niv' }, LIVRE.parties.map(p => { const S = p.chapitres, f = S.filter(x => lus[x.id]).length; return el('li', {}, el('span', { class: 'ld-nn' }, String(p.n)), el('div', {}, el('h3', {}, p.titre), el('p', { html: p.desc || '' }), el('small', {}, `${S.length} séances · ${duree(S)}` + (f ? ` · ${f} terminée${f > 1 ? 's' : ''}` : '') + (S.every(x => x.avenir) ? ' · à venir' : '')))); })),
         el('p', { class: 'ld-b' }, btn('#/programme', 'Voir le programme détaillé'))),
 
-      el('section', { class: 'ld-sec ld-inst' }, el('h2', {}, 'À emporter partout'), el('p', {}, 'Installez-le comme une application : bouton « Installer » en haut de la page sur ordinateur et Android, ou « Partager », puis « Sur l\'écran d\'accueil » sur iPhone. Ensuite, il fonctionne même sans connexion.')),
+      el('section', { class: 'ld-sec ld-inst' }, el('h2', {}, 'À emporter partout'),
+        el('p', {}, 'BookLab s\'installe comme une application, sur ordinateur comme sur téléphone, et marche ensuite sans connexion. Il existe aussi en un seul fichier, à partager par clé USB ou par message. Votre progression vous suit d\'un appareil à l\'autre par un QR code, sans compte.'),
+        el('p', { class: 'ld-b' }, el('button', { class: 'btn fort', onclick: () => RX.installer() }, location.protocol.startsWith('http') ? 'Installer ou télécharger' : 'Utiliser sans connexion'), el('button', { class: 'btn', onclick: () => RX.panneauProgression() }, 'Transférer ma progression'))),
       pied()));
     garder(apercu(boite));
   };

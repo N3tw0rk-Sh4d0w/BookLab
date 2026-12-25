@@ -104,6 +104,7 @@ def site(h):
        'shortcuts':[{'name':'Le livre','url':'./#/livre'},{'name':'Le laboratoire','url':'./#/labo'},{'name':'Les travaux pratiques','url':'./#/tp'}]}
     m=json.dumps(M,ensure_ascii=False,indent=1)
     open(D+'index.html','w').write(h);open(D+'manifest.webmanifest','w').write(m)
+    shutil.copy(R+'/dist/booklab-reseaux-tcpip.html',D+'booklab-reseaux-tcpip.html')  # le fichier unique, à télécharger depuis le site
     v=hashlib.sha256((h+m).encode()).hexdigest()[:12]
     F=['./','manifest.webmanifest']+['icons/'+f for f in I]
     open(D+'sw.js','w').write(open(R+'/web/sw.js').read().replace('@VERSION@',v).replace('@FICHIERS@',json.dumps(F)))
