@@ -70,6 +70,9 @@ archive/                                             ancien prototype, conservé
 ## Le cours : un programme, pas une copie du PDF
 - Le PDF du Site du Zéro n'est qu'une INSPIRATION (ton, façon d'aborder). Chaque séance est écrite avec nos mots, à jour
   pour 2026 (IPv6, Wi-Fi 6/7, QUIC, TLS 1.3, iproute2…), et `outils/reprise.py` doit rester proche de 0 % pour elle.
+- contenu/glossaire.md : un terme par bloc, `**Terme** (autres noms) · id-de-séance`, puis la définition. construire.py
+  (`glossaire()`) vérifie que la séance existe et qu'aucun terme n'est en double, trie, et range le tout dans `RX.LIVRE.glossaire`.
+  La page `#/glossaire/ID` l'affiche ; la recherche l'indexe. C'est aussi la base des futurs glossaires traduits.
 - contenu/programme.md : 7 niveaux, 42 séances. construire.py le lit (`programme()`), ordonne les séances, numérote,
   et publie les « à venir » (sans fichier) avec leurs objectifs : RX.LIVRE = { intro, parties: [{ n, titre, desc,
   chapitres: [{ id, n, titre, duree, objectifs, pratique, projetNiveau?, avenir? , html… }] }] }.

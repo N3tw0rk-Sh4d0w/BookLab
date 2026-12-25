@@ -136,6 +136,25 @@ def programme():
             x.pop('_',None)
             if 'id' not in x: raise SystemExit('programme : séance sans id : '+x['titre'])
     return intro,N
+def glossaire(ids):
+    """contenu/glossaire.md -> [{id, t, aussi, s, d}] : un terme, ses autres noms, la séance qui l'explique, la définition."""
+    f=R+'/contenu/glossaire.md'
+    if not os.path.exists(f): return {'intro':'','termes':[]}
+    blocs=re.split(r'\n\s*\n',open(f).read().strip());intro=[];T=[]
+    plat=lambda s:''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn')
+    for b in blocs:
+        if b.startswith('# '): continue
+        m=re.match(r'\*\*(.+?)\*\*(?:\s*\((.+?)\))?\s*·\s*([a-z0-9-]+)\s*\n(.+)$',b,re.S)
+        if not m:
+            if T: raise SystemExit('contenu/glossaire.md : entrée mal formée : '+b[:60])
+            intro.append(ligne(' '.join(b.split())));continue
+        if m[3] not in ids: raise SystemExit(f'contenu/glossaire.md : {m[1]} renvoie à une séance inconnue : {m[3]}')
+        T.append({'id':re.sub(r'[^a-z0-9]+','-',plat(m[1])).strip('-'),'t':m[1],'aussi':m[2] or '','s':m[3],'d':ligne(' '.join(m[4].split()))})
+    T.sort(key=lambda x:plat(x['t']));vus=set()
+    for x in T:
+        if x['id'] in vus: raise SystemExit('contenu/glossaire.md : terme en double : '+x['t'])
+        vus.add(x['id'])
+    return {'intro':' '.join(intro),'termes':T}
 def main():
     intro,NIV=programme();F={os.path.basename(f)[:-3]:f for f in glob.glob(R+'/contenu/chapitres/*.md')};CH=[];REF={};vus=set();k=0
     for niv in NIV:
@@ -151,7 +170,7 @@ def main():
         if f not in vus: raise SystemExit(f'contenu/chapitres/{f}.md : séance absente de contenu/programme.md')
     for p in REF['photo']:
         if not os.path.exists(f'{R}/web/img/{p}.jpg'): raise SystemExit('photo absente : '+p)
-    L={'intro':intro,'parties':NIV}
+    L={'intro':intro,'parties':NIV,'glossaire':glossaire({c['id'] for c in CH})}
     open(R+'/web/js/livre/contenu.js','w').write('/* Produit par outils/construire.py : modifier contenu/chapitres/ */\nRX.LIVRE = '+json.dumps(L,ensure_ascii=False).replace('\u2028','')+';\n')
     # fichier unique
     W=R+'/web/';h=open(W+'index.html').read();data=lambda p,t:f'data:{t};base64,'+base64.b64encode(open(p,'rb').read()).decode()
