@@ -29,7 +29,7 @@ Avec deux niveaux, on envoie un bit à chaque coup d'horloge. Avec quatre niveau
 - **Le débit** est la quantité de données qui passe chaque seconde : 100 Mbit/s, 1 Gbit/s. C'est la **largeur** de la route, le nombre de voies.
 - **La latence** est le temps que met un bit pour aller d'un bout à l'autre. C'est la **longueur** de la route. Elle se mesure en millisecondes (ms).
 
-Une autoroute à dix voies entre Cotonou et Paris aura un débit énorme, mais il faudra toujours des heures pour arriver. Pour télécharger un gros fichier, c'est le débit qui compte. Pour un jeu en ligne, un appel vidéo ou une page web faite de cent petits morceaux, c'est la latence.
+Une autoroute à dix voies entre deux villes lointaines aura un débit énorme, mais il faudra toujours des heures pour arriver. Pour télécharger un gros fichier, c'est le débit qui compte. Pour un jeu en ligne, un appel vidéo ou une page web faite de cent petits morceaux, c'est la latence.
 
 La latence a une limite que personne ne battra : la vitesse de la lumière. Dans une fibre, la lumière parcourt environ **200 000 km par seconde**, soit 1 ms pour 200 km. Cotonou et Paris sont à près de 4 800 km à vol d'oiseau, et les câbles font des détours : un aller-retour entre les deux ne descendra jamais sous une cinquantaine de millisecondes, quelle que soit la qualité de votre abonnement.
 
@@ -180,7 +180,7 @@ Le chemin de la fibre est fait de matériel bien concret. On creuse, ou on suit 
 
 @photo fibre-prise-murale | La prise optique, dans le logement : c'est là qu'on branche la fibre qui va vers la box
 
-Chez vous, la fibre arrive dans un boîtier qui transforme la lumière en signal électrique : l'**ONT** (_Optical Network Terminal_), parfois intégré à la box. Et à l'échelle de la planète, plus de 500 câbles sous-marins, totalisant plus d'un million de kilomètres de fibre, transportent la quasi-totalité du trafic entre les continents. Ils accostent sur toutes les côtes : à Marseille, à Lisbonne, à Mumbai, à Singapour, à Cotonou, à Lagos ou à Fortaleza.
+Chez vous, la fibre arrive dans un boîtier qui transforme la lumière en signal électrique : l'**ONT** (_Optical Network Terminal_), parfois intégré à la box. Et à l'échelle de la planète, plus de 500 câbles sous-marins, totalisant plus d'un million de kilomètres de fibre, transportent la quasi-totalité du trafic entre les continents. Ils accostent sur les côtes du monde entier.
 
 ee [Le cuivre s'en va] Dans beaucoup de pays, l'ancien réseau téléphonique en cuivre, qui transportait l'ADSL, est en train d'être démonté. La fibre le remplace pour les maisons, et la 4G, la 5G ou le satellite là où la fibre n'arrive pas encore.
 

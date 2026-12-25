@@ -2,7 +2,7 @@
 
 résumé: Comment une machine qui ne sait rien obtient en une seconde son adresse, sa passerelle et son serveur DNS. Les quatre messages, le bail, votre propre serveur, le relais qui sert plusieurs réseaux, les pièges de sécurité, et la manière dont IPv6 s'en passe.
 
-Vous entrez dans un maquis de Cotonou, vous demandez le mot de passe du Wi-Fi, et votre téléphone se connecte. Il n'a rien demandé, et pourtant il reçoit aussitôt une adresse IP, l'adresse de la passerelle, celle du serveur DNS. Il pourra s'en servir pendant quelques heures. Personne ne l'a configuré à la main.
+Vous entrez dans un café ou un maquis, vous demandez le mot de passe du Wi-Fi, et votre téléphone se connecte. Il n'a rien demandé, et pourtant il reçoit aussitôt une adresse IP, l'adresse de la passerelle, celle du serveur DNS. Il pourra s'en servir pendant quelques heures. Personne ne l'a configuré à la main.
 
 Le protocole qui fait ce travail s'appelle **DHCP**, pour *Dynamic Host Configuration Protocol*. Il tourne dans votre box, dans le routeur du maquis, dans les serveurs des entreprises. Sans lui, chaque appareil devrait être réglé à la main, et deux appareils finiraient tôt ou tard avec la même adresse.
 

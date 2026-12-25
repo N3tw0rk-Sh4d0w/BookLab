@@ -57,7 +57,7 @@
         el('ol', { class: 'ld-etapes' },
           etape(1, 'Vous lisez', 'Une séance à la fois, dans l\'ordre. Chaque idée arrive avec un schéma qui se déroule étape par étape, à votre rythme.'),
           etape(2, 'Vous pratiquez, au bon moment', 'Quand la théorie est en place, la séance vous donne la main : des questions, des schémas à manipuler, et un terminal pour taper vous-même les commandes. Pas avant.'),
-          etape(3, 'Vous validez', 'Chaque séance se termine par son projet : un quiz et des exercices vérifiés automatiquement. Réussie, elle gagne son étoile ★ dans le sommaire. Chaque niveau finit par un projet plus costaud.')),
+          etape(3, 'Vous validez', 'Chaque séance se termine par son projet : un quiz et des exercices vérifiés automatiquement. Une barre montre où vous en êtes : la séance n\'est terminée que lue en entier, sans vous presser, avec ses labos, ses questions et son projet faits. Chaque niveau finit par un projet plus costaud.')),
         el('p', { class: 'ld-b' }, btn(c ? '#/livre/' + c.id : premier ? '#/livre/' + premier.id : '#/livre', c ? 'Reprendre le cours' : 'Commencer par la séance 1', 'fort'))),
 
       el('section', { class: 'ld-sec ld-salon' },
@@ -73,6 +73,9 @@
       el('section', { class: 'ld-sec ld-inst' }, el('h2', {}, 'À emporter partout'),
         el('p', {}, 'BookLab s\'installe comme une application, sur ordinateur comme sur téléphone, et marche ensuite sans connexion. Il existe aussi en un seul fichier, à partager par clé USB ou par message. Votre progression vous suit d\'un appareil à l\'autre par un QR code, sans compte.'),
         el('p', { class: 'ld-b' }, el('button', { class: 'btn fort', onclick: () => RX.installer() }, location.protocol.startsWith('http') ? 'Installer ou télécharger' : 'Utiliser sans connexion'), el('button', { class: 'btn', onclick: () => RX.panneauProgression() }, 'Transférer ma progression'))),
+      el('section', { class: 'ld-sec ld-auteur' }, el('h2', {}, 'Qui a fait BookLab ?'),
+        el('p', {}, el('b', {}, RX.MARQUE.auteur.nom), ` (${RX.MARQUE.auteur.alias}). ${RX.MARQUE.auteur.role} BookLab est gratuit, son code est libre, et le cours est partagé sous licence Creative Commons.`),
+        el('p', { class: 'ld-b' }, btn('#/apropos', 'À propos, licences et contact'), el('a', { class: 'btn', href: RX.MARQUE.auteur.contact, target: '_blank', rel: 'noopener' }, 'Signaler une erreur'))),
       pied()));
     garder(apercu(boite));
   };

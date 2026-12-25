@@ -2,7 +2,7 @@
 
 résumé: Configurer une machine à la main, c'est facile. En configurer dix sans en oublier, et pouvoir le refaire demain à l'identique, c'est un autre métier. Vous décrivez l'état voulu de vos serveurs dans des fichiers, vous les déployez avec Ansible sur dix machines à la fois, et vous découvrez ce qui se passe vraiment derrière : des connexions SSH, de petits programmes envoyés dans le tunnel, des réponses en JSON. Vous pilotez aussi un routeur par son API RESTCONF, sans jamais taper une ligne de sa console.
 
-Houéfa administre les serveurs d'une société de services à Cotonou. Neuf machines dans la salle des serveurs, une dixième à l'agence de Natitingou, et une seule personne pour tout faire.
+Houéfa administre les serveurs d'une société de services. Neuf machines dans la salle des serveurs du siège, une dixième dans l'agence de Natitingou, à l'autre bout du pays, et une seule personne pour tout faire.
 
 Un lundi matin, un bulletin de sécurité tombe : il faut interdire la connexion SSH par mot de passe, partout. Sur une machine, cela prend deux minutes : ouvrir le fichier, changer une ligne, relancer le service. Sur dix, il faut répéter dix fois ces deux minutes sans se tromper une seule fois. Il faut aussi s'en souvenir le jour où une onzième machine arrivera, et pouvoir prouver à l'auditeur que c'est fait.
 
@@ -52,7 +52,7 @@ houefa: ansible-inventory --graph => le même inventaire, vu par Ansible
 
 Le premier fichier, `ansible.cfg`, règle Ansible pour ce dossier : quel inventaire lire, combien de machines traiter à la fois (`forks`), combien de temps attendre une machine silencieuse. Ansible le cherche dans le dossier courant, ce qui explique le `cd infra` du début.
 
-Le deuxième, l'**inventaire**, liste les machines. Chaque ligne donne un nom, celui qu'on tapera dans les commandes, et l'adresse à laquelle la joindre (`ansible_host`). Les noms entre crochets sont des groupes : `siege` pour les neuf serveurs de Cotonou, `nord` pour celui de Natitingou, et `serveurs`, un groupe fait des deux autres (`:children`). La section `[serveurs:vars]` donne une variable à tout le groupe : on se connecte en `root`. Dans une plus grande infrastructure, on se connecterait avec un compte dédié et on passerait administrateur avec `become`, mais le principe reste le même.
+Le deuxième, l'**inventaire**, liste les machines. Chaque ligne donne un nom, celui qu'on tapera dans les commandes, et l'adresse à laquelle la joindre (`ansible_host`). Les noms entre crochets sont des groupes : `siege` pour les neuf serveurs du siège, `nord` pour celui de Natitingou, et `serveurs`, un groupe fait des deux autres (`:children`). La section `[serveurs:vars]` donne une variable à tout le groupe : on se connecte en `root`. Dans une plus grande infrastructure, on se connecterait avec un compte dédié et on passerait administrateur avec `become`, mais le principe reste le même.
 
 Le troisième, le **playbook**, décrit ce que doivent être les serveurs. On y vient juste après.
 
@@ -124,7 +124,7 @@ Natitingou répond de nouveau. Place au playbook.
 @labo auto vue=reseau node=houefa titre="Le playbook"
 houefa: cd infra => le dossier du projet
 houefa: cat socle.yml => le socle commun des serveurs
-houefa: ansible-playbook socle.yml -l siege => le déployer sur les neuf serveurs de Cotonou
+houefa: ansible-playbook socle.yml -l siege => le déployer sur les neuf serveurs du siège
 
 Le fichier est écrit en **YAML**, un format où l'indentation fait la structure. Un tiret commence un élément de liste ; `clé: valeur` range une valeur sous un nom ; tout ce qui est décalé de deux espaces de plus appartient à la ligne au-dessus. Ici, le playbook est une liste d'une seule **pièce** (*play*), qui associe le groupe `serveurs` à quatre tâches.
 

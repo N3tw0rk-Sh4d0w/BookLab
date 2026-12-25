@@ -10,7 +10,7 @@ Ce petit miracle, et beaucoup d'autres, vient d'un protocole de transport arriv�
 
 ## Ce qui ralentit le Web avec TCP
 
-Rappelons les trois défauts, avec des chiffres. Entre Cotonou et un serveur à Paris, un aller-retour (le **RTT**, pour *round-trip time*) prend souvent autour de 100 millisecondes. Ce temps est dicté par la distance et la vitesse de la lumière dans la fibre. Aucun progrès technique ne le fera beaucoup baisser.
+Rappelons les trois défauts, avec des chiffres. Avec un serveur situé sur un autre continent, un aller-retour (le **RTT**, pour *round-trip time*) prend souvent autour de 100 millisecondes. Ce temps est dicté par la distance et la vitesse de la lumière dans la fibre. Aucun progrès technique ne le fera beaucoup baisser.
 
 1. **Trois allers-retours avant la page.** Il faut d'abord ouvrir la connexion TCP, puis négocier le chiffrement avec TLS 1.3, et enfin demander la page. Avec l'ancien TLS 1.2, c'était même quatre. Cela fait 300 ms d'attente pure, avant le premier octet utile.
 2. **Le blocage en tête de file.** HTTP/2 fait passer plusieurs fichiers dans une seule connexion TCP. Mais TCP ne voit qu'un seul flot d'octets. Si un paquet se perd, tout ce qui est arrivé derrière attend son renvoi, même les fichiers qui n'ont rien à voir.

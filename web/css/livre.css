@@ -229,3 +229,23 @@ body[data-page=accueil] .rech, body[data-page=accueil] .haut nav, body[data-page
 .prg-av { display: flex; align-items: center; gap: 12px; max-width: 30rem; margin: 14px 0 4px; }
 .somm .sm-t { flex: 1; } .sm-pc { font-size: .75rem; color: var(--encre2); font-variant-numeric: tabular-nums; white-space: nowrap; align-self: center; } .sm-pc:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .lv-av-b i { transition: none; } }
+
+/* La progression réelle : la barre s'ouvre sur le détail, le bilan en bas de séance, les remises à zéro. */
+.lv-av-t { border: 0; background: none; padding: 4px 2px; font: inherit; font-size: .85rem; color: var(--encre2); cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lv-av-t:hover b, .lv-av-t:hover .lv-av-d { text-decoration: underline; } .lv-av-i { margin-left: 4px; font-size: .75em; }
+@media (max-width: 600px) { .lv-av-d { display: none; } }
+.lv-bl { border: 1px solid var(--trait2); border-radius: 12px; background: var(--papier); padding: 18px 20px 12px; margin: 0 auto 30px; }
+.lv-bl h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.bl-r { color: var(--encre2); font-size: .92rem; margin: 0 0 6px; }
+.bl-l { list-style: none; margin: 8px 0 0; padding: 0; }
+.bl-l li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--trait); margin: 0; max-width: none; }
+.bl-l li > div { flex: 1; min-width: 0; } .bl-l b { display: block; font-weight: 600; } .bl-l small { display: block; color: var(--encre2); font-size: .86rem; margin-top: 2px; }
+.bl-c { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--trait2); font-size: .8rem; font-weight: 700; }
+.bl-l li.ok .bl-c { background: var(--bon); border-color: var(--bon); color: var(--sur); } .bl-l li.ok b { color: var(--encre2); }
+.bl-raz { margin: 12px 0 4px; } .dlg .bl-l li { padding: 8px 0; }
+.btn.danger-l { color: var(--mal); } .btn.danger-l:hover { border-color: var(--mal); }
+.btn.rouge { background: var(--mal); color: var(--sur); border-color: var(--mal); } .btn.rouge:hover { filter: brightness(1.1); }
+.btn.petit { font-size: .84rem; padding: .3em .75em; }
+.prg-nh { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.prg-aide { font-size: .9rem; color: var(--encre2); max-width: 40rem; }
+.ld-auteur p { max-width: 44rem; }

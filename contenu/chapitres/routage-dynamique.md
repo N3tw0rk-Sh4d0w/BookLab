@@ -4,7 +4,7 @@ résumé: Comment les routeurs s'échangent leurs routes tout seuls : les deux g
 
 À la séance précédente, vous avez écrit des routes à la main. Avec deux routeurs, c'était facile. Avec quatre, il fallait déjà une feuille de papier pour ne pas oublier un retour.
 
-Maintenant, imaginez un opérateur béninois. Il a des routeurs à Cotonou, Porto-Novo, Bohicon, Parakou, Djougou, Natitingou, Kandi… Une centaine de liaisons entre eux, en fibre ou en faisceau hertzien. Une nuit, une pelleteuse coupe la fibre entre Bohicon et Parakou. Qui se lève pour réécrire les routes de cinquante routeurs ? Et combien de temps le Nord du pays reste-t-il coupé en attendant ?
+Maintenant, imaginez un opérateur qui couvre tout un pays, par exemple le Bénin. Il a des routeurs à Cotonou, Porto-Novo, Bohicon, Parakou, Djougou, Natitingou, Kandi… Une centaine de liaisons entre eux, en fibre ou en faisceau hertzien. Une nuit, une pelleteuse coupe la fibre entre Bohicon et Parakou. Qui se lève pour réécrire les routes de cinquante routeurs ? Et combien de temps le Nord du pays reste-t-il coupé en attendant ?
 
 Personne ne se lève. Les routeurs s'en chargent eux-mêmes. Ils se parlent en permanence, se racontent ce qu'ils voient, remarquent qu'un voisin s'est tu, et recalculent leurs chemins. Le trafic repart par un autre côté, en moins d'une seconde quand c'est bien réglé. C'est le **routage dynamique**, et c'est ce que vous allez construire dans cette séance.
 

@@ -2,7 +2,7 @@
 
 résumé: Comment une seule adresse publique sert toute une maison, comment on ouvre une porte vers un serveur, pourquoi cette porte reste parfois fermée chez les opérateurs qui partagent leurs adresses, et ce qui protège la maison quand IPv6 rend le NAT inutile.
 
-Comptez les appareils connectés chez Sèna, à Cotonou :
+Comptez les appareils connectés chez Sèna :
 - deux ordinateurs et trois téléphones ;
 - la télévision, la caméra de l'entrée et la console de son petit frère.
 

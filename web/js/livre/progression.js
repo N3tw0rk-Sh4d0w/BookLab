@@ -2,7 +2,8 @@
    - un fichier (enregistrer / ouvrir), qui marche sans connexion ;
    - un QR code qui contient une adresse « …#/reprise/CODE » : l'appareil photo de l'autre téléphone l'ouvre,
      BookLab montre ce que contient le code et l'ajoute à la progression locale si on le demande.
-   Le code voyage après le « # » de l'adresse : il n'est jamais envoyé au serveur. On ajoute, on n'efface jamais. */
+   Le code voyage après le « # » de l'adresse : il n'est jamais envoyé au serveur. On ajoute, on n'efface jamais.
+   La lecture et les labos voyagent aussi : la séance n'est terminée, ici comme là-bas, que si tout est vraiment fait. */
 (function () {
   'use strict';
   const RX = globalThis.RX, el = RX.el, P = RX.prefs;
@@ -18,12 +19,20 @@
   const passer = async (u, T) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
   const chapitres = () => new Set((RX.LIVRE ? RX.LIVRE.parties : []).flatMap(p => p.chapitres.map(c => c.id)));
 
-  const etat = () => ({ v: 1, l: Object.keys(P.get('lus', {})), p: Object.keys(P.get('projets', {})), t: Object.keys(P.get('tp', {})), d: P.get('defis', {}), a: commencees(), r: P.get('dernier') || '' });
-  /* Les séances commencées, sans celles déjà terminées (inutile d'alourdir le QR code). */
-  function commencees() { const l = P.get('lus', {}), o = {}; for (const [id, v] of Object.entries(P.get('avance', {}))) if (!l[id] && v > 0) o[id] = Math.min(100, v); return o; }
-  const compter = e => ({ lus: (e.l || []).length, projets: (e.p || []).length, tp: (e.t || []).length, commencees: Object.keys(e.a || {}).filter(id => !(e.l || []).includes(id)).length });
+  /* Ce qui voyage : séances terminées (pour l'affichage), projets, TP, scores, et le détail de la lecture et des labos,
+     sous une forme compacte (true = tout est fait ; sinon les secondes de lecture section par section, dans l'ordre
+     de la séance, ou les numéros des commandes lancées) pour que le QR code reste lisible. */
+  const seances = () => (RX.suivi ? RX.suivi.seances() : []), cmdsDe = k => { const [id, n] = k.split('#'), c = seances().find(x => x.id === id); return c && c.labos && c.labos[+n] ? c.labos[+n][1] : null; };
+  const compacter = () => {
+    const LE = P.get('lecture', {}), LB = P.get('labos', {}), e = {}, k = {};
+    for (const c of seances()) { const T = LE[c.id]; if (!T) continue; const v = (c.mots || []).map(([s, m]) => Math.min(RX.suivi.requis(m), T[s] || 0)); if (!v.some(Boolean)) continue; e[c.id] = (c.mots || []).every(([s, m], i) => v[i] >= RX.suivi.requis(m)) ? true : v; }
+    for (const [x, L] of Object.entries(LB)) { const C = cmdsDe(x); if (!C || !L.length) continue; k[x] = C.length && C.every((_, j) => L.includes(j)) ? true : L; }
+    return { e, k };
+  };
+  const etat = () => { const { e, k } = compacter(); return { v: 1, l: Object.keys(P.get('lus', {})), p: Object.keys(P.get('projets', {})), t: Object.keys(P.get('tp', {})), d: P.get('defis', {}), e, k, r: P.get('dernier') || '' }; };
+  const compter = e => { const l = e.l || [], c = new Set([...Object.keys(e.e || {}), ...Object.keys(e.k || {}).map(k => k.split('#')[0]), ...Object.keys(e.a || {})]); return { lus: l.length, projets: (e.p || []).length, tp: (e.t || []).length, commencees: [...c].filter(id => !l.includes(id)).length }; };
   const total = n => n.lus + n.projets + n.tp + (n.commencees || 0);
-  const phrase = n => [n.lus ? `${n.lus} séance${n.lus > 1 ? 's' : ''} lue${n.lus > 1 ? 's' : ''}` : '', n.projets ? `${n.projets} projet${n.projets > 1 ? 's' : ''} réussi${n.projets > 1 ? 's' : ''}` : '', n.tp ? `${n.tp} TP terminé${n.tp > 1 ? 's' : ''}` : '', n.commencees ? `${n.commencees} séance${n.commencees > 1 ? 's' : ''} commencée${n.commencees > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ') || 'rien de terminé pour l\'instant';
+  const phrase = n => [n.lus ? `${n.lus} séance${n.lus > 1 ? 's' : ''} terminée${n.lus > 1 ? 's' : ''}` : '', n.projets ? `${n.projets} projet${n.projets > 1 ? 's' : ''} réussi${n.projets > 1 ? 's' : ''}` : '', n.tp ? `${n.tp} TP terminé${n.tp > 1 ? 's' : ''}` : '', n.commencees ? `${n.commencees} séance${n.commencees > 1 ? 's' : ''} commencée${n.commencees > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ') || 'rien de commencé pour l\'instant';
 
   /* Le code : « z » + JSON compressé (deflate) en base64 URL, ou « j » + JSON non compressé si le navigateur ne sait pas compresser. */
   const coder = async e => { const u = new TextEncoder().encode(JSON.stringify(e)); if (globalThis.CompressionStream) { try { return 'z' + b64u.enc(await passer(u, CompressionStream)); } catch (x) { /* on passe au code non compressé */ } } return 'j' + b64u.enc(u); };
@@ -31,11 +40,19 @@
 
   /* Ajoute sans rien effacer : ce qui est déjà fait le reste, un meilleur score remplace un moins bon. Rend ce qui est nouveau. */
   const fusionner = e => {
-    const C = chapitres(), maintenant = Date.now(), ok = (k, id) => typeof id === 'string' && (k === 'tp' ? !RX.TP || RX.TP[id] : !C.size || C.has(id));
+    const C = chapitres(), maintenant = Date.now(), ok = (k, id) => typeof id === 'string' && (k === 'tp' ? !RX.TP || RX.TP[id] : !C.size || C.has(id)), avant = new Set(Object.keys(P.get('lus', {})));
     const ajouter = (k, ids) => { const o = Object.assign({}, P.get(k, {})); let n = 0; for (const id of ids || []) if (ok(k, id) && !(id in o)) { o[id] = maintenant; n++; } if (n) P.set(k, o); return n; };
-    const n = { lus: ajouter('lus', e.l), projets: ajouter('projets', e.p), tp: ajouter('tp', e.t) };
+    const n = { projets: ajouter('projets', e.p), tp: ajouter('tp', e.t) }, touchees = new Set();
     const D = Object.assign({}, P.get('defis', {})); let nd = 0; for (const [k, v] of Object.entries(e.d || {})) if (typeof v === 'number' && !(D[k] >= v)) { D[k] = v; nd++; } if (nd) P.set('defis', D);
-    const A = Object.assign({}, P.get('avance', {})); n.commencees = 0; for (const [id, v] of Object.entries(e.a || {})) if (ok('lus', id) && typeof v === 'number' && v > 0 && !(A[id] >= v)) { A[id] = Math.min(100, Math.floor(v)); n.commencees++; } if (n.commencees) P.set('avance', A);
+    /* Lecture : le plus long temps passé sur chaque section gagne. */
+    const LE = Object.assign({}, P.get('lecture', {})); let nl = 0;
+    for (const [id, v] of Object.entries(e.e || {})) { const c = seances().find(x => x.id === id); if (!c || !ok('lus', id)) continue; const m = Object.assign({}, LE[id] || {}); (c.mots || []).forEach(([s, w], i) => { const t = v === true ? RX.suivi.requis(w) : Array.isArray(v) && typeof v[i] === 'number' ? Math.min(RX.suivi.requis(w), v[i]) : 0; if (t > (m[s] || 0)) { m[s] = t; nl++; touchees.add(id); } }); LE[id] = m; }
+    if (nl) P.set('lecture', LE);
+    /* Labos : les commandes faites ici ou là-bas. */
+    const LB = Object.assign({}, P.get('labos', {})); let nb = 0;
+    for (const [k, v] of Object.entries(e.k || {})) { const cm = cmdsDe(k); if (!cm || !ok('lus', k.split('#')[0])) continue; const u = new Set(LB[k] || []), t = u.size; (v === true ? (cm.length ? cm.map((_, j) => j) : [-1]) : Array.isArray(v) ? v : []).forEach(x => { if (typeof x === 'number') u.add(x); }); if (u.size > t) { LB[k] = [...u]; nb++; touchees.add(k.split('#')[0]); } }
+    if (nb) P.set('labos', LB);
+    if (RX.suivi) RX.suivi.synchro(); const L = P.get('lus', {}); n.lus = Object.keys(L).filter(id => !avant.has(id)).length; n.commencees = [...touchees].filter(id => !L[id]).length;
     if (!P.get('dernier') && e.r && ok('lus', e.r)) P.set('dernier', e.r);
     return n;
   };

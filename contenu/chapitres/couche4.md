@@ -163,7 +163,7 @@ Les numéros de départ sont **tirés au hasard**. Ce n'est pas un détail : si 
 client: nc -zv 192.168.0.80 80 => ouvrir une connexion, puis la fermer aussitôt, sans rien dire
 client: nc -zv 192.168.0.80 81 => et sur un port fermé : un SYN, un RST, et c'est tout
 
-Une poignée de main coûte **un aller-retour complet** avant de pouvoir envoyer quoi que ce soit. Entre Cotonou et un serveur à Paris, c'est environ 100 millisecondes. Si l'on ajoute ensuite la négociation du chiffrement, on arrive vite à plusieurs allers-retours avant la première image d'une page. Gardez ce chiffre en tête : il explique pourquoi on a inventé QUIC.
+Une poignée de main coûte **un aller-retour complet** avant de pouvoir envoyer quoi que ce soit. Avec un serveur sur un autre continent, à quelques milliers de kilomètres, c'est facilement 100 millisecondes. Si l'on ajoute ensuite la négociation du chiffrement, on arrive vite à plusieurs allers-retours avant la première image d'une page. Gardez ce chiffre en tête : il explique pourquoi on a inventé QUIC.
 
 ### Envoyer : séquences et accusés de réception
 

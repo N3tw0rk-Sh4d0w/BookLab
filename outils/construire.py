@@ -103,7 +103,15 @@ def chapitre(f):
     h='\n'.join(out)
     # Plusieurs photos qui se suivent : côte à côte (une galerie), plutôt qu'un long ruban d'images.
     h=re.sub(r'<figure class="ph">.*?</figure>(?:\n<figure class="ph">.*?</figure>)+',lambda m:f'<div class="phs" style="--n:{m.group(0).count("<figure")}">'+m.group(0)+'</div>',h)
-    C['html']=h;return C,refs
+    C['html']=h
+    # La lecture, section par section (avant le premier titre : « »), en nombre de mots : l'application en tire le temps
+    # qu'il faut au moins passer sur chaque section pour la compter comme lue. Les labos, quiz et animations n'y comptent pas.
+    M=[];k=''
+    for i,b in enumerate(re.split(r'(<h2 id="[^"]*")',h)):
+        if b.startswith('<h2 id="'): k=b[8:-1];continue
+        t=re.sub(r'<script.*?</script>|<[^>]+>',' ',b,flags=re.S);n=len(re.findall(r'\w+',html.unescape(t)))
+        if n or i==0: M.append([k,n])
+    C['mots']=M;return C,refs
 def site(h):
     """dist/site/ : le même livre, prêt à publier sur un hébergement statique, installable et lisible sans connexion."""
     D=R+'/dist/site/';shutil.rmtree(D,ignore_errors=True);os.makedirs(D+'icons')

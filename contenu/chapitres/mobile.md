@@ -75,7 +75,7 @@ Deux numéros identifient un téléphone sur le réseau, et on les confond souve
 
 L'**IMEI** est le numéro de série de l'appareil, quinze chiffres gravés dans le modem. Il suit le téléphone, même si vous changez de SIM. C'est lui qu'on signale quand un téléphone est volé.
 
-L'**IMSI** identifie l'abonné. Il est inscrit dans la SIM et commence par le code du pays (MCC : 208 pour la France, 262 pour l'Allemagne, 616 pour le Bénin) et celui de l'opérateur (MNC). C'est lui que le réseau facture.
+L'**IMSI** identifie l'abonné. Il est inscrit dans la SIM et commence par le code du pays (le MCC, par exemple 616 pour le Bénin) et celui de l'opérateur (MNC). C'est lui que le réseau facture.
 
 La SIM contient aussi une clé secrète, partagée avec la base d'abonnés de l'opérateur, et que personne ne lit jamais, pas même le téléphone. Pour vérifier qui vous êtes, le réseau envoie un défi, un nombre au hasard. La SIM le mélange avec la clé et renvoie le résultat. Le réseau fait le même calcul de son côté et compare. La clé ne voyage pas. Le réseau, lui aussi, prouve qu'il connaît la clé : c'est ce qui empêche une fausse antenne de se faire passer pour l'opérateur en 4G et en 5G (la 2G, elle, n'avait pas cette protection dans l'autre sens, une raison de plus de l'éteindre).
 

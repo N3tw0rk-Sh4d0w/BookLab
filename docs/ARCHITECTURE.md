@@ -23,8 +23,15 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
 - `web/js/livre/installer.js` : enregistrement (seulement en http(s) ET si la page a un manifeste, donc ni en file:// ni dans web/),
   avis (RX.avis), couleur de la barre selon le thème, bouton « Installer » (Chrome/Edge/Android ; consigne Partager sur iPhone).
 - Icône : `python3 outils/icones.py` (cinq strates, une par couche, de plus en plus larges : l'encapsulation).
-- La progression du lecteur reste dans localStorage (`rx-prefs`), propre à chaque appareil : `lus`, `projets`, `tp`, `defis`,
-  et `avance` (`{séance: pourcentage}`, le plus loin lu, jamais en arrière ; transféré avec le reste, fusion au maximum).
+- La progression du lecteur reste dans localStorage (`rx-prefs`), propre à chaque appareil : `projets`, `tp`, `defis`,
+  `lecture` (`{séance: {section: secondes}}`) et `labos` (`{« séance#n »: [numéros des commandes lancées]}`). `lus`
+  (séances terminées) en est DÉDUIT par web/js/livre/suivi.js, jamais coché à la main ; l'ancien `avance` (défilement) n'est plus lu.
+- Progression réelle (suivi.js) : construire.py compte les mots de chaque section (`mots: [[id-du-h2, n], …]`, « » avant
+  le premier titre) ; une section est lue après max(4 s, min(240 s, mots / 8)) passés à l'écran (moitié de la zone visible
+  ou 60 % de la section, onglet visible, compté chaque seconde). Activités : chaque @labo (toutes ses commandes proposées,
+  sur la bonne machine, signalées par l'option `surCmd` du Labo), le quiz (répondu jusqu'au bout : clé « séance:quiz »
+  dans `defis`), chaque @tp, le @projet. Pourcentage = (lecture + activités faites / activités) / 2 ; 100 % seulement si
+  tout est fait. Remise à zéro : `RX.suivi.raz([ids])` (séance, niveau) et `RX.suivi.razTout()` ; tests/cas-suivi.js.
 
 ## Principes
 - Scripts JS classiques (pas d'ES modules) sur l'espace `RX` : marche en file://, sans build ni Node.
@@ -55,6 +62,7 @@ web/js/livre/accueil.js                              page d'accueil (RX.pageAccu
 web/js/livre/projet.js                               fiche « Projet du chapitre » (voir plus bas)
 web/js/livre/marque.js                               nom, signature, sous-titre, adresse du site : SEULE source (lue aussi par construire.py)
 web/js/livre/qr.js                                   générateur de QR codes (RX.qr, RX.qrSVG), comparé à segno dans tests/cas-qr.js
+web/js/livre/suivi.js                                progression réelle : lecture au temps passé, activités, pourcentage, remises à zéro
 web/js/livre/progression.js                          RX.fenetre (dialogue), progression en fichier ou par QR code (#/reprise/CODE, fusion sans effacer)
 .github/workflows/pages.yml                          à chaque envoi sur main : construire, tester, publier dist/site/ sur GitHub Pages
 version.json (dist/site/)                            empreinte + date de construction (aussi dans RX.VERSION de chaque fichier) : le fichier
@@ -129,7 +137,7 @@ archive/                                             ancien prototype, conservé
 - Chaque chapitre finit par « ## Projet du chapitre » : un mot d'introduction, le quiz, parfois un TP ou un exercice,
   puis `@projet titre="…" questions=N tp=a,b defis=anim:N` qui affiche la fiche de bilan (web/js/livre/projet.js).
 - Réussites gardées dans prefs : `defis` (« chapitre:quiz » ou « chapitre:anim » -> meilleur score, via RX.defi),
-  `tp` (TP réussis), `projets` (chapitres validés : étoile dans le sommaire et sur l'accueil ; le chapitre passe aussi « terminé »).
+  `tp` (TP réussis), `projets` (projets réussis : étoile dans le sommaire ; c'est une des activités de la séance, voir suivi.js).
 - Un exercice qui compte pour un projet appelle `RX.defi(d.cle, score)` (d.cle est posé par construire.py) et a son libellé dans DEFIS (projet.js).
 - tests/cas-contenu.js vérifie chaque fiche : TP existants, exercice présent et branché, quiz d'au moins 4 questions.
 

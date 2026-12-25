@@ -20,16 +20,24 @@ Le menu du haut donne aussi accès à tout : **Cours**, **Salon de simulation**,
 ### Le cours
 
 - 42 séances en 7 niveaux, de zéro au projet final. La page **Programme** (lien en haut du sommaire, ou sur l'accueil) donne pour chacune ses objectifs, sa durée et sa pratique.
-- Le sommaire (☰ sur téléphone) montre où vous en êtes : une séance lue est cochée,
-  un projet réussi gagne son étoile ★.
+- Le sommaire (☰ sur téléphone) montre où vous en êtes : une séance terminée est cochée,
+  un projet réussi gagne son étoile ★. En haut, trois liens : tout le programme, le glossaire, et « À propos »
+  (l'auteur, les licences, comment signaler une erreur). Sur téléphone, un toucher à côté du menu le referme.
 - Chaque idée arrive avec un schéma qui se déroule étape par étape. Vous avancez à votre rythme avec les boutons du schéma.
 - Quand la théorie est en place, le chapitre vous donne la main : des questions, des schémas à manipuler, et un terminal
   pour taper vous-même les commandes. Pas avant.
 - Chaque chapitre se termine par son **projet** : un quiz et des exercices vérifiés automatiquement.
 - Le **glossaire** (lien en haut du sommaire, sur la page Programme et en bas de chaque page) définit plus de cent termes
   en une ou deux phrases, chacun avec un lien vers la séance qui l'explique. La recherche le fouille aussi.
-- Une barre en haut de chaque séance montre où vous en êtes (le plus loin que vous ayez lu, en pourcentage) ; le même chiffre
-  apparaît dans le sommaire, et la page Programme donne le total du cours parcouru. « J'ai terminé ce chapitre » la met à 100 %.
+- Une barre en haut de chaque séance montre où vous en êtes. La lecture compte pour moitié : chaque section compte quand
+  elle est restée à l'écran le temps d'être lue (environ 8 mots par seconde), faire défiler la page ne suffit donc pas.
+  Les activités font l'autre moitié : chaque labo (toutes ses commandes proposées), les questions, les TP et le projet.
+  La séance n'est terminée (100 %) que quand tout est lu et fait. Touchez le pourcentage pour voir ce qui reste, avec un
+  bouton « Y aller » pour chaque chose ; le même bilan est en bas de la séance. Le chiffre apparaît aussi dans le sommaire,
+  et la page Programme donne le total par niveau et pour tout le cours.
+- Remettre à zéro : « Recommencer cette séance à zéro » (en bas de la séance ou dans le bilan), « Remettre ce niveau à zéro »
+  et « Tout remettre à zéro » (page Programme). BookLab demande confirmation et propose d'enregistrer d'abord la progression
+  dans un fichier. Le thème et les réglages du salon de simulation ne sont pas touchés.
 - Votre progression reste dans votre navigateur, sur cet appareil. Rien n'est envoyé nulle part.
 
 ### Le salon de simulation
@@ -161,6 +169,10 @@ gjs tests/moteur.js            # tests du moteur, des TP, des explications et du
 **Qui a fait BookLab ? Où signaler une erreur ?** OGOUNCHI Nelson (Network Shadow) ; tout est sur la page **À propos**
 (lien en bas de chaque page). Les erreurs et les idées se signalent par un ticket sur
 [le dépôt GitHub](https://github.com/N3tw0rk-Sh4d0w/BookLab/issues).
+
+**J'ai tout fait défiler et ma séance n'est pas à 100 %.** C'est voulu : une section compte quand elle est restée
+assez longtemps à l'écran pour être lue, et la séance attend aussi ses labos, ses questions, ses TP et son projet.
+Touchez le pourcentage en haut de la séance : la liste dit ce qui manque.
 
 **Ma progression a disparu.** Elle est gardée dans le navigateur, propre à chaque appareil et à chaque adresse :
 le fichier local et le site en ligne ont chacun la leur. Vider les données du site l'efface.

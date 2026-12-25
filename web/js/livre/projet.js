@@ -1,6 +1,7 @@
 /* Le projet du chapitre : une fiche qui rassemble les épreuves (questions, TP, exercices) et se coche toute seule.
    @projet questions=N tp=a,b defis=nom:N  ->  <div data-projet data-chap data-questions data-tps data-defis>.
-   Quand tout est réussi, le chapitre est marqué « réussi » (prefs.projets) dans le sommaire et sur l'accueil. */
+   Quand tout est réussi, le projet est marqué « réussi » (prefs.projets) : c'est l'une des activités qui comptent
+   pour terminer la séance (voir suivi.js). */
 (function () {
   'use strict';
   const RX = globalThis.RX, el = RX.el, P = RX.prefs;
@@ -31,11 +32,11 @@
     };
     const dessiner = () => {
       const L = epreuves(), faits = L.filter(x => x.ok).length, fini = L.length && faits === L.length;
-      if (fini && !P.get('projets', {})[chap]) { if (!P.get('lus', {})[chap]) P.set('lus', Object.assign({}, P.get('lus', {}), { [chap]: Date.now() })); P.set('projets', Object.assign({}, P.get('projets', {}), { [chap]: Date.now() })); RX.avis && RX.avis('Projet réussi : ce chapitre est validé.', null, null, 5000); }
+      if (fini && !P.get('projets', {})[chap]) { P.set('projets', Object.assign({}, P.get('projets', {}), { [chap]: Date.now() })); RX.avis && RX.avis('Projet réussi : une étoile de plus pour cette séance.', null, null, 5000); }
       e.classList.toggle('fini', !!fini);
       RX.mettre(e, el('div', { class: 'pj-h' }, el('div', {}, el('p', { class: 'pj-k' }, 'Projet du chapitre'), el('h3', {}, d.titre || 'Testez-vous')), el('span', { class: 'pj-e', 'aria-label': `${faits} épreuves réussies sur ${L.length}` }, `${faits}/${L.length}`)),
         el('ol', { class: 'pj-l' }, L.map((x, i) => el('li', { class: x.ok ? 'ok' : '' }, el('span', { class: 'pj-c', 'aria-hidden': 'true' }, x.ok ? '✓' : String(i + 1)), el('div', {}, el('b', {}, x.t), el('small', {}, x.x)), x.ok ? null : el('button', { type: 'button', class: 'btn', onclick: x.aller }, 'Y aller')))),
-        el('p', { class: 'pj-f', role: 'status' }, fini ? 'Projet réussi. Vous maîtrisez ce chapitre : bravo !' : faits ? `Encore ${L.length - faits} épreuve${L.length - faits > 1 ? 's' : ''}, et ce chapitre est validé.` : 'Chaque épreuve se coche toute seule dès qu’elle est réussie.'));
+        el('p', { class: 'pj-f', role: 'status' }, fini ? 'Projet réussi : bravo ! Il compte dans la progression de la séance, avec la lecture et les labos.' : faits ? `Encore ${L.length - faits} épreuve${L.length - faits > 1 ? 's' : ''}, et le projet est réussi.` : 'Chaque épreuve se coche toute seule dès qu’elle est réussie.'));
     };
     dessiner(); const off = [P.sur('defis', dessiner), P.sur('tp', dessiner)];
     return { detruire: () => off.forEach(f => f()) };

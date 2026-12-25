@@ -8,5 +8,5 @@ RX.debug = true; const voir = globalThis.voir = ARGV.includes('-v'), seul = ARGV
 globalThis.test = (nom, fn) => { if (seul && !nom.includes(seul)) return; try { fn(); ok++; } catch (e) { ko++; print(`ÉCHEC ${nom}\n   ${e.message}\n   ${(e.stack || '').split('\n').slice(0, 4).join('\n   ')}`); } };
 globalThis.vrai = (c, m) => { if (!c) throw new Error(m || 'faux'); }; globalThis.dans = (t, ...m) => { for (const x of m) if (!(x instanceof RegExp ? x.test(t) : t.includes(x))) throw new Error(`attendu : ${x}\n--- obtenu ---\n${t}`); }; globalThis.pasdans = (t, m) => { if (t.includes(m)) throw new Error(`inattendu : ${m}\n--- obtenu ---\n${t}`); };
 globalThis.ex = (s, n, l, o) => { const t = RX.executer(s, n, l, o); if (voir) print(`\n[${n}] ${l}\n${t}`); return t; };
-for (const f of ['cas-reseau.js', 'cas-services.js', 'cas-tp.js', 'cas-python.js', 'cas-qr.js', 'cas-pourquoi.js', 'cas-lignes.js', 'cas-contenu.js']) if (GLib.file_test(R + '/tests/' + f, GLib.FileTest.EXISTS)) (0, eval)(lire('tests/' + f));
+for (const f of ['cas-reseau.js', 'cas-services.js', 'cas-tp.js', 'cas-python.js', 'cas-qr.js', 'cas-pourquoi.js', 'cas-lignes.js', 'cas-contenu.js', 'cas-suivi.js']) if (GLib.file_test(R + '/tests/' + f, GLib.FileTest.EXISTS)) (0, eval)(lire('tests/' + f));
 print(`${ok} réussis, ${ko} en échec`); System.exit(ko ? 1 : 0);
