@@ -18,9 +18,12 @@
   const passer = async (u, T) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
   const chapitres = () => new Set((RX.LIVRE ? RX.LIVRE.parties : []).flatMap(p => p.chapitres.map(c => c.id)));
 
-  const etat = () => ({ v: 1, l: Object.keys(P.get('lus', {})), p: Object.keys(P.get('projets', {})), t: Object.keys(P.get('tp', {})), d: P.get('defis', {}), r: P.get('dernier') || '' });
-  const compter = e => ({ lus: (e.l || []).length, projets: (e.p || []).length, tp: (e.t || []).length });
-  const phrase = n => [n.lus ? `${n.lus} séance${n.lus > 1 ? 's' : ''} lue${n.lus > 1 ? 's' : ''}` : '', n.projets ? `${n.projets} projet${n.projets > 1 ? 's' : ''} réussi${n.projets > 1 ? 's' : ''}` : '', n.tp ? `${n.tp} TP terminé${n.tp > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ') || 'rien de terminé pour l\'instant';
+  const etat = () => ({ v: 1, l: Object.keys(P.get('lus', {})), p: Object.keys(P.get('projets', {})), t: Object.keys(P.get('tp', {})), d: P.get('defis', {}), a: commencees(), r: P.get('dernier') || '' });
+  /* Les séances commencées, sans celles déjà terminées (inutile d'alourdir le QR code). */
+  function commencees() { const l = P.get('lus', {}), o = {}; for (const [id, v] of Object.entries(P.get('avance', {}))) if (!l[id] && v > 0) o[id] = Math.min(100, v); return o; }
+  const compter = e => ({ lus: (e.l || []).length, projets: (e.p || []).length, tp: (e.t || []).length, commencees: Object.keys(e.a || {}).filter(id => !(e.l || []).includes(id)).length });
+  const total = n => n.lus + n.projets + n.tp + (n.commencees || 0);
+  const phrase = n => [n.lus ? `${n.lus} séance${n.lus > 1 ? 's' : ''} lue${n.lus > 1 ? 's' : ''}` : '', n.projets ? `${n.projets} projet${n.projets > 1 ? 's' : ''} réussi${n.projets > 1 ? 's' : ''}` : '', n.tp ? `${n.tp} TP terminé${n.tp > 1 ? 's' : ''}` : '', n.commencees ? `${n.commencees} séance${n.commencees > 1 ? 's' : ''} commencée${n.commencees > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ') || 'rien de terminé pour l\'instant';
 
   /* Le code : « z » + JSON compressé (deflate) en base64 URL, ou « j » + JSON non compressé si le navigateur ne sait pas compresser. */
   const coder = async e => { const u = new TextEncoder().encode(JSON.stringify(e)); if (globalThis.CompressionStream) { try { return 'z' + b64u.enc(await passer(u, CompressionStream)); } catch (x) { /* on passe au code non compressé */ } } return 'j' + b64u.enc(u); };
@@ -32,13 +35,14 @@
     const ajouter = (k, ids) => { const o = Object.assign({}, P.get(k, {})); let n = 0; for (const id of ids || []) if (ok(k, id) && !(id in o)) { o[id] = maintenant; n++; } if (n) P.set(k, o); return n; };
     const n = { lus: ajouter('lus', e.l), projets: ajouter('projets', e.p), tp: ajouter('tp', e.t) };
     const D = Object.assign({}, P.get('defis', {})); let nd = 0; for (const [k, v] of Object.entries(e.d || {})) if (typeof v === 'number' && !(D[k] >= v)) { D[k] = v; nd++; } if (nd) P.set('defis', D);
+    const A = Object.assign({}, P.get('avance', {})); n.commencees = 0; for (const [id, v] of Object.entries(e.a || {})) if (ok('lus', id) && typeof v === 'number' && v > 0 && !(A[id] >= v)) { A[id] = Math.min(100, Math.floor(v)); n.commencees++; } if (n.commencees) P.set('avance', A);
     if (!P.get('dernier') && e.r && ok('lus', e.r)) P.set('dernier', e.r);
     return n;
   };
 
   const adresse = code => (location.protocol.startsWith('http') ? location.origin + location.pathname : RX.MARQUE.site) + '#/reprise/' + code;
   const enregistrer = () => { const j = JSON.stringify({ app: RX.MARQUE.nom, type: 'progression', date: new Date().toISOString(), etat: etat() }, null, 1), a = el('a', { href: URL.createObjectURL(new Blob([j], { type: 'application/json' })), download: `booklab-progression-${new Date().toISOString().slice(0, 10)}.json` }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
-  const ouvrir = fin => { const i = el('input', { type: 'file', accept: '.json,application/json', hidden: true }); i.addEventListener('change', () => { const f = i.files[0]; i.remove(); if (!f) return; f.text().then(t => { const o = JSON.parse(t); if (!o || o.type !== 'progression' || !o.etat) throw new Error(); const n = fusionner(o.etat); RX.avis(n.lus + n.projets + n.tp ? `Progression ajoutée : ${phrase(n)}.` : 'Rien de nouveau dans ce fichier : tout y était déjà.', null, null, 6000); if (fin) fin(); }).catch(() => RX.avis('Ce fichier n\'est pas une progression BookLab.', null, null, 6000)); }); document.body.append(i); i.click(); };
+  const ouvrir = fin => { const i = el('input', { type: 'file', accept: '.json,application/json', hidden: true }); i.addEventListener('change', () => { const f = i.files[0]; i.remove(); if (!f) return; f.text().then(t => { const o = JSON.parse(t); if (!o || o.type !== 'progression' || !o.etat) throw new Error(); const n = fusionner(o.etat); RX.avis(total(n) ? `Progression ajoutée : ${phrase(n)}.` : 'Rien de nouveau dans ce fichier : tout y était déjà.', null, null, 6000); if (fin) fin(); }).catch(() => RX.avis('Ce fichier n\'est pas une progression BookLab.', null, null, 6000)); }); document.body.append(i); i.click(); };
 
   RX.progression = { etat, coder, decoder, fusionner, compter, phrase, enregistrer, ouvrir, adresse };
 
@@ -62,7 +66,7 @@
       const n = compter(e);
       boite.replaceChildren(el('h1', {}, 'Reprendre une progression'), el('p', {}, `Ce code vient d'un autre appareil. Il contient : ${phrase(n)}.`),
         el('p', { class: 'pg-aide' }, `Sur cet appareil : ${phrase(compter(etat()))}. Rien ne sera effacé : ce qui manque ici sera simplement ajouté.`),
-        el('p', { class: 'pg-b' }, el('button', { class: 'btn fort', onclick: () => { const m = fusionner(e); RX.avis(m.lus + m.projets + m.tp ? `Progression ajoutée : ${phrase(m)}.` : 'Rien de nouveau : tout était déjà sur cet appareil.', null, null, 6000); location.replace('#/programme'); } }, 'Ajouter à ma progression'), el('a', { class: 'btn', href: '#/' }, 'Annuler')));
+        el('p', { class: 'pg-b' }, el('button', { class: 'btn fort', onclick: () => { const m = fusionner(e); RX.avis(total(m) ? `Progression ajoutée : ${phrase(m)}.` : 'Rien de nouveau : tout était déjà sur cet appareil.', null, null, 6000); location.replace('#/programme'); } }, 'Ajouter à ma progression'), el('a', { class: 'btn', href: '#/' }, 'Annuler')));
     }).catch(() => boite.replaceChildren(el('h1', {}, 'Reprendre une progression'), el('p', {}, 'Ce lien est incomplet ou abîmé. Refaites le QR code sur l\'autre appareil, ou passez par un fichier.'), el('p', { class: 'pg-b' }, el('a', { class: 'btn', href: '#/' }, 'Retour à l\'accueil'))));
   };
 })();

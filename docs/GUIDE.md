@@ -26,6 +26,8 @@ Le menu du haut donne aussi accès à tout : **Cours**, **Salon de simulation**,
 - Quand la théorie est en place, le chapitre vous donne la main : des questions, des schémas à manipuler, et un terminal
   pour taper vous-même les commandes. Pas avant.
 - Chaque chapitre se termine par son **projet** : un quiz et des exercices vérifiés automatiquement.
+- Une barre en haut de chaque séance montre où vous en êtes (le plus loin que vous ayez lu, en pourcentage) ; le même chiffre
+  apparaît dans le sommaire, et la page Programme donne le total du cours parcouru. « J'ai terminé ce chapitre » la met à 100 %.
 - Votre progression reste dans votre navigateur, sur cet appareil. Rien n'est envoyé nulle part.
 
 ### Le salon de simulation

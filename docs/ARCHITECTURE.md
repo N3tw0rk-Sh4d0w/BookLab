@@ -23,7 +23,8 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
 - `web/js/livre/installer.js` : enregistrement (seulement en http(s) ET si la page a un manifeste, donc ni en file:// ni dans web/),
   avis (RX.avis), couleur de la barre selon le thème, bouton « Installer » (Chrome/Edge/Android ; consigne Partager sur iPhone).
 - Icône : `python3 outils/icones.py` (cinq strates, une par couche, de plus en plus larges : l'encapsulation).
-- La progression du lecteur reste dans localStorage (`rx-prefs`), propre à chaque appareil.
+- La progression du lecteur reste dans localStorage (`rx-prefs`), propre à chaque appareil : `lus`, `projets`, `tp`, `defis`,
+  et `avance` (`{séance: pourcentage}`, le plus loin lu, jamais en arrière ; transféré avec le reste, fusion au maximum).
 
 ## Principes
 - Scripts JS classiques (pas d'ES modules) sur l'espace `RX` : marche en file://, sans build ni Node.
