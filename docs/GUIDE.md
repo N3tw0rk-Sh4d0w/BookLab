@@ -1,0 +1,168 @@
+# Guide d'utilisation
+
+Ce guide a deux parties. **Utiliser le cours** : pour vous qui apprenez. **Installer et publier** : pour vous qui voulez
+le mettre sur votre ordinateur, votre téléphone ou en ligne pour d'autres.
+
+---
+
+## 1. Utiliser le cours
+
+### La page d'accueil
+
+Elle présente le cours et montre un aperçu : une vraie commande `ping` puis `traceroute`, jouée toute seule sur un
+petit réseau, étape par étape. Vous n'avez rien à toucher. Deux portes s'ouvrent ensuite :
+
+- **Commencer le cours** (ou **Reprendre le cours**, si vous avez déjà lu) : les chapitres, un par un, dans l'ordre.
+- **Entrer dans le salon de simulation** : le bac à sable libre, pour essayer ce que vous voulez.
+
+Le menu du haut donne aussi accès à tout : **Cours**, **Salon de simulation**, **TP**, la recherche et le thème clair / sombre (◐).
+
+### Le cours
+
+- 41 séances en 7 niveaux, de zéro au projet final. La page **Programme** (lien en haut du sommaire, ou sur l'accueil) donne pour chacune ses objectifs, sa durée et sa pratique.
+- Le sommaire (☰ sur téléphone) montre où vous en êtes : une séance lue est cochée,
+  un projet réussi gagne son étoile ★.
+- Chaque idée arrive avec un schéma qui se déroule étape par étape. Vous avancez à votre rythme avec les boutons du schéma.
+- Quand la théorie est en place, le chapitre vous donne la main : des questions, des schémas à manipuler, et un terminal
+  pour taper vous-même les commandes. Pas avant.
+- Chaque chapitre se termine par son **projet** : un quiz et des exercices vérifiés automatiquement.
+- Votre progression reste dans votre navigateur, sur cet appareil. Rien n'est envoyé nulle part.
+
+### Le salon de simulation
+
+C'est l'espace libre, comme un « bac à sable » de code : choisissez un réseau dans la liste en haut à gauche
+(de « Deux machines, un câble » à « De chez vous jusqu'à Internet »), ou partez d'un laboratoire vide et construisez le vôtre.
+
+**Le terminal (à gauche).** Il se comporte comme un vrai :
+
+| Touche | Effet |
+|---|---|
+| Entrée | lance la commande |
+| ↑ / ↓ | rappelle les commandes précédentes |
+| Tab | complète le nom d'une commande ou d'un fichier |
+| Ctrl+C | interrompt la commande en cours (un `ping` sans fin, par exemple) |
+| Ctrl+L | efface l'écran |
+
+- Les onglets en haut du terminal changent de machine. **+** ouvre un second terminal sur la même machine
+  (pratique pour lancer `tcpdump` d'un côté et `ping` de l'autre). **Tables** affiche les tables de la machine
+  (adresses, routes, ARP, ports ouverts).
+- Les cartes **Essayez** proposent des commandes adaptées au réseau choisi : un clic les tape pour vous.
+- Une commande vous échappe ? `man ping` ou `expliquer ping` affiche une aide en français.
+
+**Les vues (à droite).** Une même commande, six façons de la regarder :
+
+| Vue | Ce qu'elle montre |
+|---|---|
+| **Pas à pas** | Le récit en images : le chemin dessiné, l'appareil qui travaille, ses couches, le paquet en poupées russes, la table consultée. Puis le résultat de la commande, ligne par ligne. |
+| **Coupe** | L'intérieur de chaque machine traversée, de l'application jusqu'au câble. |
+| **Réseau** | Le plan du réseau, avec les paquets qui circulent. |
+| **Échelle** | Le diagramme des échanges dans le temps (qui parle à qui, et quand). |
+| **Trame** | Les octets réels de chaque trame, champ par champ. |
+| **Récit** | L'histoire de la commande, en phrases. |
+
+- Les boutons sous la vue : étape précédente (←), lecture / pause (Espace), étape suivante (→), aller à la fin,
+  et la vitesse : **Lent**, **Normal**, **Rapide**, **Direct**.
+- **Débutant / Expert** (en haut à droite) : le mode Expert ajoute les octets, les en-têtes et les détails techniques.
+- ↻ remet le réseau dans son état de départ. ⛶ passe en plein écran (Échap pour sortir).
+
+**« Pourquoi cette ligne ? »** Dans le terminal, une ligne marquée **?** peut être cliquée : son explication s'affiche
+juste en dessous, morceau par morceau, avec sa source (le paquet reçu, la table ou le fichier lu) et un bouton
+pour revoir ce moment du voyage.
+
+À la fin d'une commande, la vue **Pas à pas** montre le **résultat ligne par ligne** : cliquez sur une ligne pour voir
+d'où elle vient. Si la commande n'a envoyé aucun paquet (`ip a`, `ipconfig`, `cat /etc/resolv.conf`…), un petit schéma
+montre ce qui s'est passé à l'intérieur de la machine.
+
+### Les TP
+
+Le menu **TP** liste 63 travaux pratiques guidés (adresses, routage, NAT, DHCP, DNS, serveur Web, pare-feu, VPN, conteneurs, programmation, pannes à réparer…), jusqu'au projet final : monter de bout en bout le réseau d'une PME.
+Chaque étape dit ce qu'il faut obtenir ; l'application vérifie toute seule quand c'est réussi. Si vous bloquez,
+le bouton « Montrer » joue la solution de l'étape.
+
+---
+
+## 2. Installer et publier
+
+Le cours existe sous trois formes, produites à partir des mêmes fichiers.
+
+| Forme | Pour qui | Où |
+|---|---|---|
+| Le fichier unique | lire tout de suite, l'envoyer, le mettre sur une clé | `dist/booklab-reseaux-tcpip.html` |
+| Le site installable | le publier en ligne, l'installer comme une application | `dist/site/` |
+| Les sources | modifier le cours | `web/index.html` |
+
+### Ouvrir le fichier unique
+
+Double-cliquez sur `dist/booklab-reseaux-tcpip.html`. Il s'ouvre dans votre navigateur, sans connexion, sans rien installer.
+Tout est dedans (polices, images, simulateur). Navigateurs récents conseillés : Firefox, Chrome, Edge, Safari.
+
+> En fichier local, le bouton « Installer » n'apparaît pas : les navigateurs ne l'autorisent que pour un site
+> servi en `http(s)`. Voir ci-dessous.
+
+### Construire `dist/`
+
+Si le dossier `dist/` n'existe pas, ou après avoir modifié un chapitre :
+
+```sh
+python3 outils/construire.py
+```
+
+Il faut seulement Python 3 (rien à installer en plus). Le script produit `dist/booklab-reseaux-tcpip.html` et `dist/site/`.
+
+### Essayer le site installable sur votre ordinateur
+
+```sh
+cd dist/site
+python3 -m http.server 8000
+```
+
+Ouvrez http://localhost:8000/. Un bouton **Installer** apparaît en haut de la page (Chrome, Edge) : le cours devient
+une application, avec son icône, et fonctionne ensuite sans connexion.
+
+### Le mettre en ligne
+
+`dist/site/` est un site statique : déposez son contenu tel quel sur n'importe quel hébergement
+(GitHub Pages, Netlify, Cloudflare Pages, un serveur Apache ou Nginx…). Il doit être servi en **HTTPS**
+(c'est le cas de tous ces hébergeurs), sinon l'installation et le mode hors ligne ne fonctionnent pas.
+
+### L'installer sur un téléphone
+
+Ouvrez l'adresse du site, puis :
+
+- **Android (Chrome)** : bouton **Installer** dans la page, ou menu ⋮ → « Installer l'application ».
+- **iPhone / iPad (Safari)** : bouton **Partager** → « Sur l'écran d'accueil ».
+
+Après la première visite, le cours fonctionne même en mode avion.
+
+### Les mises à jour
+
+Quand vous publiez une nouvelle version, elle se télécharge en arrière-plan. La page affiche alors
+« Une nouvelle version du livre est prête. Recharger » : rien n'est imposé en pleine lecture ou en plein TP.
+
+### Vérifier que tout fonctionne (contributeurs)
+
+```sh
+python3 outils/construire.py   # reconstruit le contenu
+gjs tests/moteur.js            # tests du moteur, des TP, des explications et du contenu
+```
+
+`gjs` est fourni par le paquet `gjs` (Debian / Ubuntu : `sudo apt install gjs`). Pour aller plus loin : [ARCHITECTURE.md](ARCHITECTURE.md).
+
+---
+
+## Questions fréquentes
+
+**Ma progression a disparu.** Elle est gardée dans le navigateur, propre à chaque appareil et à chaque adresse :
+le fichier local et le site en ligne ont chacun la leur. Vider les données du site l'efface.
+
+**Les commandes envoient-elles quelque chose sur mon réseau ?** Non. Tout est simulé dans la page : `ping 8.8.8.8`
+ne quitte jamais votre navigateur.
+
+**Une commande n'existe pas dans le terminal.** Tapez `help` pour la liste des commandes disponibles sur cette machine
+(elle dépend du système : Linux, Windows ou routeur).
+
+**Puis-je écrire mes propres programmes ?** Oui, en Python : `python3 fichier.py` sur une machine Linux du simulateur.
+Ce n'est pas tout Python, mais la partie utile au réseau : fonctions, classes simples, f-strings, exceptions, `with`,
+et les modules `socket`, `struct`, `select`, `threading`, `time`, `sys`, `os`, `json`, `random`, `ipaddress`, `binascii`,
+`datetime` et `math`. Vos octets passent sur les câbles simulés comme ceux des autres commandes : le Pas à pas les montre.
+La séance « Programmer le réseau » sert de point de départ.

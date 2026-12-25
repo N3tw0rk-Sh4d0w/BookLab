@@ -1,0 +1,147 @@
+# Architecture (décisions)
+Vision (utilisateur) : taper une commande et VOIR ce qui se passe réellement, de ma machine au destinataire et retour,
+y compris ce qu'on ne voit jamais en vrai (pile TCP/IP, tables, octets). Débutants ET experts. Tout hors-ligne.
+Application web installable (PWA), en ligne et sans connexion, PC et téléphone.
+
+Licence du livre : CC BY-NC-SA 2.0 => attribution Éric Lalitte (elalitte) + Romain Guichard (Caelifer), non commercial, même licence.
+Le livre s'adresse au lecteur en « vous », l'interface aussi.
+
+## Ouvrir
+- `web/index.html` en double-clic (fichiers séparés, pratique pour travailler) ;
+- `dist/booklab-reseaux-tcpip.html` : tout en un seul fichier (polices et photos incluses), à envoyer ou poser sur une clé ;
+- `dist/site/` : le site à publier tel quel sur un hébergement statique (GitHub Pages, Netlify, Cloudflare Pages…).
+  Application installable (PC, téléphone), lisible sans connexion après la première visite.
+  Pour l'essayer sur sa machine : `cd dist/site && python3 -m http.server 8000`, puis http://localhost:8000/.
+
+## Application installable (PWA)
+- Le site = le fichier unique + `manifest.webmanifest` + `sw.js` + `icons/`, produit par construire.py.
+- `web/sw.js` est le modèle du service worker : construire.py y met la VERSION (empreinte du contenu) et la liste des fichiers.
+  Cache d'abord, puis réseau. Une nouvelle version s'installe en arrière-plan et attend : la page affiche
+  « Une nouvelle version du livre est prête. Recharger » (jamais de rechargement imposé en pleine lecture ou en plein TP).
+- `web/js/livre/installer.js` : enregistrement (seulement en http(s) ET si la page a un manifeste, donc ni en file:// ni dans web/),
+  avis (RX.avis), couleur de la barre selon le thème, bouton « Installer » (Chrome/Edge/Android ; consigne Partager sur iPhone).
+- Icône : `python3 outils/icones.py` (cinq strates, une par couche, de plus en plus larges : l'encapsulation).
+- La progression du lecteur reste dans localStorage (`rx-prefs`), propre à chaque appareil.
+
+## Principes
+- Scripts JS classiques (pas d'ES modules) sur l'espace `RX` : marche en file://, sans build ni Node.
+- Moteur à événements discrets, horloge virtuelle (ms), DÉTERMINISTE, synchrone. Les trames sont de VRAIS octets.
+- Processus shell = générateurs ; `yield attente` où attente = fonction(reprendre). Pas de Promises dans le moteur.
+- Le moteur émet un JOURNAL ({i,t,node,k,L,dir,jid,bytes,s,x,…}) ; l'UI ne fait que l'observer.
+  s = phrase débutant, x = détail expert ; jid = trajet d'un datagramme de bout en bout.
+- Le lecteur (labo/lecteur.js) rejoue le journal à vitesse humaine, et accélère seul quand le trafic explose.
+- Couleur = couche OSI, partout (livre, coupe, octets, animations) : --c7 --c4 --c3 --c2 --c1.
+
+## Fichiers
+web/js/net/{util,codec,sim,kernel,tcp,services}.js  moteur ; services.js = DNS (résolveur, BIND, dnsmasq), DHCP, radvd, Apache, SSH…
+                                                     et fichiers par défaut des paquets
+web/js/net/{nft,wg,netns,ospf,quic,pki,dnssec,flux,secu,cloud}.js   nftables, WireGuard, espaces de noms et ponts, OSPF (FRR),
+                                                     QUIC/HTTP3 et Caddy, certificats X.509, DNSSEC, gros transferts au débit,
+                                                     protections d'un switch administrable, cloud (VPC, groupes de sécurité)
+web/js/shell/{fs,shell,cmd-*,aide}.js                système de fichiers, shell, commandes Linux/Windows/Cisco, aide ;
+                                                     cmd-{nft,wg,ns,docker,cloud,mobile,auto,frr,mail,mesure,secu,tls,ssh,ps}.js
+web/js/shell/python{,-eval,-mod}.js                  le petit Python : analyse, exécution (générateurs), modules et commande python3
+web/js/labo/*.js                                     laboratoire : réseaux prêts (topos), coupe, plan, échelle, trame, terminal, TP,
+                                                     pourquoi.js (explication des lignes du terminal), lignes.js (règles par commande)
+docs/GUIDE.md, README.md                             guide d'utilisation et d'installation, présentation du projet
+web/js/livre/widgets.js                              outils des animations (RX.W) et questions (RX.quiz)
+web/js/livre/anims-{couches,cables,adresses,services}.js   les animations du livre (RX.anims[nom](élément, data-*))
+web/js/livre/contenu.js                              PRODUIT par outils/construire.py, ne pas modifier
+web/js/livre/app.js                                  pages, sommaire, recherche, progression, montage paresseux
+web/js/livre/accueil.js                              page d'accueil (RX.pageAccueil) : concept, aperçu joué tout seul, parcours
+web/js/livre/projet.js                               fiche « Projet du chapitre » (voir plus bas)
+contenu/programme.md                                 LE PLAN DU COURS : niveaux, séances (id, durée, objectifs, pratique), dans l'ordre
+contenu/chapitres/<id>.md                            le texte d'une séance (balisage décrit en tête de construire.py) ; absent = « à venir »
+outils/reprise.py                                    part du texte reprise mot pour mot du PDF d'origine (objectif : 0 %)
+outils/construire.py                                 chapitres -> contenu.js + dist/booklab-reseaux-tcpip.html + dist/site/
+web/sw.js, web/js/livre/installer.js, outils/icones.py   application installable (voir plus haut)
+docs/ERRATA.md                                       erreurs du livre d'origine et corrections
+archive/                                             ancien prototype, conservé
+
+## Le cours : un programme, pas une copie du PDF
+- Le PDF du Site du Zéro n'est qu'une INSPIRATION (ton, façon d'aborder). Chaque séance est écrite avec nos mots, à jour
+  pour 2026 (IPv6, Wi-Fi 6/7, QUIC, TLS 1.3, iproute2…), et `outils/reprise.py` doit rester proche de 0 % pour elle.
+- contenu/programme.md : 7 niveaux, 41 séances. construire.py le lit (`programme()`), ordonne les séances, numérote,
+  et publie les « à venir » (sans fichier) avec leurs objectifs : RX.LIVRE = { intro, parties: [{ n, titre, desc,
+  chapitres: [{ id, n, titre, duree, objectifs, pratique, projetNiveau?, avenir? , html… }] }] }.
+- Le titre d'une séance vient du programme ; le fichier n'apporte que « résumé: » et le corps.
+- Une séance : objectifs (en haut, depuis le programme), explication, pratique (@labo, @anim, @tp), « Ce qu'il faut
+  retenir », « Projet de la séance » (@quiz ≥ 4 questions, @tp, @projet).
+
+## Parcours de l'application
+- `#/` accueil (accueil.js) : explique le concept et le public, ne donne PAS le simulateur. L'aperçu est un vrai
+  simulateur en lecture seule (Lecteur + VueFilm + Terminal sans saisie) qui tape `ping` puis `traceroute` sur `simple`,
+  recommence 14 s après la fin, et se met en pause hors de l'écran (IntersectionObserver).
+- `#/livre/…` le cours : les laboratoires, questions et schémas n'apparaissent qu'aux endroits où le chapitre les place.
+- `#/labo/<réseau>` le salon de simulation : accès libre à tous les réseaux (RX.TOPOS), comme un bac à sable de code.
+- `#/tp/<id>` les TP guidés.
+
+## « Pourquoi cette ligne ? » (terminal)
+- Toute sortie d'une commande vers le terminal est étiquetée par le shell (shell.js, `etiq`) :
+  `{ k: 'ligne', prog, cmd, node, win }`, sauf si la commande a déjà joint ses propres données (`x.ln(texte, ex)`).
+  Le shell les transmet dans l'événement tty (`e.ex`) ; le terminal rend la ligne cliquable (« ? ») et l'explique dessous.
+- web/js/labo/pourquoi.js : EXPLIQUER[ex.k](ex, sim, texte) découpe la ligne en morceaux (texte ou RegExp, couche, phrase)
+  et s'appuie sur le journal (relais = routeurs qui ont baissé le TTL, ARP, horaires) ; boutons « Revoir » = lecteur.aller().
+  ping et traceroute ont leurs propres données (ping-rep, ping-err, trace…). Le paragraphe « D'où ça vient » vient de `src`.
+- web/js/labo/lignes.js (RX.lignes) : `ex.k === 'ligne'`, les règles par programme `regles(progs, [[regex, (m, c) => …]])`
+  pour ip, ifconfig, route, arp, ss, netstat, hostname, cat (fichiers réseau), curl, wget, lynx, dig, host, nslookup,
+  dhclient, ssh, nc, telnet, arping, ethtool, tcpdump, ping, et côté Windows ipconfig, tracert, route print, getmac…
+  Chaque règle rend `{ M, plus, src }` ; `src` dit d'où vient la ligne : `{ table: 'cartes'|'routes'|'voisins'|'prises'|'fichier' }`
+  ou `{ paquet: 'dns'|'http'|'tls'|'dhcp'|'syn'|'arp'|…, sens: 'recu'|'envoye', mot }`. `RX.lignes.vide` explique une sortie vide.
+- Ajouter une commande : ses règles dans lignes.js, puis la commande dans tests/cas-lignes.js (qui vérifie que CHAQUE ligne
+  affichée a une explication, reconstituée ligne entière comme dans le terminal).
+
+## Le « Pas à pas » (vue par défaut du laboratoire)
+- web/js/labo/film.js, RX.VueFilm : une commande racontée en images, du clavier jusqu'à la ligne du terminal.
+  De haut en bas : la frise des phases (ARP, DNS, TCP, HTTP, TLS, SSH, DHCP, ICMP… reconnues au contenu des paquets,
+  `phase(octets)`), le chemin avec les appareils dessinés (DESSINS) et l'enveloppe qui roule sur le câble, l'appareil
+  et ses couches (l'étage actif), le paquet en poupées russes (`poupees`) avec les champs modifiés, la table consultée,
+  la phrase de l'étape et les boutons Précédente / Pause / Suivante.
+- En Pas à pas, le lecteur ralentit (`lecteur.lenteur = 2,4`) et la loupe du bas est masquée (elle répéterait le film).
+- Écrans de fin : pour une ligne expliquée par pourquoi.js (ping, traceroute, erreurs), `_ecran` montre la ligne dans
+  un terminal dessiné, ses morceaux numérotés, et les mêmes numéros sur les champs du paquet reçu (CHAMPS).
+  traceroute ajoute un chemin où l'on voit quel routeur a fait tomber le TTL à 0. Pour les autres commandes,
+  `_recap` (au signal « calme » du lecteur) : les phases, leur nombre de paquets, « Revoir » chacune, les appareils
+  qui ont travaillé et ceux qui n'ont reçu qu'une copie.
+- Le résultat (`_resultat`, au signal « calme » ou à l'invite qui suit la commande) : toutes les lignes de la sortie
+  dans un terminal dessiné ; un clic sur une ligne la découpe et montre sa source (`_source` : le paquet en poupées avec
+  « Revoir ce moment du voyage » via `_trouver`, ou la table / le fichier avec la ligne surlignée). Sans aucun paquet
+  (`ip a`, `ipconfig`, `cat`…), `_local` dessine ce qui s'est passé dans la machine. Puis le récapitulatif des phases.
+- La ligne arrive dans le journal avant la fin de la montée du paquet : l'écran est attaché à la dernière étape du
+  même instant (`ecrans`), montré après elle, puis `lecteur.retenue` laisse 5 s pour le lire. Revoir le voyage le remontre.
+
+## Projets de chapitre
+- Chaque chapitre finit par « ## Projet du chapitre » : un mot d'introduction, le quiz, parfois un TP ou un exercice,
+  puis `@projet titre="…" questions=N tp=a,b defis=anim:N` qui affiche la fiche de bilan (web/js/livre/projet.js).
+- Réussites gardées dans prefs : `defis` (« chapitre:quiz » ou « chapitre:anim » -> meilleur score, via RX.defi),
+  `tp` (TP réussis), `projets` (chapitres validés : étoile dans le sommaire et sur l'accueil ; le chapitre passe aussi « terminé »).
+- Un exercice qui compte pour un projet appelle `RX.defi(d.cle, score)` (d.cle est posé par construire.py) et a son libellé dans DEFIS (projet.js).
+- tests/cas-contenu.js vérifie chaque fiche : TP existants, exercice présent et branché, quiz d'au moins 4 questions.
+
+## Ajouter quelque chose
+- un passage : écrire dans contenu/chapitres/, puis `python3 outils/construire.py` ;
+- une animation : `A.nom = (e, d) => { … return film; }` dans un anims-*.js, puis `@anim nom clé=valeur` dans un chapitre ;
+- un laboratoire : `@labo réseau vue=… node=… titre="…"` suivi de lignes `machine: commande => explication` ;
+- un réseau : RX.TOPOS dans labo/topos.js ; un TP : RX.TP dans labo/tp.js (chaque étape a sa solution, testée).
+
+## Le simulateur, au-delà des bases
+- **Python** (python.js, python-eval.js, python-mod.js ; `RX.python`, `RX.py`) : un sous-ensemble de Python dont l'interpréteur
+  est fait de générateurs. `recv()`, `accept()`, `sleep()` ou `input()` rendent la main au simulateur, comme un programme
+  endormi dans le noyau. Les sockets sont celles du noyau simulé (mêmes `ss`, mêmes trames). Comportements vérifiés contre
+  un vrai Python 3.13 : UDP non connecté → délai dépassé, UDP connecté → ConnectionRefusedError. Tests : tests/cas-python.js.
+- **Réseaux prêts** (labo/topos.js) : 29, dont `prog` (le club de code de Porto-Novo) et `pme` (Kanvô, le projet final :
+  switch à VLAN, routeur Linux sans configuration, agence derrière WireGuard). `def.apres(sim)` joue des commandes après
+  la construction (Mékrou monte son tunnel) ; `RX.construire` remet l'horloge à 0 et décale les horaires WireGuard en conséquence.
+- **Services** : dnsmasq lit aussi `/etc/dnsmasq.d/*.conf`, connaît `set:`/`tag:`, `port=0`, `dhcp-authoritative` ;
+  BIND connaît les `acl` et valide DNSSEC à travers ses forwarders ; radvd (`RX.confRadvd`) annonce préfixe et RDNSS ;
+  Caddy `tls internal` crée sa propre autorité (`RX.caddyPKI` : racine 10 ans, intermédiaire 7 jours, feuille 12 h) ;
+  nftables (nft.js) et iptables laissent passer la découverte de voisins IPv6 comme le noyau (états « untracked »).
+- **Console des switchs** (cmd-win.js, `RX.Console`) : ses lignes sont étiquetées `prog: 'ios'` et expliquées comme les autres.
+- **Fichiers expliqués** (lignes.js, `FICHIERS`) : `cat` d'un fichier de configuration explique chaque ligne ; la première
+  entrée dont l'expression correspond au chemin gagne (d'où `unshift` pour les règles plus précises).
+  Le shell joint aussi la ligne tapée avant expansion (`ex.brut`), pour expliquer par exemple `echo $?`.
+
+## Vérifier
+- `gjs tests/moteur.js [filtre] [-v]` : moteur, services, chaque TP joué avec sa solution, et tout ce que le livre cite
+  (animations, réseaux, machines, liens, commandes des laboratoires). Relancer construire.py avant.
+- Visuel : Firefox headless piloté par Marionette (voir l'historique des sessions) ; pas de Node ni de Playwright ici.

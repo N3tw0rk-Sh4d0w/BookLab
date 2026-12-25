@@ -1,0 +1,42 @@
+# Vérifie, construit et publie BookLab — Réseaux TCP/IP sur GitHub Pages, à chaque envoi sur main.
+name: Publier sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer gjs (pour les tests du moteur)
+        run: sudo apt-get update && sudo apt-get install -y gjs
+      - name: Construire
+        run: python3 outils/construire.py
+      - name: Tests
+        run: gjs tests/moteur.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

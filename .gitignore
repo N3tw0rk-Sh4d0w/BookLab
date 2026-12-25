@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+node_modules/
+dist/
+.env
+*.tmp
+/tmp/
+
+# Gardés en local, hors du dépôt
+/Apprenez le fonctionnement des reseaux tcp ip.pdf
+/archive/
+/contexte.md

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookLab — Réseaux TCP/IP</title>
+<meta name="description" content="Un cours interactif pour comprendre les réseaux, couche par couche : tapez une vraie commande et voyez tout ce qui se passe, de votre machine au destinataire et retour.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/labo.css">
+<link rel="stylesheet" href="css/livre.css">
+<script>try { var t = (JSON.parse(localStorage.getItem('rx-prefs')) || {}).theme; document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair'); } catch (e) { }</script>
+</head>
+<body>
+<noscript><p style="padding:2rem">Ce livre est interactif : il a besoin de JavaScript pour faire vivre ses réseaux.</p></noscript>
+<header class="haut">
+  <button class="ib menu-b" id="menu" aria-label="Sommaire" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="marque" href="#/"><i class="strates" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i><span>BookLab <small>Réseaux TCP/IP</small></span></a>
+  <nav aria-label="Principal"><a href="#/livre" data-n="livre">Cours</a><a href="#/labo" data-n="labo"><span class="nl">Salon de simulation</span><span class="nc">Simulation</span></a><a href="#/tp" data-n="tp">TP</a></nav>
+  <span class="esp"></span>
+  <div class="rech" role="search"><input type="search" id="rech" placeholder="Chercher" aria-label="Chercher dans le livre" autocomplete="off"><ul id="res" hidden></ul></div>
+  <button class="ib txt" id="installer" hidden title="Installer le livre sur cet appareil, pour le lire même sans connexion"><svg class="ico" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span>Installer</span></button>
+  <button class="ib" id="theme" aria-label="Changer de thème" title="Thème clair ou sombre"><svg class="ico" viewBox="0 0 24 24" width="20" height="20"><path d="M12 3.5a8.5 8.5 0 1 0 0 17zM12 3.5a8.5 8.5 0 0 1 0 17"/></svg></button>
+</header>
+<main id="page" tabindex="-1"></main>
+<script src="js/livre/marque.js"></script>
+<script src="js/net/util.js"></script>
+<script src="js/net/codec.js"></script>
+<script src="js/net/sim.js"></script>
+<script src="js/net/secu.js"></script>
+<script src="js/net/kernel.js"></script>
+<script src="js/net/netns.js"></script>
+<script src="js/net/nft.js"></script>
+<script src="js/net/wg.js"></script>
+<script src="js/net/flux.js"></script>
+<script src="js/net/tcp.js"></script>
+<script src="js/net/dnssec.js"></script>
+<script src="js/net/pki.js"></script>
+<script src="js/net/services.js"></script>
+<script src="js/net/quic.js"></script>
+<script src="js/net/cloud.js"></script>
+<script src="js/net/ospf.js"></script>
+<script src="js/shell/fs.js"></script>
+<script src="js/shell/shell.js"></script>
+<script src="js/shell/cmd-base.js"></script>
+<script src="js/shell/cmd-net.js"></script>
+<script src="js/shell/cmd-tls.js"></script>
+<script src="js/shell/cmd-ssh.js"></script>
+<script src="js/shell/cmd-mail.js"></script>
+<script src="js/shell/cmd-nft.js"></script>
+<script src="js/shell/cmd-wg.js"></script>
+<script src="js/shell/cmd-mesure.js"></script>
+<script src="js/shell/cmd-win.js"></script>
+<script src="js/shell/cmd-secu.js"></script>
+<script src="js/shell/cmd-ns.js"></script>
+<script src="js/shell/cmd-docker.js"></script>
+<script src="js/shell/cmd-cloud.js"></script>
+<script src="js/shell/cmd-mobile.js"></script>
+<script src="js/shell/cmd-auto.js"></script>
+<script src="js/shell/python.js"></script>
+<script src="js/shell/python-eval.js"></script>
+<script src="js/shell/python-mod.js"></script>
+<script src="js/shell/cmd-ps.js"></script>
+<script src="js/shell/cmd-plus.js"></script>
+<script src="js/shell/cmd-frr.js"></script>
+<script src="js/shell/aide.js"></script>
+<script src="js/labo/topos.js"></script>
+<script src="js/labo/lecteur.js"></script>
+<script src="js/labo/chemins.js"></script>
+<script src="js/labo/coupe.js"></script>
+<script src="js/labo/film.js"></script>
+<script src="js/labo/reseau.js"></script>
+<script src="js/labo/echelle.js"></script>
+<script src="js/labo/details.js"></script>
+<script src="js/labo/terminal.js"></script>
+<script src="js/labo/lignes.js"></script>
+<script src="js/labo/pourquoi.js"></script>
+<script src="js/labo/tp.js"></script>
+<script src="js/labo/labo.js"></script>
+<script src="js/livre/widgets.js"></script>
+<script src="js/livre/anims-couches.js"></script>
+<script src="js/livre/anims-cables.js"></script>
+<script src="js/livre/anims-adresses.js"></script>
+<script src="js/livre/anims-services.js"></script>
+<script src="js/livre/anims-modernes.js"></script>
+<script src="js/livre/projet.js"></script>
+<script src="js/livre/contenu.js"></script>
+<script src="js/livre/accueil.js"></script>
+<script src="js/livre/app.js"></script>
+<script src="js/livre/installer.js"></script>
+</body>
+</html>
