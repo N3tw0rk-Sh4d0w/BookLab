@@ -211,6 +211,10 @@ body[data-page=accueil] .rech, body[data-page=accueil] .haut nav, body[data-page
 .lv-av-b { flex: 1; height: 6px; border-radius: 99px; background: var(--creux); overflow: hidden; } .lv-av-b i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--c7), var(--c4), var(--c3)); transition: width .3s ease-out; }
 .lv-av.fini .lv-av-b i { background: var(--bon); }
 .lv-av-t, .prg-av span { font-size: .85rem; color: var(--encre2); white-space: nowrap; font-variant-numeric: tabular-nums; } .lv-av-t b, .prg-av b { color: var(--encre); }
+.pied .pied-aut { margin-top: 4px; font-size: .85rem; }
+.ap { max-width: 760px; margin: 0 auto; padding: 32px 24px 0; line-height: 1.65; } .ap h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 18px; } .ap h2 { font-size: 1.3rem; margin: 32px 0 8px; } .ap li { margin: 6px 0; }
+.ap-carte { border: 1px solid var(--trait); border-radius: 12px; background: var(--papier); padding: 20px 22px; margin-bottom: 24px; } .ap-carte h2 { margin: 0 0 4px; font-size: 1.55rem; } .ap-carte h2 span { font-weight: 500; color: var(--encre2); font-size: 1.05rem; } .ap-carte p { margin: 4px 0; }
+.ap-sur { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--encre2); } .ap-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px !important; }
 .prg-av { display: flex; align-items: center; gap: 12px; max-width: 30rem; margin: 14px 0 4px; }
 .somm .sm-t { flex: 1; } .sm-pc { font-size: .75rem; color: var(--encre2); font-variant-numeric: tabular-nums; white-space: nowrap; align-self: center; } .sm-pc:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .lv-av-b i { transition: none; } }

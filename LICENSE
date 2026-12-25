@@ -1,0 +1,46 @@
+BookLab — Réseaux TCP/IP
+========================
+
+Ce dépôt contient deux choses, sous deux licences différentes.
+
+1. Le cours : les textes, schémas, quiz et énoncés de travaux pratiques
+   (dossier contenu/, et leur version intégrée dans l'application).
+   Licence Creative Commons Attribution - Pas d'Utilisation Commerciale -
+   Partage dans les Mêmes Conditions 2.0 France (CC BY-NC-SA 2.0 FR) :
+   https://creativecommons.org/licenses/by-nc-sa/2.0/fr/
+   Inspiré du cours « Apprenez le fonctionnement des réseaux TCP/IP »
+   d'Éric Lalitte (elalitte) et Romain Guichard (Caelifer), Site du Zéro /
+   OpenClassrooms, publié sous la même licence ; réécrit et étendu par
+   Oguchi Nelson (Network Shadow).
+
+2. Le code : le simulateur, le terminal, l'application et les outils
+   (dossiers web/, outils/, tests/, hors polices).
+   Licence MIT, texte ci-dessous.
+
+Les polices de web/polices/ gardent leur propre licence (voir
+web/polices/LICENCES.txt) : Red Hat Text sous SIL Open Font License 1.1,
+Hack sous licence MIT avec Bitstream Vera Sans Mono (licence Bitstream Vera).
+
+------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Oguchi Nelson (Network Shadow)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -156,6 +156,10 @@ gjs tests/moteur.js            # tests du moteur, des TP, des explications et du
 
 ## Questions fréquentes
 
+**Qui a fait BookLab ? Où signaler une erreur ?** Oguchi Nelson (Network Shadow) ; tout est sur la page **À propos**
+(lien en bas de chaque page). Les erreurs et les idées se signalent par un ticket sur
+[le dépôt GitHub](https://github.com/N3tw0rk-Sh4d0w/BookLab/issues).
+
 **Ma progression a disparu.** Elle est gardée dans le navigateur, propre à chaque appareil et à chaque adresse :
 le fichier local et le site en ligne ont chacun la leur. Vider les données du site l'efface.
 

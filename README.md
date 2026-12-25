@@ -71,5 +71,17 @@ publié sur le Site du Zéro, devenu OpenClassrooms : on en garde le ton et la f
 est réécrit avec nos propres mots et largement étendu pour coller aux réseaux de 2026. `python3 outils/reprise.py` mesure,
 séance par séance, ce qui reste repris mot pour mot de l'original (l'objectif : zéro).
 
-Sous licence [Creative Commons BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/fr/) :
-partage libre, en citant les auteurs, sans but commercial, et sous la même licence.
+Deux licences, détaillées dans [LICENSE](LICENSE) :
+
+- **le cours** (textes, schémas, quiz, énoncés de TP) : [Creative Commons BY-NC-SA 2.0 France](https://creativecommons.org/licenses/by-nc-sa/2.0/fr/),
+  comme le cours d'origine : partage libre, en citant les auteurs, sans but commercial, et sous la même licence ;
+- **le code** (simulateur, terminal, application, outils) : MIT, © 2026 Oguchi Nelson (Network Shadow).
+
+## Auteur
+
+**Oguchi Nelson**, alias **Network Shadow** : étudiant en systèmes embarqués et Internet des objets, passionné de réseaux
+et de cybersécurité. [Profil GitHub](https://github.com/N3tw0rk-Sh4d0w).
+
+Une erreur, une commande qui ne réagit pas comme sur une vraie machine, une idée ?
+[Ouvrez un ticket](https://github.com/N3tw0rk-Sh4d0w/BookLab/issues) en précisant la séance, ce que vous avez tapé et ce
+que vous attendiez.
