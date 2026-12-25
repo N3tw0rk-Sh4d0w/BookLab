@@ -54,7 +54,9 @@ web/js/shell/{fs,shell,cmd-*,aide}.js                système de fichiers, shell
                                                      cmd-{nft,wg,ns,docker,cloud,mobile,auto,frr,mail,mesure,secu,tls,ssh,ps}.js
 web/js/shell/python{,-eval,-mod}.js                  le petit Python : analyse, exécution (générateurs), modules et commande python3
 web/js/labo/*.js                                     laboratoire : réseaux prêts (topos), coupe, plan, échelle, trame, terminal, TP,
-                                                     pourquoi.js (explication des lignes du terminal), lignes.js (règles par commande)
+                                                     pourquoi.js (explication des lignes du terminal), lignes.js (règles par commande),
+                                                     voyage.js + voyage3d.js (« Suivre en 3D »)
+web/js/vendor/three.min.js                           three.js r159 (MIT, licence dans three-LICENSE), global THREE
 docs/GUIDE.md, README.md                             guide d'utilisation et d'installation, présentation du projet
 web/js/livre/widgets.js                              outils des animations (RX.W) et questions (RX.quiz)
 web/js/livre/anims-{couches,cables,adresses,services}.js   les animations du livre (RX.anims[nom](élément, data-*))
@@ -115,6 +117,24 @@ archive/                                             ancien prototype, conservé
   ou `{ paquet: 'dns'|'http'|'tls'|'dhcp'|'syn'|'arp'|…, sens: 'recu'|'envoye', mot }`. `RX.lignes.vide` explique une sortie vide.
 - Ajouter une commande : ses règles dans lignes.js, puis la commande dans tests/cas-lignes.js (qui vérifie que CHAQUE ligne
   affichée a une explication, reconstituée ligne entière comme dans le terminal).
+
+## « Suivre en 3D » (sur demande, bouton sous le terminal)
+- Rien ne change quand on tape Entrée : la 3D s'ouvre seulement si le lecteur clique « Suivre en 3D ». Elle raconte
+  la dernière commande tapée dans ce labo.
+- web/js/labo/voyage.js, RX.voyage.construire(sim, indexCmd) : aucun DOM. Il relit sim.journal à partir de l'événement
+  'cmd', garde ce qui descend de ce jid (sim.trajets), range les paquets un par un (les enfants, ARP par exemple,
+  là où ils naissent) et écrit des « plans » : {cle, titre, texte, plus, champs, table, couches, vue, tty, phase, node}.
+  Le Narrateur ajoute ce que le journal ne dit pas mais qui se passe vraiment : fork/exec du shell, appel système
+  (sendto, connect, write…), file d'attente, pilote et anneau TX, carte (DMA, préambule, CRC), codage sur le support
+  (MLT-3, PAM-5, laser, OFDM), propagation, interruption à l'arrivée. `nouveau` marque la première fois qu'une `cle`
+  apparaît : les répétitions passent en accéléré, sauf si « S'arrêter partout » est coché (préférence v3-tout).
+- web/js/labo/voyage3d.js : Scene3D (three.js) dessine une tour par machine (un étage par couche, la frontière
+  utilisateur/noyau), les câbles, les modules (shell, processus, appel système, file, pilote, carte, signal, ASIC,
+  écran), le paquet en enveloppes imbriquées et les tables en panneaux. RX.Voyage3D est la fenêtre (frise des phases,
+  carte de commentaire, ← →, Espace, A, V, Échap). Sans WebGL : le même récit en texte. RX.ouvrirVoyage(labo) calcule
+  d'avance la fin de la commande (sim.pas() jusqu'à l'invite), met le lecteur en pause et le relance à la fermeture.
+- tests/cas-voyage.js : chaque commande « Essayez » de chaque réseau doit donner un récit propre (pas d'undefined,
+  vues valides, câbles existants, enveloppes nommées).
 
 ## Le « Pas à pas » (vue par défaut du laboratoire)
 - web/js/labo/film.js, RX.VueFilm : une commande racontée en images, du clavier jusqu'à la ligne du terminal.

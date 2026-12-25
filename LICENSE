@@ -21,6 +21,10 @@ Les polices de web/polices/ gardent leur propre licence (voir
 web/polices/LICENCES.txt) : Red Hat Text sous SIL Open Font License 1.1,
 Hack sous licence MIT avec Bitstream Vera Sans Mono (licence Bitstream Vera).
 
+La bibliothèque 3D web/js/vendor/three.min.js (three.js r159) garde sa
+licence MIT, © 2010-2023 three.js authors : texte complet dans
+web/js/vendor/three-LICENSE.
+
 Les photos web/img/*.webp viennent de Wikimedia Commons et gardent la
 licence libre choisie par leur auteur (CC BY, CC BY-SA, CC0 ou domaine
 public). L'auteur, la licence et le lien de chacune sont dans

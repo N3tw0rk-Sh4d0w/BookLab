@@ -85,6 +85,23 @@ pour revoir ce moment du voyage.
 d'où elle vient. Si la commande n'a envoyé aucun paquet (`ip a`, `ipconfig`, `cat /etc/resolv.conf`…), un petit schéma
 montre ce qui s'est passé à l'intérieur de la machine.
 
+### Suivre une commande en 3D
+
+Sous le terminal, le bouton **Suivre en 3D** reprend la dernière commande tapée et vous la fait vivre de l'intérieur,
+comme si vous étiez le message lui-même. Entrée garde son comportement habituel : la 3D ne s'ouvre que si vous la demandez.
+
+- Le voyage commence au clavier : le shell lance le programme, le programme demande au noyau d'envoyer (l'appel
+  système), puis chaque couche ajoute son en-tête. Vous voyez la carte réseau, puis le signal sur le câble, la fibre
+  ou le Wi-Fi, le passage dans les switchs et les routeurs, l'arrivée chez le destinataire, sa réponse, et le retour
+  jusqu'à la ligne affichée dans votre terminal.
+- Chaque image s'arrête avec son commentaire. **Continuer** (→, Espace ou Entrée) passe à la suivante, **Retour** (←)
+  revient en arrière, **Lecture auto** (A) avance seul. La frise du haut saute directement à une phase (ARP, DNS, TCP…).
+- Une étape déjà expliquée revient souvent (le même paquet repasse par la même carte) : elle défile alors en accéléré.
+  Cochez **S'arrêter partout** pour qu'elle s'arrête quand même.
+- Faites glisser pour tourner autour de la scène, molette ou deux doigts pour zoomer, double-clic pour revenir.
+  **Vue d'ensemble** (V) montre tout le réseau d'un coup. Échap ferme.
+- Sans carte graphique compatible (WebGL), le même récit s'affiche en texte.
+
 ### Les TP
 
 Le menu **TP** liste 64 travaux pratiques guidés (adresses, routage, NAT, DHCP, DNS, serveur Web, pare-feu, VPN, conteneurs, cloud, programmation, pannes à réparer…), jusqu'au projet final : monter de bout en bout le réseau d'une PME.
