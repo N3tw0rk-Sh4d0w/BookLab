@@ -8,8 +8,8 @@ import os
 import subprocess
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/web/icons/'
-FOND = '#f3efe4'       # papier
-COUV = '#15212b'       # couverture
+FOND = '#10181e'       # le fond sombre du thème
+COUV = '#263845'       # couverture, un cran plus claire que le fond
 PAGES = '#d9d2c0'
 TIGE = '#ece6d6'
 COUCHES = ['#b99bee', '#e391cf', '#82abf7', '#5bc3df', '#4fc5a2', '#e6a94f']   # couches 7 à 2
@@ -21,7 +21,7 @@ def dessin():
     """Le dessin seul, dans un carré de 512 ; son centre visuel est vers (260, 263)."""
     s = [f'<rect x="106" y="336" width="198" height="13" rx="5" fill="{PAGES}"/>',
          f'<rect x="92" y="60" width="226" height="284" rx="22" fill="{COUV}"/>',
-         '<rect x="128" y="60" width="7" height="284" fill="#2c3b45"/>',
+         '<rect x="128" y="60" width="7" height="284" fill="#34495a"/>',
          f'<rect x="150" y="96" width="18" height="216" rx="9" fill="{TIGE}"/>']
     y = 96
     for c, l in zip(COUCHES, LONG):

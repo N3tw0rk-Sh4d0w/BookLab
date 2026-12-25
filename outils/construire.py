@@ -117,17 +117,20 @@ def site(h):
     D=R+'/dist/site/';shutil.rmtree(D,ignore_errors=True);os.makedirs(D+'icons')
     I=['icon.svg','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png']
     for f in I: shutil.copy(R+'/web/icons/'+f,D+'icons/'+f)
-    h=h.replace('</title>','</title>\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="theme-color" content="#fbfcfb">',1)
+    # Chaque adresse d'icône porte l'empreinte de son contenu : une icône redessinée change d'adresse, donc de manifeste,
+    # et le navigateur qui compare le manifeste de l'app installée voit qu'il doit la remplacer.
+    ic=lambda f:'icons/'+f+'?v='+hashlib.sha256(open(R+'/web/icons/'+f,'rb').read()).hexdigest()[:10]
+    h=h.replace('</title>','</title>\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="'+ic('apple-touch-icon.png')+'">\n<meta name="theme-color" content="#fbfcfb">',1)
     MQ=marque()
     M={'id':'./','name':MQ['complet'],'short_name':MQ['nom'],'description':MQ['description'],
        'lang':'fr','dir':'ltr','start_url':'./','scope':'./','display':'standalone','background_color':'#eef1f0','theme_color':'#fbfcfb','categories':['education','books'],
-       'icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'},{'src':'icons/icon.svg','sizes':'any','type':'image/svg+xml'}],
+       'icons':[{'src':ic('icon-192.png'),'sizes':'192x192','type':'image/png'},{'src':ic('icon-512.png'),'sizes':'512x512','type':'image/png'},{'src':ic('maskable-512.png'),'sizes':'512x512','type':'image/png','purpose':'maskable'},{'src':ic('icon.svg'),'sizes':'any','type':'image/svg+xml'}],
        'shortcuts':[{'name':'Le livre','url':'./#/livre'},{'name':'Le laboratoire','url':'./#/labo'},{'name':'Les travaux pratiques','url':'./#/tp'}]}
     m=json.dumps(M,ensure_ascii=False,indent=1)
     open(D+'index.html','w').write(h);open(D+'manifest.webmanifest','w').write(m)
     shutil.copy(R+'/dist/booklab-reseaux-tcpip.html',D+'booklab-reseaux-tcpip.html')  # le fichier unique, à télécharger depuis le site
     v=hashlib.sha256((h+m).encode()).hexdigest()[:12]
-    F=['./','manifest.webmanifest']+['icons/'+f for f in I]
+    F=['./','manifest.webmanifest']+[ic(f) for f in I]
     open(D+'sw.js','w').write(open(R+'/web/sw.js').read().replace('@VERSION@',v).replace('@FICHIERS@',json.dumps(F)))
     return v
 def marque():

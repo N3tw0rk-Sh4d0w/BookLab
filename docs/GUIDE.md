@@ -153,6 +153,18 @@ d'abord demandée au réseau, et la copie gardée ne sert que hors connexion (ou
 Une page déjà ouverte affiche « Une nouvelle version de BookLab est prête. Recharger » : rien n'est imposé en pleine
 lecture ou en plein TP.
 
+**L'icône de l'app installée.** Si l'icône change, l'adresse de chaque image d'icône change avec elle (elle porte
+l'empreinte du dessin), et le manifeste est toujours demandé au réseau d'abord. Le navigateur voit donc la nouvelle icône
+la prochaine fois qu'il vérifie l'app, sans rien réinstaller :
+
+- **Android (Chrome)** et **ordinateur (Chrome, Edge)** : la vérification se fait à l'ouverture de l'app, au plus une
+  fois par jour environ ; l'icône change dans les jours qui suivent. Chrome peut demander à l'utilisateur de confirmer
+  le changement.
+- **iPhone / iPad** : Safari garde l'icône prise au moment de l'ajout à l'écran d'accueil et ne la met jamais à jour.
+  Pour voir la nouvelle, il faut supprimer l'app de l'écran d'accueil et l'ajouter de nouveau. Attention : sur iPhone,
+  l'app installée a sa propre mémoire, effacée avec elle. Enregistrez d'abord votre progression dans un fichier
+  (page « Tout le programme »), puis reprenez-la dans la nouvelle app.
+
 ### Vérifier que tout fonctionne (contributeurs)
 
 ```sh

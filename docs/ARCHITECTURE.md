@@ -17,12 +17,14 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
 - Le site = le fichier unique + `manifest.webmanifest` + `sw.js` + `icons/`, produit par construire.py.
 - `web/sw.js` est le modèle du service worker : construire.py y met la VERSION (empreinte du contenu) et la liste des fichiers.
   La page du livre : réseau d'abord (requête conditionnelle, 304 si rien n'a changé), la copie gardée si le réseau
-  ne répond pas en 3 s ou s'il est coupé. Icônes et manifeste : cache d'abord. Une nouvelle version prend la main
+  ne répond pas en 3 s ou s'il est coupé. Le manifeste aussi : c'est lui que le navigateur relit pour mettre à jour
+  l'icône et le nom de l'app installée. Icônes : cache d'abord ; leur adresse porte l'empreinte de l'image (`?v=…`), donc
+  une icône redessinée change le manifeste. Une nouvelle version prend la main
   dès son installation (skipWaiting) ; une page déjà ouverte affiche « Une nouvelle version de BookLab est prête. Recharger »
   et n'est jamais rechargée d'office en pleine lecture ou en plein TP.
 - `web/js/livre/installer.js` : enregistrement (seulement en http(s) ET si la page a un manifeste, donc ni en file:// ni dans web/),
   avis (RX.avis), couleur de la barre selon le thème, bouton « Installer » (Chrome/Edge/Android ; consigne Partager sur iPhone).
-- Icône : `python3 outils/icones.py` (un livre dont la couverture porte un B fait de sept couches ; la couche 1, en bas, sort du livre et devient le câble, terminé par une fiche RJ45). Rendu des PNG par `rsvg-convert`. Le logo de l'en-tête est la même icône (`icons/icon.svg`).
+- Icône : `python3 outils/icones.py` (un livre dont la couverture porte un B fait de sept couches ; la couche 1, en bas, sort du livre et devient le câble, terminé par une fiche RJ45). Fond sombre du thème (#10181e). Rendu des PNG par `rsvg-convert`. Le logo de l'en-tête est la même icône (`icons/icon.svg`).
 - La progression du lecteur reste dans localStorage (`rx-prefs`), propre à chaque appareil : `projets`, `tp`, `defis`,
   `lecture` (`{séance: {section: secondes}}`) et `labos` (`{« séance#n »: [numéros des commandes lancées]}`). `lus`
   (séances terminées) en est DÉDUIT par web/js/livre/suivi.js, jamais coché à la main ; l'ancien `avance` (défilement) n'est plus lu.
