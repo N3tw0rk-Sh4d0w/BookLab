@@ -162,7 +162,13 @@ def main():
         s=open(W+m[1]).read()
         if 'contenu.js' in m[1]: s=re.sub(r'img/(\w+)\.jpg',lambda q:data(f'{W}img/{q[1]}.jpg','image/jpeg'),s)
         return '<script>'+s.replace('</script','<\\/script')+'</script>'
-    h=re.sub(r'<script src="([^"]+)"></script>',js,h);os.makedirs(R+'/dist',exist_ok=True);open(R+'/dist/booklab-reseaux-tcpip.html','w').write(h)
+    h=re.sub(r'<script src="([^"]+)"></script>',js,h)
+    # La version : empreinte du contenu, et date de construction. Le fichier téléchargé la compare à version.json, publié avec le site.
+    import datetime
+    V={'version':hashlib.sha256(h.encode()).hexdigest()[:12],'date':datetime.datetime.now(datetime.timezone.utc).date().isoformat()}
+    h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<script>(globalThis.RX = globalThis.RX || {}).VERSION = '+json.dumps(V)+';</script>',1)
+    os.makedirs(R+'/dist',exist_ok=True);open(R+'/dist/booklab-reseaux-tcpip.html','w').write(h)
     site(h)
+    V.update(fichier='booklab-reseaux-tcpip.html',taille=len(h.encode()));open(R+'/dist/site/version.json','w').write(json.dumps(V))
     print(f"{len(CH)} séances écrites sur {k} ({len(NIV)} niveaux), {sum(len(c['html']) for c in CH)//1000} ko, {len(REF['labo'])} réseaux, {len(REF['tp'])} TP, animations : {', '.join(sorted(REF['anim']))} ; dist {len(h)//1000} ko")
 main()

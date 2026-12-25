@@ -62,10 +62,25 @@
       el('p', {}, 'Une fois installé, BookLab s\'ouvre comme une application et marche sans connexion, laboratoires compris.'),
       el('p', { class: 'pg-geste' }, geste()),
       el('h3', {}, 'Ou en un seul fichier'),
-      el('p', { class: 'pg-aide' }, 'Tout BookLab dans un fichier HTML d\'environ 4 Mo : il s\'ouvre dans n\'importe quel navigateur, même sans connexion, et se partage par clé USB ou par message.'),
+      el('p', { class: 'pg-aide' }, 'Tout BookLab dans un fichier HTML d\'environ 4 Mo : il s\'ouvre dans n\'importe quel navigateur, même sans connexion, et se partage par clé USB ou par message. Quand il a une connexion, il vous prévient si une version plus récente est sortie.'),
       el('p', { class: 'pg-b' }, el('a', { class: 'btn fort', href: 'booklab-reseaux-tcpip.html', download: 'booklab-reseaux-tcpip.html' }, 'Télécharger le fichier')));
   };
   RX.installable = () => !!enLigne && !installee();
+
+  /* Le fichier téléchargé ne peut pas se mettre à jour seul. Ouvert depuis le disque, avec une connexion, il demande au site
+     sa version (au plus une fois par jour) et prévient s'il en existe une plus récente. Sans connexion, il ne fait rien. */
+  const jour = d => new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  RX.jourVersion = jour;
+  if (location.protocol === 'file:' && RX.VERSION && navigator.onLine !== false) {
+    let derniere = 0; try { derniere = +localStorage.getItem('rx-maj') || 0; } catch (e) { /* stockage interdit */ }
+    if (Date.now() - derniere > 20 * 3600e3) addEventListener('load', () => setTimeout(() => {
+      fetch(RX.MARQUE.site + 'version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
+        try { localStorage.setItem('rx-maj', String(Date.now())); } catch (e) { /* tant pis */ }
+        if (!v || v.version === RX.VERSION.version || v.date < RX.VERSION.date) return;
+        avis(`Une nouvelle version de BookLab est sortie le ${jour(v.date)}. Votre fichier date du ${jour(RX.VERSION.date)}.`, 'Télécharger', () => { location.href = RX.MARQUE.site + (v.fichier || ''); });
+      }).catch(() => { /* pas de connexion : on réessaiera une autre fois */ });
+    }, 3000));
+  }
   if (!b) return;
   b.hidden = !RX.installable();
   b.addEventListener('click', RX.installer);

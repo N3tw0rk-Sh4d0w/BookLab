@@ -164,6 +164,10 @@ de l'adresse, il n'est jamais envoyé au serveur.
 en bas de l'accueil) : il indique le geste propre à votre navigateur et propose aussi le fichier unique d'environ 4 Mo.
 Firefox sur ordinateur n'installe pas toujours les applications web : passez par Chrome, Edge ou Brave, ou prenez le fichier.
 
+**J'ai le fichier téléchargé : comment savoir s'il est à jour ?** Sa date est écrite en bas de chaque page (« version du … »).
+Quand il est ouvert avec une connexion, il demande au site, une fois par jour au plus, s'il existe une version plus récente,
+et propose de la télécharger. Sans connexion, il ne demande rien. L'application installée, elle, se met à jour toute seule.
+
 **Les commandes envoient-elles quelque chose sur mon réseau ?** Non. Tout est simulé dans la page : `ping 8.8.8.8`
 ne quitte jamais votre navigateur.
 

@@ -54,6 +54,8 @@ web/js/livre/marque.js                               nom, signature, sous-titre,
 web/js/livre/qr.js                                   générateur de QR codes (RX.qr, RX.qrSVG), comparé à segno dans tests/cas-qr.js
 web/js/livre/progression.js                          RX.fenetre (dialogue), progression en fichier ou par QR code (#/reprise/CODE, fusion sans effacer)
 .github/workflows/pages.yml                          à chaque envoi sur main : construire, tester, publier dist/site/ sur GitHub Pages
+version.json (dist/site/)                            empreinte + date de construction (aussi dans RX.VERSION de chaque fichier) : le fichier
+                                                     téléchargé, ouvert depuis le disque avec une connexion, la compare au site une fois par jour
 contenu/programme.md                                 LE PLAN DU COURS : niveaux, séances (id, durée, objectifs, pratique), dans l'ordre
 contenu/chapitres/<id>.md                            le texte d'une séance (balisage décrit en tête de construire.py) ; absent = « à venir »
 outils/reprise.py                                    part du texte reprise mot pour mot du PDF d'origine (objectif : 0 %)
