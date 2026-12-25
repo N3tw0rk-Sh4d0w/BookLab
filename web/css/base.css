@@ -47,3 +47,4 @@ button, input, textarea, select { font: inherit; color: inherit; } button { curs
 @media (max-width: 1000px) { .haut .marque small { display: none; } }
 /* Le bouton de thème montre ce qu'il fait : la lune passe en sombre, le soleil revient au clair. */
 #theme .ico-soleil, [data-theme=sombre] #theme .ico-lune { display: none; } [data-theme=sombre] #theme .ico-soleil { display: block; }
+@media (max-width: 760px) { body[data-page=accueil] .haut .marque span { display: inline; } }

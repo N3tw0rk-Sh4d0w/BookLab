@@ -189,7 +189,9 @@
 .rp { max-width: 44rem; padding: 40px 0 10px; } .rp h1 { margin: 0 0 12px; }
 
 /* Pas de recherche sur la page d'accueil : elle sert à fouiller le cours. */
-body[data-page=accueil] .rech { display: none; }
+/* La page d'accueil est une porte d'entrée : pas de navigation vers le cours, le salon ou les TP en haut,
+   on y entre par ses boutons. La navigation réapparaît dès qu'on est à l'intérieur. */
+body[data-page=accueil] .rech, body[data-page=accueil] .haut nav, body[data-page=accueil] .menu-b { display: none; }
 
 /* La page d'accueil sur téléphone : même contenu, plus ramassé. Les cartes défilent de côté au lieu de s'empiler. */
 @media (max-width: 640px) {

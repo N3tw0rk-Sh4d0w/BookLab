@@ -40,7 +40,7 @@
         el('h1', {}, RX.MARQUE.accroche[0], el('br'), el('span', {}, RX.MARQUE.accroche[1])),
         el('p', { class: 'ld-sous' }, RX.MARQUE.sousTitre),
         el('p', { class: 'ld-chapo' }, 'Sur une vraie machine, ', el('code', {}, 'ping'), ' vous répond en une ligne. Ici, vous voyez tout le reste : le paquet qui se fabrique couche par couche, les câbles, les switchs, les routeurs qui le font suivre, la réponse qui revient… et pourquoi chaque ligne s\'affiche dans votre terminal.'),
-        el('p', { class: 'ld-b' }, c ? [btn('#/livre/' + c.id, 'Reprendre le cours', 'fort grand'), el('small', {}, `Vous en étiez à « ${c.titre} »`)] : btn(premier ? '#/livre/' + premier.id : '#/livre', 'Commencer le cours', 'fort grand'), btn('#/labo', 'Entrer dans le salon de simulation', 'grand')),
+        el('p', { class: 'ld-b' }, c ? [btn('#/livre/' + c.id, 'Reprendre le cours', 'fort grand'), el('small', {}, `Vous en étiez à « ${c.titre} »`)] : btn(premier ? '#/livre/' + premier.id : '#/livre', 'Commencer le cours', 'fort grand'), btn('#/labo', 'Entrer dans le salon de simulation', 'grand'), btn('#/tp', Object.keys(P.get('tp', {})).length ? 'Reprendre les TP' : 'Commencer les TP', 'grand')),
         el('p', { class: 'ld-mini' }, 'Gratuit, sans inscription. Fonctionne sans connexion, sur ordinateur comme sur téléphone.', RX.installable && RX.installable() ? [' ', el('button', { class: 'ld-lien', onclick: () => RX.installer() }, 'Installer l\'application')] : null),
         nLus || nPj ? el('p', { class: 'ld-prog' }, [nLus ? `${nLus} séance${nLus > 1 ? 's' : ''} terminée${nLus > 1 ? 's' : ''} sur ${CH.length}` : '', nPj ? ` · ${nPj} projet${nPj > 1 ? 's' : ''} réussi${nPj > 1 ? 's' : ''} ★` : ''].join('')) : null),
 
