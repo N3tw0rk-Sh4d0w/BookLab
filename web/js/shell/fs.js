@@ -33,7 +33,7 @@
     const fs = h.fs = new FS(h.sim), P = (p, t, plus) => fs.poser(p, t, plus), f4 = x => x ? '1\n' : '0\n';
     for (const d of ['/root', '/etc', '/tmp', '/var/log', '/var/www', '/home/admin', '/usr/share', '/proc/sys/net/ipv4']) fs.dossiers(d);
     h.installes = new Set(['iproute2', 'net-tools', 'iputils-ping', 'traceroute', 'tcpdump', 'curl', 'wget', 'dnsutils', 'netcat', 'iptables', 'nano', 'telnet', 'openssh-client', 'nftables'].concat(c.paquets || [])); h.services = new Map(); h.cacheDNS = new Map();
-    const nomH = c.hostname || h.nom.toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '') || 'machine';
+    const nomH = c.hostname || [h.nom.toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '')].find(x => /[a-z]/.test(x)) || (h.id && String(h.id).toLowerCase()) || 'machine'; /* un nom traduit en chinois ne donne pas de lettres : on prend alors l'identifiant */
     fs.dossiers('/dev'); P('/dev/null', () => '', { w: () => { } });
     P('/etc/hostname', nomH + '\n'); if (RX.pki) { P('/etc/ssl/certs/ca-certificates.crt', RX.pki.magasinTexte()); fs.dossiers('/etc/ssl/private'); fs.dossiers('/usr/local/share/ca-certificates'); } P('/etc/hosts', `127.0.0.1\tlocalhost\n127.0.1.1\t${nomH}\n`); P('/etc/nsswitch.conf', '# Où chercher chaque sorte d\'information, et dans quel ordre\npasswd:         files\ngroup:          files\nhosts:          files dns\nnetworks:       files\n'); P('/etc/resolv.conf', (c.dns || []).map(d => 'nameserver ' + d + '\n').join('')); P('/etc/os-release', 'PRETTY_NAME="Debian GNU/Linux 13 (trixie)"\nNAME="Debian GNU/Linux"\nVERSION_ID="13"\n'); P('/etc/debian_version', '13.2\n');
     if (RX.PAQUETS && RX.PAQUETS.nftables) RX.PAQUETS.nftables(h); /* installé d'office sur Debian, service arrêté */

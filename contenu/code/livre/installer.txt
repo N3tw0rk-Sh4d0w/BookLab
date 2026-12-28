@@ -1,0 +1,9 @@
+# Les textes de web/js/livre/installer.js, traduits (voir outils/textes_code.py).
+
+§ Fermer
+en Close
+zh 关闭
+
+§ Recharger
+en Reload
+zh 重新加载

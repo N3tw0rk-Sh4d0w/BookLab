@@ -1,0 +1,5 @@
+# Les textes de web/js/shell/cmd-ns.js, traduits (voir outils/textes_code.py).
+
+§ (un shell interactif dans l'espace n'est pas simulé : tapez plutôt ip netns exec ${n.nsNom} <commande>)\n
+en (an interactive shell inside the namespace isn't simulated: type ip netns exec ${n.nsNom} <command> instead)\n
+zh （命名空间里的交互式 shell 没有模拟：请改用 ip netns exec ${n.nsNom} <命令>）\n

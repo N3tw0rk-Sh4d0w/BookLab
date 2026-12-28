@@ -1,0 +1,1091 @@
+# Les textes de web/js/labo/topos.js, traduits (voir outils/textes_code.py).
+
+§ Koffi
+
+§ Ama
+
+§ Sèna
+
+§ Codjo
+
+§ Afi
+
+§ Dantokpa
+
+§ Ganhi
+
+§ Yao
+
+§ Abla
+
+§ Missèbo
+
+§ Gbégamey
+
+§ Kodjo
+
+§ Akouvi
+
+§ Dossou
+
+§ Fifamè
+
+§ Bio
+
+§ Ouando
+
+§ Zongo
+
+§ Tokpa
+
+§ Assiba
+
+§ comptabilité
+en accounting
+zh 财务
+
+§ Houéfa
+
+§ Chabi
+
+§ Sossa
+
+§ Ouémé
+
+§ Kossi
+
+§ Okpara
+
+§ Debian à deux cartes
+en Debian with two cards
+zh 双网卡的 Debian
+
+§ Afiavi
+
+§ Couffo
+
+§ routeur Debian
+en Debian router
+zh Debian 路由器
+
+§ Mono
+
+§ Zou
+
+§ Ganvié
+
+§ serveur sur Internet
+en server on the Internet
+zh 互联网上的服务器
+
+§ PC du site de Cotonou
+en PC at the Cotonou site
+zh 科托努站点的电脑
+
+§ PC du site de Parakou
+en PC at the Parakou site
+zh 帕拉库站点的电脑
+
+§ PC du site de Natitingou
+en PC at the Natitingou site
+zh 纳蒂廷古站点的电脑
+
+§ routeur de Cotonou
+en Cotonou router
+zh 科托努的路由器
+
+§ routeur de Parakou
+en Parakou router
+zh 帕拉库的路由器
+
+§ Mékrou
+
+§ routeur de Natitingou
+en Natitingou router
+zh 纳蒂廷古的路由器
+
+§ Pendjari
+
+§ Alibori
+
+§ Yogbo
+
+§ le curieux
+en the snoop
+zh 好奇的人
+
+§ Ouidah
+
+§ Mon PC
+en My PC
+zh 我的电脑
+
+§ votre machine
+en your machine
+zh 你的机器
+
+§ PC Windows
+en Windows PC
+zh Windows 电脑
+
+§ téléphone en Wi-Fi
+en phone on Wi-Fi
+zh 连 Wi-Fi 的手机
+
+§ Sô
+
+§ la box
+en the box
+zh 家用路由器
+
+§ routeur du fournisseur d\'accès
+en internet provider's router
+zh 网络运营商的路由器
+
+§ Parakou
+
+§ DNS du fournisseur d\'accès
+en internet provider's DNS
+zh 网络运营商的 DNS
+
+§ Niger
+
+§ cœur d\'Internet
+en core of the Internet
+zh 互联网核心
+
+§ Abomey
+
+§ serveur racine du DNS
+en DNS root server
+zh DNS 根服务器
+
+§ Porto-Novo
+
+§ serveur DNS du .fr
+en .fr DNS server
+zh .fr 的 DNS 服务器
+
+§ routeur de l\'hébergeur
+en hosting company's router
+zh 托管商的路由器
+
+§ switch de l\'hébergeur
+en hosting company's switch
+zh 托管商的交换机
+
+§ Djougou
+
+§ Kandi
+
+§ Prises
+en Ports
+zh 网口
+
+§ switch de la box
+en the box's switch
+zh 家用路由器的交换机
+
+§ Edem
+
+§ portable, à la maison
+en laptop, at home
+zh 笔记本电脑，在家里
+
+§ prises et Wi-Fi
+en ports and Wi-Fi
+zh 网口和 Wi-Fi
+
+§ Kétou
+
+§ résolveur public
+en public resolver
+zh 公共解析器
+
+§ Savalou
+
+§ serveur loué (VPS)
+en rented server (VPS)
+zh 租用的服务器（VPS）
+
+§ Lokossa
+
+§ serveur privé, sans adresse publique
+en private server, no public address
+zh 私有服务器，没有公网地址
+
+§ Ablavi
+
+§ serveur DNS du .fr et du .example
+en DNS server for .fr and .example
+zh .fr 和 .example 的 DNS 服务器
+
+§ Bohicon
+
+§ courrier de reseau.fr
+en reseau.fr's mail
+zh reseau.fr 的邮件服务器
+
+§ Allada
+
+§ le petit marché
+en the little market
+zh 小集市
+
+§ Grand-Popo
+
+§ messagerie d\'Ablavi
+en Ablavi's mail provider
+zh Ablavi 的邮件服务商
+
+§ cliente du marché
+en market customer
+zh 集市的顾客
+
+§ serveur DNS du .fr et du .org
+en DNS server for .fr and .org
+zh .fr 和 .org 的 DNS 服务器
+
+§ Natitingou
+
+§ autorité de certification (ACME)
+en certificate authority (ACME)
+zh 证书机构（ACME）
+
+§ portable en Wi-Fi
+en laptop on Wi-Fi
+zh 连 Wi-Fi 的笔记本电脑
+
+§ la box du maquis
+en the maquis's box
+zh 小饭馆的家用路由器
+
+§ DNS du fournisseur (valide DNSSEC)
+en provider's DNS (validates DNSSEC)
+zh 运营商的 DNS（验证 DNSSEC）
+
+§ résolveur public (DoT, DoH)
+en public resolver (DoT, DoH)
+zh 公共解析器（DoT、DoH）
+
+§ serveur Web
+en web server
+zh Web 服务器
+
+§ Internet
+
+§ visiteur sur Internet
+en visitor on the Internet
+zh 互联网上的访客
+
+§ réseau de l\'opérateur
+en operator's network
+zh 运营商的网络
+
+§ client du même opérateur
+en customer of the same operator
+zh 同一运营商的用户
+
+§ Sota
+
+§ CGNAT de l\'opérateur
+en operator's CGNAT
+zh 运营商的 CGNAT
+
+§ Nikki
+
+§ télévision, par câble
+en TV, wired
+zh 电视，有线连接
+
+§ Nokoué
+
+§ borne Wi-Fi mesh
+en mesh Wi-Fi access point
+zh Mesh Wi-Fi 接入点
+
+§ PC fixe, par câble
+en desktop PC, wired
+zh 台式电脑，有线连接
+
+§ console de jeu
+en games console
+zh 游戏机
+
+§ Gbêto
+
+§ caméra du salon
+en living-room camera
+zh 客厅摄像头
+
+§ switch du salon
+en living-room switch
+zh 客厅交换机
+
+§ Inconnu
+en Stranger
+zh 陌生人
+
+§ quelque part sur Internet
+en somewhere on the Internet
+zh 互联网上的某处
+
+§ l\'administratrice
+en the administrator
+zh 管理员
+
+§ routeur, avec son API
+en router, with its API
+zh 路由器，带 API
+
+§ Arzèkè
+
+§ switch de la salle des serveurs
+en server room switch
+zh 机房交换机
+
+§ serveur de l\'agence du nord
+en northern branch server
+zh 北部分支的服务器
+
+§ Comè
+
+§ Dassa
+
+§ Pobè
+
+§ Savè
+
+§ Kpomassè
+
+§ Aplahoué
+
+§ la fibre, à Cotonou
+en fibre, in Cotonou
+zh 光纤，在科托努
+
+§ la 5G, sur son portable
+en 5G, on the laptop
+zh 5G，在笔记本电脑上
+
+§ Antenne 5G
+en 5G antenna
+zh 5G 基站
+
+§ l\'antenne du quartier
+en the neighbourhood mast
+zh 街区的基站
+
+§ cœur de réseau mobile (CGNAT)
+en mobile core network (CGNAT)
+zh 移动核心网（CGNAT）
+
+§ à Malanville
+en in Malanville
+zh 在马兰维尔
+
+§ Terminal LEO
+en LEO terminal
+zh 低轨卫星终端
+
+§ antenne plate, sur le toit
+en flat antenna, on the roof
+zh 平板天线，装在屋顶
+
+§ Satellite LEO
+en LEO satellite
+zh 低轨卫星
+
+§ orbite basse, 550 km
+en low orbit, 550 km
+zh 低轨道，550 公里
+
+§ station au sol et point de présence
+en ground station and point of presence
+zh 地面站和接入点
+
+§ Ayaba
+
+§ dispensaire en brousse
+en rural health clinic
+zh 乡村诊所
+
+§ Parabole
+en Dish
+zh 锅形天线
+
+§ tournée vers l\'équateur
+en pointed at the equator
+zh 朝向赤道
+
+§ Satellite GEO
+en GEO satellite
+zh 地球同步卫星
+
+§ géostationnaire, 35 786 km
+en geostationary, 35,786 km
+zh 地球同步轨道，35 786 公里
+
+§ téléport
+en teleport
+zh 地面站
+
+§ portable de l\'administrateur
+en administrator's laptop
+zh 管理员的笔记本电脑
+
+§ routeur virtuel du projet
+en the project's virtual router
+zh 项目的虚拟路由器
+
+§ Sous-réseau A
+en Subnet A
+zh 子网 A
+
+§ Sous-réseau B
+en Subnet B
+zh 子网 B
+
+§ répartiteur HAProxy
+en HAProxy load balancer
+zh HAProxy 负载均衡器
+
+§ serveur de l\'application
+en application server
+zh 应用服务器
+
+§ portable de la boutique
+en the shop's laptop
+zh 网店的笔记本电脑
+
+§ Akpakpa
+
+§ hébergeur local, à Cotonou
+en local host, in Cotonou
+zh 本地托管商，在科托努
+
+§ Lagos
+
+§ point de présence d\'un CDN
+en CDN point of presence
+zh CDN 接入点
+
+§ Tage
+
+§ arrivée des câbles, Lisbonne
+en cable landing, Lisbon
+zh 海缆登陆点，里斯本
+
+§ Paris
+
+§ passerelle du VPC
+en VPC gateway
+zh VPC 网关
+
+§ instance privée
+en private instance
+zh 私有实例
+
+§ Johannesburg
+
+§ région afrique-sud
+en South Africa region
+zh 南非区域
+
+§ Virginie
+en Virginia
+zh Virginia
+
+§ région amerique-est
+en US East region
+zh 美国东部区域
+
+§ routeur du siège
+en head office router
+zh 总部路由器
+
+§ switch du siège
+en head office switch
+zh 总部交换机
+
+§ Comlan
+
+§ comptabilité, VLAN 10
+en accounting, VLAN 10
+zh 财务，VLAN 10
+
+§ serveur : DNS et intranet
+en server: DNS and intranet
+zh 服务器：DNS 和内网
+
+§ Invité
+en Guest
+zh 访客
+
+§ téléphone sur le Wi-Fi des invités
+en phone on the guest Wi-Fi
+zh 连访客 Wi-Fi 的手机
+
+§ routeur de l\'agence
+en branch router
+zh 分支机构路由器
+
+§ Sènan
+
+§ vendeuse, agence de Dassa
+en saleswoman, Dassa branch
+zh 销售员，达萨分支
+
+§ Akossiwa
+
+§ anime le club de code
+en runs the coding club
+zh 编程俱乐部负责人
+
+§ Sèdjro
+
+§ élève du club
+en club student
+zh 俱乐部学员
+
+§ Mariam
+
+§ élève, en Wi-Fi
+en student, on Wi-Fi
+zh 学员，连 Wi-Fi
+
+§ switch de l\'atelier
+en workshop switch
+zh 工作室交换机
+
+§ portable du développeur
+en developer's laptop
+zh 开发者的笔记本电脑
+
+§ serveur du bureau, avec Docker
+en office server, with Docker
+zh 办公室服务器，装有 Docker
+
+§ graphiste, membre de l\'espace
+en graphic designer, member of the space
+zh 平面设计师，空间成员
+
+§ Dogbo
+
+§ serveur de fichiers
+en file server
+zh 文件服务器
+
+§ sur la prise de l\'imprimante
+en on the printer's port
+zh 接在打印机的端口上
+
+§ Borne Wi-Fi
+en Wi-Fi access point
+zh Wi-Fi 接入点
+
+§ apportée de la maison
+en brought from home
+zh 从家里带来的
+
+§ Vu d\'Internet
+en Seen from the Internet
+zh 从互联网上看
+
+§ à vous, louée ailleurs
+en yours, rented elsewhere
+zh 归你使用，租在别处
+
+§ switch administrable
+en managed switch
+zh 可管理交换机
+
+§ routeur de l\'espace
+en the space's router
+zh 空间的路由器
+
+§ ventes en ligne
+en online sales
+zh 网上销售
+
+§ photos des produits
+en product photos
+zh 商品照片
+
+§ switch du bureau
+en office switch
+zh 办公室交换机
+
+§ routeur Debian du bureau
+en office Debian router
+zh 办公室的 Debian 路由器
+
+§ stockage en ligne
+en online storage
+zh 在线存储
+
+§ la boutique
+en the shop
+zh 网店
+
+§ Return-Path
+
+§ Delivered-To
+
+§ Authentication-Results
+
+§ Received
+
+§ Pass
+
+§ None
+
+§ Routeur du FAI
+en ISP router
+zh 运营商路由器
+
+§ Fournisseur d\'accès
+en Internet provider
+zh 网络运营商
+
+§ DNS du FAI
+en ISP DNS
+zh 运营商 DNS
+
+§ Cœur d\'Internet
+en Core of the Internet
+zh 互联网核心
+
+§ DNS racine
+en Root DNS
+zh 根 DNS
+
+§ DNS du .fr
+en .fr DNS
+zh .fr 的 DNS
+
+§ Routeur hébergeur
+en Host router
+zh 托管商路由器
+
+§ Hébergeur
+en Hosting company
+zh 托管商
+
+§ Switch hébergeur
+en Host switch
+zh 托管商交换机
+
+§ Bienvenue sur reseau.fr
+
+§ <p>Si vous lisez cette page, votre requête a traversé votre box, votre fournisseur d\'accès, le cœur d\'Internet et le routeur de l\'hébergeur. Puis la réponse a fait tout le chemin inverse.</p>\n<p><a href="/cours/">Le cours</a></p>
+
+§ <p>Couche par couche.</p>
+
+§ Le blog
+
+§ <p>Même machine, même adresse IP, autre site : c\'est l\'en-tête Host qui fait la différence.</p>
+
+§ Banque Exemple
+
+§ <p>Solde : 1 337 euros. En HTTPS, personne d\'autre que vous ne peut lire ce nombre en route.</p>
+
+§ Résolveur public
+en Public resolver
+zh 公共解析器
+
+§ Réseau privé de l\'hébergeur
+en The host's private network
+zh 托管商的私有网络
+
+§ Autorité ACME
+en ACME authority
+zh ACME 证书机构
+
+§ Autorité de certification
+en Certificate authority
+zh 证书机构
+
+§ Fifamè Hounkpè
+
+§ Messagerie lagune.example
+en lagune.example mail
+zh lagune.example 邮件服务
+
+§ Ablavi Mensah
+
+§ Box
+
+§ Deux machines, un câble
+en Two machines, one cable
+zh 两台机器，一根线缆
+
+§ Trois machines sur un hub
+en Three machines on a hub
+zh 集线器上的三台机器
+
+§ Hub
+
+§ Trois machines sur un switch
+en Three machines on a switch
+zh 交换机上的三台机器
+
+§ Switch
+
+§ Deux switchs reliés deux fois
+en Two switches linked twice
+zh 连了两次的两台交换机
+
+§ Trois switchs en ligne
+en Three switches in a row
+zh 串成一排的三台交换机
+
+§ Station 1
+
+§ Station 2
+
+§ Station 9
+
+§ Station 11
+
+§ Station 12
+
+§ Switch 1
+
+§ Switch 5
+
+§ Switch 9
+
+§ Deux VLAN sur deux switchs
+en Two VLANs on two switches
+zh 两台交换机上的两个 VLAN
+
+§ Compta 1
+
+§ Technique 1
+
+§ Compta 2
+
+§ Technique 2
+
+§ Routeur
+en Router
+zh 路由器
+
+§ Trois Debian, deux réseaux
+en Three Debians, two networks
+zh 三台 Debian，两个网络
+
+§ Deux réseaux et un routeur
+en Two networks and a router
+zh 两个网络和一台路由器
+
+§ SW-A
+
+§ Routeur 1
+en Router 1
+zh 路由器 1
+
+§ SW-B
+
+§ Quatre réseaux, quatre routeurs
+en Four networks, four routers
+zh 四个网络，四台路由器
+
+§ PC-A
+
+§ Routeur 2
+en Router 2
+zh 路由器 2
+
+§ PC-C
+
+§ PC-B
+
+§ Routeur 3
+en Router 3
+zh 路由器 3
+
+§ SW-D
+
+§ PC-D
+
+§ Routeur 4
+en Router 4
+zh 路由器 4
+
+§ Serveur sur Internet
+en Server on the Internet
+zh 互联网上的服务器
+
+§ Trois sites, trois routeurs
+en Three sites, three routers
+zh 三个站点，三台路由器
+
+§ Cotonou
+
+§ Deux routeurs qui se renvoient la balle
+en Two routers passing the ball back and forth
+zh 两台互相踢皮球的路由器
+
+§ Un réseau local et un curieux
+en A local network and a snoop
+zh 一个局域网和一个好奇的人
+
+§ Alice
+
+§ Pirate
+en Attacker
+zh 攻击者
+
+§ Bob
+
+§ Un client et un serveur
+en A client and a server
+zh 一个客户端和一台服务器
+
+§ Client
+en Client
+zh 客户端
+
+§ Serveur
+en Server
+zh 服务器
+
+§ De chez vous jusqu\'à Internet
+en From your home to the Internet
+zh 从你家到互联网
+
+§ Téléphone
+en Phone
+zh 手机
+
+§ Le marché passe en HTTPS
+en The market goes HTTPS
+zh 集市换上 HTTPS
+
+§ Le courrier de reseau.fr
+en reseau.fr's mail
+zh reseau.fr 的邮件
+
+§ Le lancement de la boutique
+en Launching the shop
+zh 网店上线
+
+§ Administrer un serveur à distance
+en Managing a server remotely
+zh 远程管理一台服务器
+
+§ Edem Agbéko
+
+§ Protéger Savalou
+en Protecting Savalou
+zh 保护 Savalou
+
+§ Quelque part sur Internet
+en Somewhere on the Internet
+zh 互联网上的某处
+
+§ Un tunnel jusqu\'au réseau privé
+en A tunnel to the private network
+zh 一条通往私有网络的隧道
+
+§ Le bureau qui rame
+en The office that crawls
+zh 慢吞吞的办公室
+
+§ Quectel
+
+§ Lagune Mobile
+
+§ Fibre, 5G et satellites
+en Fibre, 5G and satellites
+zh 光纤、5G 和卫星
+
+§ Opérateur mobile
+en Mobile operator
+zh 移动运营商
+
+§ Opérateur satellite
+en Satellite operator
+zh 卫星运营商
+
+§ Une application sur deux zones
+en An application across two zones
+zh 跨两个可用区的应用
+
+§ Zone A
+en Zone A
+zh A 区
+
+§ Zone B
+en Zone B
+zh B 区
+
+§ Projet « boutique »
+en "boutique" project
+zh “boutique”项目
+
+§ La boutique de Dossou
+en Dossou's shop
+zh Dossou 的网店
+
+§ <p>Page servie depuis ${ou}${quoi ? ', ' + quoi : ''}.</p>
+
+§ Où mettre ses machines ?
+en Where to put your machines?
+zh 机器该放在哪里？
+
+§ un hébergeur de Cotonou
+en a Cotonou hosting company
+zh 科托努的一家托管商
+
+§ Hébergeur local
+en Local hosting
+zh 本地托管商
+
+§ copie gardée par le CDN
+en copy kept by the CDN
+zh CDN 保存的副本
+
+§ Câbles sous-marins
+en Submarine cables
+zh 海底光缆
+
+§ Région europe-ouest
+en Europe West region
+zh 欧洲西部区域
+
+§ région europe-ouest
+en Europe West region
+zh 欧洲西部区域
+
+§ Stock de la boutique
+
+§ <p>Inventaire interne. Cette instance n\'a pas d\'adresse publique : on n\'y arrive que par le tunnel.</p>
+
+§ Région afrique-sud
+en South Africa region
+zh 南非区域
+
+§ Région amerique-est
+en US East region
+zh 美国东部区域
+
+§ Le répartiteur, exposé sur Internet
+en The load balancer, exposed to the Internet
+zh 负载均衡器，暴露在互联网上
+
+§ Les serveurs de l\'application
+en The application servers
+zh 应用服务器
+
+§ Dix serveurs, un fichier
+en Ten servers, one file
+zh 十台服务器，一个文件
+
+§ Salle des serveurs, Cotonou
+en Server room, Cotonou
+zh 机房，科托努
+
+§ Agence du nord
+en Northern branch
+zh 北部分支
+
+§ Kanvô : le réseau d\'une PME
+en Kanvô: a small business's network
+zh Kanvô：一家中小企业的网络
+
+§ Siège, Cotonou
+en Head office, Cotonou
+zh 总部，科托努
+
+§ Agence, Dassa-Zoumè
+en Branch, Dassa-Zoumè
+zh 分支，达萨-祖梅
+
+§ Le club de code
+en The coding club
+zh 编程俱乐部
+
+§ Atelier du club
+en Club workshop
+zh 俱乐部工作室
+
+§ Des conteneurs sur Bohicon
+en Containers on Bohicon
+zh Bohicon 上的容器
+
+§ Un intrus à la Calebasse
+en An intruder at the Calebasse
+zh Calebasse 里的入侵者
+
+§ Le Wi-Fi du maquis
+en The maquis Wi-Fi
+zh 小饭馆的 Wi-Fi
+
+§ Deux box face à face
+en Two boxes face to face
+zh 面对面的两台家用路由器
+
+§ Serveur Web
+en Web server
+zh Web 服务器
+
+§ Visiteur
+en Visitor
+zh 访客
+
+§ Derrière le CGNAT de l\'opérateur
+en Behind the operator's CGNAT
+zh 在运营商的 CGNAT 后面
+
+§ Réseau opérateur
+en Operator network
+zh 运营商网络
+
+§ Voisin
+en Neighbour
+zh 邻居
+
+§ Un réseau sans adresses
+en A network without addresses
+zh 一个没有地址的网络
+
+§ PC3 Windows
+
+§ Monter le DNS de reseau.fr
+en Setting up DNS for reseau.fr
+zh 为 reseau.fr 搭建 DNS
+
+§ Monter un serveur Web
+en Setting up a web server
+zh 搭建 Web 服务器
+
+§ Un réseau IPv6
+en An IPv6 network
+zh 一个 IPv6 网络
+
+§ Famille-Houngbo
+
+§ La colocation
+en The flatshare
+zh 合租公寓
+
+§ Caméra
+en Camera
+zh 摄像头
+
+§ Un appartement en Wi-Fi
+en A flat on Wi-Fi
+zh 一套用 Wi-Fi 的公寓
+
+§ Laboratoire vide
+en Empty lab
+zh 空白实验室
+
+§ System
+
+§ réseau inconnu : 
+en unknown network: 
+zh 未知网络：

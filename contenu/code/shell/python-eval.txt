@@ -1,0 +1,9 @@
+# Les textes de web/js/shell/python-eval.js, traduits (voir outils/textes_code.py).
+
+§ nœud inconnu 
+en unknown node 
+zh 未知节点 
+
+§ Ce petit Python ne contient pas l\'aide intégrée : la documentation est sur https://docs.python.org/fr/3/\n
+en This little Python doesn't include the built-in help: the documentation is at https://docs.python.org/3/\n
+zh 这个小 Python 不含内置帮助：文档在 https://docs.python.org/zh-cn/3/\n

@@ -63,3 +63,16 @@ button, input, textarea, select { font: inherit; color: inherit; } button { curs
 .haut .marque { flex: none; }
 @media (max-width: 430px) { .haut { gap: 2px; padding: 0 4px; } .haut nav a { padding: 0 6px; font-size: .86rem; } .haut .ib { min-width: 30px; padding: 0 4px; } .rech { width: 36px; } .lg { padding: 0 14px 0 4px; font-size: .8rem; background-size: 11px; background-position: right 1px center; } }
 @media (max-width: 380px) { #installer { display: none !important; } }
+
+/* Le choix de la langue, à la première ouverture : il passe avant tout le reste. */
+.chx { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--fond) 82%, transparent); backdrop-filter: blur(6px); overflow: auto; }
+.chx-b { width: min(520px, 100%); padding: 30px 28px 22px; background: var(--papier); border: 1px solid var(--trait); border-radius: 16px; box-shadow: 0 24px 70px rgb(10 20 28 / .22); text-align: center; }
+.chx-logo { display: block; margin: 0 auto 14px; border-radius: 16px; }
+.chx h1 { margin: 0 0 20px; font-size: 1.3rem; line-height: 1.35; display: grid; gap: 2px; }
+.chx h1 span + span { font-size: .95rem; font-weight: 500; color: var(--encre2); }
+.chx-l { display: grid; gap: 10px; }
+.chx-o { display: grid; gap: 2px; text-align: left; padding: 13px 16px; border: 1px solid var(--trait2); border-radius: 11px; background: var(--fond); color: var(--encre); }
+.chx-o b { font-size: 1.08rem; } .chx-o span { font-weight: 600; } .chx-o small { color: var(--encre2); font-size: .85rem; }
+.chx-o:hover, .chx-o:focus-visible { border-color: var(--encre); outline: none; }
+.chx-o.fort { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
+.chx-n { margin: 16px 0 0; display: grid; gap: 1px; font-size: .82rem; color: var(--encre2); }

@@ -1,0 +1,33 @@
+# Les textes de web/js/shell/cmd-auto.js, traduits (voir outils/textes_code.py).
+
+§ Python 3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0] on linux\n(l\'interpréteur interactif n\'est pas simulé ici)\n
+en Python 3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0] on linux\n(the interactive interpreter isn't simulated here)\n
+zh Python 3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0] on linux\n（这里没有模拟交互式解释器）\n
+
+§ (un shell interactif dans le shell n'est pas simulé : tapez vos commandes directement)\n
+en (an interactive shell inside the shell isn't simulated: type your commands directly)\n
+zh （shell 里的交互式 shell 没有模拟：请直接输入命令）\n
+
+§ ${x.h.nom} envoie le module ${mod} et ses arguments dans le tunnel SSH ; python3 l'exécutera sur la machine.
+en ${x.h.nom} sends the ${mod} module and its arguments through the SSH tunnel; python3 will run it on the machine.
+zh ${x.h.nom} 通过 SSH 隧道发送 ${mod} 模块及其参数；python3 会在那台机器上运行它。
+
+§ restconfd - API RESTCONF (RFC 8040) du routeur
+en restconfd - the router's RESTCONF API (RFC 8040)
+zh restconfd - 路由器的 RESTCONF API（RFC 8040）
+
+§ L'API allume ou éteint ${f.nom} : comme ip link set ${f.nom} ${e.enabled ? 'up' : 'down'}.
+en The API switches ${f.nom} on or off: like ip link set ${f.nom} ${e.enabled ? 'up' : 'down'}.
+zh API 开启或关闭 ${f.nom}：相当于 ip link set ${f.nom} ${e.enabled ? 'up' : 'down'}。
+
+§ restconfd reçoit « ${q.m} ${q.url} » de ${k.rip}.
+en restconfd receives “${q.m} ${q.url}” from ${k.rip}.
+zh restconfd 收到来自 ${k.rip} 的 “${q.m} ${q.url}”。
+
+§ restconfd répond ${r.code} ${RX.web.RAISON[r.code] || ''}.
+en restconfd replies ${r.code} ${RX.web.RAISON[r.code] || ''}.
+zh restconfd 回复 ${r.code} ${RX.web.RAISON[r.code] || ''}。
+
+§ HTTP ${r.code}, chiffré dans TLS
+en HTTP ${r.code}, encrypted in TLS
+zh HTTP ${r.code}，在 TLS 里加密

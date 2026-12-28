@@ -1,0 +1,17 @@
+# Les textes de web/js/net/nft.js, traduits (voir outils/textes_code.py).
+
+§ Pare-feu : paquet noté dans le journal du noyau (${s.prefix || ''}${p.ip.src} → ${p.ip.dst}).
+en Firewall: packet written to the kernel log (${s.prefix || ''}${p.ip.src} → ${p.ip.dst}).
+zh 防火墙：数据包记入内核日志（${s.prefix || ''}${p.ip.src} → ${p.ip.dst}）。
+
+§ Pare-feu (nftables, chaîne ${C.nom}) : le paquet a le droit de passer (${q && q.r ? 'règle « ' + txt + ' »' : 'politique accept'}).
+en Firewall (nftables, chain ${C.nom}): the packet is allowed through (${q && q.r ? 'rule “' + txt + '”' : 'accept policy'}).
+zh 防火墙（nftables，链 ${C.nom}）：数据包允许通过（${q && q.r ? '规则 “' + txt + '”' : 'accept 策略'}）。
+
+§ Pare-feu (nftables, chaîne ${C.nom}) : paquet ${v === 'reject' ? 'refusé, l\'expéditeur est prévenu' : 'jeté en silence'} (${q && q.r ? 'règle « ' + txt + ' »' : 'politique drop de la chaîne'}).
+en Firewall (nftables, chain ${C.nom}): packet ${v === 'reject' ? 'refused, the sender is told' : 'silently dropped'} (${q && q.r ? 'rule “' + txt + '”' : 'the chain\'s drop policy'}).
+zh 防火墙（nftables，链 ${C.nom}）：数据包${v === 'reject' ? '被拒绝，并通知发送方' : '被悄悄丢弃'}（${q && q.r ? '规则 “' + txt + '”' : '链的 drop 策略'}）。
+
+§ include non pris en charge ici
+en include not supported here
+zh 这里不支持 include

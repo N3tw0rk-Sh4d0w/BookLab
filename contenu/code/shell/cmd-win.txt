@@ -1,0 +1,37 @@
+# Les textes de web/js/shell/cmd-win.js, traduits (voir outils/textes_code.py).
+
+§ ping prépare sa question n° ${i + 1} : « ${cible}, tu es là ? »
+en ping prepares its question no. ${i + 1}: “${cible}, are you there?”
+zh ping 准备第 ${i + 1} 个问题：“${cible}，你在吗？”
+
+§ tracert envoie un ping qui mourra au ${t === 1 ? '1er' : t + 'e'} routeur (TTL ${t}).
+en tracert sends a ping that will die at the ${t === 1 ? '1st' : t === 2 ? '2nd' : t === 3 ? '3rd' : t + 'th'} router (TTL ${t}).
+zh tracert 发出一个会在第 ${t} 台路由器处消亡的 ping（TTL ${t}）。
+
+§ Cmdlets réseau disponibles dans ce laboratoire :\n\n  Get-NetAdapter  Get-NetAdapterStatistics  Get-NetIPConfiguration (gip)\n  Get-NetIPAddress  Get-NetRoute  Get-NetNeighbor  Get-NetTCPConnection\n  Test-NetConnection (tnc)  Resolve-DnsName  Get-DnsClientServerAddress\n  Clear-DnsClientCache\n\nLes commandes classiques (ipconfig, ping, tracert…) marchent aussi ici.\nexit revient à l\'invite de commandes.
+en Network cmdlets available in this lab:\n\n  Get-NetAdapter  Get-NetAdapterStatistics  Get-NetIPConfiguration (gip)\n  Get-NetIPAddress  Get-NetRoute  Get-NetNeighbor  Get-NetTCPConnection\n  Test-NetConnection (tnc)  Resolve-DnsName  Get-DnsClientServerAddress\n  Clear-DnsClientCache\n\nThe classic commands (ipconfig, ping, tracert…) work here too.\nexit goes back to the command prompt.
+zh 本实验室可用的网络 cmdlet：\n\n  Get-NetAdapter  Get-NetAdapterStatistics  Get-NetIPConfiguration (gip)\n  Get-NetIPAddress  Get-NetRoute  Get-NetNeighbor  Get-NetTCPConnection\n  Test-NetConnection (tnc)  Resolve-DnsName  Get-DnsClientServerAddress\n  Clear-DnsClientCache\n\n经典命令（ipconfig、ping、tracert……）在这里也能用。\nexit 返回命令提示符。
+
+§ Commandes disponibles dans ce laboratoire :\n\n  ipconfig  ping  tracert  arp  route  netstat  nslookup  getmac  netsh\n  tasklist  curl  telnet  ssh  dir  cd  type  notepad  echo  cls  hostname\n  powershell (puis Get-NetAdapter, Test-NetConnection, Resolve-DnsName…)\n\nexpliquer <commande> décortique une commande avant de la lancer.
+en Commands available in this lab:\n\n  ipconfig  ping  tracert  arp  route  netstat  nslookup  getmac  netsh\n  tasklist  curl  telnet  ssh  dir  cd  type  notepad  echo  cls  hostname\n  powershell (then Get-NetAdapter, Test-NetConnection, Resolve-DnsName…)\n\nexpliquer <command> breaks a command down before you run it.
+zh 本实验室可用的命令：\n\n  ipconfig  ping  tracert  arp  route  netstat  nslookup  getmac  netsh\n  tasklist  curl  telnet  ssh  dir  cd  type  notepad  echo  cls  hostname\n  powershell（然后 Get-NetAdapter、Test-NetConnection、Resolve-DnsName……）\n\nexpliquer <命令> 在运行之前逐项拆解一条命令。
+
+§ (non, pas ici)
+en (no, not here)
+zh （不，这里不行）
+
+§ Sur ${this.h.nom}, vous lancez : ${l}
+en On ${this.h.nom}, you run: ${l}
+zh 在 ${this.h.nom} 上，您运行：${l}
+
+§ console du commutateur
+en switch console
+zh 交换机控制台
+
+§ En mode normal :\n  show mac address-table      qui est derrière chaque prise\n  clear mac address-table     tout oublier\n  show vlan                   prises par VLAN\n  show interfaces status      état des prises\n  show spanning-tree          prises bloquées contre les boucles\n  configure terminal          passer en configuration\nEn configuration :\n  interface Fa0/3             choisir une prise\n  switchport access vlan 10   la mettre dans le VLAN 10\n  switchport mode trunk       laisser passer tous les VLAN, étiquetés\n  shutdown / no shutdown      couper ou rallumer la prise\n  spanning-tree / no spanning-tree\n  end
+en In normal mode:\n  show mac address-table      who is behind each port\n  clear mac address-table     forget everything\n  show vlan                   ports by VLAN\n  show interfaces status      state of the ports\n  show spanning-tree          ports blocked against loops\n  configure terminal          go into configuration\nIn configuration mode:\n  interface Fa0/3             pick a port\n  switchport access vlan 10   put it in VLAN 10\n  switchport mode trunk       let every VLAN through, tagged\n  shutdown / no shutdown      shut the port down or bring it back up\n  spanning-tree / no spanning-tree\n  end
+zh 普通模式：\n  show mac address-table      每个端口后面是谁\n  clear mac address-table     全部忘掉\n  show vlan                   按 VLAN 列出端口\n  show interfaces status      端口状态\n  show spanning-tree          为防环路而阻塞的端口\n  configure terminal          进入配置模式\n配置模式：\n  interface Fa0/3             选择一个端口\n  switchport access vlan 10   把它放进 VLAN 10\n  switchport mode trunk       让所有 VLAN 带标签通过\n  shutdown / no shutdown      关闭或重新开启端口\n  spanning-tree / no spanning-tree\n  end
+
+§ Mode configuration. Tapez end pour en sortir.
+en Configuration mode. Type end to leave it.
+zh 配置模式。输入 end 退出。

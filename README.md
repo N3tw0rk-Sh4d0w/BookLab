@@ -8,7 +8,7 @@ Un cours interactif pour comprendre les réseaux, couche par couche.
 
 **Lire en ligne : [n3tw0rk-sh4d0w.github.io/BookLab](https://n3tw0rk-sh4d0w.github.io/BookLab/)** (installable sur ordinateur et téléphone, utilisable sans connexion).
 
-Un cours complet sur les réseaux TCP/IP, en français, qui se lit comme un livre et se pratique comme un vrai système.
+Un cours complet sur les réseaux TCP/IP, en français, en anglais et en chinois, qui se lit comme un livre et se pratique comme un vrai système.
 Quand vous tapez `ping`, `curl`, `dig`, `ssh`, `dhclient` ou `ipconfig`, vous voyez tout ce qu'une vraie machine vous cache :
 le paquet qui se fabrique couche par couche, les câbles, les switchs, les routeurs et leurs tables, la réponse qui revient,
 et pourquoi chaque ligne s'affiche dans votre terminal.
@@ -17,6 +17,8 @@ et pourquoi chaque ligne s'affiche dans votre terminal.
   (mode Expert : octets, en-têtes, tables) et les curieux.
 - **Sans rien installer.** Une page web qui fonctionne hors ligne, sur ordinateur comme sur téléphone, et s'installe comme une application.
 - **Rien ne sort de votre machine.** Les réseaux sont simulés dans la page.
+- **Trois langues.** Français, anglais (*English*) et chinois (*中文*) : les séances, le salon, les TP, la 3D et chaque
+  explication. La langue se choisit au premier lancement, puis à tout moment en haut de la page.
 
 ## Le voyage en 3D
 

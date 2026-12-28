@@ -70,8 +70,23 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
 - Service worker : chaque page de langue a sa place dans le cache (clé = son chemin). La page ouverte demande à être gardée
   (`postMessage({ garder })`, depuis installer.js) ; à une mise à jour, les pages déjà gardées sont reprises. Les autres
   langues ne sont jamais téléchargées d'office.
-- Pas encore traduits (le français s'affiche) : le simulateur (labo, Pas à pas, 3D, explications du terminal lignes.js et
-  pourquoi.js, aide des commandes), les consignes des TP (tp.js), les animations (anims-*.js), les noms des réseaux (topos.js).
+- Textes écrits dans le code (simulateur, 3D, explications de lignes.js et pourquoi.js, aide des commandes, consignes des
+  TP, animations, noms des réseaux, sorties des commandes) : `contenu/code/<dossier>/<fichier>.txt`, une entrée par texte :
+  `§ <littéral tel qu'écrit dans le source, sans ses guillemets>`, puis `en …` et `zh …`. construire.py remplace chaque
+  littéral dans la copie du JS de la page de cette langue (tous les littéraux identiques du fichier ; `§2 …` vise la 2e
+  occurrence seulement). Un gabarit `…${x}…` garde ses `${…}` ; le texte français logé dans un `${… ? '…' : '…'}` se
+  traduit dans l'entrée, et le tout doit rester du JS valide (pas d'apostrophe nue dans une chaîne '…' imbriquée). Les
+  espaces au début et à la fin d'une traduction comptent. `python3 outils/textes_code.py [filtre]` : ce qui manque ;
+  `--extraire js/x.js DEBUT NOMBRE [--tout]` puis `--fusionner js/x.js FICHIER` (lignes « N en … », « N zh … », « N - »
+  pour laisser en français) ; `--arbre en DIR` construit une copie traduite de web/js, que l'on teste avec
+  `RX_JS=DIR gjs tests/moteur.js` (sept échecs attendus : ceux qui vérifient un texte français, « Pourquoi » et « voyage »).
+- Ce qui reste en français exprès, car c'est le monde simulé ou ce que lignes.js relit : fichiers de configuration,
+  commentaires des zones DNS, pages web, courriers, commandes tapées dans les TP, LISEZMOI, noms de scripts ; sorties de
+  Windows (cmd, PowerShell), console du switch, ligne dmesg d'IP en double, message de scp, « ERROR: la commande a
+  échoué », message d'ospfd, tasklist. Dans lignes.js, ne jamais traduire les textes de recherche (premier élément des
+  couples de M : en-têtes de colonnes) ni les clés comparées à la sortie ('série', 'Started', 'Certificate', 'Finished',
+  'désactivée', 'connectée', 'bloquée', 'Host', 'Running on'…), ni les classes CSS 'démarré'/'arrêté', 'libre',
+  'oui'/'non'/'vide'. Les vérifications des TP (tp.js) comparent des chaînes, pas le texte affiché.
 
 ## Principes
 - Scripts JS classiques (pas d'ES modules) sur l'espace `RX` : marche en file://, sans build ni Node.

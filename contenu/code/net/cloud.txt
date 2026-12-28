@@ -1,0 +1,101 @@
+# Les textes de web/js/net/cloud.js, traduits (voir outils/textes_code.py).
+
+§ Le groupe de sécurité de ${h.nom} jette ce paquet sur la prise virtuelle, avant la machine : aucune règle d'entrée n'autorise ${quoi} depuis ${t.s}. ${h.nom} ne saura jamais qu'il est venu.
+en ${h.nom}'s security group drops this packet on the virtual port, before the machine: no inbound rule allows ${quoi} from ${t.s}. ${h.nom} will never know it came.
+zh ${h.nom} 的安全组在虚拟端口上、在到达机器之前就丢弃了这个数据包：没有任何入站规则允许来自 ${t.s} 的 ${quoi}。${h.nom} 永远不会知道它来过。
+
+§ Le groupe de sécurité de ${h.nom} retient ce paquet à la sortie : aucune règle de sortie n'autorise ${quoi} vers ${t.d}.
+en ${h.nom}'s security group holds this packet back on the way out: no outbound rule allows ${quoi} to ${t.d}.
+zh ${h.nom} 的安全组在出口拦下了这个数据包：没有任何出站规则允许发往 ${t.d} 的 ${quoi}。
+
+§ groupe de sécurité (${srv.sg.join(', ')}) : ${sens} ${t.pr} ${t.s} → ${t.d}${t.pr !== 'icmp' ? ':' + t.dp : ''} refusé
+en security group (${srv.sg.join(', ')}): ${sens} ${t.pr} ${t.s} → ${t.d}${t.pr !== 'icmp' ? ':' + t.dp : ''} refused
+zh 安全组（${srv.sg.join(', ')}）：${sens} ${t.pr} ${t.s} → ${t.d}${t.pr !== 'icmp' ? ':' + t.dp : ''} 被拒绝
+
+§ HAProxy vérifie que ${s.nom} va bien : il demande ${b.httpchk.uri}.
+en HAProxy checks that ${s.nom} is doing fine: it asks for ${b.httpchk.uri}.
+zh HAProxy 检查 ${s.nom} 是否正常：它请求 ${b.httpchk.uri}。
+
+§ contrôle de santé ${b.httpchk.m} ${b.httpchk.uri}
+en health check ${b.httpchk.m} ${b.httpchk.uri}
+zh 健康检查 ${b.httpchk.m} ${b.httpchk.uri}
+
+§ HAProxy remet ${s.nom} dans la rotation : ${s.rise} contrôles réussis d'affilée.
+en HAProxy puts ${s.nom} back in the rotation: ${s.rise} successful checks in a row.
+zh HAProxy 把 ${s.nom} 放回轮换：连续 ${s.rise} 次检查成功。
+
+§ HAProxy retire ${s.nom} de la rotation : ${s.fall} contrôles ratés d'affilée.
+en HAProxy takes ${s.nom} out of the rotation: ${s.fall} failed checks in a row.
+zh HAProxy 把 ${s.nom} 移出轮换：连续 ${s.fall} 次检查失败。
+
+§ HAProxy n\'a aucun groupe de serveurs pour ce site : 503.
+en HAProxy has no group of servers for this site: 503.
+zh HAProxy 没有这个网站的服务器组：503。
+
+§ HAProxy ne trouve aucun serveur en bonne santé dans « ${b.nom} » : il répond lui-même 503.
+en HAProxy finds no healthy server in “${b.nom}”: it answers 503 itself.
+zh HAProxy 在 “${b.nom}” 里找不到健康的服务器：它自己回复 503。
+
+§ HAProxy répond 503 : aucun serveur disponible.
+en HAProxy answers 503: no server available.
+zh HAProxy 回复 503：没有可用的服务器。
+
+§ HAProxy choisit ${s.nom} (${s.ip}) dans le groupe « ${b.nom} »${b.balance === 'source' ? ', toujours le même pour cette adresse' : ', chacun son tour'}.
+en HAProxy picks ${s.nom} (${s.ip}) from the “${b.nom}” group${b.balance === 'source' ? ', always the same one for this address' : ', each in turn'}.
+zh HAProxy 从 “${b.nom}” 组里选了 ${s.nom}（${s.ip}）${b.balance === 'source' ? '，同一个地址总是选同一台' : '，轮流来'}。
+
+§ HAProxy n'arrive pas à joindre ${s.nom} après ${essais + 1} tentatives : 503.
+en HAProxy can't reach ${s.nom} after ${essais + 1} attempts: 503.
+zh HAProxy 尝试了 ${essais + 1} 次仍联系不上 ${s.nom}：503。
+
+§ HAProxy répond 503 : le serveur choisi ne répond pas.
+en HAProxy answers 503: the chosen server isn't responding.
+zh HAProxy 回复 503：选中的服务器没有回应。
+
+§ ${s.nom} ne répond pas : comme « option redispatch » le permet, HAProxy tente sa dernière chance sur ${autre.nom}.
+en ${s.nom} isn't answering: as “option redispatch” allows, HAProxy tries its last chance on ${autre.nom}.
+zh ${s.nom} 没有回应：在 “option redispatch” 的允许下，HAProxy 最后一次尝试 ${autre.nom}。
+
+§ HAProxy refait la demande auprès de ${s.nom}${xff ? `, en ajoutant X-Forwarded-For : ${k.rip}` : ' (sans dire qui la posait : ajoutez « option forwardfor » pour transmettre l\'adresse du visiteur)'}.
+en HAProxy repeats the request to ${s.nom}${xff ? `, adding X-Forwarded-For: ${k.rip}` : ' (without saying who asked: add “option forwardfor” to pass on the visitor\'s address)'}.
+zh HAProxy 向 ${s.nom} 重新发出请求${xff ? `，并加上 X-Forwarded-For: ${k.rip}` : '（没有说明是谁提的请求：加上 “option forwardfor” 才会转交访客的地址）'}。
+
+§ Le serveur n\'a pas répondu à temps : HAProxy renvoie 504.
+en The server didn't answer in time: HAProxy sends back 504.
+zh 服务器没有及时回应：HAProxy 返回 504。
+
+§ Réponse illisible du serveur : 502.
+en Unreadable reply from the server: 502.
+zh 服务器的回复无法读取：502。
+
+§ HAProxy transmet au visiteur la réponse de ${s.nom} : ${code} ${W.RAISON[code] || ''}.
+en HAProxy passes ${s.nom}'s reply on to the visitor: ${code} ${W.RAISON[code] || ''}.
+zh HAProxy 把 ${s.nom} 的回复转给访客：${code} ${W.RAISON[code] || ''}。
+
+§ Neutron metadata proxy (relais vers le service de métadonnées)
+en Neutron metadata proxy (relay to the metadata service)
+zh Neutron metadata proxy（转发到元数据服务）
+
+§ Le relais de métadonnées reconnaît ${s.nom} à son adresse ${k.rip} et lui répond sur ${ch}.
+en The metadata relay recognises ${s.nom} by its address ${k.rip} and answers it on ${ch}.
+zh 元数据中继通过地址 ${k.rip} 认出了 ${s.nom}，在 ${ch} 上回复它。
+
+§ Le relais ne connaît pas l'adresse ${k.rip} : aucune instance du projet ne la porte.
+en The relay doesn't know address ${k.rip}: no instance in the project has it.
+zh 中继不认识地址 ${k.rip}：项目里没有哪个实例用这个地址。
+
+§ métadonnées ${ch} pour ${s ? s.nom : k.rip}
+en metadata ${ch} for ${s ? s.nom : k.rip}
+zh 给 ${s ? s.nom : k.rip} 的元数据 ${ch}
+
+§ Le relais renvoie ${r.code === 200 ? 'l\'information demandée' : '404'}.
+en The relay sends back ${r.code === 200 ? 'the requested information' : '404'}.
+zh 中继返回${r.code === 200 ? '所请求的信息' : ' 404'}。
+
+§ ${b.nom} : aucun serveur UP
+en ${b.nom}: no server UP
+zh ${b.nom}：没有处于 UP 的服务器
+
+§ ${s.nom} injoignable
+en ${s.nom} unreachable
+zh ${s.nom} 无法联系

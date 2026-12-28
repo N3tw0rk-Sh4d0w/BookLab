@@ -1,0 +1,21 @@
+# Les textes de web/js/net/dnssec.js, traduits (voir outils/textes_code.py).
+
+§ pas de réponse pour la clé de la racine
+en no answer for the root key
+zh 根密钥没有回应
+
+§ la clé de la racine ne correspond pas à l\'ancre de confiance
+en the root key doesn't match the trust anchor
+zh 根密钥与信任锚不符
+
+§ ${sans(c)}: impossible d'obtenir le DS
+en ${sans(c)}: unable to get the DS
+zh ${sans(c)}：无法获取 DS
+
+§ ${sans(c)}: aucune clé ne correspond au DS publié par ${sans(zone) || 'la racine'}
+en ${sans(c)}: no key matches the DS published by ${sans(zone) || 'the root'}
+zh ${sans(c)}：没有密钥与 ${sans(zone) || '根'} 发布的 DS 相符
+
+§ ${sans(c)} n'est pas signé (pas de DS chez ${sans(zone) || 'la racine'})
+en ${sans(c)} isn't signed (no DS at ${sans(zone) || 'the root'})
+zh ${sans(c)} 没有签名（${sans(zone) || '根'} 那里没有 DS）

@@ -1,0 +1,9 @@
+# Les textes de web/js/shell/fs.js, traduits (voir outils/textes_code.py).
+
+§ ${h.nom} : ${s} ne démarre pas : ${e}
+en ${h.nom}: ${s} won't start: ${e}
+zh ${h.nom}：${s} 无法启动：${e}
+
+§ échec : 
+en failure: 
+zh 失败：

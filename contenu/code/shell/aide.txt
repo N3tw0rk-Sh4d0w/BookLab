@@ -1,0 +1,2393 @@
+# Les textes de web/js/shell/aide.js, traduits (voir outils/textes_code.py).
+
+§ demande à une machine « tu es là ? » et chronomètre la réponse (ICMP)
+en asks a machine “are you there?” and times the answer (ICMP)
+zh 问一台机器“你在吗？”，并给回答计时（ICMP）
+
+§ sans fin, Ctrl+C pour arrêter
+en endless, Ctrl+C to stop
+zh 不停地发，Ctrl+C 停止
+
+§ trois essais
+en three tries
+zh 试三次
+
+§ un paquet qui meurt au 2e routeur
+en a packet that dies at the 2nd router
+zh 一个在第 2 台路由器处消亡的数据包
+
+§ nombre de demandes : <n>
+en number of requests: <n>
+zh 请求次数：<n>
+
+§ secondes entre deux demandes : <s>
+en seconds between two requests: <s>
+zh 两次请求之间的秒数：<s>
+
+§ taille des données en octets : <n>
+en size of the data in bytes: <n>
+zh 数据大小（字节）：<n>
+
+§ TTL de départ : <n>
+en starting TTL: <n>
+zh 初始 TTL：<n>
+
+§ secondes d\'attente de la dernière réponse : <s>
+en seconds to wait for the last reply: <s>
+zh 等待最后一个回复的秒数：<s>
+
+§ do = interdire la fragmentation : <mode>
+en do = forbid fragmentation: <mode>
+zh do = 禁止分片：<mode>
+
+§ autoriser le ping d\'une adresse de diffusion
+en allow pinging a broadcast address
+zh 允许 ping 广播地址
+
+§ en IPv6
+en over IPv6
+zh 使用 IPv6
+
+§ n\'afficher que le bilan
+en only show the summary
+zh 只显示汇总
+
+§ révèle un par un les routeurs du chemin, grâce à des paquets au TTL volontairement trop court
+en reveals the routers on the path one by one, using packets whose TTL is deliberately too short
+zh 用 TTL 故意设得太短的数据包，逐一揭示路径上的路由器
+
+§ avec les noms
+en with the names
+zh 带名字
+
+§ sans traduction des noms
+en without translating the names
+zh 不翻译名字
+
+§ ne pas chercher les noms
+en don't look up the names
+zh 不查找名字
+
+§ sondes ICMP au lieu d\'UDP
+en ICMP probes instead of UDP
+zh 用 ICMP 探测代替 UDP
+
+§ nombre maximal de sauts : <n>
+en maximum number of hops: <n>
+zh 最大跳数：<n>
+
+§ nombre de sondes par saut : <n>
+en number of probes per hop: <n>
+zh 每跳的探测次数：<n>
+
+§ attente par sonde, en secondes : <s>
+en wait per probe, in seconds: <s>
+zh 每次探测的等待时间（秒）：<s>
+
+§ Une étoile veut dire « pas de réponse » : le routeur a pu choisir de se taire, sans que le chemin soit coupé.
+en A star means “no answer”: the router may have chosen to stay quiet, without the path being broken.
+zh 星号表示“没有回应”：可能是路由器选择不出声，路径并没有断。
+
+§ affiche et règle tout le réseau d\'une machine Linux : adresses, cartes, routes, voisins
+en shows and sets up all of a Linux machine's networking: addresses, cards, routes, neighbours
+zh 查看和配置 Linux 机器的全部网络：地址、网卡、路由、邻居
+
+§ mes adresses
+en my addresses
+zh 我的地址
+
+§ ma table de routage
+en my routing table
+zh 我的路由表
+
+§ mon cache ARP
+en my ARP cache
+zh 我的 ARP 缓存
+
+§ ajouter une adresse
+en add an address
+zh 添加一个地址
+
+§ allumer une carte
+en switch a card on
+zh 开启一块网卡
+
+§ choisir la passerelle
+en choose the gateway
+zh 选择网关
+
+§ par où passerait ce paquet ?
+en which way would this packet go?
+zh 这个数据包会走哪条路？
+
+§ les adresses IP
+en the IP addresses
+zh IP 地址
+
+§ les adresses IP (addr)
+en the IP addresses (addr)
+zh IP 地址（addr）
+
+§ les cartes réseau
+en the network cards
+zh 网卡
+
+§ la table de routage
+en the routing table
+zh 路由表
+
+§ la table de routage (route)
+en the routing table (route)
+zh 路由表（route）
+
+§ le cache ARP et les voisins IPv6
+en the ARP cache and the IPv6 neighbours
+zh ARP 缓存和 IPv6 邻居
+
+§ ajouter
+en add
+zh 添加
+
+§ supprimer
+en delete
+zh 删除
+
+§ afficher
+en show
+zh 显示
+
+§ modifier
+en change
+zh 修改
+
+§ en passant par : <passerelle>
+en going through: <gateway>
+zh 经由：<网关>
+
+§ sur la carte : <interface>
+en on the card: <interface>
+zh 在网卡上：<接口>
+
+§ toutes les destinations sans route plus précise
+en every destination without a more precise route
+zh 所有没有更精确路由的目的地
+
+§ version courte
+en short version
+zh 简短版
+
+§ allumer
+en switch on
+zh 开启
+
+§ éteindre
+en switch off
+zh 关闭
+
+§ Remplace ifconfig, route et arp, encore utiles à connaître car très répandues.
+en Replaces ifconfig, route and arp, which are still worth knowing because they're so widespread.
+zh 取代了 ifconfig、route 和 arp；不过这几个命令用得很广，仍然值得了解。
+
+§ ancienne commande qui affiche ou règle les cartes réseau (aujourd\'hui : ip addr et ip link)
+en old command that shows or sets up the network cards (today: ip addr and ip link)
+zh 查看或配置网卡的老命令（如今用 ip addr 和 ip link）
+
+§ cartes allumées
+en cards switched on
+zh 已开启的网卡
+
+§ régler une adresse
+en set an address
+zh 设置地址
+
+§ ajouter une 2e adresse
+en add a 2nd address
+zh 添加第二个地址
+
+§ changer l\'adresse MAC
+en change the MAC address
+zh 修改 MAC 地址
+
+§ montrer aussi les cartes éteintes
+en also show the cards that are off
+zh 也显示关闭的网卡
+
+§ masque : <masque>
+en mask: <mask>
+zh 掩码：<掩码>
+
+§ changer l\'adresse matérielle
+en change the hardware address
+zh 修改硬件地址
+
+§ ancienne commande de la table de routage (aujourd\'hui : ip route)
+en old command for the routing table (today: ip route)
+zh 管理路由表的老命令（如今用 ip route）
+
+§ afficher, sans noms
+en show, without names
+zh 显示，不带名字
+
+§ passerelle par défaut
+en default gateway
+zh 默认网关
+
+§ route vers un réseau
+en route to a network
+zh 通往一个网络的路由
+
+§ adresses en chiffres
+en addresses as numbers
+zh 地址用数字显示
+
+§ la destination est un réseau
+en the destination is a network
+zh 目的地是一个网络
+
+§ toutes les autres destinations
+en every other destination
+zh 其他所有目的地
+
+§ affiche le cache ARP : quelle carte (MAC) derrière quelle adresse IP
+en shows the ARP cache: which card (MAC) is behind which IP address
+zh 显示 ARP 缓存：哪个 IP 地址后面是哪块网卡（MAC）
+
+§ entrée fixe, non falsifiable
+en fixed entry, can't be faked
+zh 固定条目，无法伪造
+
+§ oublier
+en forget
+zh 忘掉
+
+§ tout afficher
+en show everything
+zh 全部显示
+
+§ entrée statique
+en static entry
+zh 静态条目
+
+§ supprimer l\'entrée
+en delete the entry
+zh 删除条目
+
+§ montre les trames qui passent par ma carte réseau, en direct
+en shows the frames going through my network card, live
+zh 实时显示经过我网卡的帧
+
+§ seulement les pings
+en only the pings
+zh 只看 ping
+
+§ ARP, avec les adresses MAC
+en ARP, with the MAC addresses
+zh ARP，带 MAC 地址
+
+§ le contenu des échanges Web
+en the contents of Web exchanges
+zh Web 通信的内容
+
+§ filtre combiné
+en combined filter
+zh 组合过滤
+
+§ enregistrer 200 trames dans un fichier, sans rien afficher
+en save 200 frames to a file, without displaying anything
+zh 把 200 个帧存进文件，什么也不显示
+
+§ relire le fichier, avec un filtre
+en read the file back, with a filter
+zh 重新读取文件，加上过滤
+
+§ carte à écouter : <interface>
+en card to listen on: <interface>
+zh 要监听的网卡：<接口>
+
+§ écrire les trames dans un fichier pcap : <fichier>
+en write the frames to a pcap file: <file>
+zh 把帧写进 pcap 文件：<文件>
+
+§ lire un fichier pcap au lieu d\'écouter : <fichier>
+en read a pcap file instead of listening: <file>
+zh 读取 pcap 文件而不是监听：<文件>
+
+§ adresses et ports en chiffres
+en addresses and ports as numbers
+zh 地址和端口用数字显示
+
+§ montrer les adresses MAC
+en show the MAC addresses
+zh 显示 MAC 地址
+
+§ détails des en-têtes (TTL…)
+en header details (TTL…)
+zh 头部细节（TTL……）
+
+§ contenu en texte
+en contents as text
+zh 内容以文本显示
+
+§ contenu en hexadécimal et en texte
+en contents in hexadecimal and as text
+zh 内容以十六进制和文本显示
+
+§ arrêter après n trames : <n>
+en stop after n frames: <n>
+zh n 个帧后停止：<n>
+
+§ numéros de séquence TCP réels
+en real TCP sequence numbers
+zh 真实的 TCP 序列号
+
+§ ce port : <port>
+en this port: <port>
+zh 这个端口：<端口>
+
+§ cette machine : <adresse>
+en this machine: <address>
+zh 这台机器：<地址>
+
+§ ce réseau : <réseau>
+en this network: <network>
+zh 这个网络：<网络>
+
+§ protocole ICMP
+en ICMP protocol
+zh ICMP 协议
+
+§ protocole ARP
+en ARP protocol
+zh ARP 协议
+
+§ protocole TCP
+en TCP protocol
+zh TCP 协议
+
+§ protocole UDP
+en UDP protocol
+zh UDP 协议
+
+§ et
+en and
+zh 并且
+
+§ ou
+en or
+zh 或者
+
+§ sauf
+en except
+zh 除了
+
+§ Ctrl+C pour arrêter. Ouvrez un deuxième terminal pour provoquer du trafic pendant l\'écoute.
+en Ctrl+C to stop. Open a second terminal to cause some traffic while it listens.
+zh Ctrl+C 停止。监听时可以再开一个终端制造一些流量。
+
+§ liste les connexions et les ports ouverts (remplace netstat)
+en lists the connections and open ports (replaces netstat)
+zh 列出连接和打开的端口（取代 netstat）
+
+§ ports TCP en écoute
+en TCP ports listening
+zh 正在监听的 TCP 端口
+
+§ tout, avec les programmes
+en everything, with the programs
+zh 全部，带程序
+
+§ les connexions établies, avec ce que TCP sait d\'elles : RTT, fenêtre de congestion…
+en established connections, with what TCP knows about them: RTT, congestion window…
+zh 已建立的连接，以及 TCP 知道的情况：RTT、拥塞窗口……
+
+§ en écoute
+en listening
+zh 监听中
+
+§ ports en chiffres
+en ports as numbers
+zh 端口用数字显示
+
+§ tout
+en everything
+zh 全部
+
+§ nom du programme
+en program name
+zh 程序名
+
+§ les détails internes de TCP (algorithme, rtt, cwnd, renvois)
+en TCP's internal details (algorithm, rtt, cwnd, resends)
+zh TCP 的内部细节（算法、rtt、cwnd、重传）
+
+§ ancienne commande : connexions, ports ouverts, table de routage
+en old command: connections, open ports, routing table
+zh 老命令：连接、打开的端口、路由表
+
+§ toutes les connexions TCP
+en all TCP connections
+zh 所有 TCP 连接
+
+§ table de routage
+en routing table
+zh 路由表
+
+§ en chiffres
+en as numbers
+zh 用数字显示
+
+§ compteurs des cartes
+en card counters
+zh 网卡计数
+
+§ demande au DNS l\'adresse d\'un nom, ou l\'inverse
+en asks DNS for a name's address, or the other way round
+zh 向 DNS 查询名字对应的地址，或者反过来
+
+§ nom vers adresse
+en name to address
+zh 名字到地址
+
+§ adresse vers nom
+en address to name
+zh 地址到名字
+
+§ serveurs de messagerie
+en mail servers
+zh 邮件服务器
+
+§ interroger un serveur précis
+en ask a specific server
+zh 询问指定的服务器
+
+§ type demandé : <A, AAAA, MX, NS, SOA…>
+en requested type: <A, AAAA, MX, NS, SOA…>
+zh 请求的类型：<A, AAAA, MX, NS, SOA…>
+
+§ interroge le DNS et montre la réponse complète
+en queries DNS and shows the full answer
+zh 查询 DNS 并显示完整的回答
+
+§ réponse détaillée
+en detailed answer
+zh 详细的回答
+
+§ juste le résultat
+en just the result
+zh 只要结果
+
+§ refaire tout le chemin depuis la racine
+en redo the whole path from the root
+zh 从根开始重走一遍全程
+
+§ demander toute la zone
+en ask for the whole zone
+zh 请求整个区域
+
+§ résolution inverse
+en reverse lookup
+zh 反向解析
+
+§ la réponse et ses signatures DNSSEC
+en the answer and its DNSSEC signatures
+zh 回答及其 DNSSEC 签名
+
+§ question chiffrée (DNS over TLS)
+en encrypted question (DNS over TLS)
+zh 加密的提问（DNS over TLS）
+
+§ question dans HTTPS (DNS over HTTPS)
+en question inside HTTPS (DNS over HTTPS)
+zh 放在 HTTPS 里的提问（DNS over HTTPS）
+
+§ demander les signatures (bit DO)
+en ask for the signatures (DO bit)
+zh 请求签名（DO 位）
+
+§ ne pas vérifier les signatures (Checking Disabled)
+en don't check the signatures (Checking Disabled)
+zh 不检查签名（Checking Disabled）
+
+§ passer par TLS, port 853
+en go through TLS, port 853
+zh 走 TLS，端口 853
+
+§ passer par HTTPS, port 443
+en go through HTTPS, port 443
+zh 走 HTTPS，端口 443
+
+§ ne pas demander la récursion
+en don't ask for recursion
+zh 不请求递归
+
+§ suivre la délégation depuis la racine
+en follow the delegation from the root
+zh 从根开始跟踪委派
+
+§ résultat seul
+en result only
+zh 只要结果
+
+§ résolution inverse de : <adresse>
+en reverse lookup of: <address>
+zh 反向解析：<地址>
+
+§ transfert de la zone entière
+en transfer of the whole zone
+zh 传送整个区域
+
+§ serveurs de noms
+en name servers
+zh 域名服务器
+
+§ adresse IPv6
+en IPv6 address
+zh IPv6 地址
+
+§ utiliser TCP
+en use TCP
+zh 使用 TCP
+
+§ interroge le DNS ; présent aussi sous Windows
+en queries DNS; also available on Windows
+zh 查询 DNS；Windows 上也有
+
+§ type d\'enregistrement
+en record type
+zh 记录类型
+
+§ demande une page Web et l\'affiche telle quelle
+en asks for a Web page and shows it as it is
+zh 请求一个网页，原样显示
+
+§ la page
+en the page
+zh 页面
+
+§ la page et toute la conversation
+en the page and the whole conversation
+zh 页面和完整的对话
+
+§ lire un courrier en IMAP
+en read mail over IMAP
+zh 用 IMAP 读邮件
+
+§ seulement les en-têtes
+en only the headers
+zh 只看头部
+
+§ en HTTP/3, par QUIC (retombe sur TCP si QUIC échoue)
+en over HTTP/3, through QUIC (falls back to TCP if QUIC fails)
+zh 用 HTTP/3，经由 QUIC（QUIC 失败时退回 TCP）
+
+§ la version utilisée et l\'arrivée du premier octet
+en the version used and when the first byte arrived
+zh 所用的版本，以及第一个字节到达的时间
+
+§ envoyer un formulaire (POST) et garder les cookies reçus
+en send a form (POST) and keep the cookies received
+zh 提交表单（POST）并保存收到的 cookie
+
+§ renvoyer les cookies gardés
+en send back the cookies kept
+zh 回传保存的 cookie
+
+§ une autre méthode que GET
+en a method other than GET
+zh GET 以外的方法
+
+§ envoyer ces données en POST, comme un formulaire : <nom=valeur> (ou @fichier)
+en send this data as POST, like a form: <name=value> (or @file)
+zh 以 POST 发送这些数据，就像表单：<名称=值>（或 @文件）
+
+§ pareil, en codant les caractères spéciaux : <nom=valeur>
+en the same, encoding special characters: <name=value>
+zh 同上，并对特殊字符编码：<名称=值>
+
+§ envoyer du JSON en POST : <\'{"cle":"valeur"}\'>
+en send JSON as POST: <\'{"cle":"valeur"}\'>
+zh 以 POST 发送 JSON：<\'{"cle":"valeur"}\'>
+
+§ envoyer des cookies : <nom=valeur>, ou relire un fichier de cookies
+en send cookies: <name=value>, or read back a cookie file
+zh 发送 cookie：<名称=值>，或读取 cookie 文件
+
+§ enregistrer les cookies reçus dans : <fichier>
+en save the cookies received in: <file>
+zh 把收到的 cookie 存到：<文件>
+
+§ trouver l\'adresse du site par DNS over HTTPS : <URL du résolveur>
+en find the site's address through DNS over HTTPS: <resolver URL>
+zh 通过 DNS over HTTPS 查找网站地址：<解析器 URL>
+
+§ montrer l\'échange complet
+en show the full exchange
+zh 显示完整的交换过程
+
+§ en-têtes seulement (HEAD)
+en headers only (HEAD)
+zh 只要头部（HEAD）
+
+§ en-têtes et contenu
+en headers and contents
+zh 头部和内容
+
+§ sans messages d\'erreur
+en without error messages
+zh 不显示错误信息
+
+§ écrire dans : <fichier>
+en write to: <file>
+zh 写入：<文件>
+
+§ suivre les redirections
+en follow redirects
+zh 跟随重定向
+
+§ ajouter l\'en-tête : <nom: valeur>
+en add the header: <name: value>
+zh 添加头部：<名称: 值>
+
+§ abandonner après : <secondes>
+en give up after: <seconds>
+zh 超过多少秒放弃：<秒>
+
+§ méthode : <GET, POST…>
+en method: <GET, POST…>
+zh 方法：<GET, POST…>
+
+§ afficher à la fin : <format>, avec %{http_code}, %{http_version}, %{time_connect}, %{time_appconnect}, %{time_starttransfer}, %{time_total}…
+en show at the end: <format>, with %{http_code}, %{http_version}, %{time_connect}, %{time_appconnect}, %{time_starttransfer}, %{time_total}…
+zh 结束时显示：<格式>，可用 %{http_code}、%{http_version}、%{time_connect}、%{time_appconnect}、%{time_starttransfer}、%{time_total}……
+
+§ forcer HTTP/1.1
+en force HTTP/1.1
+zh 强制 HTTP/1.1
+
+§ proposer HTTP/2 (le cas par défaut en HTTPS)
+en offer HTTP/2 (the default over HTTPS)
+zh 提议 HTTP/2（HTTPS 下的默认情况）
+
+§ essayer HTTP/3 (QUIC, UDP 443), puis TCP si ça échoue
+en try HTTP/3 (QUIC, UDP 443), then TCP if that fails
+zh 先试 HTTP/3（QUIC，UDP 443），失败再用 TCP
+
+§ HTTP/3 ou rien
+en HTTP/3 or nothing
+zh 只用 HTTP/3，否则作罢
+
+§ serveur Web qui obtient seul ses certificats et parle HTTP/1.1, HTTP/2 et HTTP/3
+en web server that gets its certificates on its own and speaks HTTP/1.1, HTTP/2 and HTTP/3
+zh 自己获取证书的 Web 服务器，支持 HTTP/1.1、HTTP/2 和 HTTP/3
+
+§ est-il lancé ?
+en is it running?
+zh 它在运行吗？
+
+§ sa configuration
+en its configuration
+zh 它的配置
+
+§ il écoute en TCP et en UDP sur le port 443
+en it listens over TCP and UDP on port 443
+zh 它在端口 443 上同时监听 TCP 和 UDP
+
+§ La configuration tient dans /etc/caddy/Caddyfile : un nom de site, puis des directives entre accolades (root, file_server, reverse_proxy…).
+en The configuration fits in /etc/caddy/Caddyfile: a site name, then directives between braces (root, file_server, reverse_proxy…).
+zh 配置写在 /etc/caddy/Caddyfile 里：一个网站名，后面跟着花括号里的指令（root、file_server、reverse_proxy……）。
+
+§ télécharge une page ou un fichier
+en downloads a page or a file
+zh 下载网页或文件
+
+§ afficher au lieu d\'enregistrer
+en show instead of saving
+zh 显示而不保存
+
+§ nom du fichier : <fichier>
+en file name: <file>
+zh 文件名：<文件>
+
+§ sans commentaires
+en without comments
+zh 不带说明
+
+§ ouvre une connexion brute : on tape, ça part ; on reçoit, ça s\'affiche
+en opens a raw connection: you type, it goes; you receive, it shows
+zh 打开一条原始连接：输入就发出，收到就显示
+
+§ attendre un client sur le port 4000
+en wait for a client on port 4000
+zh 在端口 4000 上等待客户端
+
+§ s\'y connecter depuis une autre machine
+en connect to it from another machine
+zh 从另一台机器连上去
+
+§ tester des ports
+en test some ports
+zh 测试端口
+
+§ écouter (être le serveur)
+en listen (be the server)
+zh 监听（充当服务器）
+
+§ port : <n>
+en port: <n>
+zh 端口：<n>
+
+§ commenter
+en comment
+zh 显示过程
+
+§ tester sans rien envoyer
+en test without sending anything
+zh 只测试，不发送任何内容
+
+§ en UDP
+en over UDP
+zh 使用 UDP
+
+§ délai : <secondes>
+en timeout: <seconds>
+zh 超时：<秒>
+
+§ ouvre une session à distance, en clair. Sert encore à parler à la main à un serveur
+en opens a remote session, in clear. Still used to talk to a server by hand
+zh 打开一个远程会话，明文传输。如今仍用来手动和服务器对话
+
+§ puis : GET / HTTP/1.1
+en then: GET / HTTP/1.1
+zh 然后：GET / HTTP/1.1
+
+§ Tout passe en clair, mot de passe compris. Pour administrer une machine : ssh.
+en Everything goes in clear, password included. To administer a machine: ssh.
+zh 一切都是明文，连密码也是。管理机器请用 ssh。
+
+§ ouvre une session chiffrée sur une autre machine, ou y lance une commande
+en opens an encrypted session on another machine, or runs a command there
+zh 在另一台机器上打开加密会话，或在那里执行一条命令
+
+§ une session
+en a session
+zh 一个会话
+
+§ une seule commande
+en a single command
+zh 单条命令
+
+§ un tunnel : le port 8000 du serveur devient le vôtre
+en a tunnel: the server's port 8000 becomes yours
+zh 隧道：服务器的端口 8000 变成您的
+
+§ rebondir par un serveur pour en atteindre un autre
+en bounce through one server to reach another
+zh 借一台服务器跳到另一台
+
+§ tout voir de la négociation
+en see the whole negotiation
+zh 查看完整的协商过程
+
+§ compte : <nom>
+en account: <name>
+zh 账户：<名称>
+
+§ clé à utiliser : <fichier>
+en key to use: <file>
+zh 要用的密钥：<文件>
+
+§ tunnel local : [adresse:]port:hôte:port
+en local tunnel: [address:]port:host:port
+zh 本地隧道：[地址:]端口:主机:端口
+
+§ passer par un rebond : [compte@]machine
+en jump through: [account@]machine
+zh 经由跳板：[账户@]机器
+
+§ aucune commande (pour un tunnel)
+en no command (for a tunnel)
+zh 不执行命令（用于隧道）
+
+§ passer en arrière-plan après l\'authentification
+en go to the background after authentication
+zh 认证后转入后台
+
+§ option de ssh_config : Option=valeur
+en ssh_config option: Option=value
+zh ssh_config 选项：Option=值
+
+§ mode bavard
+en chatty mode
+zh 详细模式
+
+§ Réglages personnels dans ~/.ssh/config, clés connues dans ~/.ssh/known_hosts. Une clé de serveur qui change : ssh refuse, et il a raison de le faire.
+en Personal settings live in ~/.ssh/config, known keys in ~/.ssh/known_hosts. If a server's key changes, ssh refuses, and it's right to.
+zh 个人设置放在 ~/.ssh/config，已知的密钥放在 ~/.ssh/known_hosts。服务器的密钥一旦变了，ssh 就会拒绝连接，这样做是对的。
+
+§ copie des fichiers à travers SSH
+en copies files through SSH
+zh 通过 SSH 复制文件
+
+§ vers votre dossier sur le serveur
+en to your folder on the server
+zh 复制到服务器上您的目录
+
+§ depuis le serveur, vers ici
+en from the server, to here
+zh 从服务器复制到这里
+
+§ port : <n> (majuscule, contrairement à ssh)
+en port: <n> (capital P, unlike ssh)
+zh 端口：<n>（大写 P，和 ssh 不同）
+
+§ clé : <fichier>
+en key: <file>
+zh 密钥：<文件>
+
+§ rebond : <machine>
+en jump host: <machine>
+zh 跳板：<机器>
+
+§ sans barre de progression
+en without a progress bar
+zh 不显示进度条
+
+§ Depuis OpenSSH 9, scp parle SFTP sous le capot.
+en Since OpenSSH 9, scp speaks SFTP under the hood.
+zh 从 OpenSSH 9 起，scp 底层用的是 SFTP。
+
+§ fabrique et gère les clés SSH
+en makes and manages SSH keys
+zh 生成和管理 SSH 密钥
+
+§ une paire de clés ed25519, avec questions
+en an ed25519 key pair, with questions
+zh 一对 ed25519 密钥，会提问
+
+§ avec un commentaire
+en with a comment
+zh 带注释
+
+§ l\'empreinte d\'une clé
+en a key's fingerprint
+zh 密钥的指纹
+
+§ oublier la clé d\'un serveur dans known_hosts
+en forget a server's key in known_hosts
+zh 在 known_hosts 中忘掉某台服务器的密钥
+
+§ changer la phrase de passe
+en change the passphrase
+zh 修改口令
+
+§ recréer les clés de machine manquantes (serveur)
+en recreate the missing host keys (server)
+zh 重新生成缺失的主机密钥（服务器）
+
+§ type : ed25519 (défaut), ecdsa, rsa
+en type: ed25519 (default), ecdsa, rsa
+zh 类型：ed25519（默认）、ecdsa、rsa
+
+§ taille en bits (RSA)
+en size in bits (RSA)
+zh 位数（RSA）
+
+§ fichier : <chemin>
+en file: <path>
+zh 文件：<路径>
+
+§ phrase de passe : <texte>
+en passphrase: <text>
+zh 口令：<文本>
+
+§ commentaire : <texte>
+en comment: <text>
+zh 注释：<文本>
+
+§ afficher l\'empreinte
+en show the fingerprint
+zh 显示指纹
+
+§ retirer une machine de known_hosts : <nom>
+en remove a machine from known_hosts: <name>
+zh 从 known_hosts 删除一台机器：<名称>
+
+§ chercher une machine dans known_hosts : <nom>
+en look for a machine in known_hosts: <name>
+zh 在 known_hosts 里查找一台机器：<名称>
+
+§ retrouver la clé publique depuis la privée
+en get the public key back from the private one
+zh 从私钥推出公钥
+
+§ clés de machine manquantes
+en missing host keys
+zh 缺失的主机密钥
+
+§ dépose votre clé publique sur un serveur, dans ~/.ssh/authorized_keys
+en puts your public key on a server, in ~/.ssh/authorized_keys
+zh 把您的公钥放到服务器上的 ~/.ssh/authorized_keys 里
+
+§ une clé précise
+en a specific key
+zh 指定的密钥
+
+§ clé publique : <fichier>
+en public key: <file>
+zh 公钥：<文件>
+
+§ copier sans vérifier
+en copy without checking
+zh 不检查直接复制
+
+§ montrer sans rien faire
+en show without doing anything
+zh 只显示，什么也不做
+
+§ parle SMTP à un serveur de courrier et montre chaque ligne du dialogue
+en talks SMTP to a mail server and shows each line of the dialogue
+zh 用 SMTP 和邮件服务器对话，并显示对话的每一行
+
+§ envoyer un message de test (le serveur est trouvé par le MX)
+en send a test message (the server is found through the MX)
+zh 发送一封测试邮件（服务器通过 MX 找到）
+
+§ comme un logiciel de courrier : port de soumission, STARTTLS, mot de passe
+en like a mail program: submission port, STARTTLS, password
+zh 像邮件软件那样：提交端口、STARTTLS、密码
+
+§ choisir l\'objet et le texte
+en choose the subject and the text
+zh 选择主题和正文
+
+§ le destinataire
+en the recipient
+zh 收件人
+
+§ l\'expéditeur de l\'enveloppe (MAIL FROM)
+en the envelope sender (MAIL FROM)
+zh 信封发件人（MAIL FROM）
+
+§ le serveur à joindre (sinon : le MX du destinataire)
+en the server to reach (otherwise: the recipient's MX)
+zh 要连接的服务器（否则用收件人的 MX）
+
+§ 25, 587 ou 465
+en 25, 587 or 465
+zh 25、587 或 465
+
+§ exiger STARTTLS
+en require STARTTLS
+zh 要求 STARTTLS
+
+§ TLS dès la connexion (port 465)
+en TLS from the start (port 465)
+zh 连接一开始就用 TLS（端口 465）
+
+§ s\'identifier (PLAIN, LOGIN)
+en log in (PLAIN, LOGIN)
+zh 登录认证（PLAIN、LOGIN）
+
+§ l\'identifiant
+en the user name
+zh 用户名
+
+§ le mot de passe (sinon il est demandé)
+en the password (asked for otherwise)
+zh 密码（不给就会询问）
+
+§ un en-tête, « Nom: valeur »
+en a header, “Name: value”
+zh 一个头部，“名称: 值”
+
+§ le texte
+en the text
+zh 正文
+
+§ arrêter après RCPT, par exemple
+en stop after RCPT, for instance
+zh 例如在 RCPT 之后停止
+
+§ Les flèches disent le sens : -> le client parle, <- le serveur répond ; ~> et <~ dans le tunnel chiffré ; <** un refus.
+en The arrows give the direction: -> the client speaks, <- the server answers; ~> and <~ inside the encrypted tunnel; <** a refusal.
+zh 箭头表示方向：-> 客户端说话，<- 服务器回答；~> 和 <~ 表示在加密隧道里；<** 表示拒绝。
+
+§ envoie un courrier, ou lit votre boîte
+en sends a mail, or reads your mailbox
+zh 发送邮件，或者读取您的邮箱
+
+§ envoyer
+en send
+zh 发送
+
+§ lire sa boîte (/var/mail/vous) ; un numéro pour lire, q pour quitter
+en read your mailbox (/var/mail/you); a number to read, q to quit
+zh 读取邮箱（/var/mail/您）；输入编号阅读，q 退出
+
+§ seulement la liste
+en just the list
+zh 只要列表
+
+§ l\'objet
+en the subject
+zh 主题
+
+§ l\'adresse de l\'expéditeur
+en the sender's address
+zh 发件人地址
+
+§ ajouter un en-tête
+en add a header
+zh 添加一个头部
+
+§ une copie
+en a copy
+zh 抄送
+
+§ la liste des messages, sans plus
+en the list of messages, nothing more
+zh 邮件列表，仅此而已
+
+§ mail n\'envoie rien lui-même : il dépose le message chez Postfix, sur la machine, qui fait le reste.
+en mail sends nothing itself: it hands the message to Postfix, on the machine, which does the rest.
+zh mail 自己并不发送：它把邮件交给本机的 Postfix，剩下的由 Postfix 完成。
+
+§ dépose un message complet (en-têtes compris) chez Postfix
+en hands a complete message (headers included) to Postfix
+zh 把一封完整的邮件（含头部）交给 Postfix
+
+§ les destinataires sont lus dans To, Cc, Bcc
+en the recipients are read from To, Cc, Bcc
+zh 收件人从 To、Cc、Bcc 中读取
+
+§ lire les destinataires dans les en-têtes
+en read the recipients from the headers
+zh 从头部读取收件人
+
+§ l\'expéditeur de l\'enveloppe
+en the envelope sender
+zh 信封发件人
+
+§ un point seul sur une ligne ne termine pas le message
+en a dot alone on a line doesn't end the message
+zh 单独一行的点不会结束邮件
+
+§ lit et change la configuration de Postfix (main.cf)
+en reads and changes Postfix's configuration (main.cf)
+zh 读取和修改 Postfix 的配置（main.cf）
+
+§ seulement ce qui diffère des valeurs par défaut
+en only what differs from the defaults
+zh 只显示和默认值不同的部分
+
+§ quelques réglages
+en a few settings
+zh 几项设置
+
+§ changer un réglage (puis systemctl reload postfix)
+en change a setting (then systemctl reload postfix)
+zh 修改一项设置（然后 systemctl reload postfix）
+
+§ les réglages écrits dans main.cf
+en the settings written in main.cf
+zh main.cf 中写明的设置
+
+§ les valeurs par défaut
+en the default values
+zh 默认值
+
+§ écrire un réglage dans main.cf
+en write a setting into main.cf
+zh 把一项设置写进 main.cf
+
+§ contrôle Postfix
+en controls Postfix
+zh 控制 Postfix
+
+§ vérifier la configuration
+en check the configuration
+zh 检查配置
+
+§ tourne-t-il ?
+en is it running?
+zh 它在运行吗？
+
+§ relire la configuration
+en reload the configuration
+zh 重新加载配置
+
+§ la file d\'attente de Postfix
+en Postfix's queue
+zh Postfix 的队列
+
+§ les messages en attente, et pourquoi
+en the waiting messages, and why
+zh 等待中的邮件，以及原因
+
+§ réessayer tout de suite
+en retry right away
+zh 立即重试
+
+§ lister (comme mailq)
+en list (like mailq)
+zh 列出（同 mailq）
+
+§ réessayer maintenant
+en retry now
+zh 现在重试
+
+§ Un message qui ne part pas reste en file et Postfix réessaie, pendant cinq jours par défaut.
+en A message that won't leave stays in the queue and Postfix keeps retrying, for five days by default.
+zh 发不出去的邮件留在队列里，Postfix 会不断重试，默认持续五天。
+
+§ supprime des messages de la file
+en deletes messages from the queue
+zh 从队列中删除邮件
+
+§ vider la file
+en empty the queue
+zh 清空队列
+
+§ un seul message
+en a single message
+zh 单封邮件
+
+§ supprimer : un numéro, ou ALL
+en delete: a number, or ALL
+zh 删除：一个编号，或 ALL
+
+§ récupère les clés publiques d\'un serveur SSH
+en fetches an SSH server's public keys
+zh 获取 SSH 服务器的公钥
+
+§ un seul type
+en a single type
+zh 单一类型
+
+§ types : rsa,ecdsa,ed25519
+en types: rsa,ecdsa,ed25519
+zh 类型：rsa,ecdsa,ed25519
+
+§ hacher les noms
+en hash the names
+zh 对名字做哈希
+
+§ Récupérer une clé ne prouve pas qu\'elle est la bonne : comparez son empreinte avec une source sûre.
+en Fetching a key doesn't prove it's the right one: compare its fingerprint with a trusted source.
+zh 拿到密钥并不能证明它是对的：请把它的指纹和可靠来源对照一下。
+
+§ le serveur SSH. En ligne de commande : vérifier sa configuration
+en the SSH server. On the command line: check its configuration
+zh SSH 服务器。在命令行上：检查它的配置
+
+§ chercher les erreurs avant de redémarrer
+en look for mistakes before restarting
+zh 重启之前先查错
+
+§ afficher les réglages réellement appliqués
+en show the settings actually applied
+zh 显示实际生效的设置
+
+§ une option précise
+en one specific option
+zh 某一个选项
+
+§ tester la configuration
+en test the configuration
+zh 测试配置
+
+§ tout afficher, après lecture de tous les fichiers
+en show everything, after reading all the files
+zh 读完所有文件后，全部显示
+
+§ Fichiers : /etc/ssh/sshd_config et /etc/ssh/sshd_config.d/*.conf (lus d\'abord). Pour une option, la première valeur lue gagne. Journaux : journalctl -u ssh.
+en Files: /etc/ssh/sshd_config and /etc/ssh/sshd_config.d/*.conf (read first). For any option, the first value read wins. Logs: journalctl -u ssh.
+zh 文件：/etc/ssh/sshd_config 和 /etc/ssh/sshd_config.d/*.conf（先读）。同一个选项，先读到的值生效。日志：journalctl -u ssh。
+
+§ change un mot de passe
+en changes a password
+zh 修改密码
+
+§ le vôtre
+en yours
+zh 您自己的
+
+§ celui de bob (root seulement)
+en bob's (root only)
+zh bob 的（仅限 root）
+
+§ crée un compte (outil de bas niveau)
+en creates an account (low-level tool)
+zh 创建账户（底层工具）
+
+§ avec dossier personnel et bash
+en with a home folder and bash
+zh 带个人目录和 bash
+
+§ créer le dossier personnel
+en create the home folder
+zh 创建个人目录
+
+§ shell : <chemin>
+en shell: <path>
+zh shell：<路径>
+
+§ commentaire (nom complet)
+en comment (full name)
+zh 注释（全名）
+
+§ Sous Debian, adduser fait tout en une fois, questions comprises.
+en On Debian, adduser does it all in one go, questions included.
+zh 在 Debian 上，adduser 一次搞定，还会提问。
+
+§ crée un compte, en posant les questions (Debian)
+en creates an account, asking questions (Debian)
+zh 创建账户，过程中会提问（Debian）
+
+§ règle le pare-feu et la traduction d\'adresses (NAT) du noyau Linux
+en sets up the Linux kernel's firewall and address translation (NAT)
+zh 配置 Linux 内核的防火墙和地址转换（NAT）
+
+§ voir les règles
+en see the rules
+zh 查看规则
+
+§ autoriser SSH
+en allow SSH
+zh 允许 SSH
+
+§ tout refuser par défaut
+en refuse everything by default
+zh 默认全部拒绝
+
+§ partager une adresse publique
+en share a public address
+zh 共享一个公网地址
+
+§ rediriger un port
+en forward a port
+zh 转发一个端口
+
+§ tout effacer
+en wipe everything
+zh 全部清除
+
+§ ajouter à la fin de la chaîne : <chaîne>
+en append to the end of the chain: <chain>
+zh 追加到链的末尾：<链>
+
+§ insérer au début de : <chaîne>
+en insert at the start of: <chain>
+zh 插入到开头：<链>
+
+§ supprimer de : <chaîne>
+en delete from: <chain>
+zh 从中删除：<链>
+
+§ lister
+en list
+zh 列出
+
+§ vider
+en flush
+zh 清空
+
+§ politique par défaut de : <chaîne>
+en default policy of: <chain>
+zh 默认策略：<链>
+
+§ table : <filter ou nat>
+en table: <filter or nat>
+zh 表：<filter 或 nat>
+
+§ protocole : <tcp, udp, icmp>
+en protocol: <tcp, udp, icmp>
+zh 协议：<tcp, udp, icmp>
+
+§ adresse source : <adresse>
+en source address: <address>
+zh 源地址：<地址>
+
+§ adresse destination : <adresse>
+en destination address: <address>
+zh 目的地址：<地址>
+
+§ entrée par : <interface>
+en coming in through: <interface>
+zh 从这里进入：<接口>
+
+§ sortie par : <interface>
+en going out through: <interface>
+zh 从这里出去：<接口>
+
+§ port destination : <port>
+en destination port: <port>
+zh 目的端口：<端口>
+
+§ port source : <port>
+en source port: <port>
+zh 源端口：<端口>
+
+§ module : <nom>
+en module: <name>
+zh 模块：<名称>
+
+§ état de la connexion : <états>
+en connection state: <states>
+zh 连接状态：<状态>
+
+§ décision : <ACCEPT, DROP, REJECT, MASQUERADE, DNAT…>
+en decision: <ACCEPT, DROP, REJECT, MASQUERADE, DNAT…>
+zh 处理方式：<ACCEPT, DROP, REJECT, MASQUERADE, DNAT…>
+
+§ nouvelle destination : <adresse:port>
+en new destination: <address:port>
+zh 新的目的地：<地址:端口>
+
+§ nouvelle source : <adresse>
+en new source: <address>
+zh 新的源：<地址>
+
+§ avec les compteurs
+en with the counters
+zh 带计数
+
+§ Les distributions récentes utilisent nftables en dessous ; la commande iptables y est traduite automatiquement.
+en Recent distributions use nftables underneath; the iptables command is translated automatically.
+zh 较新的发行版底层用的是 nftables；iptables 命令会被自动转换。
+
+§ la même chose qu\'iptables, mais pour IPv6 : ses règles sont rangées à part
+en the same as iptables, but for IPv6: its rules are kept separately
+zh 和 iptables 一样，只是用于 IPv6：它的规则单独存放
+
+§ voir les règles IPv6
+en see the IPv6 rules
+zh 查看 IPv6 规则
+
+§ laisser passer les réponses
+en let the replies through
+zh 放行回复
+
+§ ne jamais bloquer ICMPv6
+en never block ICMPv6
+zh 永远不要拦 ICMPv6
+
+§ refuser le reste
+en refuse the rest
+zh 拒绝其余的
+
+§ protocole : <tcp, udp, ipv6-icmp>
+en protocol: <tcp, udp, ipv6-icmp>
+zh 协议：<tcp, udp, ipv6-icmp>
+
+§ type ICMPv6 : <echo-request…>
+en ICMPv6 type: <echo-request…>
+zh ICMPv6 类型：<echo-request…>
+
+§ décision : <ACCEPT, DROP, REJECT>
+en decision: <ACCEPT, DROP, REJECT>
+zh 处理方式：<ACCEPT, DROP, REJECT>
+
+§ iptables ne touche jamais aux paquets IPv6. Une machine qui a les deux protocoles a donc besoin des deux jeux de règles, ou de nftables qui les réunit.
+en iptables never touches IPv6 packets. A machine running both protocols therefore needs both sets of rules, or nftables, which brings them together.
+zh iptables 从不处理 IPv6 数据包。同时运行两种协议的机器因此需要两套规则，或者用把两者合在一起的 nftables。
+
+§ interroge le DNS comme dig, puis vérifie lui-même toutes les signatures DNSSEC, depuis la clé de la racine
+en queries DNS like dig, then checks every DNSSEC signature itself, starting from the root key
+zh 像 dig 一样查询 DNS，然后从根密钥开始，亲自验证每一个 DNSSEC 签名
+
+§ réponse vérifiée, ou refusée
+en verified answer, or refused
+zh 验证通过的回答，或被拒绝
+
+§ voir chaque maillon de la chaîne
+en see every link in the chain
+zh 查看链条上的每一环
+
+§ avec un autre résolveur, un autre type
+en with another resolver, another type
+zh 换个解析器、换个类型
+
+§ détailler la validation
+en detail the validation
+zh 详细展示验证过程
+
+§ montrer les questions posées
+en show the questions asked
+zh 显示发出的提问
+
+§ delv ne fait confiance à personne : il demande les données brutes au résolveur (bits DO et CD), puis refait tous les calculs. « fully validated » : tout concorde. « unsigned answer » : le domaine n\'est pas signé. « resolution failed » : une signature manque ou ne correspond pas.
+en delv trusts nobody: it asks the resolver for the raw data (DO and CD bits), then redoes all the sums. “fully validated”: everything matches. “unsigned answer”: the domain isn't signed. “resolution failed”: a signature is missing or doesn't match.
+zh delv 谁也不信：它向解析器要原始数据（DO 位和 CD 位），然后自己重新算一遍。“fully validated”：全部吻合。“unsigned answer”：该域名没有签名。“resolution failed”：缺少签名或签名对不上。
+
+§ cherche un nom comme le fait le système, en suivant /etc/nsswitch.conf : d\'abord le fichier hosts, puis le DNS
+en looks up a name the way the system does, following /etc/nsswitch.conf: the hosts file first, then DNS
+zh 按系统的方式查找名字，遵循 /etc/nsswitch.conf：先查 hosts 文件，再查 DNS
+
+§ l\'adresse que verront tous les programmes
+en the address every program will see
+zh 所有程序都会看到的地址
+
+§ une autre base : les comptes
+en another database: the accounts
+zh 另一个数据库：账户
+
+§ dig interroge le DNS directement et ignore le fichier hosts. getent, lui, passe par la même porte que ping, curl ou votre navigateur : c\'est lui qu\'il faut croire quand un programme « ne trouve pas » un nom.
+en dig queries DNS directly and ignores the hosts file. getent goes through the same door as ping, curl or your browser: it's the one to believe when a program “can't find” a name.
+zh dig 直接查询 DNS，不理会 hosts 文件。getent 则和 ping、curl 或您的浏览器走同一扇门：程序“找不到”某个名字时，该相信的是它。
+
+§ règle nftables, le pare-feu actuel du noyau Linux (filtrage et NAT)
+en drives nftables, the Linux kernel's current firewall (filtering and NAT)
+zh 操作 nftables，即 Linux 内核如今的防火墙（过滤和 NAT）
+
+§ voir toutes les règles
+en see all the rules
+zh 查看所有规则
+
+§ une chaîne, avec les numéros (handle) des règles
+en one chain, with the rule numbers (handle)
+zh 一条链，带规则编号（handle）
+
+§ effacer la règle n° 7
+en delete rule no. 7
+zh 删除 7 号规则
+
+§ ajouter une adresse à un ensemble
+en add an address to a set
+zh 把一个地址加入集合
+
+§ vérifier un fichier sans rien charger
+en check a file without loading anything
+zh 检查文件，不加载任何内容
+
+§ charger un fichier, tout ou rien
+en load a file, all or nothing
+zh 加载文件，要么全部生效，要么全不生效
+
+§ tout effacer (attention : plus aucune protection)
+en wipe everything (careful: no protection left at all)
+zh 全部清除（注意：从此毫无防护）
+
+§ lire les commandes dans : <fichier>
+en read the commands from: <file>
+zh 从这里读取命令：<文件>
+
+§ vérifier seulement, ne rien changer
+en only check, change nothing
+zh 只检查，不做任何修改
+
+§ montrer les numéros (handle)
+en show the numbers (handle)
+zh 显示编号（handle）
+
+§ sans les compteurs
+en without the counters
+zh 不带计数
+
+§ version
+en version
+zh 版本
+
+§ Le service nftables charge /etc/nftables.conf au démarrage (systemctl enable nftables). Les commandes nft tapées à la main sont perdues au redémarrage.
+en The nftables service loads /etc/nftables.conf at boot (systemctl enable nftables). nft commands typed by hand are lost on reboot.
+zh nftables 服务会在开机时加载 /etc/nftables.conf（systemctl enable nftables）。手动输入的 nft 命令在重启后就没了。
+
+§ affiche les messages du noyau
+en shows the kernel's messages
+zh 显示内核消息
+
+§ tous les messages
+en all the messages
+zh 所有消息
+
+§ seulement ceux d\'une règle log du pare-feu
+en only those from a firewall log rule
+zh 只看防火墙 log 规则产生的消息
+
+§ journalctl -k montre les mêmes messages, datés à l\'heure près.
+en journalctl -k shows the same messages, with the time of day.
+zh journalctl -k 显示同样的消息，并带有具体时间。
+
+§ montre la mémoire des connexions du noyau : celle qui sert au NAT et au pare-feu « avec état »
+en shows the kernel's memory of connections: the one used by NAT and the stateful firewall
+zh 显示内核记住的连接：NAT 和“有状态”防火墙用的就是它
+
+§ toutes les connexions suivies
+en all the tracked connections
+zh 所有被跟踪的连接
+
+§ seulement TCP
+en TCP only
+zh 只看 TCP
+
+§ seulement celles dont la source a été traduite
+en only those whose source was translated
+zh 只看源地址被转换过的
+
+§ les compter
+en count them
+zh 统计数量
+
+§ tout oublier
+en forget everything
+zh 全部忘掉
+
+§ compter
+en count
+zh 计数
+
+§ famille : <ipv4 ou ipv6>
+en family: <ipv4 or ipv6>
+zh 地址族：<ipv4 或 ipv6>
+
+§ seulement les sources traduites (SNAT, MASQUERADE)
+en only translated sources (SNAT, MASQUERADE)
+zh 只看被转换的源（SNAT、MASQUERADE）
+
+§ seulement les destinations traduites (DNAT)
+en only translated destinations (DNAT)
+zh 只看被转换的目的地（DNAT）
+
+§ Sur une Debian neuve, il s\'installe avec apt install conntrack ; ici, il est déjà là. Chaque ligne a deux moitiés : le paquet tel qu\'il est parti, puis la réponse telle qu\'on l\'attend.
+en On a fresh Debian it's installed with apt install conntrack; here it's already there. Each line has two halves: the packet as it left, then the reply as it's expected.
+zh 在新装的 Debian 上用 apt install conntrack 安装；这里已经装好了。每一行分两半：先是数据包出发时的样子，再是预期中回复的样子。
+
+§ lit ou change un réglage du noyau
+en reads or changes a kernel setting
+zh 读取或修改内核设置
+
+§ la machine relaie-t-elle les paquets ?
+en does the machine relay packets?
+zh 这台机器转发数据包吗？
+
+§ en faire un routeur
+en make it a router
+zh 把它变成路由器
+
+§ écrire
+en write
+zh 写入
+
+§ relire /etc/sysctl.conf
+en reload /etc/sysctl.conf
+zh 重新读取 /etc/sysctl.conf
+
+§ demande une adresse à un serveur DHCP
+en asks a DHCP server for an address
+zh 向 DHCP 服务器申请地址
+
+§ en montrant les étapes
+en showing the steps
+zh 显示各个步骤
+
+§ rendre l\'adresse
+en give the address back
+zh 归还地址
+
+§ montrer les étapes
+en show the steps
+zh 显示步骤
+
+§ Sur les systèmes récents, NetworkManager ou systemd-networkd s\'en chargent tout seuls.
+en On recent systems, NetworkManager or systemd-networkd take care of it on their own.
+zh 在较新的系统上，NetworkManager 或 systemd-networkd 会自动处理。
+
+§ mesure le débit entre deux machines : l\'une fait serveur (iperf3 -s), l\'autre envoie autant qu\'elle peut pendant 10 secondes. S\'installe avec apt install iperf3
+en measures the throughput between two machines: one acts as server (iperf3 -s), the other sends as much as it can for 10 seconds. Install with apt install iperf3
+zh 测量两台机器之间的吞吐量：一台做服务器（iperf3 -s），另一台在 10 秒内尽可能多地发送。用 apt install iperf3 安装
+
+§ attendre un client (port 5201) ; Ctrl+C pour arrêter
+en wait for a client (port 5201); Ctrl+C to stop
+zh 等待客户端（端口 5201）；Ctrl+C 停止
+
+§ envoyer vers ce serveur : le débit montant
+en send to that server: upload throughput
+zh 向该服务器发送：上行吞吐量
+
+§ le serveur envoie : le débit descendant
+en the server sends: download throughput
+zh 服务器发送：下行吞吐量
+
+§ en UDP, à 5 Mbit/s : pertes et gigue
+en over UDP, at 5 Mbit/s: loss and jitter
+zh 用 UDP，速率 5 Mbit/s：丢包和抖动
+
+§ faire serveur
+en act as server
+zh 做服务器
+
+§ faire client, vers : <hôte>
+en act as client, towards: <host>
+zh 做客户端，目标：<主机>
+
+§ durée en secondes : <n>
+en duration in seconds: <n>
+zh 持续秒数：<n>
+
+§ sens inverse : le serveur envoie
+en reverse direction: the server sends
+zh 反向：服务器发送
+
+§ UDP au lieu de TCP
+en UDP instead of TCP
+zh 用 UDP 代替 TCP
+
+§ débit visé : <débit>, par exemple 10M
+en target rate: <rate>, for instance 10M
+zh 目标速率：<速率>，例如 10M
+
+§ serveur : un seul test, puis quitter
+en server: a single test, then quit
+zh 服务器：只测一次，然后退出
+
+§ serveur : tourner en arrière-plan
+en server: run in the background
+zh 服务器：在后台运行
+
+§ Les octets sont comptés en base 1024 (MBytes), les débits en base 1000 (Mbits/sec).
+en Bytes are counted in base 1024 (MBytes), rates in base 1000 (Mbits/sec).
+zh 字节按 1024 进制计（MBytes），速率按 1000 进制计（Mbits/sec）。
+
+§ montre, carte par carte, quelles machines échangent le plus de données en ce moment. S\'installe avec apt install iftop
+en shows, card by card, which machines are exchanging the most data right now. Install with apt install iftop
+zh 逐块网卡显示此刻哪些机器交换的数据最多。用 apt install iftop 安装
+
+§ un relevé de 5 secondes, en texte
+en a 5-second reading, as text
+zh 5 秒的读数，以文本显示
+
+§ avec les ports
+en with the ports
+zh 带端口
+
+§ en texte, sans l\'écran interactif
+en as text, without the interactive screen
+zh 以文本显示，不用交互界面
+
+§ un seul relevé après n secondes : <n>
+en a single reading after n seconds: <n>
+zh n 秒后读一次：<n>
+
+§ sans traduire les adresses en noms
+en without turning addresses into names
+zh 不把地址解析成名字
+
+§ montrer les ports
+en show the ports
+zh 显示端口
+
+§ ouvre une capture dans Wireshark. Ici, sans écran graphique, le fichier est remis à votre navigateur pour le vrai Wireshark
+en opens a capture in Wireshark. Here, with no graphical screen, the file is handed to your browser for the real Wireshark
+zh 用 Wireshark 打开抓包文件。这里没有图形界面，文件会交给您的浏览器，用真正的 Wireshark 打开
+
+§ dit ce que contient un fichier, d\'après ses premiers octets
+en tells what a file holds, from its first bytes
+zh 根据文件开头的几个字节，判断文件里装的是什么
+
+§ traceroute et ping réunis : chaque étape du chemin, avec ses pertes et ses temps, mesurés plusieurs fois. S\'installe avec apt install mtr
+en traceroute and ping combined: every step of the path, with its losses and times, measured several times. Install with apt install mtr
+zh traceroute 和 ping 合二为一：路径上的每一步，以及多次测得的丢包和时间。用 apt install mtr 安装
+
+§ en continu (q pour quitter)
+en continuously (q to quit)
+zh 持续运行（q 退出）
+
+§ un rapport de 10 mesures, sans les noms
+en a report of 10 measurements, without the names
+zh 10 次测量的报告，不带名字
+
+§ rapport : affiche le résultat à la fin
+en report: show the result at the end
+zh 报告：最后显示结果
+
+§ nombre de mesures : <n>
+en number of measurements: <n>
+zh 测量次数：<n>
+
+§ comme traceroute, sans droits d\'administrateur, et il mesure la plus grande taille de paquet qui passe (pmtu)
+en like traceroute, without admin rights, and it measures the largest packet size that gets through (pmtu)
+zh 和 traceroute 类似，但不需要管理员权限，还会测出能通过的最大数据包尺寸（pmtu）
+
+§ sans les noms
+en without the names
+zh 不带名字
+
+§ nombre d\'étapes maximum : <n>
+en maximum number of steps: <n>
+zh 最大步数：<n>
+
+§ pose à la main la question NDP « qui a cette adresse IPv6 ? » : l\'arping d\'IPv6
+en asks the NDP question “who has this IPv6 address?” by hand: IPv6's arping
+zh 手动发出 NDP 提问“谁有这个 IPv6 地址？”：IPv6 版的 arping
+
+§ la MAC du routeur
+en the router's MAC
+zh 路由器的 MAC
+
+§ sollicite les routeurs IPv6 du réseau et affiche leur annonce : préfixe, durée de vie, MTU
+en calls on the network's IPv6 routers and shows their advertisement: prefix, lifetime, MTU
+zh 向网络中的 IPv6 路由器发出请求，并显示它们的通告：前缀、有效期、MTU
+
+§ la console de FRRouting, le logiciel de routage des routeurs Linux (OSPF, BGP…). Seule, elle ouvre une invite « routeur# » ; avec -c, elle lance une commande d\'un coup
+en the console of FRRouting, the routing software of Linux routers (OSPF, BGP…). On its own, it opens a “router#” prompt; with -c, it runs a command in one go
+zh FRRouting 的控制台；FRRouting 是 Linux 路由器的路由软件（OSPF、BGP……）。单独运行时打开一个 “router#” 提示符；加 -c 则一次执行一条命令
+
+§ ouvrir la console (exit pour sortir)
+en open the console (exit to leave)
+zh 打开控制台（exit 退出）
+
+§ les voisins OSPF
+en the OSPF neighbours
+zh OSPF 邻居
+
+§ la table, avec l\'origine de chaque route
+en the table, with where each route came from
+zh 路由表，带每条路由的来源
+
+§ configurer OSPF en une ligne
+en set up OSPF in one line
+zh 一行配置 OSPF
+
+§ une commande de la console ; on peut en enchaîner plusieurs
+en a console command; several can be chained
+zh 一条控制台命令；可以连用好几条
+
+§ Dans la console : configure terminal (ou conf t), router ospf, network <réseau> area 0, passive-interface <carte>, end, write. Puis show ip ospf neighbor, show ip ospf database, show ip route, show running-config.
+en In the console: configure terminal (or conf t), router ospf, network <network> area 0, passive-interface <card>, end, write. Then show ip ospf neighbor, show ip ospf database, show ip route, show running-config.
+zh 在控制台里：configure terminal（或 conf t）、router ospf、network <网络> area 0、passive-interface <网卡>、end、write。然后 show ip ospf neighbor、show ip ospf database、show ip route、show running-config。
+
+§ un ping en ARP : marche même si la machine refuse les pings
+en a ping over ARP: works even if the machine refuses pings
+zh 用 ARP 做的 ping：即使机器拒绝 ping 也管用
+
+§ nombre : <n>
+en count: <n>
+zh 次数：<n>
+
+§ interface : <interface>
+en interface: <interface>
+zh 接口：<接口>
+
+§ cherche les machines et les ports ouverts
+en looks for machines and open ports
+zh 查找机器和打开的端口
+
+§ qui est là ?
+en who's there?
+zh 谁在？
+
+§ quels ports sont ouverts ?
+en which ports are open?
+zh 哪些端口开着？
+
+§ machines seulement
+en machines only
+zh 只找机器
+
+§ ports : <liste>
+en ports: <list>
+zh 端口：<列表>
+
+§ À n\'utiliser que sur vos machines ou avec une autorisation écrite.
+en Only use it on your own machines or with written permission.
+zh 只能在自己的机器上使用，或取得书面授权。
+
+§ fabrique des messages ARP sur mesure (outil de démonstration du livre)
+en crafts custom ARP messages (the book's demonstration tool)
+zh 制作定制的 ARP 消息（本书的演示工具）
+
+§ se faire passer pour 192.168.0.3
+en pretend to be 192.168.0.3
+zh 冒充 192.168.0.3
+
+§ question ARP
+en ARP question
+zh ARP 提问
+
+§ réponse ARP
+en ARP reply
+zh ARP 回答
+
+§ machine visée : <adresse>
+en targeted machine: <address>
+zh 目标机器：<地址>
+
+§ adresse usurpée : <ip>
+en spoofed address: <ip>
+zh 冒用的地址：<ip>
+
+§ adresse cible : <ip>
+en target address: <ip>
+zh 目标地址：<ip>
+
+§ À n\'utiliser que sur votre propre réseau. Ailleurs, c\'est un délit.
+en Only use it on your own network. Anywhere else, it's an offence.
+zh 只能在自己的网络上使用。在别处，这是违法行为。
+
+§ envoie en boucle de fausses réponses ARP
+en sends fake ARP replies in a loop
+zh 循环发送伪造的 ARP 回答
+
+§ machine trompée : <adresse>
+en machine being fooled: <address>
+zh 被欺骗的机器：<地址>
+
+§ À n\'utiliser que sur votre propre réseau.
+en Only use it on your own network.
+zh 只能在自己的网络上使用。
+
+§ démarre, arrête ou relance un programme serveur
+en starts, stops or restarts a server program
+zh 启动、停止或重启一个服务器程序
+
+§ relancer
+en restart
+zh 重启
+
+§ est-ce que ça tourne ?
+en is it running?
+zh 它在运行吗？
+
+§ ancienne forme
+en old form
+zh 旧写法
+
+§ démarrer
+en start
+zh 启动
+
+§ arrêter
+en stop
+zh 停止
+
+§ état
+en status
+zh 状态
+
+§ installe des programmes
+en installs programs
+zh 安装程序
+
+§ installer
+en install
+zh 安装
+
+§ modifie un fichier texte
+en edits a text file
+zh 编辑文本文件
+
+§ Enregistrer : Ctrl+S ou le bouton. Quitter : Échap.
+en Save: Ctrl+S or the button. Quit: Esc.
+zh 保存：Ctrl+S 或按钮。退出：Esc。
+
+§ la boîte à outils de la cryptographie : se connecter en TLS, lire et fabriquer des certificats
+en the cryptography toolbox: connect over TLS, read and make certificates
+zh 密码学工具箱：建立 TLS 连接，读取和制作证书
+
+§ la poignée de main TLS, en résumé
+en the TLS handshake, in short
+zh TLS 握手，简要版
+
+§ parler IMAP à la main, dans un tunnel TLS
+en speak IMAP by hand, inside a TLS tunnel
+zh 在 TLS 隧道里手动说 IMAP
+
+§ STARTTLS d\'abord, puis TLS
+en STARTTLS first, then TLS
+zh 先 STARTTLS，再 TLS
+
+§ tout le détail, certificats compris
+en every detail, certificates included
+zh 全部细节，包括证书
+
+§ à qui, par qui, jusqu\'à quand
+en to whom, by whom, until when
+zh 发给谁、谁签发、到什么时候
+
+§ le certificat entier, en clair
+en the whole certificate, in plain text
+zh 整个证书，以明文显示
+
+§ un certificat autosigné
+en a self-signed certificate
+zh 自签名证书
+
+§ vérifier une chaîne
+en check a chain
+zh 验证证书链
+
+§ la clé publique d\'une clé privée
+en the public key of a private key
+zh 私钥对应的公钥
+
+§ client TLS : -connect hôte:port, -servername nom (SNI), -brief, -showcerts, -alpn h2, -CAfile
+en TLS client: -connect host:port, -servername name (SNI), -brief, -showcerts, -alpn h2, -CAfile
+zh TLS 客户端：-connect 主机:端口、-servername 名称（SNI）、-brief、-showcerts、-alpn h2、-CAfile
+
+§ lire un certificat : -in, -noout, -subject, -issuer, -dates, -text, -fingerprint, -ext subjectAltName, -checkend secondes, -pubkey ; signer une demande : -req -CA -CAkey -days -copy_extensions copy
+en read a certificate: -in, -noout, -subject, -issuer, -dates, -text, -fingerprint, -ext subjectAltName, -checkend seconds, -pubkey; sign a request: -req -CA -CAkey -days -copy_extensions copy
+zh 读取证书：-in、-noout、-subject、-issuer、-dates、-text、-fingerprint、-ext subjectAltName、-checkend 秒数、-pubkey；签署请求：-req -CA -CAkey -days -copy_extensions copy
+
+§ fabriquer une demande (CSR) ou, avec -x509, un certificat autosigné : -newkey, -keyout, -out, -subj, -addext, -days, -noenc
+en make a request (CSR) or, with -x509, a self-signed certificate: -newkey, -keyout, -out, -subj, -addext, -days, -noenc
+zh 制作请求（CSR），或加 -x509 制作自签名证书：-newkey、-keyout、-out、-subj、-addext、-days、-noenc
+
+§ créer une clé : -algorithm ec -pkeyopt ec_paramgen_curve:P-256
+en create a key: -algorithm ec -pkeyopt ec_paramgen_curve:P-256
+zh 创建密钥：-algorithm ec -pkeyopt ec_paramgen_curve:P-256
+
+§ vérifier une chaîne : -CAfile, -untrusted
+en check a chain: -CAfile, -untrusted
+zh 验证证书链：-CAfile、-untrusted
+
+§ lire une clé : -pubout donne sa clé publique
+en read a key: -pubout gives its public key
+zh 读取密钥：-pubout 给出它的公钥
+
+§ obtient et renouvelle des certificats Let\'s Encrypt (protocole ACME)
+en gets and renews Let's Encrypt certificates (ACME protocol)
+zh 获取和续期 Let's Encrypt 证书（ACME 协议）
+
+§ obtenir le certificat et configurer Apache
+en get the certificate and configure Apache
+zh 获取证书并配置 Apache
+
+§ seulement obtenir le certificat
+en only get the certificate
+zh 只获取证书
+
+§ les certificats gérés
+en the certificates being managed
+zh 正在管理的证书
+
+§ répéter le renouvellement
+en rehearse the renewal
+zh 演练续期
+
+§ plugin Apache (paquet python3-certbot-apache)
+en Apache plugin (python3-certbot-apache package)
+zh Apache 插件（python3-certbot-apache 软件包）
+
+§ déposer le défi dans ce dossier
+en put the challenge in this folder
+zh 把验证文件放在这个目录
+
+§ un nom à couvrir (répétable)
+en a name to cover (can be repeated)
+zh 要覆盖的名字（可重复）
+
+§ e-mail du compte
+en account e-mail
+zh 账户邮箱
+
+§ accepter les conditions
+en accept the terms
+zh 接受条款
+
+§ sans aucune question
+en without any questions
+zh 不问任何问题
+
+§ ne pas rediriger HTTP vers HTTPS
+en don't redirect HTTP to HTTPS
+zh 不把 HTTP 重定向到 HTTPS
+
+§ répétition, rien n\'est changé
+en rehearsal, nothing is changed
+zh 演练，不做任何修改
+
+§ renouveler même si ce n\'est pas l\'heure
+en renew even if it isn't time yet
+zh 即使还没到时间也续期
+
+§ désigner un certificat (delete)
+en name a certificate (delete)
+zh 指定证书（delete）
+
+§ reconstruit le magasin des autorités de confiance
+en rebuilds the store of trusted authorities
+zh 重建受信任证书颁发机构的存储
+
+§ faire confiance à son autorité maison
+en trust your home-made authority
+zh 信任自建的证书颁发机构
+
+§ affiche un fichier
+en shows a file
+zh 显示文件
+
+§ numéroter les lignes
+en number the lines
+zh 给行编号
+
+§ contrôle Apache et vérifie sa configuration
+en controls Apache and checks its configuration
+zh 控制 Apache 并检查它的配置
+
+§ vérifier la configuration avant de recharger
+en check the configuration before reloading
+zh 重新加载前先检查配置
+
+§ les sites connus
+en the known sites
+zh 已知的网站
+
+§ les modules chargés
+en the loaded modules
+zh 已加载的模块
+
+§ vérifier la syntaxe
+en check the syntax
+zh 检查语法
+
+§ lister les hôtes virtuels
+en list the virtual hosts
+zh 列出虚拟主机
+
+§ lister les modules
+en list the modules
+zh 列出模块
+
+§ liste les fichiers
+en lists the files
+zh 列出文件
+
+§ en détail
+en in detail
+zh 详细显示
+
+§ fichiers cachés compris
+en hidden files included
+zh 包括隐藏文件
+
+§ change de dossier
+en changes folder
+zh 切换目录
+
+§ ne garde que les lignes contenant un mot
+en keeps only the lines containing a word
+zh 只保留含有某个词的行
+
+§ les lignes SANS le mot
+en the lines WITHOUT the word
+zh 不含这个词的行
+
+§ sans tenir compte des majuscules
+en ignoring capitals
+zh 不区分大小写
+
+§ écrit un texte
+en writes a text
+zh 输出一段文本
+
+§ dans le fichier
+en into the file
+zh 写进文件
+
+§ active ou désactive un site Apache (un lien de sites-available vers sites-enabled), sans toucher au fichier
+en enables or disables an Apache site (a link from sites-available to sites-enabled), without touching the file
+zh 启用或停用一个 Apache 网站（从 sites-available 到 sites-enabled 的链接），不改动文件本身
+
+§ active sites-available/marche.conf
+en enables sites-available/marche.conf
+zh 启用 sites-available/marche.conf
+
+§ retire le site par défaut
+en removes the default site
+zh 移除默认网站
+
+§ active ou désactive un module Apache (un lien de mods-available vers mods-enabled)
+en enables or disables an Apache module (a link from mods-available to mods-enabled)
+zh 启用或停用一个 Apache 模块（从 mods-available 到 mods-enabled 的链接）
+
+§ le proxy inverse
+en the reverse proxy
+zh 反向代理
+
+§ la réécriture d\'adresses
+en address rewriting
+zh 地址重写
+
+§ active ou désactive un réglage commun à tous les sites Apache
+en enables or disables a setting shared by all Apache sites
+zh 启用或停用所有 Apache 网站共用的一项设置
+
+§ vérifie un fichier de zone DNS
+en checks a DNS zone file
+zh 检查 DNS 区域文件
+
+§ vérifie la configuration de BIND
+en checks BIND's configuration
+zh 检查 BIND 的配置
+
+§ état physique de la carte : vitesse, câble branché
+en the card's physical state: speed, cable plugged in
+zh 网卡的物理状态：速度、网线是否插好
+
+§ traceroute répété, avec statistiques
+en repeated traceroute, with statistics
+zh 重复执行的 traceroute，带统计
+
+§ nombre de tours : <n>
+en number of rounds: <n>
+zh 轮数：<n>
+
+§ navigateur Web en mode texte
+en text-mode Web browser
+zh 文本模式的 Web 浏览器
+
+§ liste les processus de Windows, avec leur numéro (PID)
+en lists Windows processes, with their number (PID)
+zh 列出 Windows 的进程，带编号（PID）
+
+§ tous les processus
+en all the processes
+zh 所有进程
+
+§ le processus n° 1076, vu dans netstat -ano
+en process no. 1076, seen in netstat -ano
+zh 1076 号进程，在 netstat -ano 里看到的
+
+§ tous les svchost
+en all the svchost ones
+zh 所有 svchost
+
+§ filtrer : "pid eq N" ou "imagename eq nom"
+en filter: "pid eq N" or "imagename eq name"
+zh 过滤："pid eq N" 或 "imagename eq 名称"
+
+§ L\'équivalent Linux : ps aux. Pour relier un port à un programme d\'un coup : netstat -anob, dans une invite lancée en administrateur.
+en The Linux equivalent: ps aux. To link a port to a program in one go: netstat -anob, in a prompt started as administrator.
+zh Linux 上的对应命令：ps aux。想一步查出端口属于哪个程序：在以管理员身份打开的命令提示符里运行 netstat -anob。
+
+§ affiche la configuration réseau sous Windows
+en shows the network configuration on Windows
+zh 显示 Windows 上的网络配置
+
+§ redemander une adresse au DHCP
+en ask DHCP for an address again
+zh 重新向 DHCP 申请地址
+
+§ redemander une adresse
+en ask for an address again
+zh 重新申请地址
+
+§ vider le cache DNS
+en flush the DNS cache
+zh 清空 DNS 缓存
+
+§ voir le cache DNS
+en see the DNS cache
+zh 查看 DNS 缓存
+
+§ traceroute de Windows
+en Windows' traceroute
+zh Windows 的 traceroute
+
+§ affiche les adresses MAC sous Windows
+en shows the MAC addresses on Windows
+zh 显示 Windows 上的 MAC 地址
+
+§ pilote NetworkManager, le gestionnaire de réseau de la plupart des Linux de bureau : Wi-Fi, câble, connexions
+en drives NetworkManager, the network manager of most desktop Linux systems: Wi-Fi, cable, connections
+zh 操作 NetworkManager，即大多数桌面 Linux 的网络管理器：Wi-Fi、有线、连接
+
+§ le résumé de chaque carte
+en each card's summary
+zh 每块网卡的概要
+
+§ les réseaux Wi-Fi captés, leur canal, leur signal, leur sécurité
+en the Wi-Fi networks picked up, their channel, signal and security
+zh 搜到的 Wi-Fi 网络，以及它们的信道、信号和安全方式
+
+§ se connecter
+en connect
+zh 连接
+
+§ se déconnecter
+en disconnect
+zh 断开
+
+§ le mot de passe du réseau actuel
+en the current network's password
+zh 当前网络的密码
+
+§ l\'état global
+en the overall state
+zh 总体状态
+
+§ les cartes (status, wifi, connect, disconnect)
+en the cards (status, wifi, connect, disconnect)
+zh 网卡（status、wifi、connect、disconnect）
+
+§ les profils de connexion enregistrés
+en the saved connection profiles
+zh 已保存的连接配置
+
+§ le terminal moderne de Windows. Ses commandes, les cmdlets, ont la forme Verbe-Nom (Get-NetAdapter : « obtenir les cartes réseau »). Elles rendent des objets, qu\'on peut trier et filtrer
+en Windows' modern terminal. Its commands, the cmdlets, have the form Verb-Noun (Get-NetAdapter: “get the network adapters”). They return objects, which can be sorted and filtered
+zh Windows 的现代终端。它的命令叫 cmdlet，形式是“动词-名词”（Get-NetAdapter：“获取网卡”）。它们返回对象，可以排序和过滤
+
+§ passer en PowerShell (invite PS C:\\>) ; exit pour revenir
+en switch to PowerShell (prompt PS C:\\>); exit to go back
+zh 切换到 PowerShell（提示符 PS C:\\>）；exit 返回
+
+§ lancer une seule cmdlet depuis cmd.exe
+en run a single cmdlet from cmd.exe
+zh 从 cmd.exe 运行单个 cmdlet
+
+§ liste les cartes réseau : nom, modèle, état, adresse MAC et vitesse (PowerShell)
+en lists the network cards: name, model, state, MAC address and speed (PowerShell)
+zh 列出网卡：名称、型号、状态、MAC 地址和速度（PowerShell）
+
+§ toutes les cartes
+en all the cards
+zh 所有网卡
+
+§ les compteurs d\'octets et de paquets de chaque carte (PowerShell)
+en each card's byte and packet counters (PowerShell)
+zh 每块网卡的字节和数据包计数（PowerShell）
+
+§ le résumé réseau de chaque carte : adresse, passerelle, DNS. L\'équivalent PowerShell d\'ipconfig. Alias : gip
+en each card's network summary: address, gateway, DNS. PowerShell's ipconfig. Alias: gip
+zh 每块网卡的网络概要：地址、网关、DNS。相当于 PowerShell 版的 ipconfig。别名：gip
+
+§ la même chose, en plus court
+en the same, shorter
+zh 同上，更简短
+
+§ toutes les adresses IP de la machine, avec leur préfixe et leur origine (DHCP, manuelle, SLAAC) (PowerShell)
+en all the machine's IP addresses, with their prefix and origin (DHCP, manual, SLAAC) (PowerShell)
+zh 本机所有 IP 地址，带前缀和来源（DHCP、手动、SLAAC）（PowerShell）
+
+§ seulement l\'IPv4
+en IPv4 only
+zh 只看 IPv4
+
+§ IPv4 ou IPv6
+en IPv4 or IPv6
+zh IPv4 或 IPv6
+
+§ la table de routage (PowerShell), comme route print
+en the routing table (PowerShell), like route print
+zh 路由表（PowerShell），同 route print
+
+§ seulement les routes IPv4
+en IPv4 routes only
+zh 只看 IPv4 路由
+
+§ le cache des voisins : ARP en IPv4, NDP en IPv6 (PowerShell), comme arp -a
+en the neighbour cache: ARP for IPv4, NDP for IPv6 (PowerShell), like arp -a
+zh 邻居缓存：IPv4 用 ARP，IPv6 用 NDP（PowerShell），同 arp -a
+
+§ le couteau suisse du diagnostic sous Windows : ping, test d\'un port TCP, chemin. Alias : tnc
+en the Swiss army knife of troubleshooting on Windows: ping, TCP port test, path. Alias: tnc
+zh Windows 上排查故障的瑞士军刀：ping、测试 TCP 端口、路径。别名：tnc
+
+§ un ping
+en a ping
+zh 一次 ping
+
+§ un programme écoute-t-il sur ce port ?
+en is a program listening on this port?
+zh 有程序在监听这个端口吗？
+
+§ le chemin, routeur par routeur
+en the path, router by router
+zh 路径，一台路由器接一台
+
+§ teste une connexion TCP sur ce port
+en tests a TCP connection on this port
+zh 测试到这个端口的 TCP 连接
+
+§ HTTP, RDP, SMB ou WINRM
+en HTTP, RDP, SMB or WINRM
+zh HTTP、RDP、SMB 或 WINRM
+
+§ affiche aussi le chemin
+en also shows the path
+zh 同时显示路径
+
+§ interroge le DNS (PowerShell), comme nslookup
+en queries DNS (PowerShell), like nslookup
+zh 查询 DNS（PowerShell），同 nslookup
+
+§ l\'adresse IPv4
+en the IPv4 address
+zh IPv4 地址
+
+§ les serveurs de courrier
+en the mail servers
+zh 邮件服务器
+
+§ en demandant à un serveur précis
+en asking a specific server
+zh 向指定服务器查询
+
+§ A, AAAA, MX, NS, TXT, CNAME…
+en A, AAAA, MX, NS, TXT, CNAME…
+zh A、AAAA、MX、NS、TXT、CNAME……
+
+§ le serveur DNS à interroger
+en the DNS server to query
+zh 要查询的 DNS 服务器
+
+§ les serveurs DNS réglés sur chaque carte (PowerShell)
+en the DNS servers set on each card (PowerShell)
+zh 每块网卡上设置的 DNS 服务器（PowerShell）
+
+§ vide le cache DNS de Windows (PowerShell), comme ipconfig /flushdns
+en flushes Windows' DNS cache (PowerShell), like ipconfig /flushdns
+zh 清空 Windows 的 DNS 缓存（PowerShell），同 ipconfig /flushdns
+
+§ les connexions TCP de la machine (PowerShell), comme netstat
+en the machine's TCP connections (PowerShell), like netstat
+zh 本机的 TCP 连接（PowerShell），同 netstat
+
+§ seulement les connexions ouvertes
+en open connections only
+zh 只看已建立的连接
+
+§ les ports en écoute
+en the listening ports
+zh 正在监听的端口
+
+§ Listen, Established, TimeWait…
+en Listen, Established, TimeWait…
+zh Listen、Established、TimeWait……
+
+§ calcule la plage d\'une adresse IPv4 : réseau, première et dernière adresse, diffusion, nombre de machines, en décimal et en binaire
+en works out an IPv4 address's range: network, first and last address, broadcast, number of machines, in decimal and binary
+zh 计算一个 IPv4 地址所在的范围：网络、第一个和最后一个地址、广播地址、机器数量，以十进制和二进制显示
+
+§ la plage de cette adresse
+en this address's range
+zh 这个地址的范围
+
+§ avec le masque écrit en entier
+en with the mask written out in full
+zh 掩码完整写出
+
+§ sans le binaire
+en without the binary
+zh 不显示二进制
+
+§ n\'affiche pas la colonne en binaire
+en doesn't show the binary column
+zh 不显示二进制那一列
+
+§ interroge la carte Wi-Fi au plus près du matériel : fréquence, canal, signal, débit négocié
+en queries the Wi-Fi card as close to the hardware as it gets: frequency, channel, signal, negotiated rate
+zh 在最贴近硬件的层面查询 Wi-Fi 网卡：频率、信道、信号、协商速率
+
+§ les cartes Wi-Fi et leur canal
+en the Wi-Fi cards and their channel
+zh Wi-Fi 网卡及其信道
+
+§ la borne à laquelle on est accroché, le signal, le débit
+en the access point you're attached to, the signal, the rate
+zh 当前连接的接入点、信号、速率
+
+§ tout ce que la carte entend
+en everything the card hears
+zh 网卡能听到的一切

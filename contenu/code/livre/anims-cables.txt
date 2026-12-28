@@ -1,0 +1,391 @@
+# Les textes de web/js/livre/anims-cables.js, traduits (voir outils/textes_code.py).
+
+§ Tension sur le câble
+en Voltage on the cable
+zh 线缆上的电压
+
+§ Envoyé : 
+en Sent: 
+zh 发送：
+
+§ Compris à l\'arrivée : 
+en Understood on arrival: 
+zh 到达后读出：
+
+§ Aucune perturbation. Poussez le curseur.
+en No interference. Push the slider.
+zh 没有干扰。拖动滑块试试。
+
+§ ${U.plural(faux, 'erreur')} de lecture : le signal est passé du mauvais côté d'un seuil (en pointillés).
+en ${U.plural(faux, 'reading error')}: the signal crossed to the wrong side of a threshold (dotted lines).
+zh ${faux} 个读取错误：信号跑到了某个阈值（虚线）错误的一侧。
+
+§ Le signal est abîmé, mais la lettre passe : entre 0 V et 5 V, il reste de la marge.
+en The signal is damaged, but the letter gets through: between 0 V and 5 V, there's still some margin.
+zh 信号受损了，但字母还能传过去：在 0 V 和 5 V 之间，还留有余量。
+
+§ Encore lisible, mais les niveaux sont bien plus proches les uns des autres.
+en Still readable, but the levels are much closer to one another.
+zh 还能读出来，但各个电平之间靠得近多了。
+
+§ Perturbation
+en Interference
+zh 干扰
+
+§ Une lettre sur un fil
+en A letter on a wire
+zh 一根导线上的一个字母
+
+§ Lettre
+en Letter
+zh 字母
+
+§ Niveaux
+en Levels
+zh 电平
+
+§ Fil 2, inversé
+en Wire 2, inverted
+zh 导线 2，反相
+
+§ Signal sur les deux fils et différence
+en Signal on both wires, and the difference
+zh 两根导线上的信号及其差值
+
+§ Pas de parasite : tout est parfait.
+en No interference: everything's perfect.
+zh 没有干扰：一切完美。
+
+§ Les fils sont côte à côte : l\'un attrape plus de parasite que l\'autre, et la différence est faussée.
+en The wires are side by side: one picks up more interference than the other, and the difference is thrown off.
+zh 两根导线并排放着：一根比另一根拾取了更多的干扰，差值就被打乱了。
+
+§ Les deux fils attrapent le même parasite. En soustrayant l\'un de l\'autre, il disparaît : la ligne du bas est intacte.
+en Both wires pick up the same interference. Subtracting one from the other makes it vanish: the bottom line is intact.
+zh 两根导线拾取了相同的干扰。用一根减去另一根，干扰就消失了：最下面那条线完好无损。
+
+§ Le parasite ne s\'annule plus tout à fait. Poussez-le encore.
+en The interference no longer quite cancels out. Push it further.
+zh 干扰已经不能完全抵消了。再加大一些试试。
+
+§ Parasite
+en Interference
+zh 干扰
+
+§ néon lointain
+en distant neon light
+zh 远处的霓虹灯
+
+§ câble électrique
+en power cable
+zh 电源线
+
+§ Deux fils, un parasite
+en Two wires, one source of interference
+zh 两根导线，一个干扰源
+
+§ Fils
+en Wires
+zh 导线
+
+§ Torsadés
+en Twisted
+zh 绞合
+
+§ Côte à côte
+en Side by side
+zh 并排
+
+§ Câblage entre deux prises
+en Wiring between two sockets
+zh 两个插座之间的接线
+
+§ Switch
+
+§ émission
+en transmit
+zh 发送
+
+§ réception
+en receive
+zh 接收
+
+§ paires inversées
+en pairs swapped
+zh 线对已交换
+
+§ La carte moderne a détecté le problème et échangé ses deux paires toute seule. C\'est l\'auto-MDIX.
+en The modern card detected the problem and swapped its two pairs all by itself. That's auto-MDIX.
+zh 新式网卡发现了问题，自己把两对线交换了过来。这就是 auto-MDIX。
+
+§ L\'émission de A arrive sur la réception en face, et inversement : ça marche.
+en A's transmit reaches the receive on the other side, and vice versa: it works.
+zh A 的发送端接到了对面的接收端，反之亦然：通了。
+
+§ L\'émission de A arrive sur l\'émission en face : les deux parlent, personne n\'écoute.
+en A's transmit reaches the transmit on the other side: both talk, nobody listens.
+zh A 的发送端接到了对面的发送端：两边都在说，没人在听。
+
+§ Le signal arrive sur une sortie. Il est perdu.
+en The signal arrives on an output. It's lost.
+zh 信号到达的是一个输出端。它丢失了。
+
+§ Question à l\'aller sur une paire, réponse au retour sur l\'autre.
+en Question out on one pair, answer back on the other.
+zh 问题从一对线发出，回答从另一对线返回。
+
+§ Câble
+en Cable
+zh 线缆
+
+§ Câble droit
+en Straight-through cable
+zh 直通线
+
+§ Câble croisé
+en Crossover cable
+zh 交叉线
+
+§ Un ordinateur
+en A computer
+zh 一台电脑
+
+§ Un switch
+en A switch
+zh 一台交换机
+
+§ Cartes réseau
+en Network cards
+zh 网卡
+
+§ Envoyer
+en Send
+zh 发送
+
+§ Lumière dans deux fibres
+en Light in two fibres
+zh 两根光纤中的光
+
+§ Multimode
+en Multimode
+zh 多模
+
+§ Monomode
+en Single-mode
+zh 单模
+
+§ cœur 50 µm
+en 50 µm core
+zh 纤芯 50 µm
+
+§ cœur 9 µm
+en 9 µm core
+zh 纤芯 9 µm
+
+§ Deux éclairs, à l\'arrivée
+en Two flashes, on arrival
+zh 到达时的两次闪光
+
+§ Sur une courte distance, les deux fibres rendent deux éclairs bien nets.
+en Over a short distance, both fibres deliver two nice sharp flashes.
+zh 在短距离上，两根光纤都送出了两次清晰的闪光。
+
+§ En multimode, la lumière prend plusieurs trajets, plus ou moins longs : les éclairs commencent à baver l\'un sur l\'autre.
+en In multimode, the light takes several paths, some longer than others: the flashes start to smear into each other.
+zh 在多模光纤中，光走了好几条长短不一的路径：闪光开始互相糊在一起。
+
+§ En multimode, les deux éclairs se confondent : impossible de relire les 0 et les 1. En monomode, il n\'y a qu\'un seul trajet, donc rien ne s\'étale.
+en In multimode, the two flashes merge: impossible to read the 0s and 1s back. In single-mode, there's only one path, so nothing spreads out.
+zh 在多模光纤中，两次闪光混成了一片：根本无法读回 0 和 1。在单模光纤中只有一条路径，所以什么都不会散开。
+
+§ Longueur
+en Length
+zh 长度
+
+§ La lumière prend un chemin, ou plusieurs
+en Light takes one path, or several
+zh 光走一条路，还是好几条
+
+§ Envoyer un éclair
+en Send a flash
+zh 发出一次闪光
+
+§ Réseau
+en Network
+zh 网络
+
+§ Réparer ce câble
+en Repair this cable
+zh 修好这根线缆
+
+§ Couper ce câble
+en Cut this cable
+zh 剪断这根线缆
+
+§ Machine ${'ABCDEF'[i]}
+en Machine ${'ABCDEF'[i]}
+zh 机器 ${'ABCDEF'[i]}
+
+§ ${'ABCDEF'[de]} va écrire à ${'ABCDEF'[vers]}. Cliquez sur une machine pour changer de destinataire, sur un câble pour le couper.
+en ${'ABCDEF'[de]} is going to write to ${'ABCDEF'[vers]}. Click a machine to change the recipient, or a cable to cut it.
+zh ${'ABCDEF'[de]} 要给 ${'ABCDEF'[vers]} 写信。点击一台机器可以更换收件人，点击一根线缆可以剪断它。
+
+§ Le câble est coupé, donc plus rien n\'absorbe le signal au bout : il rebondit et brouille tout. Personne ne peut plus parler, même du bon côté.
+en The cable is cut, so nothing absorbs the signal at the end any more: it bounces back and scrambles everything. Nobody can talk any more, even on the right side.
+zh 线缆被剪断了，末端再也没有东西吸收信号：信号反弹回来，把一切都搅乱了。谁都没法再说话了，就连完好的那一侧也一样。
+
+§ Le signal parcourt tout le câble. Tout le monde reçoit, seul ${nm(vers)} lit. Et pendant ce temps, personne d'autre ne peut parler.
+en The signal travels the whole cable. Everyone receives it, only ${nm(vers)} reads it. And meanwhile, nobody else can talk.
+zh 信号走遍整根线缆。每个人都收到了，只有 ${nm(vers)} 去读它。在此期间，其他人谁都不能说话。
+
+§ Un anneau simple est en panne dès qu'un seul câble est coupé : le message s'arrête à ${nm(i)}, et le jeton ne tourne plus.
+en A simple ring breaks down as soon as a single cable is cut: the message stops at ${nm(i)}, and the token no longer goes round.
+zh 简单的环形网络只要断一根线缆就会瘫痪：消息停在了 ${nm(i)}，令牌也不再转圈了。
+
+§ Le message passe de machine en machine et fait le tour complet. ${nm(vers)} le lit au passage, ${nm(de)} le retire.
+en The message goes from machine to machine and makes a full circle. ${nm(vers)} reads it on the way past, ${nm(de)} removes it.
+zh 消息从一台机器传到另一台，绕了完整的一圈。${nm(vers)} 在它经过时读取，${nm(de)} 把它撤下。
+
+§ Le câble de ${nm(de)} est coupé : ${nm(de)} est seul au monde. Toutes les autres machines continuent de se parler.
+en ${nm(de)}'s cable is cut: ${nm(de)} is all alone in the world. All the other machines carry on talking to each other.
+zh ${nm(de)} 的线缆被剪断了：${nm(de)} 与世隔绝。其他机器照样互相说话。
+
+§ Le switch ne peut plus joindre ${nm(vers)}. Seule cette machine est touchée, les autres ne remarquent rien.
+en The switch can no longer reach ${nm(vers)}. Only that machine is affected; the others don't notice a thing.
+zh 交换机联系不上 ${nm(vers)} 了。只有这一台机器受影响，其他机器什么都察觉不到。
+
+§ Le switch envoie le message à ${nm(vers)}, et à personne d'autre.
+en The switch sends the message to ${nm(vers)}, and nobody else.
+zh 交换机把消息只发给 ${nm(vers)}，不发给别人。
+
+§ Trois façons de câbler six machines
+en Three ways to wire six machines
+zh 连接六台机器的三种方式
+
+§ Topologie
+en Topology
+zh 拓扑
+
+§ Anneau
+en Ring
+zh 环形
+
+§ Étoile
+en Star
+zh 星形
+
+§ Réparer les câbles
+en Repair the cables
+zh 修好线缆
+
+§ Qui parle, et quand
+en Who talks, and when
+zh 谁在说话，什么时候说
+
+§ ${m.n} parle. Le câble est libre, tout le monde comprend.
+en ${m.n} talks. The cable is free, everyone understands.
+zh ${m.n} 在说话。线缆空闲，大家都听得懂。
+
+§ ${L2.map(m => m.n).join(', ').replace(/, (\w)$/, ' et $1')} parlent en même temps : collision !
+en ${L2.map(m => m.n).join(', ').replace(/, (\w)$/, ' and $1')} talk at the same time: collision!
+zh ${L2.map(m => m.n).join('、')} 同时说话：冲突！
+
+§ ${m.n} attend ${Math.round(a)} µs (tirage : ${r} sur ${mx - 1})
+en ${m.n} waits ${Math.round(a)} µs (drew ${r} out of ${mx - 1})
+zh ${m.n} 等待 ${Math.round(a)} µs（抽到 ${r}，范围 0 到 ${mx - 1}）
+
+§ Chacun se tait et tire une attente au hasard : ${tir.join(', ')}.
+en Everyone goes quiet and draws a random wait: ${tir.join(', ')}.
+zh 每个人都闭上嘴，随机抽一个等待时间：${tir.join('、')}。
+
+§ écoute
+en listening
+zh 监听中
+
+§ ${U.plural(ch, 'collision')}, puis chacun a pu parler. Recommencez : le hasard changera l'ordre.
+en ${U.plural(ch, 'collision')}, then everyone got to talk. Try again: chance will change the order.
+zh ${ch} 次冲突之后，每个人都说上了话。再试一次：随机数会改变顺序。
+
+§ Aucune collision : chacun a écouté avant de parler.
+en No collisions: everyone listened before talking.
+zh 没有冲突：每个人都先听再说。
+
+§ Un seul câble pour trois machines
+en One cable for three machines
+zh 三台机器共用一根线缆
+
+§ A et B en même temps
+en A and B at the same time
+zh A 和 B 同时
+
+§ Les trois en même temps
+en All three at the same time
+zh 三台同时
+
+§ B pendant que A parle
+en B while A is talking
+zh A 说话时 B 也开口
+
+§ Choisissez qui veut parler.
+en Choose who wants to talk.
+zh 选择谁想说话。
+
+§ attend
+en waiting
+zh 等待中
+
+§ Machine A
+en Machine A
+zh 机器 A
+
+§ Machine B
+en Machine B
+zh 机器 B
+
+§ 2 niveaux
+en 2 levels
+zh 2 个电平
+
+§ 4 niveaux
+en 4 levels
+zh 4 个电平
+
+§ Autre perturbation
+en Different interference
+zh 换一种干扰
+
+§ Fil 1
+en Wire 1
+zh 导线 1
+
+§ Fil 1 moins fil 2
+en Wire 1 minus wire 2
+zh 导线 1 减去导线 2
+
+§ aucun
+en none
+zh 无
+
+§ gros moteur
+en big motor
+zh 大型电机
+
+§ Quels fils se rejoignent ?
+en Which wires meet?
+zh 哪些导线连在一起？
+
+§ En face
+en Other end
+zh 对面
+
+§ Vieilles cartes
+en Old cards
+zh 老式网卡
+
+§ Cartes modernes
+en Modern cards
+zh 新式网卡
+
+§ ${o.n} veut parler, mais entend ${m.n} : ${o.n} attend.
+en ${o.n} wants to talk, but hears ${m.n}: ${o.n} waits.
+zh ${o.n} 想说话，但听到 ${m.n} 在说：${o.n} 只好等待。

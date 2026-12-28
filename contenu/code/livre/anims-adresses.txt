@@ -1,0 +1,653 @@
+# Les textes de web/js/livre/anims-adresses.js, traduits (voir outils/textes_code.py).
+
+§ Tout à 1 : c\'est le maximum pour un octet, 255.
+en All set to 1: that's the maximum for a byte, 255.
+zh 全部为 1：这是一个字节的最大值，255。
+
+§ Tout à 0.
+en All set to 0.
+zh 全部为 0。
+
+§ ${P[i]} tient dans ${r} ? 
+en Does ${P[i]} fit into ${r}? 
+zh ${P[i]} 能放进 ${r} 吗？
+
+§ Oui : 1. Il reste ${r} − ${P[i]} = ${r - P[i]}.
+en Yes: 1. That leaves ${r} − ${P[i]} = ${r - P[i]}.
+zh 能：1。还剩 ${r} − ${P[i]} = ${r - P[i]}。
+
+§ ${N} s'écrit ${N.toString(2).padStart(8, '0')} en binaire.
+en ${N} is written ${N.toString(2).padStart(8, '0')} in binary.
+zh ${N} 的二进制写法是 ${N.toString(2).padStart(8, '0')}。
+
+§ Nombre de 0 à 255
+en Number from 0 to 255
+zh 0 到 255 之间的数
+
+§ Un octet va de 0 à 255.
+en A byte goes from 0 to 255.
+zh 一个字节的取值范围是 0 到 255。
+
+§ Un octet, huit cases
+en One byte, eight boxes
+zh 一个字节，八个格子
+
+§ Pas à pas
+en Step by step
+zh 逐步
+
+§ Au hasard
+en At random
+zh 随机
+
+§ Apple
+
+§ Cisco
+
+§ Google
+
+§ Intel
+
+§ Une carte Apple
+en An Apple card
+zh 一块 Apple 网卡
+
+§ Tout le monde
+en Everyone
+zh 所有人
+
+§ Une machine virtuelle
+en A virtual machine
+zh 一台虚拟机
+
+§ Une adresse MAC compte 12 chiffres hexadécimaux, de 0 à 9 et de a à f.
+en A MAC address has 12 hexadecimal digits, from 0 to 9 and from a to f.
+zh MAC 地址有 12 位十六进制数字，取值从 0 到 9、从 a 到 f。
+
+§ Toutes les cartes du réseau local
+en All the cards on the local network
+zh 局域网中的所有网卡
+
+§ C\'est l\'adresse de broadcast : 48 bits à 1.
+en That's the broadcast address: 48 bits set to 1.
+zh 这是广播地址：48 位全为 1。
+
+§ Préfixe choisi librement
+en Freely chosen prefix
+zh 自由选择的前缀
+
+§ Le constructeur (OUI)
+en The manufacturer (OUI)
+zh 制造商（OUI）
+
+§ Adresse tirée au hasard ou fixée à la main
+en Address drawn at random or set by hand
+zh 随机生成或手工设定的地址
+
+§ Constructeur absent de notre petite liste
+en Manufacturer not in our little list
+zh 制造商不在我们的小名单里
+
+§ La carte
+en The card
+zh 网卡
+
+§ Le reste du tirage
+en The rest of the draw
+zh 随机生成的其余部分
+
+§ Une carte parmi ${W.num(16777216)} chez ce constructeur
+en One card among ${W.num(16777216)} from this manufacturer
+zh 该制造商 ${W.num(16777216)} 块网卡中的一块
+
+§ . L\'avant-dernier bit dit « adresse locale », le dernier dit « adresse de groupe ».
+en . The second-to-last bit says "local address", the last one says "group address".
+zh 。倒数第二位表示“本地地址”，最后一位表示“组地址”。
+
+§ Une trame envoyée à cette adresse est lue par tout le monde.
+en A frame sent to this address is read by everyone.
+zh 发往这个地址的帧，所有人都会读。
+
+§ Dernier bit à 1 : ce n\'est pas une carte, mais un groupe de cartes (multicast).
+en Last bit set to 1: this isn't a card, but a group of cards (multicast).
+zh 最后一位为 1：这不是一块网卡，而是一组网卡（组播）。
+
+§ Le bit « local » est à 1 : cette adresse n\'a pas été gravée en usine. C\'est ce que font les téléphones en Wi-Fi.
+en The "local" bit is set to 1: this address wasn't burnt in at the factory. That's what phones on Wi-Fi do.
+zh “本地”位为 1：这个地址不是出厂时烧录的。连 Wi-Fi 的手机就是这么做的。
+
+§ Adresse gravée en usine, unique à la sortie du carton.
+en Address burnt in at the factory, unique straight out of the box.
+zh 出厂时烧录的地址，开箱即是独一无二的。
+
+§ Que raconte une adresse MAC ?
+en What does a MAC address tell you?
+zh 一个 MAC 地址能告诉你什么？
+
+§ Une adresse aléatoire
+en A random address
+zh 一个随机地址
+
+§ Salut
+en Hello
+zh Hello
+
+§ CRC joint par l\'émetteur
+en CRC attached by the sender
+zh 发送方附上的 CRC
+
+§ CRC recalculé à l\'arrivée
+en CRC recalculated on arrival
+zh 到达时重新计算的 CRC
+
+§ Les deux CRC sont identiques.
+en The two CRCs are identical.
+zh 两个 CRC 完全相同。
+
+§ Les deux CRC sont identiques : la trame est acceptée.
+en The two CRCs are identical: the frame is accepted.
+zh 两个 CRC 完全相同：帧被接受。
+
+§ ${U.plural(N, 'bit')} ${N > 1 ? 'changés' : 'changé'}, et le CRC n'a plus rien à voir. La trame est jetée, sans prévenir personne.
+en ${U.plural(N, 'bit')} changed, and the CRC no longer matches at all. The frame is dropped, without telling anyone.
+zh 改了 ${N} 位，CRC 就完全对不上了。帧被丢弃，不会通知任何人。
+
+§ Abîmez la trame
+en Damage the frame
+zh 弄坏这个帧
+
+§ Message
+en Message
+zh 消息
+
+§ Remettre en état
+en Restore
+zh 恢复原状
+
+§ Diffusion à tout le réseau local
+en Broadcast to the whole local network
+zh 向整个局域网广播
+
+§ « Ce réseau-ci » : l\'adresse de départ d\'une machine qui n\'a pas encore d\'adresse
+en "This network": the starting address of a machine that doesn't have an address yet
+zh “本网络”：还没有地址的机器使用的起始地址
+
+§ Réservée aux exemples de documentation
+en Reserved for documentation examples
+zh 保留给文档示例使用
+
+§ Réservée, jamais attribuée
+en Reserved, never assigned
+zh 保留地址，从不分配
+
+§ Adresse privée (RFC 1918)
+en Private address (RFC 1918)
+zh 私有地址（RFC 1918）
+
+§ Adresse de secours, prise quand le DHCP ne répond pas
+en Fallback address, taken when DHCP doesn't answer
+zh 备用地址，在 DHCP 没有回应时使用
+
+§ Réservée aux fournisseurs d\'accès (CGNAT)
+en Reserved for internet providers (CGNAT)
+zh 保留给网络运营商使用（CGNAT）
+
+§ Multicast : un groupe de machines
+en Multicast: a group of machines
+zh 组播：一组机器
+
+§ Adresse
+en Address
+zh 地址
+
+§ Masque
+en Mask
+zh 掩码
+
+§ Partie réseau
+en Network part
+zh 网络部分
+
+§ Première adresse : le réseau
+en First address: the network
+zh 第一个地址：网络地址
+
+§ Dernière adresse : le broadcast
+en Last address: the broadcast
+zh 最后一个地址：广播地址
+
+§ Adresses dans la plage
+en Addresses in the range
+zh 范围内的地址数
+
+§ Utilisables pour des machines
+en Usable for machines
+zh 可供机器使用
+
+§ Cette adresse
+en This address
+zh 这个地址
+
+§ Réservée
+en Reserved
+zh 保留
+
+§ Masque vide : toutes les adresses du monde sont dans le même réseau. C\'est la route par défaut.
+en Empty mask: every address in the world is in the same network. That's the default route.
+zh 空掩码：全世界所有地址都在同一个网络里。这就是默认路由。
+
+§ La coupure tombe entre deux octets : c\'est le cas facile.
+en The cut falls between two bytes: that's the easy case.
+zh 分界线落在两个字节之间：这是简单的情况。
+
+§ La coupure tombe en plein milieu du ${['premier', 'deuxième', 'troisième', 'quatrième'][p >> 3]} octet.
+en The cut falls right in the middle of the ${['first', 'second', 'third', 'fourth'][p >> 3]} byte.
+zh 分界线正好落在${['第一', '第二', '第三', '第四'][p >> 3]}个字节的中间。
+
+§ Frontière
+en Boundary
+zh 分界线
+
+§ Un masque, une plage
+en A mask, a range
+zh 一个掩码，一个范围
+
+§ Où s\'arrête le réseau, où commence la machine ?
+en Where does the network stop and the machine begin?
+zh 网络在哪里结束，机器从哪里开始？
+
+§ Glissez, ou utilisez les flèches du clavier
+en Drag, or use the arrow keys
+zh 拖动，或者使用键盘方向键
+
+§ Réseau
+en Network
+zh 网络
+
+§ Première adresse
+en First address
+zh 第一个地址
+
+§ Dernière adresse
+en Last address
+zh 最后一个地址
+
+§ Machines
+en Machines
+zh 机器数
+
+§ Nom du réseau
+en Network name
+zh 网络名称
+
+§ (${IP.s((B0 + j.o) >>> 0)} ne peut pas commencer un /${j.p})
+en (${IP.s((B0 + j.o) >>> 0)} can't start a /${j.p})
+zh （${IP.s((B0 + j.o) >>> 0)} 不能作为 /${j.p} 的起点）
+
+§ Retirer 
+en Remove 
+zh 删除 
+
+§ « ${a.nom} » et « ${b.nom} » se chevauchent : les mêmes adresses servent deux fois.
+en "${a.nom}" and "${b.nom}" overlap: the same addresses are used twice.
+zh “${a.nom}”和“${b.nom}”重叠了：同样的地址被用了两次。
+
+§ Un réseau dépasse de la plage.
+en A network sticks out of the range.
+zh 有一个网络超出了范围。
+
+§ Aucun chevauchement. Il reste ${W.num(libre)} adresses libres sur ${W.num(T)}.
+en No overlap. There are ${W.num(libre)} free addresses left out of ${W.num(T)}.
+zh 没有重叠。${W.num(T)} 个地址中还剩 ${W.num(libre)} 个空闲。
+
+§ Réseau 
+en Network 
+zh 网络 
+
+§ Même bien rangés, ces réseaux ne tiennent pas dans la plage.
+en Even neatly arranged, these networks don't fit in the range.
+zh 即使排列整齐，这些网络也放不进这个范围。
+
+§ Du plus grand au plus petit, sans trou : c\'est la façon sûre de faire.
+en From largest to smallest, with no gaps: that's the safe way to do it.
+zh 从大到小，不留空隙：这是稳妥的做法。
+
+§ Découper ${d.base}/${d.p}
+en Splitting up ${d.base}/${d.p}
+zh 划分 ${d.base}/${d.p}
+
+§ Ajouter un réseau
+en Add a network
+zh 添加一个网络
+
+§ Ranger du plus grand au plus petit
+en Sort from largest to smallest
+zh 从大到小排列
+
+§ Recommencer
+en Start again
+zh 重新开始
+
+§ deuxième
+en second
+zh 第二
+
+§ troisième
+en third
+zh 第三
+
+§ quatrième
+en fourth
+zh 第四
+
+§ Le masque ${IP.mask(p)} coupe juste entre deux octets.
+en The mask ${IP.mask(p)} cuts exactly between two bytes.
+zh 掩码 ${IP.mask(p)} 正好在两个字节之间切开。
+
+§ On garde les ${p / 8} premiers octets, puis on complète avec des 0 pour la première adresse et des 255 pour la dernière.
+en Keep the first ${p / 8} bytes, then fill in with 0s for the first address and 255s for the last.
+zh 保留前 ${p / 8} 个字节，然后第一个地址用 0 补齐，最后一个地址用 255 补齐。
+
+§ De ${IP.s(net(n, p))} à ${IP.s(fin(net(n, p), p))}.
+en From ${IP.s(net(n, p))} to ${IP.s(fin(net(n, p), p))}.
+zh 从 ${IP.s(net(n, p))} 到 ${IP.s(fin(net(n, p), p))}。
+
+§ Masque ${IP.mask(p)} : l'octet significatif est le ${RANG[g.o]}, il vaut ${g.m}.
+en Mask ${IP.mask(p)}: the significant byte is the ${RANG[g.o]}, and it's ${g.m}.
+zh 掩码 ${IP.mask(p)}：起作用的是${RANG[g.o]}个字节，它的值是 ${g.m}。
+
+§ Dans l'adresse, cet octet vaut ${g.v}. Le multiple de ${g.k} inférieur ou égal est ${g.d}. Le suivant est ${g.d + g.k}, moins 1 : ${g.f}.
+en In the address, that byte is ${g.v}. The multiple of ${g.k} less than or equal to it is ${g.d}. The next one is ${g.d + g.k}, minus 1: ${g.f}.
+zh 在地址中，这个字节的值是 ${g.v}。小于或等于它的 ${g.k} 的倍数是 ${g.d}。下一个倍数是 ${g.d + g.k}，减 1 得 ${g.f}。
+
+§ La méthode magique, sur vos adresses
+en The magic method, on your addresses
+zh 用神奇方法算你的地址
+
+§ Un autre exemple
+en Another example
+zh 再来一个例子
+
+§ Trouver une plage
+en Find a range
+zh 求地址范围
+
+§ Même réseau ?
+en Same network?
+zh 同一个网络吗？
+
+§ Écrire un masque
+en Write a mask
+zh 写出掩码
+
+§ Choisir un masque
+en Choose a mask
+zh 选择掩码
+
+§ Une machine porte l'adresse 
+en A machine has the address 
+zh 一台机器的地址是 
+
+§ , soit le masque ${IP.mask(p)}. Quelle est la plage de son réseau ?
+en , i.e. the mask ${IP.mask(p)}. What is its network's range?
+zh ，即掩码 ${IP.mask(p)}。它所在网络的地址范围是什么？
+
+§ Écrivez 
+en Write 
+zh 把 
+
+§  sous la forme 255.x.x.x.
+en  in the form 255.x.x.x.
+zh  写成 255.x.x.x 的形式。
+
+§ /${p} veut dire ${p} bits à 1 : ${Math.floor(p / 8)} octets pleins (255)${p % 8 ? `, puis ${p % 8} bits à 1 dans le suivant` : ''}.
+en /${p} means ${p} bits set to 1: ${Math.floor(p / 8)} full bytes (255)${p % 8 ? `, then ${p % 8} bits set to 1 in the next one` : ''}.
+zh /${p} 表示有 ${p} 位为 1：${Math.floor(p / 8)} 个满字节（255）${p % 8 ? `，然后下一个字节中有 ${p % 8} 位为 1` : ''}。
+
+§ Le reste est à 0.
+en The rest is 0.
+zh 其余都是 0。
+
+§ Réponse : ${IP.mask(p)}.
+en Answer: ${IP.mask(p)}.
+zh 答案：${IP.mask(p)}。
+
+§ Écriture courte
+en Short form
+zh 简写形式
+
+§  sous la forme courte, avec une barre.
+en  in short form, with a slash.
+zh  写成带斜杠的简写形式。
+
+§ On compte les bits à 1 : ${IP.mask(p).split('.').map(x => `${x} = ${(+x).toString(2).split('1').length - 1}`).join(', ')}.
+en Count the bits set to 1: ${IP.mask(p).split('.').map(x => `${x} = ${(+x).toString(2).split('1').length - 1}`).join(', ')}.
+zh 数一数为 1 的位：${IP.mask(p).split('.').map(x => `${x} = ${(+x).toString(2).split('1').length - 1}`).join('，')}。
+
+§ Au total, ${p} : on écrit /${p}.
+en ${p} in total: you write /${p}.
+zh 总共 ${p} 位：写成 /${p}。
+
+§ /… ou 255.…
+en /… or 255.…
+zh /… 或 255.…
+
+§ Vous devez loger ${W.num(N)} machines dans un réseau. Quel est le plus petit réseau qui convient ?
+en You need to fit ${W.num(N)} machines into one network. What's the smallest network that will do?
+zh 你要在一个网络里放下 ${W.num(N)} 台机器。能满足要求的最小网络是多大？
+
+§ Il faut ${W.num(N)} adresses, plus 2 (réseau et broadcast) : ${W.num(N + 2)}.
+en You need ${W.num(N)} addresses, plus 2 (network and broadcast): ${W.num(N + 2)}.
+zh 需要 ${W.num(N)} 个地址，再加 2 个（网络地址和广播地址）：${W.num(N + 2)}。
+
+§ La puissance de 2 juste au-dessus est ${W.num(Math.pow(2, 32 - p))}, soit 2 multiplié ${32 - p} fois par lui-même.
+en The power of 2 just above is ${W.num(Math.pow(2, 32 - p))}, i.e. 2 multiplied by itself ${32 - p} times.
+zh 刚好比它大的 2 的幂是 ${W.num(Math.pow(2, 32 - p))}，也就是 ${32 - p} 个 2 相乘。
+
+§ 32 − ${32 - p} = ${p} : le masque est /${p}, ou ${IP.mask(p)}.
+en 32 − ${32 - p} = ${p}: the mask is /${p}, or ${IP.mask(p)}.
+zh 32 − ${32 - p} = ${p}：掩码是 /${p}，即 ${IP.mask(p)}。
+
+§ Réponse
+en Answer
+zh 答案
+
+§ Avec le masque 
+en With the mask 
+zh 在掩码 
+
+§ , les machines 
+en , are the machines 
+zh 下，机器 
+
+§  sont-elles dans le même réseau ?
+en  in the same network?
+zh  在同一个网络里吗？
+
+§ Le réseau de la première va de ${IP.s(r)} à ${IP.s(fin(r, p))}.
+en The first one's network goes from ${IP.s(r)} to ${IP.s(fin(r, p))}.
+zh 第一台机器的网络范围是从 ${IP.s(r)} 到 ${IP.s(fin(r, p))}。
+
+§ Vérifier
+en Check
+zh 检查
+
+§ Voir le calcul
+en Show the working
+zh 查看计算过程
+
+§ Voici le calcul. Essayez le suivant sans regarder.
+en Here's the working. Try the next one without looking.
+zh 这是计算过程。下一题试着不看它来做。
+
+§ Répondez d\'abord.
+en Answer first.
+zh 先回答。
+
+§ Oui, cette fois c\'est ça.
+en Yes, that's it this time.
+zh 对，这次答对了。
+
+§ Juste du premier coup.
+en Right first time.
+zh 一次就答对了。
+
+§ Toujours pas. Regardez le calcul ci-dessous, puis prenez l\'exercice suivant.
+en Still not. Look at the working below, then go on to the next exercise.
+zh 还是不对。看看下面的计算过程，然后做下一题。
+
+§ Non. Refaites le calcul tranquillement, vous avez un autre essai.
+en No. Do the calculation again calmly, you have another try.
+zh 不对。静下心来再算一遍，你还有一次机会。
+
+§ Exercices
+en Exercises
+zh 练习
+
+§ Type
+en Type
+zh 类型
+
+§ Un peu de tout
+en A bit of everything
+zh 各种题型
+
+§ le routeur Mono
+en the Mono router
+zh 路由器 Mono
+
+§ le routeur Zou
+en the Zou router
+zh 路由器 Zou
+
+§ Tapez une adresse complète, par exemple 10.0.0.1.
+en Type a full address, for example 10.0.0.1.
+zh 输入一个完整的地址，例如 10.0.0.1。
+
+§ Réseau à joindre
+en Network to reach
+zh 要到达的网络
+
+§ Passerelle
+en Gateway
+zh 网关
+
+§ défaut (0.0.0.0/0)
+en default (0.0.0.0/0)
+zh 默认（0.0.0.0/0）
+
+§ aucune : c\'est à côté
+en none: it's right next door
+zh 无：就在旁边
+
+§ Oui, et c\'est la plus précise
+en Yes, and it's the most specific
+zh 是，而且是最精确的
+
+§ Oui, mais /${p} est moins précis
+en Yes, but /${p} is less specific
+zh 是，但 /${p} 没那么精确
+
+§ Le paquet part vers ${g}, ${QUI[g]}. ${p ? '' : 'Aucune ligne plus précise ne convient : on prend la route par défaut.'}
+en The packet goes to ${g}, ${QUI[g]}. ${p ? '' : 'No more specific line matches: the default route is used.'}
+zh 数据包发往 ${g}，也就是${QUI[g]}。${p ? '' : '没有更精确的行匹配：使用默认路由。'}
+
+§ Cette machine est sur un réseau branché directement au routeur : le paquet lui est remis en main propre.
+en This machine is on a network connected directly to the router: the packet is handed over in person.
+zh 这台机器所在的网络直接连在路由器上：数据包被亲手交到它手里。
+
+§ Destination
+en Destination
+zh 目的地
+
+§ Table de routage du routeur Ouémé
+en Table of the Ouémé router
+zh 路由器 Ouémé 的路由表
+
+§ premier
+en first
+zh 第一
+
+§ Non : 0.
+en No: 0.
+zh 不能：0。
+
+§ VMware (machine virtuelle)
+en VMware (virtual machine)
+zh VMware（虚拟机）
+
+§ VirtualBox (machine virtuelle)
+en VirtualBox (virtual machine)
+zh VirtualBox（虚拟机）
+
+§ QEMU / KVM (machine virtuelle)
+en QEMU / KVM (virtual machine)
+zh QEMU / KVM（虚拟机）
+
+§ Premier octet : ${o[0]} = 
+en First byte: ${o[0]} = 
+zh 第一个字节：${o[0]} = 
+
+§ Adresse MAC
+en MAC address
+zh MAC 地址
+
+§ Bit ${k + 1} : ${o >> (7 - j) & 1}${faux.has(k) ? ', abîmé' : ''}
+en Bit ${k + 1}: ${o >> (7 - j) & 1}${faux.has(k) ? ', damaged' : ''}
+zh 第 ${k + 1} 位：${o >> (7 - j) & 1}${faux.has(k) ? '，已损坏' : ''}
+
+§ Votre propre machine (boucle locale)
+en Your own machine (loopback)
+zh 你自己的机器（本地回环）
+
+§ Partie machine
+en Host part
+zh 主机部分
+
+§ ${nb} (cas particulier)
+en ${nb} (special case)
+zh ${nb}（特殊情况）
+
+§ Adresse publique
+en Public address
+zh 公网地址
+
+§ Nombre magique : 256 − ${g.m} = ${g.k}.
+en Magic number: 256 − ${g.m} = ${g.k}.
+zh 神奇数字：256 − ${g.m} = ${g.k}。
+
+§  Soit ${W.num(Math.pow(2, 32 - p))} adresses.
+en  That's ${W.num(Math.pow(2, 32 - p))} addresses.
+zh 共 ${W.num(Math.pow(2, 32 - p))} 个地址。
+
+§ Exercice suivant
+en Next exercise
+zh 下一题
+
+§ ${'1'.repeat(p % 8).padEnd(8, '0')} en binaire vaut ${(0xff00 >> (p % 8)) & 255}.
+en ${'1'.repeat(p % 8).padEnd(8, '0')} in binary is ${(0xff00 >> (p % 8)) & 255}.
+zh 二进制的 ${'1'.repeat(p % 8).padEnd(8, '0')} 等于 ${(0xff00 >> (p % 8)) & 255}。
+
+§ Oui
+en Yes
+zh 是
+
+§ Non
+en No
+zh 否
+
+§  et 
+en  and 
+zh  和 
+
+§ ${bons} sur ${total}
+en ${bons} out of ${total}
+zh ${bons} / ${total}
+
+§ Contient ${v} ?
+en Contains ${v}?
+zh 包含 ${v} 吗？
+
+§ ${IP.s(m)} ${oui ? 'est dedans : même réseau.' : 'est en dehors : il faut un routeur entre les deux.'}
+en ${IP.s(m)} ${oui ? 'is inside: same network.' : 'is outside: a router is needed between the two.'}
+zh ${IP.s(m)} ${oui ? '在里面：同一个网络。' : '在外面：两者之间需要一台路由器。'}

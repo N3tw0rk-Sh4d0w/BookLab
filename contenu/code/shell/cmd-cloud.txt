@@ -1,0 +1,21 @@
+# Les textes de web/js/shell/cmd-cloud.js, traduits (voir outils/textes_code.py).
+
+§ Le fournisseur éteint l'instance ${s.nom}, comme on coupe le courant d'une machine.
+en The provider shuts down instance ${s.nom}, like cutting the power to a machine.
+zh 云服务商关闭实例 ${s.nom}，就像切断一台机器的电源。
+
+§ Le fournisseur rallume l'instance ${s.nom} : elle redémarre et relance ses services.
+en The provider switches instance ${s.nom} back on: it reboots and restarts its services.
+zh 云服务商重新开启实例 ${s.nom}：它重新启动，并重新运行各项服务。
+
+§ Le fournisseur redémarre l'instance ${s.nom}.
+en The provider restarts instance ${s.nom}.
+zh 云服务商重启实例 ${s.nom}。
+
+§ L'API du fournisseur ajoute la règle au groupe « ${g.nom} ». Elle s'applique tout de suite, sur la prise virtuelle de chaque instance de ce groupe.
+en The provider's API adds the rule to the “${g.nom}” group. It applies straight away, on the virtual port of every instance in that group.
+zh 云服务商的 API 把规则加入 “${g.nom}” 组。规则立即生效，作用在该组每个实例的虚拟端口上。
+
+§ (dans le simulateur, haproxy se lance par systemctl start haproxy ; ici : haproxy -c -f /etc/haproxy/haproxy.cfg pour vérifier une configuration, haproxy -v pour la version)\n
+en (in the simulator, haproxy is started with systemctl start haproxy; here: haproxy -c -f /etc/haproxy/haproxy.cfg to check a configuration, haproxy -v for the version)\n
+zh （在模拟器里，haproxy 用 systemctl start haproxy 启动；这里可以用 haproxy -c -f /etc/haproxy/haproxy.cfg 检查配置，haproxy -v 查看版本）\n

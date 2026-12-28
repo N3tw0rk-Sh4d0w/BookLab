@@ -11,3 +11,4 @@ dist/
 /archive/
 /contexte.md
 __pycache__/
+/.textes-*.json

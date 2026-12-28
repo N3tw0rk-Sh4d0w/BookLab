@@ -1,0 +1,45 @@
+# Les textes de web/js/labo/terminal.js, traduits (voir outils/textes_code.py).
+
+§ Sortie du terminal de 
+en Terminal output of 
+zh 终端输出：
+
+§ Commande à lancer sur 
+en Command to run on 
+zh 要运行命令的机器：
+
+§ Pourquoi cette ligne ?
+en Why this line?
+zh 为什么有这一行？
+
+§ Astuce : cliquez sur une ligne marquée 
+en Tip: click a line marked 
+zh 提示：点击标有 
+
+§  pour savoir pourquoi elle s\'affiche.
+en  to find out why it appears.
+zh  的行，就能知道它为什么会出现。
+
+§ Contenu de 
+en Contents of 
+zh 内容：
+
+§ Éditeur de fichier
+en File editor
+zh 文件编辑器
+
+§ nouveau fichier
+en new file
+zh 新文件
+
+§ sur ${sh.h.nom}
+en on ${sh.h.nom}
+zh 位于 ${sh.h.nom}
+
+§ Enregistrer (Ctrl+S)
+en Save (Ctrl+S)
+zh 保存（Ctrl+S）
+
+§ Quitter sans enregistrer (Échap)
+en Quit without saving (Esc)
+zh 不保存退出（Esc）

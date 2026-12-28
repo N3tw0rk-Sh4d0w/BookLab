@@ -1,0 +1,29 @@
+# Les textes de web/js/shell/python-mod.js, traduits (voir outils/textes_code.py).
+
+§ Le script Python envoie ${n} octet${n > 1 ? 's' : ''} avec ${m}().
+en The Python script sends ${n} byte${n > 1 ? 's' : ''} with ${m}().
+zh Python 脚本用 ${m}() 发送了 ${n} 字节。
+
+§ select() : rien à surveiller
+en select(): nothing to watch
+zh select()：没有要监视的对象
+
+§ (os.system n\'est pas simulé ici : lancez la commande dans le terminal)\n
+en (os.system isn't simulated here: run the command in the terminal)\n
+zh （这里没有模拟 os.system：请在终端里运行这条命令）\n
+
+§ trop d\'adresses pour ce simulateur : choisissez un réseau plus petit
+en too many addresses for this simulator: pick a smaller network
+zh 地址太多，这个模拟器处理不了：请选一个小一点的网络
+
+§ Le petit serveur web de Python reçoit « ${q.m} ${q.url} » de ${k.rip}.
+en Python's little web server receives “${q.m} ${q.url}” from ${k.rip}.
+zh Python 的小型 Web 服务器收到来自 ${k.rip} 的 “${q.m} ${q.url}”。
+
+§ python3 -m http.server répond ${r.code} ${RS[r.code]}.
+en python3 -m http.server replies ${r.code} ${RS[r.code]}.
+zh python3 -m http.server 回复 ${r.code} ${RS[r.code]}。
+
+§ HTTP/1.0 ${r.code}, ${n} octets
+en HTTP/1.0 ${r.code}, ${n} bytes
+zh HTTP/1.0 ${r.code}，${n} 字节

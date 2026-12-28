@@ -1,0 +1,419 @@
+# Les textes de web/js/net/kernel.js, traduits (voir outils/textes_code.py).
+
+§ la route par défaut
+en the default route
+zh 默认路由
+
+§ la ligne ${r.dst}/${r.p}
+en the line ${r.dst}/${r.p}
+zh ${r.dst}/${r.p} 这一行
+
+§ Aucune ligne de la table de routage ne correspond à ${dst} : ${this.nom} ne sait pas où envoyer le paquet.
+en No line in the routing table matches ${dst}: ${this.nom} doesn't know where to send the packet.
+zh 路由表里没有任何一行匹配 ${dst}：${this.nom} 不知道该把数据包发往哪里。
+
+§ Où est ${dst} ? Pas sur un réseau voisin. La table de routage répond : ${par}, donc passer par ${r.via}.
+en Where is ${dst}? Not on a neighbouring network. The routing table says: ${par}, so go through ${r.via}.
+zh ${dst} 在哪？不在相邻的网络上。路由表的回答是：${par}，所以经由 ${r.via}。
+
+§ Où est ${dst} ? Sur le même réseau (${par}) : on peut lui parler directement par ${r.dev}.
+en Where is ${dst}? On the same network (${par}): we can talk to it directly through ${r.dev}.
+zh ${dst} 在哪？在同一个网络上（${par}）：可以直接通过 ${r.dev} 和它通信。
+
+§ ENETUNREACH : pas de route vers ${dst}
+en ENETUNREACH: no route to ${dst}
+zh ENETUNREACH：没有到 ${dst} 的路由
+
+§ ${dst === '255.255.255.255' ? 'Le paquet s\'adresse à tout le réseau local' : 'Le paquet s\'adresse à un groupe'} : inutile de chercher une route.
+en ${dst === '255.255.255.255' ? 'The packet is addressed to the whole local network' : 'The packet is addressed to a group'}: no need to look for a route.
+zh ${dst === '255.255.255.255' ? '数据包是发给整个本地网络的' : '数据包是发给一个组的'}：不用查找路由。
+
+§ ${dst} est une adresse de ${this.nom} : le paquet ne sort pas, il passe par l'interface de bouclage lo.
+en ${dst} is one of ${this.nom}'s addresses: the packet doesn't go out, it goes through the loopback interface lo.
+zh ${dst} 是 ${this.nom} 自己的地址：数据包不出门，走回环接口 lo。
+
+§ Paquet trop gros (${(p.brut || K.segment(p)).length + 20} octets) pour la carte ${f.nom} (${f.mtu} au maximum), et interdiction de le découper : le système refuse de l'envoyer.
+en Packet too big (${(p.brut || K.segment(p)).length + 20} bytes) for card ${f.nom} (${f.mtu} at most), and splitting it is forbidden: the system refuses to send it.
+zh 数据包太大（${(p.brut || K.segment(p)).length + 20} 字节），网卡 ${f.nom} 最多只能 ${f.mtu}，又禁止分片：系统拒绝发送。
+
+§ MTU ${f.mtu} dépassée, DF=1 → EMSGSIZE
+en MTU ${f.mtu} exceeded, DF=1 → EMSGSIZE
+zh 超过 MTU ${f.mtu}，DF=1 → EMSGSIZE
+
+§ Paquet trop gros (${seg.length + hl} octets) pour ce lien (${f.mtu} au maximum), et interdiction de le découper : ${this.nom} le jette et prévient l'expéditeur.
+en Packet too big (${seg.length + hl} bytes) for this link (${f.mtu} at most), and splitting it is forbidden: ${this.nom} drops it and warns the sender.
+zh 数据包太大（${seg.length + hl} 字节），这条链路最多 ${f.mtu}，又禁止分片：${this.nom} 丢弃它并通知发送方。
+
+§ MTU ${f.mtu} dépassée, DF=1 → ICMP 3/4
+en MTU ${f.mtu} exceeded, DF=1 → ICMP 3/4
+zh 超过 MTU ${f.mtu}，DF=1 → ICMP 3/4
+
+§ ${seg.length + 20} octets ne tiennent pas dans une trame (${f.mtu} au maximum) : le paquet est découpé en ${n} morceaux.
+en ${seg.length + 20} bytes don't fit in one frame (${f.mtu} at most): the packet is cut into ${n} pieces.
+zh ${seg.length + 20} 字节装不进一个帧（最多 ${f.mtu}）：数据包被切成 ${n} 片。
+
+§ fragmentation : ${n} fragments de ${max} octets au plus, id ${id}
+en fragmentation: ${n} fragments of at most ${max} bytes, id ${id}
+zh 分片：${n} 个分片，每片最多 ${max} 字节，id ${id}
+
+§ table des voisins
+en neighbour table
+zh 邻居表
+
+§ la passerelle ${ip}
+en the gateway ${ip}
+zh 网关 ${ip}
+
+§ Quelle est la carte réseau de ${passe} ? Déjà connue : ${e.mac} (${nom}).
+en What is ${passe}'s network card? Already known: ${e.mac} (${nom}).
+zh ${passe} 的网卡是哪块？已经知道了：${e.mac}（${nom}）。
+
+§ Quelle est la carte réseau de ${passe} ? Inconnue pour l'instant. Le paquet attend, on va la demander.
+en What is ${passe}'s network card? Unknown for now. The packet waits while we ask.
+zh ${passe} 的网卡是哪块？暂时不知道。数据包先等着，去问一下。
+
+§ ${nom} : pas d'entrée pour ${ip} → INCOMPLETE, paquet mis en file
+en ${nom}: no entry for ${ip} → INCOMPLETE, packet queued
+zh ${nom}：没有 ${ip} 的条目 → INCOMPLETE，数据包排队
+
+§ Personne ne répond pour ${ip} après ${n.essais} demandes. La machine est éteinte, débranchée ou n'existe pas.
+en Nobody answers for ${ip} after ${n.essais} requests. The machine is off, unplugged or doesn't exist.
+zh 问了 ${n.essais} 次，${ip} 都没人应答。这台机器关机了、没插线，或者根本不存在。
+
+§ ${v6 ? 'NDP' : 'ARP'} ${ip} : FAILED, ${file.length} paquet(s) abandonné(s)
+en ${v6 ? 'NDP' : 'ARP'} ${ip}: FAILED, ${file.length} packet(s) dropped
+zh ${v6 ? 'NDP' : 'ARP'} ${ip}：FAILED，丢弃 ${file.length} 个数据包
+
+§ ${this.nom} demande : « Qui a l'adresse ${ip} ? »
+en ${this.nom} asks: “Who has address ${ip}?”
+zh ${this.nom} 问：“谁有地址 ${ip}？”
+
+§ NDP : sollicitation de voisin vers ${b}
+en NDP: neighbour solicitation to ${b}
+zh NDP：向 ${b} 发送邻居请求
+
+§ ${this.nom} annonce à tous : « ${a.spa}, c'est moi. »
+en ${this.nom} announces to everyone: “${a.spa} is me.”
+zh ${this.nom} 向所有人宣布：“${a.spa} 就是我。”
+
+§ ${this.nom} crie à tout le réseau : « Qui a l'adresse ${a.tpa} ? »${essai > 1 ? ` (essai n° ${essai})` : ''}
+en ${this.nom} shouts to the whole network: “Who has address ${a.tpa}?”${essai > 1 ? ` (attempt ${essai})` : ''}
+zh ${this.nom} 向整个网络大喊：“谁有地址 ${a.tpa}？”${essai > 1 ? `（第 ${essai} 次尝试）` : ''}
+
+§ ${this.nom} répond : « ${a.spa}, c'est la carte ${a.sha}. »
+en ${this.nom} replies: “${a.spa} is card ${a.sha}.”
+zh ${this.nom} 回答：“${a.spa} 是网卡 ${a.sha}。”
+
+§ Attention, ${this.nom} remplace dans son cache : ${ip} n'est plus ${avant} mais ${mac}.
+en Watch out, ${this.nom} is replacing an entry in its cache: ${ip} is no longer ${avant} but ${mac}.
+zh 注意，${this.nom} 改写了缓存：${ip} 不再是 ${avant}，而是 ${mac}。
+
+§ ${this.nom} note dans son ${IP.v(ip) === 6 ? 'carnet de voisins' : 'cache ARP'} : ${ip} est la carte ${mac}.
+en ${this.nom} notes in its ${IP.v(ip) === 6 ? 'neighbour book' : 'ARP cache'}: ${ip} is card ${mac}.
+zh ${this.nom} 在${IP.v(ip) === 6 ? '邻居表' : ' ARP 缓存'}里记下：${ip} 是网卡 ${mac}。
+
+§ Le paquet qui attendait pour ${ip} peut enfin partir.
+en The packet waiting for ${ip} can finally leave.
+zh 等待 ${ip} 的数据包终于可以出发了。
+
+§ file d\'attente du voisin vidée
+en neighbour queue emptied
+zh 邻居等待队列已清空
+
+§ Le paquet est mis dans une trame : de ma carte ${f.mac} vers ${q.eth.dst === MAC.BCAST ? 'tout le monde (ff:ff:ff:ff:ff:ff)' : MAC.isGroup(q.eth.dst) ? 'le groupe ' + q.eth.dst : 'la carte ' + q.eth.dst}.
+en The packet is put into a frame: from my card ${f.mac} to ${q.eth.dst === MAC.BCAST ? 'everyone (ff:ff:ff:ff:ff:ff)' : MAC.isGroup(q.eth.dst) ? 'the group ' + q.eth.dst : 'card ' + q.eth.dst}.
+zh 数据包被装进一个帧：从我的网卡 ${f.mac} 发往${q.eth.dst === MAC.BCAST ? '所有人（ff:ff:ff:ff:ff:ff）' : MAC.isGroup(q.eth.dst) ? '组 ' + q.eth.dst : '网卡 ' + q.eth.dst}。
+
+§ ${K.resume(q.ip && !q.brut ? K.lire(b) : K.lire(b))}, ${b.length} octets, CRC calculé
+en ${K.resume(q.ip && !q.brut ? K.lire(b) : K.lire(b))}, ${b.length} bytes, CRC computed
+zh ${K.resume(q.ip && !q.brut ? K.lire(b) : K.lire(b))}，${b.length} 字节，已计算 CRC
+
+§ Une trame fabriquée à la main part telle quelle.
+en A hand-made frame goes out as it is.
+zh 手工制作的帧原样发出。
+
+§ La trame est abîmée (contrôle incorrect) : elle est jetée sans prévenir personne.
+en The frame is damaged (bad checksum): it's dropped without telling anyone.
+zh 帧损坏了（校验不对）：直接丢弃，不通知任何人。
+
+§ ${this.nom} lit l'adresse ${d} : ce n'est pas la sienne, il ignore la trame${f.promisc ? ' (mais il l\'a lue : sa carte est en mode promiscuité)' : ''}.
+en ${this.nom} reads the address ${d}: it isn't its own, so it ignores the frame${f.promisc ? ' (but it did read it: its card is in promiscuous mode)' : ''}.
+zh ${this.nom} 读到地址 ${d}：不是自己的，于是忽略这个帧${f.promisc ? '（不过它确实读了：它的网卡处于混杂模式）' : ''}。
+
+§ La trame porte l'étiquette du VLAN ${p.vlan.id}, que ${this.nom} ne connaît pas.
+en The frame carries the tag of VLAN ${p.vlan.id}, which ${this.nom} doesn't know.
+zh 这个帧带着 VLAN ${p.vlan.id} 的标签，而 ${this.nom} 不认识这个 VLAN。
+
+§ pas de sous-interface 
+en no sub-interface 
+zh 没有子接口 
+
+§ Trame pour tout le monde : ${this.nom} la lit aussi.
+en Frame for everyone: ${this.nom} reads it too.
+zh 发给所有人的帧：${this.nom} 也读一读。
+
+§ Trame pour un groupe dont ${this.nom} fait partie.
+en Frame for a group ${this.nom} belongs to.
+zh 发给 ${this.nom} 所在组的帧。
+
+§ C'est ma carte réseau (${d}) : ${this.nom} ouvre la trame.
+en It's my network card (${d}): ${this.nom} opens the frame.
+zh 是我的网卡（${d}）：${this.nom} 打开这个帧。
+
+§ Conflit : une autre machine (${a.sha}) prétend avoir mon adresse ${a.spa} !
+en Conflict: another machine (${a.sha}) claims to have my address ${a.spa}!
+zh 冲突：另一台机器（${a.sha}）声称拥有我的地址 ${a.spa}！
+
+§ adresse IP en double sur le réseau
+en duplicate IP address on the network
+zh 网络上有重复的 IP 地址
+
+§ On cherche ${a.tpa}. Ce n'est pas moi : ${this.nom} ne répond pas.
+en Someone is looking for ${a.tpa}. That's not me: ${this.nom} doesn't answer.
+zh 有人在找 ${a.tpa}。不是我：${this.nom} 不回应。
+
+§ On cherche ${a.tpa}. C'est moi ! ${this.nom} prépare sa réponse.
+en Someone is looking for ${a.tpa}. That's me! ${this.nom} prepares its reply.
+zh 有人在找 ${a.tpa}。是我！${this.nom} 准备回复。
+
+§ Réponse reçue : ${a.spa} est la carte ${a.sha}.
+en Reply received: ${a.spa} is card ${a.sha}.
+zh 收到回复：${a.spa} 是网卡 ${a.sha}。
+
+§ Annonce reçue : ${a.spa} dit être la carte ${a.sha}.
+en Announcement received: ${a.spa} says it is card ${a.sha}.
+zh 收到通告：${a.spa} 说自己是网卡 ${a.sha}。
+
+§ L\'en-tête IP est abîmé : paquet jeté.
+en The IP header is damaged: packet dropped.
+zh IP 头损坏：数据包被丢弃。
+
+§ somme de contrôle IP incorrecte
+en bad IP checksum
+zh IP 校验和错误
+
+§ Le paquet s'adresse à ${IP.isMulti(i.dst) ? 'un groupe' : 'tout le réseau'} (${i.dst}) : ${this.nom} le lit.
+en The packet is addressed to ${IP.isMulti(i.dst) ? 'a group' : 'the whole network'} (${i.dst}): ${this.nom} reads it.
+zh 数据包是发给${IP.isMulti(i.dst) ? '一个组' : '整个网络'}的（${i.dst}）：${this.nom} 读取它。
+
+§ Destination ${i.dst} : c'est moi ! Le paquet est arrivé.
+en Destination ${i.dst}: that's me! The packet has arrived.
+zh 目的地 ${i.dst}：就是我！数据包到了。
+
+§ Ce paquet est pour ${i.dst}, pas pour moi, et ${this.nom} n'est pas un routeur : il le jette.
+en This packet is for ${i.dst}, not for me, and ${this.nom} isn't a router: it drops it.
+zh 这个数据包是给 ${i.dst} 的，不是给我的，而 ${this.nom} 又不是路由器：于是丢弃它。
+
+§ ip_forward = 0 : pas de relais
+en ip_forward = 0: no forwarding
+zh ip_forward = 0：不转发
+
+§ Le paquet a traversé trop de routeurs : son TTL tombe à 0. ${this.nom} le détruit et prévient l'expéditeur.
+en The packet has crossed too many routers: its TTL drops to 0. ${this.nom} destroys it and warns the sender.
+zh 数据包经过的路由器太多：TTL 降到了 0。${this.nom} 销毁它并通知发送方。
+
+§ TTL expiré → ICMP 11/0
+en TTL expired → ICMP 11/0
+zh TTL 耗尽 → ICMP 11/0
+
+§ ${this.nom} fait suivre le paquet et baisse son TTL : ${i.ttl} devient ${i.ttl - 1}.
+en ${this.nom} forwards the packet and lowers its TTL: ${i.ttl} becomes ${i.ttl - 1}.
+zh ${this.nom} 转发数据包并把 TTL 减一：${i.ttl} 变成 ${i.ttl - 1}。
+
+§ forward ${dev} → ${r.dev}, TTL ${i.ttl - 1}, somme de contrôle recalculée
+en forward ${dev} → ${r.dev}, TTL ${i.ttl - 1}, checksum recomputed
+zh 转发 ${dev} → ${r.dev}，TTL ${i.ttl - 1}，校验和已重新计算
+
+§ Tous les morceaux sont là : le paquet est reconstitué.
+en All the pieces are here: the packet is put back together.
+zh 所有分片都到齐了：数据包重新组装好了。
+
+§ Morceau reçu (octets ${i.off} à ${i.off + p.brut.length}) : ${this.nom} attend les autres.
+en Piece received (bytes ${i.off} to ${i.off + p.brut.length}): ${this.nom} waits for the others.
+zh 收到一个分片（字节 ${i.off} 到 ${i.off + p.brut.length}）：${this.nom} 等其余的。
+
+§ réassemblage id ${i.id}, ${x} octets contigus
+en reassembly id ${i.id}, ${x} contiguous bytes
+zh 重组 id ${i.id}，${x} 个连续字节
+
+§ Aucun programme de ${this.nom} n'écoute sur le port UDP ${u.dport}.
+en No program on ${this.nom} is listening on UDP port ${u.dport}.
+zh ${this.nom} 上没有程序监听 UDP 端口 ${u.dport}。
+
+§ diffusion : pas de réponse ICMP
+en broadcast: no ICMP reply
+zh 广播：不回 ICMP
+
+§ Aucun programme n'écoute sur le port UDP ${u.dport} : ${this.nom} répond « port inaccessible ».
+en No program is listening on UDP port ${u.dport}: ${this.nom} replies “port unreachable”.
+zh 没有程序监听 UDP 端口 ${u.dport}：${this.nom} 回复“端口不可达”。
+
+§ UDP ${u.dport} fermé → ICMP 3/3
+en UDP ${u.dport} closed → ICMP 3/3
+zh UDP ${u.dport} 关闭 → ICMP 3/3
+
+§ Port UDP ${u.dport} : c'est le programme ${s.prog} qui écoute. Les données lui sont remises.
+en UDP port ${u.dport}: the program ${s.prog} is listening. The data is handed to it.
+zh UDP 端口 ${u.dport}：在监听的是程序 ${s.prog}。数据交给它。
+
+§ ${this.nom} est réglé pour ne pas répondre à ce ping.
+en ${this.nom} is set not to answer this ping.
+zh ${this.nom} 被设置为不回应这个 ping。
+
+§ Un ping ! ${this.nom} le renvoie à ${i.src}. C'est le noyau qui répond, aucun programme n'est réveillé.
+en A ping! ${this.nom} sends it back to ${i.src}. It's the kernel that answers, no program is woken up.
+zh 一个 ping！${this.nom} 把它送回给 ${i.src}。回应的是内核，没有唤醒任何程序。
+
+§ La réponse au ping est revenue de ${i.src}.
+en The ping reply came back from ${i.src}.
+zh ping 的回复从 ${i.src} 回来了。
+
+§ ${i.src} conseille : pour aller à ${c.inner ? c.inner.ip.dst : '?'}, passe plutôt par ${c.gw}.
+en ${i.src} advises: to get to ${c.inner ? c.inner.ip.dst : '?'}, go through ${c.gw} instead.
+zh ${i.src} 建议：去 ${c.inner ? c.inner.ip.dst : '?'}，最好走 ${c.gw}。
+
+§ ${i.src} signale une erreur : ${nom.toLowerCase()}.
+en ${i.src} reports an error: ${nom.toLowerCase()}.
+zh ${i.src} 报告了一个错误：${nom}。
+
+§ ${this.nom} se signale à lui-même l'échec : ${nom}.
+en ${this.nom} reports the failure to itself: ${nom}.
+zh ${this.nom} 向自己报告失败：${nom}。
+
+§ ${this.nom} prévient ${i.src} par un message ICMP : ${nom}.
+en ${this.nom} warns ${i.src} with an ICMP message: ${nom}.
+zh ${this.nom} 用一条 ICMP 消息通知 ${i.src}：${nom}。
+
+§ ICMP${v6 ? 'v6' : ''} ${type}/${code} vers ${i.src}, avec le début du paquet d'origine
+en ICMP${v6 ? 'v6' : ''} ${type}/${code} to ${i.src}, with the start of the original packet
+zh ICMP${v6 ? 'v6' : ''} ${type}/${code} 发往 ${i.src}，附带原始数据包的开头
+
+§ On cherche ${cible}, ce n'est pas moi.
+en Someone is looking for ${cible}, it's not me.
+zh 有人在找 ${cible}，不是我。
+
+§ NS ignorée
+en NS ignored
+zh 忽略 NS
+
+§ On cherche ${cible}. C'est moi ! ${this.nom} répond.
+en Someone is looking for ${cible}. That's me! ${this.nom} answers.
+zh 有人在找 ${cible}。是我！${this.nom} 回应。
+
+§ sollicitation de voisin pour ${cible}
+en neighbour solicitation for ${cible}
+zh 对 ${cible} 的邻居请求
+
+§ ${this.nom} répond : « ${cible}, c'est la carte ${f.mac}. »
+en ${this.nom} replies: “${cible} is card ${f.mac}.”
+zh ${this.nom} 回答：“${cible} 是网卡 ${f.mac}。”
+
+§ annonce de voisin (NA)
+en neighbour advertisement (NA)
+zh 邻居通告（NA）
+
+§ Réponse reçue : ${cible} est la carte ${MAC.str(d, 18)}.
+en Reply received: ${cible} is card ${MAC.str(d, 18)}.
+zh 收到回复：${cible} 是网卡 ${MAC.str(d, 18)}。
+
+§ ${this.nom} fabrique tout seul son adresse IPv6 : ${a}. Aucun serveur n'a été nécessaire.
+en ${this.nom} builds its own IPv6 address: ${a}. No server was needed.
+zh ${this.nom} 自己生成了 IPv6 地址：${a}。不需要任何服务器。
+
+§ SLAAC : préfixe ${pre}/${d[q + 2]} + identifiant EUI-64
+en SLAAC: prefix ${pre}/${d[q + 2]} + EUI-64 identifier
+zh SLAAC：前缀 ${pre}/${d[q + 2]} + EUI-64 标识符
+
+§ ${this.nom} annonce : « Ici, le préfixe est ${this.ra[dev]}, et la sortie, c'est moi. »
+en ${this.nom} announces: “Here, the prefix is ${this.ra[dev]}, and the way out is me.”
+zh ${this.nom} 宣布：“这里的前缀是 ${this.ra[dev]}，出口就是我。”
+
+§ annonce de routeur (RA)
+en router advertisement (RA)
+zh 路由器通告（RA）
+
+§ ${this.nom} demande : « Y a-t-il un routeur IPv6 ici ? »
+en ${this.nom} asks: “Is there an IPv6 router here?”
+zh ${this.nom} 问：“这里有 IPv6 路由器吗？”
+
+§ sollicitation de routeur (RS) vers ff02::2
+en router solicitation (RS) to ff02::2
+zh 发往 ff02::2 的路由器请求（RS）
+
+§ Les données passent à UDP : port source ${s.port}, port destination ${port}. Pas de connexion, pas d'accusé de réception.
+en The data moves to UDP: source port ${s.port}, destination port ${port}. No connection, no acknowledgement.
+zh 数据交给 UDP：源端口 ${s.port}，目的端口 ${port}。没有连接，也没有确认。
+
+§ L\'expéditeur
+en The sender
+zh 发送方
+
+§ Le destinataire
+en The recipient
+zh 接收方
+
+§ ${this.nom} réécrit l'adresse ${type} : ${a} devient ${b}. ${inter} affiché n'est plus le même, et ${this.nom} s'en souvient.
+en ${this.nom} rewrites the ${type} address: ${a} becomes ${b}. The ${inter} shown is no longer the same, and ${this.nom} remembers it.
+zh ${this.nom} 改写了${type}地址：${a} 变成 ${b}。显示的${inter}已经不同了，${this.nom} 会记住这一点。
+
+§ ICMP lié
+en related ICMP
+zh 相关的 ICMP
+
+§ règle n° ${r.n}
+en rule no. ${r.n}
+zh 第 ${r.n} 条规则
+
+§ politique par défaut
+en default policy
+zh 默认策略
+
+§ Pare-feu ${nom} : le paquet a le droit de passer (${n}).
+en Firewall ${nom}: the packet is allowed through (${n}).
+zh 防火墙 ${nom}：数据包允许通过（${n}）。
+
+§ Pare-feu : paquet noté dans le journal (${r.prefixe || ''}${p.ip.src} → ${p.ip.dst}).
+en Firewall: packet written to the log (${r.prefixe || ''}${p.ip.src} → ${p.ip.dst}).
+zh 防火墙：数据包记入日志（${r.prefixe || ''}${p.ip.src} → ${p.ip.dst}）。
+
+§ source
+zh 源
+
+§ destination
+zh 目的
+
+§ cache ARP
+en ARP cache
+zh ARP 缓存
+
+§ ${ip} lladdr ${mac} REACHABLE${avant ? ' (écrase ' + avant + ')' : ''}
+en ${ip} lladdr ${mac} REACHABLE${avant ? ' (overwrites ' + avant + ')' : ''}
+zh ${ip} lladdr ${mac} REACHABLE${avant ? '（覆盖 ' + avant + '）' : ''}
+
+§ CRC incorrect
+en bad CRC
+zh CRC 错误
+
+§ ${a.op === 2 ? 'ARP reply' : 'ARP gratuit'} ${a.spa} is-at ${a.sha}
+en ${a.op === 2 ? 'ARP reply' : 'gratuitous ARP'} ${a.spa} is-at ${a.sha}
+zh ${a.op === 2 ? 'ARP reply' : '免费 ARP'} ${a.spa} is-at ${a.sha}
+
+§ ${i.src} → ${i.dst}, TTL ${i.ttl}, protocole ${i.proto}
+en ${i.src} → ${i.dst}, TTL ${i.ttl}, protocol ${i.proto}
+zh ${i.src} → ${i.dst}，TTL ${i.ttl}，协议 ${i.proto}
+
+§ ${i.src}:${u.sport} → ${i.dst}:${u.dport}, ${p.data.length} octets
+en ${i.src}:${u.sport} → ${i.dst}:${u.dport}, ${p.data.length} bytes
+zh ${i.src}:${u.sport} → ${i.dst}:${u.dport}，${p.data.length} 字节
+
+§ UDP ${s.port} → ${port}, ${d.length} octets
+en UDP ${s.port} → ${port}, ${d.length} bytes
+zh UDP ${s.port} → ${port}，${d.length} 字节
+
+§ Pare-feu ${nom} : paquet ${r.v === 'REJECT' ? 'refusé, l\'expéditeur est prévenu' : 'jeté en silence'} (${n}).
+en Firewall ${nom}: packet ${r.v === 'REJECT' ? 'refused, the sender is told' : 'silently dropped'} (${n}).
+zh 防火墙 ${nom}：数据包${r.v === 'REJECT' ? '被拒绝，并通知发送方' : '被悄悄丢弃'}（${n}）。
+
+§ cible LOG
+en LOG target
+zh LOG 目标

@@ -1,0 +1,33 @@
+# Les textes de web/js/shell/cmd-mesure.js, traduits (voir outils/textes_code.py).
+
+§ Le serveur iperf3 répond au premier datagramme : le test UDP peut commencer.
+en The iperf3 server answers the first datagram: the UDP test can start.
+zh iperf3 服务器回应了第一个数据报：UDP 测试可以开始了。
+
+§ Le serveur iperf3 accepte le test.
+en The iperf3 server accepts the test.
+zh iperf3 服务器接受测试。
+
+§ iperf3 envoie son identifiant de test et ses paramètres sur la connexion de contrôle.
+en iperf3 sends its test identifier and its parameters on the control connection.
+zh iperf3 在控制连接上发送测试标识和参数。
+
+§ iperf3 envoie un premier datagramme pour ouvrir le chemin du test UDP.
+en iperf3 sends a first datagram to open the way for the UDP test.
+zh iperf3 先发一个数据报，为 UDP 测试打通道路。
+
+§ La connexion de données s\'annonce avec le même identifiant.
+en The data connection announces itself with the same identifier.
+zh 数据连接用同一个标识报到。
+
+§ wireshark: le simulateur n\'a pas d\'écran graphique. Enregistrez une capture (tcpdump -w capture.pcap), puis : wireshark capture.pcap\n
+en wireshark: the simulator has no graphical screen. Save a capture (tcpdump -w capture.pcap), then: wireshark capture.pcap\n
+zh wireshark: 模拟器没有图形界面。先保存一份抓包（tcpdump -w capture.pcap），然后：wireshark capture.pcap\n
+
+§ ${nom} est téléchargé par votre navigateur : ouvrez-le dans Wireshark, sur votre propre ordinateur (https://www.wireshark.org).
+en ${nom} is downloaded by your browser: open it in Wireshark, on your own computer (https://www.wireshark.org).
+zh ${nom} 已由您的浏览器下载：在您自己的电脑上用 Wireshark 打开它（https://www.wireshark.org）。
+
+§ Ici, ${nom} serait remis à votre navigateur, pour l'ouvrir dans le vrai Wireshark.
+en Here, ${nom} would be handed to your browser, to open in the real Wireshark.
+zh 在这里，${nom} 会交给您的浏览器，好用真正的 Wireshark 打开。

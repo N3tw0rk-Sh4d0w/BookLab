@@ -1,0 +1,440 @@
+# Les textes de web/js/labo/details.js, traduits (voir outils/textes_code.py).
+
+§ Destination
+zh 目的地
+
+§ Passer par
+en Via
+zh 经由
+
+§ Carte
+en Card
+zh 网卡
+
+§ par défaut
+en default
+zh 默认
+
+§ directement
+en directly
+zh 直连
+
+§ ← celle-ci
+en ← this one
+zh ← 就是这条
+
+§ convient, mais moins précise
+en matches, but less specific
+zh 匹配，但不够精确
+
+§ ne convient pas
+en doesn't match
+zh 不匹配
+
+§ table vide
+en empty table
+zh 表为空
+
+§ Adresse IP
+en IP address
+zh IP 地址
+
+§ Carte (MAC)
+en Card (MAC)
+zh 网卡（MAC）
+
+§ Machine
+en Machine
+zh 机器
+
+§ État
+en State
+zh 状态
+
+§ frais
+en fresh
+zh 新鲜
+
+§ ancien
+en stale
+zh 陈旧
+
+§ question en cours
+en question pending
+zh 询问中
+
+§ fixe
+en fixed
+zh 固定
+
+§ échec
+en failed
+zh 失败
+
+§ absent
+en missing
+zh 缺失
+
+§ Nom
+en Name
+zh 名字
+
+§ Adresse
+en Address
+zh 地址
+
+§ TTL restant
+en TTL left
+zh 剩余 TTL
+
+§ cache vide
+en empty cache
+zh 缓存为空
+
+§ Prise
+en Port
+zh 端口
+
+§ Machine du réseau privé
+en Machine on the private network
+zh 私有网络中的机器
+
+§ Vue de l\'extérieur
+en Seen from outside
+zh 从外部看
+
+§ Correspondant
+en Remote end
+zh 对端
+
+§ Adresses IP
+en IP addresses
+zh IP 地址
+
+§ aucune
+en none
+zh 无
+
+§ éteinte
+en off
+zh 已关闭
+
+§ boucle locale
+en loopback
+zh 本地回环
+
+§ branchée
+en plugged in
+zh 已接通
+
+§ débranchée
+en unplugged
+zh 已拔出
+
+§ Port local
+en Local port
+zh 本地端口
+
+§ Programme
+en Program
+zh 程序
+
+§ n\'importe qui
+en anyone
+zh 任何人
+
+§ écoute
+en listening
+zh 监听中
+
+§ aucun port ouvert
+en no open ports
+zh 没有开放的端口
+
+§  neuf
+en  new
+zh  新
+
+§ de 
+en from 
+zh 来自 
+
+§ tout le monde
+en everyone
+zh 所有人
+
+§ question : qui a 
+en question: who has 
+zh 询问：谁是 
+
+§  est à 
+en  is at 
+zh  位于 
+
+§ TTL 
+en TTL 
+zh TTL 
+
+§ port 
+en port 
+zh 端口 
+
+§ vers 
+en to 
+zh 发往 
+
+§ Données
+en Data
+zh 数据
+
+§ DNS : 
+en DNS: 
+zh DNS：
+
+§  octets
+en  bytes
+zh  字节
+
+§ Chaque étape sera expliquée ici, avec la table que la machine consulte.
+en Each step will be explained here, with the table the machine looks up.
+zh 每一步都会在这里解释，并附上机器所查的表。
+
+§ devient
+en becomes
+zh 变为
+
+§ En surbrillance : ce que cette machine a changé par rapport à la trame reçue.
+en Highlighted: what this machine changed compared with the frame it received.
+zh 高亮部分：这台机器相对于收到的帧所做的改动。
+
+§ Le déroulé complet de votre commande s\'écrira ici. Cliquez sur une étape pour y revenir.
+en The full run of your command will be written here. Click a step to go back to it.
+zh 你的命令的完整经过会写在这里。点击某一步可以回到那里。
+
+§ La trame part vers ${g.evs.map(x => (this.l.sim.noeuds.get(x.vers) || {}).nom).join(', ')}.
+en The frame goes to ${g.evs.map(x => (this.l.sim.noeuds.get(x.vers) || {}).nom).join(', ')}.
+zh 帧发往 ${g.evs.map(x => (this.l.sim.noeuds.get(x.vers) || {}).nom).join('、')}。
+
+§ Le genre de trame (ici des données) et son sens : vers la borne, depuis la borne, ou entre deux bornes. Un bit dit si le contenu est chiffré.
+en The kind of frame (here, data) and its direction: to the access point, from the access point, or between two access points. One bit says whether the content is encrypted.
+zh 帧的种类（这里是数据）和方向：发往接入点、来自接入点，或在两个接入点之间。有一位表示内容是否加密。
+
+§ Le temps pendant lequel les autres doivent se taire : celui de l\'accusé de réception qui va suivre.
+en How long the others must keep quiet: the time for the acknowledgement that will follow.
+zh 其他设备必须保持安静的时长：即随后那个确认帧所需的时间。
+
+§ Qui doit capter cette trame dans l\'air. C\'est lui qui renverra l\'accusé de réception.
+en Who must pick up this frame from the air. It's the one that will send back the acknowledgement.
+zh 应当从空中接收这个帧的设备。由它发回确认。
+
+§ Qui l\'a émise dans l\'air.
+en Who sent it into the air.
+zh 把它发到空中的设备。
+
+§ La troisième adresse : la vraie destination (ou la vraie source) derrière la borne.
+en The third address: the real destination (or the real source) behind the access point.
+zh 第三个地址：接入点背后真正的目的地（或真正的来源）。
+
+§ Entre deux bornes, il faut une quatrième adresse : la source d\'origine.
+en Between two access points, a fourth address is needed: the original source.
+zh 在两个接入点之间，需要第四个地址：最初的来源。
+
+§ Un compteur : si l\'accusé se perd et que la trame est renvoyée, le récepteur reconnaît le double.
+en A counter: if the acknowledgement gets lost and the frame is resent, the receiver recognises the duplicate.
+zh 一个计数器：如果确认丢失、帧被重发，接收方能认出重复的那个。
+
+§ La priorité : la voix et la vidéo peuvent passer avant les téléchargements.
+en The priority: voice and video can go ahead of downloads.
+zh 优先级：语音和视频可以先于下载通过。
+
+§ Un compteur qui ne revient jamais en arrière : une trame rejouée par un pirate est refusée.
+en A counter that never goes backwards: a frame replayed by an attacker is refused.
+zh 一个永不倒退的计数器：被攻击者重放的帧会被拒绝。
+
+§ Quelle clé a servi à chiffrer.
+en Which key was used to encrypt.
+zh 用于加密的是哪把密钥。
+
+§ Tout ce qui suit l\'en-tête radio est chiffré avec la clé du Wi-Fi. Un voisin qui capte les ondes ne lit que du bruit. (Le simulateur brouille les octets ; une vraie carte utilise l\'AES.)
+en Everything after the radio header is encrypted with the Wi-Fi key. A neighbour picking up the waves reads nothing but noise. (The simulator scrambles the bytes; a real card uses AES.)
+zh 无线电头部之后的一切都用 Wi-Fi 密钥加密。截获电波的邻居只能读到噪声。（模拟器只是打乱字节；真正的网卡用的是 AES。）
+
+§ Une signature calculée avec la clé : une trame modifiée en route est jetée.
+en A signature computed with the key: a frame altered on the way is dropped.
+zh 用密钥算出的签名：途中被篡改的帧会被丢弃。
+
+§ Une petite étiquette standard qui précède le type du contenu.
+en A small standard label that comes before the content type.
+zh 一个放在内容类型之前的小小标准标签。
+
+§ Comme dans Ethernet : 0x0800 pour IPv4, 0x0806 pour ARP.
+en As in Ethernet: 0x0800 for IPv4, 0x0806 for ARP.
+zh 和以太网一样：0x0800 表示 IPv4，0x0806 表示 ARP。
+
+§ Le contenu, en clair : sur un Wi-Fi ouvert, tout le monde peut le lire.
+en The content, in the clear: on an open Wi-Fi, anyone can read it.
+zh 内容是明文：在开放的 Wi-Fi 上，谁都能读到。
+
+§ À qui la trame est destinée sur ce câble. Change à chaque routeur.
+en Who the frame is meant for on this cable. Changes at every router.
+zh 这个帧在这段线缆上发给谁。每经过一台路由器都会变。
+
+§ Qui vient d\'émettre la trame sur ce câble. Change à chaque routeur.
+en Who just sent the frame on this cable. Changes at every router.
+zh 刚在这段线缆上发出帧的是谁。每经过一台路由器都会变。
+
+§ Dit quel protocole lire ensuite.
+en Says which protocol to read next.
+zh 说明接下来该读哪个协议。
+
+§ Diminue de 1 à chaque routeur. À 0, le paquet est détruit : impossible de tourner sans fin.
+en Goes down by 1 at each router. At 0, the packet is destroyed: it can't go round for ever.
+zh 每经过一台路由器减 1。减到 0，数据包就被销毁：不可能无休止地兜圈子。
+
+§ L\'expéditeur d\'origine. Ne change pas en route, sauf si un NAT passe par là.
+en The original sender. Doesn't change on the way, unless a NAT gets involved.
+zh 最初的发送方。途中不会改变，除非经过 NAT。
+
+§ Le destinataire final.
+en The final recipient.
+zh 最终的接收方。
+
+§ Protège l\'en-tête IP. Recalculée par chaque routeur, puisque le TTL change.
+en Protects the IP header. Recalculated by each router, since the TTL changes.
+zh 保护 IP 头部。由于 TTL 会变，每台路由器都要重算。
+
+§ Dit à qui remettre le contenu : 1 ICMP, 6 TCP, 17 UDP.
+en Says who to hand the content to: 1 ICMP, 6 TCP, 17 UDP.
+zh 说明把内容交给谁：1 是 ICMP，6 是 TCP，17 是 UDP。
+
+§ Numéro commun aux morceaux d\'un même paquet découpé.
+en A number shared by the pieces of the same cut-up packet.
+zh 同一个被切分的数据包的各个片段共用的编号。
+
+§ DF interdit le découpage, MF annonce d\'autres morceaux.
+en DF forbids cutting up, MF announces more pieces.
+zh DF 禁止分片，MF 表示后面还有片段。
+
+§ Position du premier octet transporté dans l\'ensemble de la conversation.
+en Position of the first byte carried, within the whole conversation.
+zh 所携带的第一个字节在整个对话中的位置。
+
+§ Le prochain octet attendu : tout ce qui précède est bien arrivé.
+en The next byte expected: everything before it has arrived safely.
+zh 期望收到的下一个字节：在它之前的一切都已安全到达。
+
+§ SYN ouvre, ACK confirme, FIN termine, RST coupe, PSH demande une remise immédiate.
+en SYN opens, ACK confirms, FIN ends, RST cuts off, PSH asks for immediate delivery.
+zh SYN 打开，ACK 确认，FIN 结束，RST 切断，PSH 要求立即交付。
+
+§ Combien d\'octets le récepteur peut encore accepter sans répondre.
+en How many bytes the receiver can still accept without replying.
+zh 接收方在不回复的情况下还能接受多少字节。
+
+§ Identifie la conversation côté expéditeur.
+en Identifies the conversation on the sender's side.
+zh 在发送方一侧标识这次对话。
+
+§ Identifie le service visé.
+en Identifies the service being contacted.
+zh 标识要访问的服务。
+
+§ Calculé sur toute la trame. S\'il est faux à l\'arrivée, la trame est jetée en silence.
+en Computed over the whole frame. If it's wrong on arrival, the frame is silently dropped.
+zh 对整个帧计算得出。到达时如果不对，帧会被悄悄丢弃。
+
+§ Une trame Ethernet fait au moins 64 octets : on complète.
+en An Ethernet frame is at least 64 bytes long: it gets padded.
+zh 以太网帧至少 64 字节：不足就填充。
+
+§ C\'est justement ce que l\'on cherche, d\'où les zéros dans la question.
+en This is exactly what's being looked for, hence the zeros in the question.
+zh 这正是要查找的内容，所以询问里是一串零。
+
+§ Permet à ping de reconnaître ses propres réponses.
+en Lets ping recognise its own replies.
+zh 让 ping 认出自己的回复。
+
+§ La réponse doit reprendre ce numéro.
+en The answer must repeat this number.
+zh 回答必须带回这个编号。
+
+§ Relie les quatre messages d\'une même demande.
+en Links the four messages of the same request.
+zh 把同一次请求的四条消息联系在一起。
+
+§ Ajoutée par le switch sur un lien trunk, retirée à la sortie.
+en Added by the switch on a trunk link, removed on the way out.
+zh 由交换机在干道链路上加上，出去时去掉。
+
+§ La trame en cours apparaîtra ici, octet par octet.
+en The current frame will appear here, byte by byte.
+zh 当前的帧会逐字节显示在这里。
+
+§ Dans l'air : la trame Wi-Fi${o ? ` du réseau « ${o.ssid} », canal ${o.canal} (${(o.freq / 1000).toFixed(1).replace('.', ',')} GHz)` : ''}. Le système avait donné une trame Ethernet ; la carte Wi-Fi l'a récrite pour l'air${r.sens === 'relais' ? ', avec quatre adresses entre les deux bornes' : `, avec trois adresses : ${n ? n.nom : 'la borne'}, l'émetteur et la destination`}${r.protege ? ', puis l\'a chiffrée' : ''}.
+en In the air: the Wi-Fi frame${o ? ` of the network "${o.ssid}", channel ${o.canal} (${(o.freq / 1000).toFixed(1)} GHz)` : ''}. The system had handed over an Ethernet frame; the Wi-Fi card rewrote it for the air${r.sens === 'relais' ? ', with four addresses between the two access points' : `, with three addresses: ${n ? n.nom : 'the access point'}, the sender and the destination`}${r.protege ? ', then encrypted it' : ''}.
+zh 空中：Wi-Fi 帧${o ? `，网络“${o.ssid}”，信道 ${o.canal}（${(o.freq / 1000).toFixed(1)} GHz）` : ''}。系统交出的是以太网帧；Wi-Fi 网卡把它改写成适合空中传输的形式${r.sens === 'relais' ? '，在两个接入点之间使用四个地址' : `，使用三个地址：${n ? n.nom : '接入点'}、发送方和目的地`}${r.protege ? '，然后加密' : ''}。
+
+§ Survolez un champ ou un octet.
+en Hover over a field or a byte.
+zh 把鼠标移到某个字段或字节上。
+
+§ ${c.e - c.s} octet${c.e - c.s > 1 ? 's' : ''}
+en ${c.e - c.s} byte${c.e - c.s > 1 ? 's' : ''}
+zh ${c.e - c.s} 字节${c.e - c.s > 1 ? '' : ''}
+
+§ Un hub n\'a aucune table et aucune adresse. Ce qui entre par une prise ressort par toutes les autres.
+en A hub has no table and no address. What comes in on one port goes back out on all the others.
+zh 集线器没有表，也没有地址。从一个端口进来的，会从所有其他端口出去。
+
+§ Table CAM : qui est derrière quelle prise
+en CAM table: who is behind which port
+zh CAM 表：哪个端口后面是谁
+
+§ Prises
+en Ports
+zh 端口
+
+§ Branchée à
+en Connected to
+zh 连接到
+
+§ libre
+en free
+zh 空闲
+
+§ bloquée (STP)
+en blocked (STP)
+zh 已阻断（STP）
+
+§ active
+en active
+zh 活动
+
+§ Cartes réseau
+en Network cards
+zh 网卡
+
+§ Table de routage
+en Routing table
+zh 路由表
+
+§  (cette machine relaie les paquets : c\'est un routeur)
+en  (this machine relays packets: it's a router)
+zh （这台机器会转发数据包：它是一台路由器）
+
+§ Table de routage IPv6
+en IPv6 routing table
+zh IPv6 路由表
+
+§ Cache ARP
+en ARP cache
+zh ARP 缓存
+
+§ Ports ouverts et connexions
+en Open ports and connections
+zh 开放的端口和连接
+
+§ Table NAT
+en NAT table
+zh NAT 表

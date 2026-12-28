@@ -139,7 +139,23 @@
   if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme = 'clair'; libelle();
   /* La langue : le texte fixe de l'en-tête, et le choix proposé à côté du thème. */
   RX.traduirePage(); const choixL = $('#langue'); if (choixL) { choixL.replaceChildren(...Object.entries(RX.LANGUES).map(([k, l]) => el('option', { value: k, selected: k === RX.LANGUE, lang: k === 'zh' ? 'zh-Hans' : k, title: l.nom }, l.court))); choixL.addEventListener('change', () => RX.changerLangue(choixL.value)); }
-  if (P.get('langue', 'fr') !== RX.LANGUE) P.set('langue', RX.LANGUE); RX.app = { get vivants() { return vivants; } };
+  if (P.get('langue', 'fr') !== RX.LANGUE) P.set('langue', RX.LANGUE);
+  /* À la toute première ouverture, avant de présenter quoi que ce soit : le choix de la langue. Ce texte-là est écrit
+     dans toutes les langues à la fois, puisque personne n'a encore choisi. Ensuite, le sélecteur de l'en-tête suffit. */
+  const choisirLangue = () => {
+    const nav = (navigator.language || '').slice(0, 2).toLowerCase(), pref = RX.LANGUES[nav] ? nav : RX.LANGUE, hors = location.protocol === 'file:';
+    const TXT = { fr: ['Continuer en français', 'Le cours, le simulateur et les travaux pratiques en français.'], en: ['Continue in English', 'The course, the simulator and the exercises in English.'], zh: ['使用中文继续', '课程、模拟器和实操练习均为中文。'] };
+    const fin = () => { d.remove(); document.documentElement.classList.remove('fige'); const r = $('#page'); if (r) r.inert = false; };
+    const d = el('div', { class: 'chx', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'chx-t' }, el('div', { class: 'chx-b' },
+      el('img', { class: 'chx-logo', src: (document.querySelector('.marque .logo') || {}).src || 'icons/icon.svg', alt: '', width: 72, height: 72 }),
+      el('h1', { id: 'chx-t' }, el('span', { lang: 'fr' }, 'Choisissez votre langue'), el('span', { lang: 'en' }, 'Choose your language'), el('span', { lang: 'zh-Hans' }, '选择你的语言')),
+      el('div', { class: 'chx-l' }, Object.entries(RX.LANGUES).map(([k, l]) => el('button', { type: 'button', class: 'chx-o' + (k === pref ? ' fort' : ''), lang: k === 'zh' ? 'zh-Hans' : k, onclick: () => { P.set('langue-choisie', k); if (k === RX.LANGUE) fin(); else RX.changerLangue(k); } },
+        el('b', {}, l.nom), el('span', {}, TXT[k][0]), el('small', {}, TXT[k][1] + (hors && k !== RX.LANGUE ? (k === 'zh' ? '（打开网站）' : k === 'en' ? ' (opens the website)' : ' (ouvre le site)') : ''))))),
+      el('p', { class: 'chx-n' }, el('span', { lang: 'fr' }, 'Vous pourrez changer de langue à tout moment, en haut de l\'écran.'), el('span', { lang: 'en' }, 'You can switch language at any time, at the top of the screen.'), el('span', { lang: 'zh-Hans' }, '之后随时可以在屏幕顶部切换语言。'))));
+    document.body.append(d); document.documentElement.classList.add('fige'); const r = $('#page'); if (r) r.inert = true;
+    (d.querySelector('.chx-o.fort') || d.querySelector('.chx-o')).focus();
+  };
+  if (!P.get('langue-choisie')) choisirLangue(); RX.app = { get vivants() { return vivants; } };
   /* Ouverte comme application installée, BookLab va droit au cours : la présentation reste derrière le logo. */
   const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, dernier = P.get('dernier');
   if (installee && (location.hash === '' || location.hash === '#/' || location.hash === '#') && CH.length) history.replaceState(null, '', '#/livre/' + (CH.some(x => x.id === dernier) ? dernier : CH[0].id));

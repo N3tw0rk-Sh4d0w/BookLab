@@ -1,0 +1,149 @@
+# Les textes de web/js/net/wg.js, traduits (voir outils/textes_code.py).
+
+§ WireGuard (${f.nom}) n'a pas de session avec ${court(q.pub)} : il lui envoie une poignée de main. Elle contient sa clé publique, chiffrée pour celle du pair : seul ce pair-là pourra la lire.${essai > 1 ? ` (essai n° ${essai} : la précédente est restée sans réponse)` : ''}
+en WireGuard (${f.nom}) has no session with ${court(q.pub)}: it sends it a handshake. It holds its public key, encrypted for the peer's key: only that peer will be able to read it.${essai > 1 ? ` (attempt ${essai}: the previous one went unanswered)` : ''}
+zh WireGuard（${f.nom}）和 ${court(q.pub)} 还没有会话：它发出一个握手。握手里装着它的公钥，用对端的公钥加密：只有那个对端能读。${essai > 1 ? `（第 ${essai} 次尝试：上一次没有回应）` : ''}
+
+§ WireGuard chiffre le paquet entier (${p.ip.src} → ${p.ip.dst}, en-tête IP compris) avec la clé de session, et l'emballe dans un datagramme UDP pour ${q.endpoint.ip}:${q.endpoint.port}. Sur Internet, on ne verra que ces deux adresses-là.
+en WireGuard encrypts the whole packet (${p.ip.src} → ${p.ip.dst}, IP header included) with the session key, and wraps it in a UDP datagram for ${q.endpoint.ip}:${q.endpoint.port}. On the Internet, only those two addresses will be visible.
+zh WireGuard 用会话密钥把整个数据包（${p.ip.src} → ${p.ip.dst}，连同 IP 头）加密，装进一个发往 ${q.endpoint.ip}:${q.endpoint.port} 的 UDP 数据报。在互联网上，只看得到这两个地址。
+
+§ WireGuard envoie un paquet vide, un simple signe de vie (keepalive), pour que le NAT de la box garde le passage ouvert.
+en WireGuard sends an empty packet, a simple sign of life (keepalive), so the box's NAT keeps the way open.
+zh WireGuard 发一个空包，只是报个平安（keepalive），好让路由器的 NAT 保持通道畅通。
+
+§ WireGuard données, compteur ${n}, ${d.length} octets (${ipb.length} chiffrés + 32)
+en WireGuard data, counter ${n}, ${d.length} bytes (${ipb.length} encrypted + 32)
+zh WireGuard 数据，计数器 ${n}，${d.length} 字节（${ipb.length} 加密 + 32）
+
+§ Aucun pair de ${f.nom} n'a ${dst} dans ses AllowedIPs : WireGuard ne sait pas pour qui le chiffrer. Le paquet est jeté.
+en No peer of ${f.nom} has ${dst} in its AllowedIPs: WireGuard doesn't know who to encrypt it for. The packet is dropped.
+zh ${f.nom} 的对端里没有哪个的 AllowedIPs 包含 ${dst}：WireGuard 不知道该为谁加密。数据包被丢弃。
+
+§ wg : pas de pair pour ${dst} (ENOKEY)
+en wg: no peer for ${dst} (ENOKEY)
+zh wg：没有 ${dst} 的对端（ENOKEY）
+
+§ Le pair ${court(q.pub)} n'a pas d'adresse connue (pas d'Endpoint, et il ne s'est jamais manifesté) : impossible de lui écrire. C'est à lui de commencer.
+en Peer ${court(q.pub)} has no known address (no Endpoint, and it has never shown up): there's no way to write to it. It has to start.
+zh 对端 ${court(q.pub)} 没有已知地址（没有 Endpoint，它也从没露过面）：没法给它发消息。只能由它先开始。
+
+§ La route mène à ${f.nom}, la carte WireGuard. ${dst} fait partie des AllowedIPs du pair ${court(q.pub)} : c'est pour lui que le paquet sera chiffré.
+en The route leads to ${f.nom}, the WireGuard card. ${dst} is among the AllowedIPs of peer ${court(q.pub)}: the packet will be encrypted for it.
+zh 路由指向 WireGuard 网卡 ${f.nom}。${dst} 属于对端 ${court(q.pub)} 的 AllowedIPs：数据包将为它加密。
+
+§  WireGuard ne répond rien : pour qui ne connaît pas la bonne clé, ce port semble fermé.
+en  WireGuard doesn't answer: to anyone without the right key, this port looks closed.
+zh  WireGuard 什么也不回：对不知道正确密钥的人来说，这个端口看起来是关着的。
+
+§ Une poignée de main arrive, mais elle n\'a pas été chiffrée pour la clé de cette machine : impossible de la lire.
+en A handshake arrives, but it wasn't encrypted for this machine's key: impossible to read.
+zh 来了一个握手，但它不是用这台机器的密钥加密的：无法读取。
+
+§ WireGuard initiation illisible : ignorée
+en WireGuard unreadable initiation: ignored
+zh WireGuard 无法读取的发起消息：已忽略
+
+§ La poignée de main vient de la clé ${court(c.de)}, qu'aucun [Peer] de ${f.nom} ne connaît.
+en The handshake comes from key ${court(c.de)}, which no [Peer] of ${f.nom} knows.
+zh 握手来自密钥 ${court(c.de)}，${f.nom} 的 [Peer] 中没有一个认识它。
+
+§ WireGuard initiation d\'une clé inconnue : ignorée
+en WireGuard initiation from an unknown key: ignored
+zh WireGuard 来自未知密钥的发起消息：已忽略
+
+§ La clé partagée (PresharedKey) ne correspond pas.
+en The shared key (PresharedKey) doesn't match.
+zh 共享密钥（PresharedKey）不匹配。
+
+§ WireGuard : préclé différente, initiation ignorée
+en WireGuard: different preshared key, initiation ignored
+zh WireGuard：预共享密钥不同，忽略发起消息
+
+§ ${f.nom} reconnaît la clé de ce pair : la poignée de main est valide. Il note d'où elle vient (${m.ip}:${m.port}) : c'est là qu'il répondra désormais${avant && (avant.ip !== m.ip || avant.port !== m.port) ? `, au lieu de ${avant.ip}:${avant.port}` : ''}.
+en ${f.nom} recognises this peer's key: the handshake is valid. It notes where it came from (${m.ip}:${m.port}): that's where it will answer from now on${avant && (avant.ip !== m.ip || avant.port !== m.port) ? `, instead of ${avant.ip}:${avant.port}` : ''}.
+zh ${f.nom} 认出了这个对端的密钥：握手有效。它记下来源（${m.ip}:${m.port}）：以后就往那里回复${avant && (avant.ip !== m.ip || avant.port !== m.port) ? `，不再是 ${avant.ip}:${avant.port}` : ''}。
+
+§ WireGuard initiation de ${court(c.de)} acceptée, endpoint ${m.ip}:${m.port}
+en WireGuard initiation from ${court(c.de)} accepted, endpoint ${m.ip}:${m.port}
+zh 接受来自 ${court(c.de)} 的 WireGuard 发起消息，endpoint ${m.ip}:${m.port}
+
+§ ${f.nom} répond. Les deux côtés en tirent la même clé de session, valable deux à trois minutes, sans qu'elle soit jamais passée sur le réseau.
+en ${f.nom} answers. Both sides derive the same session key from it, valid for two to three minutes, without it ever crossing the network.
+zh ${f.nom} 作出回应。双方由此得出同一把会话密钥，有效期两三分钟，而它从没在网络上传过。
+
+§ WireGuard réponse, index ${r} → ${i}, 92 octets
+en WireGuard response, index ${r} → ${i}, 92 bytes
+zh WireGuard 响应，索引 ${r} → ${i}，92 字节
+
+§ Une réponse arrive pour une poignée de main que cette machine n\'a pas commencée.
+en A response arrives for a handshake this machine didn't start.
+zh 来了一个响应，但对应的握手并不是这台机器发起的。
+
+§ WireGuard réponse inattendue : ignorée
+en WireGuard unexpected response: ignored
+zh WireGuard 意外的响应：已忽略
+
+§ La réponse est arrivée : la session est ouverte avec ${court(q.pub)}. Les paquets qui attendaient partent maintenant.
+en The response has arrived: the session with ${court(q.pub)} is open. The packets that were waiting now leave.
+zh 响应到了：与 ${court(q.pub)} 的会话已建立。等待中的数据包现在出发。
+
+§ WireGuard réponse acceptée, session ${i} ↔ ${r}
+en WireGuard response accepted, session ${i} ↔ ${r}
+zh 接受 WireGuard 响应，会话 ${i} ↔ ${r}
+
+§ Des données chiffrées arrivent pour une session inconnue.
+en Encrypted data arrives for an unknown session.
+zh 加密数据到了，但会话未知。
+
+§ WireGuard données : index inconnu
+en WireGuard data: unknown index
+zh WireGuard 数据：未知索引
+
+§ Des données arrivent pour une session expirée.
+en Data arrives for an expired session.
+zh 数据到了，但会话已过期。
+
+§ WireGuard données : session expirée
+en WireGuard data: session expired
+zh WireGuard 数据：会话已过期
+
+§ Un paquet vide : le signe de vie (keepalive) du pair ${court(q.pub)}.
+en An empty packet: the sign of life (keepalive) of peer ${court(q.pub)}.
+zh 一个空包：对端 ${court(q.pub)} 报平安（keepalive）。
+
+§ Le paquet se déchiffre bien, mais il prétend venir de ${p.ip.src}, qui n'est pas dans les AllowedIPs de ce pair. WireGuard le jette : chaque pair ne peut parler qu'au nom des adresses qu'on lui a confiées.
+en The packet decrypts fine, but it claims to come from ${p.ip.src}, which isn't in this peer's AllowedIPs. WireGuard drops it: each peer can only speak in the name of the addresses entrusted to it.
+zh 数据包解密没问题，但它自称来自 ${p.ip.src}，而这不在该对端的 AllowedIPs 里。WireGuard 丢弃它：每个对端只能以分配给它的地址的名义说话。
+
+§ wg : source ${p.ip.src} hors des AllowedIPs du pair
+en wg: source ${p.ip.src} outside the peer's AllowedIPs
+zh wg：源地址 ${p.ip.src} 不在对端的 AllowedIPs 内
+
+§ WireGuard déchiffre le datagramme : dedans, un paquet complet de ${p.ip.src} pour ${p.ip.dst}. Il vient bien d'un pair autorisé à utiliser cette adresse. Le noyau le traite comme s'il était arrivé par ${f.nom}.
+en WireGuard decrypts the datagram: inside, a complete packet from ${p.ip.src} to ${p.ip.dst}. It really does come from a peer allowed to use that address. The kernel treats it as if it had arrived through ${f.nom}.
+zh WireGuard 解密数据报：里面是一个从 ${p.ip.src} 到 ${p.ip.dst} 的完整数据包。它确实来自获准使用该地址的对端。内核把它当作从 ${f.nom} 进来的包处理。
+
+§ ${f.nom} : déchiffré, ${p.ip.src} → ${p.ip.dst}, ${p.ip.len || clair.length} octets
+en ${f.nom}: decrypted, ${p.ip.src} → ${p.ip.dst}, ${p.ip.len || clair.length} bytes
+zh ${f.nom}：已解密，${p.ip.src} → ${p.ip.dst}，${p.ip.len || clair.length} 字节
+
+§ Un datagramme arrive sur le port de WireGuard, mais ce n\'est pas un message WireGuard.
+en A datagram arrives on WireGuard's port, but it isn't a WireGuard message.
+zh 一个数据报到达 WireGuard 的端口，但它不是 WireGuard 消息。
+
+§ WireGuard initiation, index ${i}, 148 octets
+en WireGuard initiation, index ${i}, 148 bytes
+zh WireGuard 发起消息，索引 ${i}，148 字节
+
+§ wg : pair sans endpoint (EDESTADDRREQ)
+en wg: peer without endpoint (EDESTADDRREQ)
+zh wg：对端没有 endpoint（EDESTADDRREQ）
+
+§ ${f.nom} : ${dst} → pair ${court(q.pub)} (${q.endpoint.ip}:${q.endpoint.port})
+en ${f.nom}: ${dst} → peer ${court(q.pub)} (${q.endpoint.ip}:${q.endpoint.port})
+zh ${f.nom}：${dst} → 对端 ${court(q.pub)}（${q.endpoint.ip}:${q.endpoint.port}）
+
+§ WireGuard : message invalide
+en WireGuard: invalid message
+zh WireGuard：无效消息

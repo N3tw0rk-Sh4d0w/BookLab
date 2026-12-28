@@ -1,0 +1,37 @@
+# Les textes de web/js/shell/shell.js, traduits (voir outils/textes_code.py).
+
+§ apostrophe non refermée
+en unclosed single quote
+zh 单引号没有闭合
+
+§ guillemet non refermé
+en unclosed double quote
+zh 双引号没有闭合
+
+§ erreur de syntaxe près de « ${sep} »
+en syntax error near “${sep}”
+zh “${sep}” 附近有语法错误
+
+§ il manque un nom de fichier après « 
+en a file name is missing after “
+zh 缺少文件名，位置在 “
+
+§ il manque une commande après « | »
+en a command is missing after “|”
+zh “|” 后面缺少命令
+
+§ Sur ${this.h.nom}, vous lancez : ${ligne}
+en On ${this.h.nom}, you run: ${ligne}
+zh 在 ${this.h.nom} 上，您运行：${ligne}
+
+§ processus créé par le shell
+en process created by the shell
+zh 由 shell 创建的进程
+
+§ bash: ${nom}: command not found\n(cette commande s'installe avec : apt install ${fn.paquet})\n
+en bash: ${nom}: command not found\n(this command is installed with: apt install ${fn.paquet})\n
+zh bash: ${nom}: command not found\n（这个命令用 apt install ${fn.paquet} 安装）\n
+
+§  »
+en ”
+zh ”

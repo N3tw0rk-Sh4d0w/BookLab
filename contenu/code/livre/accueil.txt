@@ -1,0 +1,5 @@
+# Les textes de web/js/livre/accueil.js, traduits (voir outils/textes_code.py).
+
+§ l\'essentiel
+en Key moments
+zh 精华

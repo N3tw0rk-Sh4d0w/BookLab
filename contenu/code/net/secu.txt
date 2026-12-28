@@ -1,0 +1,33 @@
+# Les textes de web/js/net/secu.js, traduits (voir outils/textes_code.py).
+
+§ La carte ${src} n'est pas autorisée sur la prise ${N(i)}. ${sw.nom} coupe la prise entière : plus rien ne passe par là.
+en Card ${src} isn't allowed on port ${N(i)}. ${sw.nom} shuts the whole port: nothing gets through there any more.
+zh 网卡 ${src} 不允许接在端口 ${N(i)} 上。${sw.nom} 关闭了整个端口：再也没有东西能从那里通过。
+
+§ port-security : violation sur ${N(i)}, err-disabled
+en port-security: violation on ${N(i)}, err-disabled
+zh port-security：${N(i)} 违规，err-disabled
+
+§ La carte ${src} n'est pas autorisée sur la prise ${N(i)} : ${sw.nom} jette sa trame${ps.violation === 'restrict' ? ' et le note dans son journal' : ' sans rien dire'}.
+en Card ${src} isn't allowed on port ${N(i)}: ${sw.nom} drops its frame${ps.violation === 'restrict' ? ' and notes it in its log' : ' without a word'}.
+zh 网卡 ${src} 不允许接在端口 ${N(i)} 上：${sw.nom} 丢弃它的帧${ps.violation === 'restrict' ? '，并记入日志' : '，一声不吭'}。
+
+§ port-security (${ps.violation}) : ${src} refusée
+en port-security (${ps.violation}): ${src} refused
+zh port-security（${ps.violation}）：拒绝 ${src}
+
+§ Une réponse de serveur DHCP (DHCP${q.type}) arrive par la prise ${N(i)}, qui n'est pas « de confiance ». ${sw.nom} la jette : le faux serveur parle dans le vide.
+en A DHCP server reply (DHCP${q.type}) arrives on port ${N(i)}, which isn't “trusted”. ${sw.nom} drops it: the fake server is talking to nobody.
+zh 一个 DHCP 服务器回应（DHCP${q.type}）从端口 ${N(i)} 进来，而这个端口不是“可信”的。${sw.nom} 丢弃它：假服务器白费口舌。
+
+§ DHCP snooping : DHCP${q.type} sur port non fiable ${N(i)}, jeté
+en DHCP snooping: DHCP${q.type} on untrusted port ${N(i)}, dropped
+zh DHCP snooping：不可信端口 ${N(i)} 上的 DHCP${q.type}，已丢弃
+
+§ Message ARP venu de ${N(i)} : « ${a.spa} est la carte ${a.sha} ». La table des liaisons ne dit pas ça. ${sw.nom} le jette.
+en ARP message from ${N(i)}: “${a.spa} is card ${a.sha}”. The bindings table doesn't say that. ${sw.nom} drops it.
+zh 来自 ${N(i)} 的 ARP 消息：“${a.spa} 是网卡 ${a.sha}”。绑定表上可不是这么写的。${sw.nom} 丢弃它。
+
+§ DAI : ${a.spa}/${a.sha} absent des liaisons DHCP, jeté
+en DAI: ${a.spa}/${a.sha} missing from the DHCP bindings, dropped
+zh DAI：${a.spa}/${a.sha} 不在 DHCP 绑定表里，已丢弃

@@ -5,6 +5,7 @@ Balisage : # titre du chapitre ; « résumé: … » ; ## section ; ### sous-sec
 cc correction apportée au livre ; ee évolution depuis 2013 ; - ou 1. listes ; | tableau | ; ``` code ;
 @photo ID | légende ; @bande texte:couche | texte:couche (trame dessinée) ; @anim nom clé=valeur ; @tp id ; @projet questions=N tp=a,b defis=anim:N (fiche de bilan du chapitre) ; @labo réseau clé=valeur (puis une ligne par commande : machine: commande => explication) ; @quiz (? + - =)."""
 import re,os,json,html,base64,sys,glob,unicodedata,shlex,shutil,hashlib
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import textes_code
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 esc=lambda s:html.escape(s,quote=False)
 def ligne(s):
@@ -230,7 +231,7 @@ def trad(L):
     t=open(f).read();return json.loads(t[t.index('= {')+2:t.rindex('}')+1])
 def page(L,racine):
     """La page tout-en-un d'une langue : index.html, ses styles, polices, scripts et photos intégrés."""
-    W=R+'/web/';h=open(W+'index.html').read();data=lambda p,t:f'data:{t};base64,'+base64.b64encode(open(p,'rb').read()).decode();D=trad(L)
+    W=R+'/web/';h=open(W+'index.html').read();TC=textes_code.fichiers();data=lambda p,t:f'data:{t};base64,'+base64.b64encode(open(p,'rb').read()).decode();D=trad(L)
     def css(m):
         s=open(W+m[1]).read();return '<style>'+re.sub(r'url\(\.\./(polices/[^)]+)\)',lambda q:f"url({data(W+q[1],'font/woff2' if q[1].endswith('2') else 'font/otf')})",s)+'</style>'
     h=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,h);h=re.sub(r'<link rel="icon" href="([^"]+)"[^>]*>',lambda m:f'<link rel="icon" href="{data(W+m[1],"image/svg+xml")}">',h);h=re.sub(r'<img class="logo" src="([^"]+)"',lambda m:f'<img class="logo" src="{data(W+m[1],"image/svg+xml")}"',h)
@@ -240,6 +241,7 @@ def page(L,racine):
         q=re.match(r'js/langues/(\w+)\.js$',f)
         if q and q[1]!=L: return ''
         s=open(W+f).read()
+        if L!='fr' and f in TC: s=textes_code.traduire(s,textes_code.lire(TC[f]),L,f)[0]
         if 'contenu' in f: s=re.sub(r'img/([\w-]+)\.(jpg|webp)',lambda q:data(f'{W}img/{q[1]}.{q[2]}','image/jpeg' if q[2]=='jpg' else 'image/webp'),s)
         return '<script>'+s.replace('</script','<\\/script')+'</script>'
     h=re.sub(r'<script src="([^"]+)"></script>\n?',js,h)

@@ -1,0 +1,5 @@
+# Les textes de web/js/shell/cmd-nft.js, traduits (voir outils/textes_code.py).
+
+§ Error: le laboratoire ne connaît pas encore la sortie JSON : essayez sans -j\n
+en Error: the lab doesn't know JSON output yet: try without -j\n
+zh Error: 实验室还不支持 JSON 输出：请去掉 -j 再试\n

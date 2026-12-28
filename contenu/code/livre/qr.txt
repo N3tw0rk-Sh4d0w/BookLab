@@ -1,0 +1,5 @@
+# Les textes de web/js/livre/qr.js, traduits (voir outils/textes_code.py).
+
+§ trop de données pour un QR code
+en too much data for a QR code
+zh 数据太多，放不进一个二维码

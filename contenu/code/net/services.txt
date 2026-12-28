@@ -1,0 +1,677 @@
+# Les textes de web/js/net/services.js, traduits (voir outils/textes_code.py).
+
+§ résolveur
+en resolver
+zh 解析器
+
+§ ${prog} demande à ${serveur} : ${type === 'AXFR' ? 'toute la zone ' + sans(nom) : `${type} de ${sans(nom)}`}, par TCP.
+en ${prog} asks ${serveur}: ${type === 'AXFR' ? 'the whole zone ' + sans(nom) : `${type} for ${sans(nom)}`}, over TCP.
+zh ${prog} 通过 TCP 向 ${serveur} 请求：${type === 'AXFR' ? '整个区域 ' + sans(nom) : `${sans(nom)} 的 ${type}`}。
+
+§ ${prog} demande à ${serveur} : « ${type === 'PTR' ? 'Quel nom a ' + sans(nom) : type === 'A' ? 'Quelle est l\'adresse IP de ' + sans(nom) : type === 'AAAA' ? 'Quelle est l\'adresse IPv6 de ' + sans(nom) : `Quel est l'enregistrement ${type} de ` + sans(nom)} ? »
+en ${prog} asks ${serveur}: “${type === 'PTR' ? 'What name does ' + sans(nom) + ' have' : type === 'A' ? 'What is the IP address of ' + sans(nom) : type === 'AAAA' ? 'What is the IPv6 address of ' + sans(nom) : `What is the ${type} record of ` + sans(nom)}?”
+zh ${prog} 问 ${serveur}：“${type === 'PTR' ? sans(nom) + ' 叫什么名字' : type === 'A' ? sans(nom) + ' 的 IP 地址是什么' : type === 'AAAA' ? sans(nom) + ' 的 IPv6 地址是什么' : sans(nom) + ` 的 ${type} 记录是什么`}？”
+
+§ ${nom} est écrit dans le fichier hosts de ${h.nom} : ${m[0]}. Pas besoin du DNS.
+en ${nom} is written in ${h.nom}'s hosts file: ${m[0]}. No need for DNS.
+zh ${nom} 写在 ${h.nom} 的 hosts 文件里：${m[0]}。用不着 DNS。
+
+§ ${nom} est encore dans le cache DNS de ${h.nom} : ${cc.ip}.
+en ${nom} is still in ${h.nom}'s DNS cache: ${cc.ip}.
+zh ${nom} 还在 ${h.nom} 的 DNS 缓存里：${cc.ip}。
+
+§ cache du client DNS Windows
+en Windows DNS client cache
+zh Windows DNS 客户端缓存
+
+§ parenthèse non refermée
+en unclosed parenthesis
+zh 括号没有闭合
+
+§ near '${v[0]}': not a valid number (MX attend une priorité)
+en near '${v[0]}': not a valid number (MX expects a priority)
+zh near '${v[0]}': not a valid number（MX 需要一个优先级）
+
+§ DS attend : numéro de clé, algorithme, type d\'empreinte, empreinte
+en DS expects: key tag, algorithm, digest type, digest
+zh DS 需要：密钥标签、算法、摘要类型、摘要
+
+§ CAA attend : drapeau étiquette "valeur"
+en CAA expects: flag tag "value"
+zh CAA 需要：标志 标签 "值"
+
+§ HTTPS attend : priorité cible [alpn="h3,h2"]
+en HTTPS expects: priority target [alpn="h3,h2"]
+zh HTTPS 需要：优先级 目标 [alpn="h3,h2"]
+
+§ SOA incomplet : il faut serial, refresh, retry, expire et minimum
+en incomplete SOA: serial, refresh, retry, expire and minimum are needed
+zh SOA 不完整：需要 serial、refresh、retry、expire 和 minimum
+
+§ port 53 déjà utilisé
+en port 53 already in use
+zh 端口 53 已被占用
+
+§ ${h.nom} répond : « Ce nom n'existe pas. »
+en ${h.nom} replies: “This name doesn't exist.”
+zh ${h.nom} 回答：“这个名字不存在。”
+
+§ ${h.nom} refuse ou échoue (${D.RCODE[r.rcode]}).
+en ${h.nom} refuses or fails (${D.RCODE[r.rcode]}).
+zh ${h.nom} 拒绝或失败（${D.RCODE[r.rcode]}）。
+
+§ ${h.nom} répond : « ${sans(r.an[0].name)} → ${D.texte(r.an.filter(x => x.type !== 'RRSIG').pop() || r.an[0])}${r.an.length > 1 ? `, ${r.an.length} enregistrements` : ''}${r.an.some(x => x.type === 'RRSIG') ? ', signatures comprises' : ''}. »
+en ${h.nom} replies: “${sans(r.an[0].name)} → ${D.texte(r.an.filter(x => x.type !== 'RRSIG').pop() || r.an[0])}${r.an.length > 1 ? `, ${r.an.length} records` : ''}${r.an.some(x => x.type === 'RRSIG') ? ', signatures included' : ''}.”
+zh ${h.nom} 回答：“${sans(r.an[0].name)} → ${D.texte(r.an.filter(x => x.type !== 'RRSIG').pop() || r.an[0])}${r.an.length > 1 ? `，共 ${r.an.length} 条记录` : ''}${r.an.some(x => x.type === 'RRSIG') ? '，含签名' : ''}。”
+
+§ ${h.nom} ne connaît pas la réponse, mais il sait qui demander : « Va voir ${sans(r.ns[0].data)}, il s'occupe de ${sans(r.ns[0].name) || 'la racine'}. »
+en ${h.nom} doesn't know the answer, but knows who to ask: “Go and see ${sans(r.ns[0].data)}, it looks after ${sans(r.ns[0].name) || 'the root'}.”
+zh ${h.nom} 不知道答案，但知道该问谁：“去找 ${sans(r.ns[0].data)}，${sans(r.ns[0].name) || '根'} 归它管。”
+
+§ ${h.nom} répond : « Ce nom existe, mais sans enregistrement de ce type. »
+en ${h.nom} replies: “This name exists, but has no record of that type.”
+zh ${h.nom} 回答：“这个名字存在，但没有这种类型的记录。”
+
+§ ${h.nom} apprend que la zone ${sans(Q.name)} a changé : il va la recopier.
+en ${h.nom} learns that zone ${sans(Q.name)} has changed: it will copy it again.
+zh ${h.nom} 得知区域 ${sans(Q.name)} 有变化：它要重新复制一份。
+
+§ NOTIFY reçu
+en NOTIFY received
+zh 收到 NOTIFY
+
+§ La zone ${sans(z.nom)} n'a pas pu être chargée : ${h.nom} ne peut pas répondre.
+en Zone ${sans(z.nom)} could not be loaded: ${h.nom} can't answer.
+zh 区域 ${sans(z.nom)} 加载失败：${h.nom} 无法回答。
+
+§ ${h.nom} est responsable de ${sans(z.nom) || 'la racine'} : il cherche ${Q.type} ${sans(Q.name)} dans son fichier de zone.
+en ${h.nom} is in charge of ${sans(z.nom) || 'the root'}: it looks for ${Q.type} ${sans(Q.name)} in its zone file.
+zh ${h.nom} 负责 ${sans(z.nom) || '根'}：它在自己的区域文件里查找 ${Q.type} ${sans(Q.name)}。
+
+§ ${h.nom} ne s'occupe pas de ${sans(Q.name)} et ne cherche pas pour les inconnus : il refuse.
+en ${h.nom} doesn't look after ${sans(Q.name)} and doesn't search on behalf of strangers: it refuses.
+zh ${h.nom} 不管 ${sans(Q.name)}，也不替陌生人查询：它拒绝了。
+
+§ REFUSED : récursion non autorisée
+en REFUSED: recursion not allowed
+zh REFUSED：不允许递归
+
+§ la racine
+en the root
+zh 根
+
+§ ${h.nom} vérifie les signatures DNSSEC… et la chaîne est cassée : ${fin.raison}. Il refuse de répondre plutôt que de donner une réponse peut-être fausse.
+en ${h.nom} checks the DNSSEC signatures… and the chain is broken: ${fin.raison}. It refuses to answer rather than give an answer that might be false.
+zh ${h.nom} 检查 DNSSEC 签名……信任链断了：${fin.raison}。它宁可不回答，也不给出可能有假的答案。
+
+§ ${h.nom} vérifie les signatures DNSSEC, maillon par maillon : ${ch}. Tout est signé et tout concorde : la réponse est authentique.
+en ${h.nom} checks the DNSSEC signatures, link by link: ${ch}. Everything is signed and everything matches: the answer is genuine.
+zh ${h.nom} 一环一环地检查 DNSSEC 签名：${ch}。全部签了名，全部吻合：答案是真实的。
+
+§ ${h.nom} cherche des signatures DNSSEC : ${fin.raison}. La réponse est transmise, mais sans garantie.
+en ${h.nom} looks for DNSSEC signatures: ${fin.raison}. The answer is passed on, but without any guarantee.
+zh ${h.nom} 寻找 DNSSEC 签名：${fin.raison}。答案照样转发，但没有任何保证。
+
+§ ${h.nom} a déjà la réponse pour ${sans(nom)} dans son cache : pas besoin de chercher.
+en ${h.nom} already has the answer for ${sans(nom)} in its cache: no need to look.
+zh ${h.nom} 的缓存里已经有 ${sans(nom)} 的答案：不用再查了。
+
+§ ${h.nom} ne sait rien de ${sans(nom)} : il part de la racine du DNS.
+en ${h.nom} knows nothing about ${sans(nom)}: it starts from the root of the DNS.
+zh ${h.nom} 对 ${sans(nom)} 一无所知：它从 DNS 的根开始。
+
+§ ${h.nom} sait déjà qui s'occupe de ${sans(zone)} : il va directement lui demander.
+en ${h.nom} already knows who looks after ${sans(zone)}: it goes straight there to ask.
+zh ${h.nom} 已经知道谁管 ${sans(zone)}：直接去问它。
+
+§ résolution itérative de ${nom} à partir de ${zone}
+en iterative resolution of ${nom} starting from ${zone}
+zh 从 ${zone} 开始迭代解析 ${nom}
+
+§ ${h.nom} répond dans HTTPS : ${code}.
+en ${h.nom} replies inside HTTPS: ${code}.
+zh ${h.nom} 在 HTTPS 里回答：${code}。
+
+§ ${h.nom} déballe la requête HTTPS : à l'intérieur, une question DNS ordinaire.
+en ${h.nom} unwraps the HTTPS request: inside, an ordinary DNS question.
+zh ${h.nom} 拆开 HTTPS 请求：里面是一个普通的 DNS 问题。
+
+§ ${prog} glisse sa question DNS (${Q.type} ${sans(Q.name)}) dans une requête HTTPS. Vue de l'extérieur, c'est du trafic Web chiffré comme un autre.
+en ${prog} slips its DNS question (${Q.type} ${sans(Q.name)}) into an HTTPS request. From the outside, it's encrypted web traffic like any other.
+zh ${prog} 把 DNS 问题（${Q.type} ${sans(Q.name)}）塞进一个 HTTPS 请求。从外面看，它和其他加密网页流量没什么两样。
+
+§ ${prog} envoie sa question DNS (${Q.type} ${sans(Q.name)}) dans un tunnel TLS. Seuls ${prog} et ${serveur} peuvent la lire.
+en ${prog} sends its DNS question (${Q.type} ${sans(Q.name)}) through a TLS tunnel. Only ${prog} and ${serveur} can read it.
+zh ${prog} 通过 TLS 隧道发送 DNS 问题（${Q.type} ${sans(Q.name)}）。只有 ${prog} 和 ${serveur} 能读懂。
+
+§ ${h.nom} envoie toute la zone ${sans(Q.name)} : ${r.an.length} enregistrements.
+en ${h.nom} sends the whole zone ${sans(Q.name)}: ${r.an.length} records.
+zh ${h.nom} 发送整个区域 ${sans(Q.name)}：${r.an.length} 条记录。
+
+§ zone ${sans(z.nom)}/IN: serial ${z.soa.serial} à jour
+en zone ${sans(z.nom)}/IN: serial ${z.soa.serial} up to date
+zh 区域 ${sans(z.nom)}/IN：serial ${z.soa.serial} 已是最新
+
+§ Le numéro de série n'a pas augmenté (${soa.data.serial}) : ${h.nom} garde sa copie.
+en The serial number hasn't gone up (${soa.data.serial}): ${h.nom} keeps its copy.
+zh 序列号没有增加（${soa.data.serial}）：${h.nom} 保留自己的副本。
+
+§ ${h.nom} a recopié la zone ${sans(z.nom)} : il pourra répondre lui aussi.
+en ${h.nom} has copied zone ${sans(z.nom)}: it can answer too now.
+zh ${h.nom} 复制了区域 ${sans(z.nom)}：现在它也能回答了。
+
+§ AXFR terminé, serial ${soa.data.serial}
+en AXFR complete, serial ${soa.data.serial}
+zh AXFR 完成，serial ${soa.data.serial}
+
+§ ${h.nom} prévient ${ip} : « La zone ${sans(z.nom)} a changé. »
+en ${h.nom} warns ${ip}: “Zone ${sans(z.nom)} has changed.”
+zh ${h.nom} 通知 ${ip}：“区域 ${sans(z.nom)} 变了。”
+
+§ DHCPRELEASE of ${b.ip} on ${dev} to ${b.serveur} port 67\n
+
+§ ${h.nom} rend son adresse ${b.ip} au serveur.
+en ${h.nom} gives its address ${b.ip} back to the server.
+zh ${h.nom} 把地址 ${b.ip} 还给服务器。
+
+§ dhclient: déjà en cours\n
+en dhclient: already running\n
+zh dhclient: 已在运行\n
+
+§ DHCPDISCOVER on ${dev} to 255.255.255.255 port 67 interval ${d / 1000}\n
+
+§ ${h.nom} n'a pas d'adresse. Il crie : « Y a-t-il un serveur DHCP ici ? »
+en ${h.nom} has no address. It shouts: “Is there a DHCP server here?”
+zh ${h.nom} 没有地址。它大喊：“这里有 DHCP 服务器吗？”
+
+§ ${of.serveur} propose ${of.yiaddr}. ${h.nom} accepte la première offre reçue.
+en ${of.serveur} offers ${of.yiaddr}. ${h.nom} accepts the first offer received.
+zh ${of.serveur} 提供 ${of.yiaddr}。${h.nom} 接受收到的第一个提议。
+
+§ DHCPREQUEST for ${of.yiaddr} on ${dev} to 255.255.255.255 port 67\n
+
+§ ${h.nom} annonce à tous : « Je prends ${of.yiaddr}, proposée par ${of.serveur}. »
+en ${h.nom} announces to everyone: “I'm taking ${of.yiaddr}, offered by ${of.serveur}.”
+zh ${h.nom} 向所有人宣布：“我要 ${of.serveur} 提供的 ${of.yiaddr}。”
+
+§ DHCPREQUEST en diffusion : les autres serveurs comprennent qu\'ils ne sont pas retenus
+en DHCPREQUEST as a broadcast: the other servers understand they weren't chosen
+zh DHCPREQUEST 以广播发出：其他服务器就知道自己没被选中
+
+§ pas de confirmation\n
+en no confirmation\n
+zh 没有确认\n
+
+§ bail de ${ak.bail} s, renouvellement à ${ak.bail / 2} s
+en lease of ${ak.bail} s, renewal at ${ak.bail / 2} s
+zh 租期 ${ak.bail} 秒，${ak.bail / 2} 秒时续租
+
+§ port 67 déjà utilisé
+en port 67 already in use
+zh 端口 67 已被占用
+
+§ ${h.nom} reçoit une demande venue du réseau de ${q.giaddr}, mais aucun bloc « subnet » de sa configuration ne le couvre : il ne répond pas.
+en ${h.nom} receives a request from the ${q.giaddr} network, but no “subnet” block in its configuration covers it: it doesn't answer.
+zh ${h.nom} 收到一个来自 ${q.giaddr} 网络的请求，但配置里没有哪个 “subnet” 块覆盖它：于是不回应。
+
+§ Le message passe à UDP : port source 67, port destination 68.
+en The message moves to UDP: source port 67, destination port 68.
+zh 消息交给 UDP：源端口 67，目的端口 68。
+
+§ La demande est passée par un relais (${q.giaddr}) : la réponse lui revient directement, en unicast, et c'est lui qui la remettra au client.
+en The request went through a relay (${q.giaddr}): the reply goes straight back to it, as unicast, and the relay hands it to the client.
+zh 请求经过了一个中继（${q.giaddr}）：回复以单播直接发回给它，由它转交给客户端。
+
+§ Réponse à tout le réseau.
+en Reply to the whole network.
+zh 回复给整个网络。
+
+§ ${q.hote || 'Le client'} n'a pas encore d'adresse, mais on connaît sa carte : la trame lui est envoyée directement.
+en ${q.hote || 'The client'} doesn't have an address yet, but its card is known: the frame is sent straight to it.
+zh ${q.hote || '客户端'} 还没有地址，但它的网卡是已知的：帧直接发给它。
+
+§ ${h.nom} n'a plus une seule adresse à distribuer !
+en ${h.nom} doesn't have a single address left to hand out!
+zh ${h.nom} 一个可分配的地址都不剩了！
+
+§ DHCPOFFER on ${ip} to ${q.chaddr}${nom} via ${via}
+
+§ ${h.nom} propose l'adresse ${ip}, libre dans sa plage.
+en ${h.nom} offers address ${ip}, free in its range.
+zh ${h.nom} 提供地址 ${ip}，这是它地址池里的空闲地址。
+
+§ Le client a choisi un autre serveur (${q.serveur}) : ${h.nom} reprend son offre.
+en The client chose another server (${q.serveur}): ${h.nom} withdraws its offer.
+zh 客户端选了另一台服务器（${q.serveur}）：${h.nom} 收回它的提议。
+
+§ offre retirée
+en offer withdrawn
+zh 提议已撤回
+
+§ DHCPNAK on ${ip} to ${q.chaddr} via ${via}
+
+§ ${h.nom} refuse : ${ip} n'est pas disponible.
+en ${h.nom} refuses: ${ip} is not available.
+zh ${h.nom} 拒绝：${ip} 不可用。
+
+§ DHCPACK on ${ip} to ${q.chaddr}${nom} via ${via}
+
+§ ${h.nom} confirme : ${ip} est à vous pour ${c.bail >= 3600 ? Math.round(c.bail / 360) / 10 + ' h' : c.bail + ' s'}.
+en ${h.nom} confirms: ${ip} is yours for ${c.bail >= 3600 ? Math.round(c.bail / 360) / 10 + ' h' : c.bail + ' s'}.
+zh ${h.nom} 确认：${ip} 归您使用 ${c.bail >= 3600 ? Math.round(c.bail / 360) / 10 + ' 小时' : c.bail + ' 秒'}。
+
+§ ${h.nom} récupère l'adresse ${q.ciaddr}.
+en ${h.nom} takes back address ${q.ciaddr}.
+zh ${h.nom} 收回地址 ${q.ciaddr}。
+
+§ bail libéré
+en lease released
+zh 租约已释放
+
+§ accolades mal refermées
+en badly closed braces
+zh 花括号没有正确闭合
+
+§ Address range ${a} to ${b} not on net ${m[1]}/${m[2]}!
+
+§ ${h.nom} est un relais : il écrit sa propre adresse (${gi}) dans le champ giaddr, pour que le serveur sache de quel réseau vient la demande, puis il la transmet à ${a}, en unicast. Un routeur ne fait jamais suivre une diffusion.
+en ${h.nom} is a relay: it writes its own address (${gi}) in the giaddr field, so the server knows which network the request came from, then passes it on to ${a}, as unicast. A router never forwards a broadcast.
+zh ${h.nom} 是一个中继：它把自己的地址（${gi}）写进 giaddr 字段，让服务器知道请求来自哪个网络，然后以单播转给 ${a}。路由器从不转发广播。
+
+§ ${h.nom} reçoit la réponse du serveur et la remet sur le réseau ${f.nom}, celui d'où venait la demande.
+en ${h.nom} receives the server's reply and puts it back on the ${f.nom} network, the one the request came from.
+zh ${h.nom} 收到服务器的回复，把它放回请求来源的 ${f.nom} 网络。
+
+§ relais : réponse vers ${f.nom}
+en relay: reply towards ${f.nom}
+zh 中继：回复发往 ${f.nom}
+
+§ No subnet declaration for any interface.\nNot configured to listen on any interfaces!
+
+§ dnsmasq - relais DNS et serveur DHCP
+en dnsmasq - DNS relay and DHCP server
+zh dnsmasq - DNS 中继和 DHCP 服务器
+
+§ dhcp-range ${a} : aucune interface dans ce réseau
+en dhcp-range ${a}: no interface on this network
+zh dhcp-range ${a}：这个网络里没有接口
+
+§ ${h.nom} ignore la question : elle est arrivée par ${m.dev}, et dnsmasq ne sert que ${dev}.
+en ${h.nom} ignores the question: it came in on ${m.dev}, and dnsmasq only serves ${dev}.
+zh ${h.nom} 忽略这个问题：它是从 ${m.dev} 进来的，而 dnsmasq 只服务 ${dev}。
+
+§ ignorée (interface=${dev})
+en ignored (interface=${dev})
+zh 已忽略（interface=${dev}）
+
+§ réponse du relais DNS
+en reply from the DNS relay
+zh DNS 中继的回答
+
+§ ${h.nom} a déjà la réponse dans son cache.
+en ${h.nom} already has the answer in its cache.
+zh ${h.nom} 的缓存里已经有答案了。
+
+§ ${h.nom} ne sait pas. Il transmet la question au DNS du fournisseur d'accès, ${f}.
+en ${h.nom} doesn't know. It passes the question on to the internet provider's DNS, ${f}.
+zh ${h.nom} 不知道。它把问题转给网络服务商的 DNS：${f}。
+
+§ Avant de parler, on se met d'accord sur un secret. ${h.nom} envoie ClientHello, avec le nom du site en clair (SNI).
+en Before talking, they agree on a secret. ${h.nom} sends ClientHello, with the site's name in clear (SNI).
+zh 开口之前，先商定一个秘密。${h.nom} 发送 ClientHello，网站名以明文写在里面（SNI）。
+
+§ ${h.nom} refuse le certificat présenté (${v.raison}). Au lieu de terminer la poignée de main, il envoie une alerte, chiffrée, et raccroche.
+en ${h.nom} rejects the certificate presented (${v.raison}). Instead of finishing the handshake, it sends an alert, encrypted, and hangs up.
+zh ${h.nom} 拒绝了对方出示的证书（${v.raison}）。它没有完成握手，而是发出一个加密的警报，然后挂断。
+
+§ TLS Alert ${v.alerte} (chiffrée)
+en TLS Alert ${v.alerte} (encrypted)
+zh TLS Alert ${v.alerte}（已加密）
+
+§ ${h.nom} a vérifié le certificat de ${nomCert} : il est signé par une autorité de confiance et porte le bon nom. La conversation devient secrète.
+en ${h.nom} has checked ${nomCert}'s certificate: it's signed by a trusted authority and bears the right name. The conversation becomes secret.
+zh ${h.nom} 检查了 ${nomCert} 的证书：由可信机构签发，名字也对。对话从此保密。
+
+§ ${h.nom} termine la poignée de main : la conversation devient secrète.
+en ${h.nom} finishes the handshake: the conversation becomes secret.
+zh ${h.nom} 完成握手：对话从此保密。
+
+§ TLS Finished (chiffré)
+en TLS Finished (encrypted)
+zh TLS Finished（已加密）
+
+§ ${h.nom} répond ServerHello, puis envoie son certificat, déjà chiffré.
+en ${h.nom} replies ServerHello, then sends its certificate, already encrypted.
+zh ${h.nom} 回复 ServerHello，然后发送证书，此时已经加密。
+
+§ Created
+
+§ Found
+
+§ Unauthorized
+
+§ Forbidden
+
+§ AH00526: Syntax error on line ${i + 1} of ${p}:\n${m}
+
+§ ${h.nom} répond ${code} : ${dit}
+en ${h.nom} replies ${code}: ${dit}
+zh ${h.nom} 回复 ${code}：${dit}
+
+§ adresse de l\'application illisible.
+en unreadable application address.
+zh 应用地址无法识别。
+
+§ Apache ne sert pas cette page lui-même : il passe la demande à l'application qui écoute sur ${ip}:${port}.
+en Apache doesn't serve this page itself: it passes the request to the application listening on ${ip}:${port}.
+zh 这个页面 Apache 不自己提供：它把请求转给监听在 ${ip}:${port} 的应用。
+
+§ l'application ne répond pas sur ${ip}:${port}.
+en the application isn't answering on ${ip}:${port}.
+zh 应用在 ${ip}:${port} 上没有响应。
+
+§ Apache refait la demande « ${q.m} ${chemin} » auprès de l'application, et ajoute X-Forwarded-For : ${xf}, la vraie adresse du visiteur.
+en Apache repeats the request “${q.m} ${chemin}” to the application, and adds X-Forwarded-For: ${xf}, the visitor's real address.
+zh Apache 向应用重新发出请求 “${q.m} ${chemin}”，并加上 X-Forwarded-For: ${xf}，即访客的真实地址。
+
+§ HTTP/1.1 ${q.m} ${chemin} (relayé)
+en HTTP/1.1 ${q.m} ${chemin} (relayed)
+zh HTTP/1.1 ${q.m} ${chemin}（转发）
+
+§ l\'application a raccroché sans répondre.
+en the application hung up without answering.
+zh 应用没有回应就挂断了。
+
+§ ${h.nom} transmet au visiteur la réponse de l'application : ${code} ${RAISON[code] || ''}.
+en ${h.nom} passes the application's reply on to the visitor: ${code} ${RAISON[code] || ''}.
+zh ${h.nom} 把应用的回复转给访客：${code} ${RAISON[code] || ''}。
+
+§ requête incomprise.
+en request not understood.
+zh 请求无法理解。
+
+§ l\'en-tête Host est obligatoire en HTTP/1.1.
+en the Host header is required in HTTP/1.1.
+zh HTTP/1.1 必须带 Host 头。
+
+§ Plusieurs sites sur ce serveur : l'en-tête « Host: ${nom || '(absent)'} » désigne ${v.servername || 'le site par défaut'}.
+en Several sites on this server: the header “Host: ${nom || '(missing)'}” points to ${v.servername || 'the default site'}.
+zh 这台服务器上有好几个网站：头部 “Host: ${nom || '（缺失）'}” 指向 ${v.servername || '默认网站'}。
+
+§ L'autorité de certification vient vérifier que ce serveur répond bien pour ${nom} : ${h.nom} lui donne la preuve préparée par certbot.
+en The certificate authority comes to check that this server really answers for ${nom}: ${h.nom} gives it the proof prepared by certbot.
+zh 证书颁发机构来核实这台服务器确实对应 ${nom}：${h.nom} 交出 certbot 准备好的证明。
+
+§ défi HTTP-01 ${url.split('/').pop().slice(0, 12)}…
+en HTTP-01 challenge ${url.split('/').pop().slice(0, 12)}…
+zh HTTP-01 质询 ${url.split('/').pop().slice(0, 12)}…
+
+§ ${h.nom} renvoie la preuve demandée par l'autorité.
+en ${h.nom} sends back the proof the authority asked for.
+zh ${h.nom} 送回机构要求的证明。
+
+§ ce site est passé en HTTPS : il renvoie vers https://${nom}${url}.
+en this site has moved to HTTPS: it redirects to https://${nom}${url}.
+zh 这个网站已经改用 HTTPS：它重定向到 https://${nom}${url}。
+
+§ la page a déménagé vers ${q[1]}.
+en the page has moved to ${q[1]}.
+zh 页面已搬到 ${q[1]}。
+
+§ Apache sait qu\'il doit relayer, mais ne sait pas parler HTTP à l\'application (module proxy_http absent).
+en Apache knows it must relay, but can't speak HTTP to the application (proxy_http module missing).
+zh Apache 知道要转发，却没法用 HTTP 和应用对话（缺少 proxy_http 模块）。
+
+§ ${h.nom} indique les méthodes acceptées : OPTIONS, HEAD, GET, POST.
+en ${h.nom} lists the accepted methods: OPTIONS, HEAD, GET, POST.
+zh ${h.nom} 列出接受的方法：OPTIONS、HEAD、GET、POST。
+
+§ méthode non autorisée.
+en method not allowed.
+zh 方法不允许。
+
+§ The requested URL was not found on this server.
+
+§ rien à l'adresse ${u} (fichier ${p}).
+en nothing at address ${u} (file ${p}).
+zh 地址 ${u} 上什么也没有（文件 ${p}）。
+
+§ accès interdit à ${u}.
+en access to ${u} forbidden.
+zh 禁止访问 ${u}。
+
+§ c\'est un dossier, il manque la barre finale.
+en it's a folder, the trailing slash is missing.
+zh 这是个文件夹，末尾少了斜杠。
+
+§ pas de page d\'accueil, et la liste des fichiers est interdite.
+en no home page, and listing the files is forbidden.
+zh 没有首页，而且禁止列出文件。
+
+§ Aucune page d'accueil dans ce dossier : ${h.nom} envoie la liste des fichiers.
+en No home page in this folder: ${h.nom} sends the list of files.
+zh 这个文件夹里没有首页：${h.nom} 发送文件列表。
+
+§ ${h.nom} a trouvé le fichier ${p} et l'envoie : 200 OK.
+en ${h.nom} found the file ${p} and sends it: 200 OK.
+zh ${h.nom} 找到了文件 ${p} 并发送：200 OK。
+
+§ autosigné : personne ne s\'en porte garant
+en self-signed: nobody vouches for it
+zh 自签名：没有任何人为它担保
+
+§ signé par une autorité inconnue
+en signed by an unknown authority
+zh 由未知机构签发
+
+§ expiré
+en expired
+zh 已过期
+
+§ pas encore valable
+en not valid yet
+zh 尚未生效
+
+§ il n'est pas au nom de ${nom}
+en it isn't in the name of ${nom}
+zh 它不是颁给 ${nom} 的
+
+§ URL malformée
+en malformed URL
+zh URL 格式错误
+
+§ ${prog} écrit sa demande : « ${meth} ${ch} », pour le site ${o.hote || hote}${version === '2' ? ', en HTTP/2' : ''}${o.corps ? `, avec ${U.utf8(o.corps).length} octets de données` : ''}.
+en ${prog} writes its request: “${meth} ${ch}”, for the site ${o.hote || hote}${version === '2' ? ', over HTTP/2' : ''}${o.corps ? `, with ${U.utf8(o.corps).length} bytes of data` : ''}.
+zh ${prog} 写好请求：“${meth} ${ch}”，发给网站 ${o.hote || hote}${version === '2' ? '，使用 HTTP/2' : ''}${o.corps ? `，附带 ${U.utf8(o.corps).length} 字节数据` : ''}。
+
+§ sortie du terminal distant
+en remote terminal output
+zh 远程终端输出
+
+§ Password: 
+
+§ ${h.nom} ouvre un terminal pour ${deja} et envoie le message d'accueil.
+en ${h.nom} opens a terminal for ${deja} and sends the welcome message.
+zh ${h.nom} 为 ${deja} 打开一个终端，并发送欢迎信息。
+
+§ ${h.nom} renvoie l'affichage du terminal.
+en ${h.nom} sends back the terminal display.
+zh ${h.nom} 送回终端的显示内容。
+
+§ serveur telnet (accès à distance NON chiffré)
+en telnet server (UNENCRYPTED remote access)
+zh telnet 服务器（未加密的远程访问）
+
+§ port 23 déjà utilisé
+en port 23 already in use
+zh 端口 23 已被占用
+
+§ ${h.nom} se présente : serveur SSH version 2.
+en ${h.nom} introduces itself: SSH server version 2.
+zh ${h.nom} 自我介绍：SSH 服务器，版本 2。
+
+§ bannière SSH
+en SSH banner
+zh SSH 标识
+
+§ ${h.nom} envoie sa part du secret : les deux machines peuvent chiffrer.
+en ${h.nom} sends its share of the secret: both machines can encrypt.
+zh ${h.nom} 发送它那一份秘密：两台机器都可以加密了。
+
+§ échange de clés curve25519-sha256
+en curve25519-sha256 key exchange
+zh curve25519-sha256 密钥交换
+
+§ port 22 déjà utilisé
+en port 22 already in use
+zh 端口 22 已被占用
+
+§ ${h.nom} se présente à son tour.
+en ${h.nom} introduces itself in turn.
+zh ${h.nom} 也自我介绍。
+
+§ ${h.nom} envoie sa part du secret.
+en ${h.nom} sends its share of the secret.
+zh ${h.nom} 发送它那一份秘密。
+
+§ ${h.nom} : MariaDB se présente (version, puis un défi pour le mot de passe).
+en ${h.nom}: MariaDB introduces itself (version, then a challenge for the password).
+zh ${h.nom}：MariaDB 自我介绍（版本号，然后是密码质询）。
+
+§ port 3306 déjà utilisé
+en port 3306 already in use
+zh 端口 3306 已被占用
+
+§ Gari
+
+§ Ananas pain de sucre
+
+§ Piment
+
+§ <!doctype html>\n<html lang="fr"><head><meta charset="utf-8"><title>Le petit marché</title></head>\n<body>\n<h1>Le petit marché</h1>\n<ul>\n${PRODUITS.map(p => `<li>${p.nom} : ${p.prix} F CFA</li>`).join('\n')}\n</ul>\n<p>Votre panier : ${l}.</p>\n</body></html>\n
+
+§ Le petit marché (application FastAPI, servie par uvicorn)
+
+§ L'application reçoit « ${q.m} ${q.url} » de ${k.rip}${q.E['x-forwarded-for'] ? ` (relayé par Apache pour ${q.E['x-forwarded-for']})` : ''}${q.E.cookie ? ', avec un cookie' : ''}.
+en The application receives “${q.m} ${q.url}” from ${k.rip}${q.E['x-forwarded-for'] ? ` (relayed by Apache for ${q.E['x-forwarded-for']})` : ''}${q.E.cookie ? ', with a cookie' : ''}.
+zh 应用收到来自 ${k.rip} 的 “${q.m} ${q.url}”${q.E['x-forwarded-for'] ? `（由 Apache 代 ${q.E['x-forwarded-for']} 转发）` : ''}${q.E.cookie ? '，带有 cookie' : ''}。
+
+§ L'application répond ${r.code} ${RAISON[r.code]}${r.nouveau ? ', et ouvre une session : elle dépose un cookie' : ''}.
+en The application replies ${r.code} ${RAISON[r.code]}${r.nouveau ? ', and opens a session: it sets a cookie' : ''}.
+zh 应用回复 ${r.code} ${RAISON[r.code]}${r.nouveau ? '，并开启一个会话：设置了一个 cookie' : ''}。
+
+§ ERROR:    [Errno 98] error while attempting to bind on address (\'127.0.0.1\', 8000): address already in use
+
+§ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+§ ${prog} reçoit « ${q.m} ${q.url} » de ${k.rip}.
+en ${prog} receives “${q.m} ${q.url}” from ${k.rip}.
+zh ${prog} 收到来自 ${k.rip} 的 “${q.m} ${q.url}”。
+
+§ ${prog} répond ${r.code} ${RAISON[r.code]}.
+en ${prog} replies ${r.code} ${RAISON[r.code]}.
+zh ${prog} 回复 ${r.code} ${RAISON[r.code]}。
+
+§ traefik/whoami - un serveur Web qui dit qui il est
+en traefik/whoami - a web server that says who it is
+zh traefik/whoami - 一个报出自己身份的 Web 服务器
+
+§ ${h.sim.date().toISOString().slice(0, 19).replace('T', ' ').replace(/-/g, '/')} Starting up on port 80
+
+§ [Unit]\nDescription=Le petit marché (application FastAPI, servie par uvicorn)\nAfter=network.target\n\n[Service]\nUser=www-data\nWorkingDirectory=/srv/marche\nExecStart=/srv/marche/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000\nRestart=on-failure\n\n[Install]\nWantedBy=multi-user.target\n
+
+§ L'autorité lit l'enregistrement CAA de ${n} : ${caa.map(r => r.data.value).join(', ')}.
+en The authority reads ${n}'s CAA record: ${caa.map(r => r.data.value).join(', ')}.
+zh 机构读取 ${n} 的 CAA 记录：${caa.map(r => r.data.value).join('、')}。
+
+§ L'autorité vient chercher la preuve sur ${u}.
+en The authority comes to fetch the proof from ${u}.
+zh 机构到 ${u} 来取证明。
+
+§ Boulder, l\'autorité de certification ACME
+en Boulder, the ACME certificate authority
+zh Boulder，ACME 证书颁发机构
+
+§ L'autorité reçoit une demande de certificat pour ${D.join(', ')}.
+en The authority receives a certificate request for ${D.join(', ')}.
+zh 机构收到为 ${D.join('、')} 申请证书的请求。
+
+§ Tout est vérifié : l'autorité signe un certificat pour ${D.join(', ')}, valable 90 jours.
+en Everything checks out: the authority signs a certificate for ${D.join(', ')}, valid for 90 days.
+zh 全部核实无误：机构为 ${D.join('、')} 签发证书，有效期 90 天。
+
+§ certificat émis par E6
+en certificate issued by E6
+zh 由 E6 签发的证书
+
+§ L'autorité répond ${r.code} ${RAISON[r.code] || ''}.
+en The authority replies ${r.code} ${RAISON[r.code] || ''}.
+zh 机构回复 ${r.code} ${RAISON[r.code] || ''}。
+
+§ port 443 déjà utilisé
+en port 443 already in use
+zh 端口 443 已被占用
+
+§ zone ${nom} : renvoi
+en zone ${nom}: referral
+zh 区域 ${nom}：转介
+
+§ cache : ${type} ${nom}, TTL restant ${c[0].ttl} s
+en cache: ${type} ${nom}, TTL left ${c[0].ttl} s
+zh 缓存：${type} ${nom}，TTL 剩余 ${c[0].ttl} 秒
+
+§ DoH ${l1.split(' ')[0]} /dns-query, ${corps.length} octets
+en DoH ${l1.split(' ')[0]} /dns-query, ${corps.length} bytes
+zh DoH ${l1.split(' ')[0]} /dns-query，${corps.length} 字节
+
+§ AXFR inutile
+en AXFR not needed
+zh 无需 AXFR
+
+§ DHCPOFFER ${of.yiaddr}, bail ${of.bail} s
+en DHCPOFFER ${of.yiaddr}, lease ${of.bail} s
+zh DHCPOFFER ${of.yiaddr}，租期 ${of.bail} 秒
+
+§ ${h.nom} s'appelle maintenant ${ak.yiaddr}. Sortie : ${ak.routeur || 'aucune'}. DNS : ${(ak.dns || []).join(', ') || 'aucun'}.
+en ${h.nom} is now called ${ak.yiaddr}. Way out: ${ak.routeur || 'none'}. DNS: ${(ak.dns || []).join(', ') || 'none'}.
+zh ${h.nom} 现在的地址是 ${ak.yiaddr}。出口：${ak.routeur || '无'}。DNS：${(ak.dns || []).join('、') || '无'}。
+
+§ UDP 67 → 68, ${b.length} octets
+en UDP 67 → 68, ${b.length} bytes
+zh UDP 67 → 68，${b.length} 字节
+
+§ relais : giaddr=${gi} → ${a}
+en relay: giaddr=${gi} → ${a}
+zh 中继：giaddr=${gi} → ${a}
+
+§ cache : ${k}
+en cache: ${k}
+zh 缓存：${k}
+
+§ HTTP ${r.code} ${RAISON[r.code]}, ${n} octets
+en HTTP ${r.code} ${RAISON[r.code]}, ${n} bytes
+zh HTTP ${r.code} ${RAISON[r.code]}，${n} 字节
+
+§ VirtualHost ${v.servername || '(défaut)'}, DocumentRoot ${v.documentroot}
+en VirtualHost ${v.servername || '(default)'}, DocumentRoot ${v.documentroot}
+zh VirtualHost ${v.servername || '（默认）'}, DocumentRoot ${v.documentroot}
+
+§ subnet ${m[1]} netmask ${m[2]} : masque invalide
+en subnet ${m[1]} netmask ${m[2]}: invalid mask
+zh subnet ${m[1]} netmask ${m[2]}：掩码无效
+
+§ forward vers ${f}
+en forward to ${f}
+zh 转发到 ${f}
+
+§ accueil MariaDB
+en MariaDB greeting
+zh MariaDB 问候
+
+§ service echo (port 7)
+en echo service (port 7)
+zh echo 服务（端口 7）
+
+§ commande ACME : ${D.join(', ')}
+en ACME order: ${D.join(', ')}
+zh ACME 订单：${D.join('、')}

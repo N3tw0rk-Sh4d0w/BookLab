@@ -1,0 +1,125 @@
+# Les textes de web/js/net/tcp.js, traduits (voir outils/textes_code.py).
+
+§ attend la réponse du serveur
+en waiting for the server's reply
+zh 等待服务器回应
+
+§ a reçu une demande, attend la confirmation
+en received a request, waiting for confirmation
+zh 收到请求，等待确认
+
+§ connexion établie
+en connection established
+zh 连接已建立
+
+§ a dit au revoir
+en said goodbye
+zh 已经道别
+
+§ son au revoir est confirmé, attend celui de l\'autre
+en its goodbye is confirmed, waiting for the other side's
+zh 它的道别已被确认，等待对方道别
+
+§ l\'autre a dit au revoir
+en the other side said goodbye
+zh 对方已经道别
+
+§ a dit au revoir à son tour
+en said goodbye in turn
+zh 也道别了
+
+§ attend un peu avant d\'oublier la connexion
+en waiting a little before forgetting the connection
+zh 稍等片刻再忘掉这个连接
+
+§ fermée
+en closed
+zh 已关闭
+
+§ La connexion de ${this.h.nom} avec ${this.rip} change d'état : ${e} (${ETAT[e]}).
+en ${this.h.nom}'s connection with ${this.rip} changes state: ${e} (${ETAT[e]}).
+zh ${this.h.nom} 与 ${this.rip} 的连接状态变为：${e}（${ETAT[e]}）。
+
+§ Aucun accusé de réception : ${h.nom} renvoie le segment.
+en No acknowledgement: ${h.nom} resends the segment.
+zh 没有收到确认：${h.nom} 重发报文段。
+
+§ ${h.nom} demande une connexion à ${this.rip}, port ${this.rport} : SYN.
+en ${h.nom} asks ${this.rip} for a connection, port ${this.rport}: SYN.
+zh ${h.nom} 向 ${this.rip} 的端口 ${this.rport} 请求连接：SYN。
+
+§ ${h.nom} accepte et demande confirmation : SYN+ACK.
+en ${h.nom} accepts and asks for confirmation: SYN+ACK.
+zh ${h.nom} 接受，并请求确认：SYN+ACK。
+
+§ ${h.nom} a fini de parler : FIN.
+en ${h.nom} has finished talking: FIN.
+zh ${h.nom} 说完了：FIN。
+
+§ ${h.nom} coupe net la connexion : RST.
+en ${h.nom} cuts the connection dead: RST.
+zh ${h.nom} 直接切断连接：RST。
+
+§ TCP numérote et envoie ${n} octets (à partir du n° ${rs}).
+en TCP numbers and sends ${n} bytes (starting at no. ${rs}).
+zh TCP 给 ${n} 个字节编号并发送（从第 ${rs} 号开始）。
+
+§ ${h.nom} confirme : la connexion est ouverte des deux côtés. ACK.
+en ${h.nom} confirms: the connection is open both ways. ACK.
+zh ${h.nom} 确认：连接双向打开了。ACK。
+
+§ ${h.nom} confirme la fin annoncée par l'autre : ACK.
+en ${h.nom} confirms the end announced by the other side: ACK.
+zh ${h.nom} 确认对方宣布的结束：ACK。
+
+§ ${h.nom} confirme avoir tout reçu jusqu'au n° ${ra - 1} : ACK.
+en ${h.nom} confirms it has received everything up to no. ${ra - 1}: ACK.
+zh ${h.nom} 确认已收到第 ${ra - 1} 号及之前的全部数据：ACK。
+
+§ ${this.rip} refuse ou coupe la connexion (RST).
+en ${this.rip} refuses or cuts the connection (RST).
+zh ${this.rip} 拒绝或切断连接（RST）。
+
+§ RST reçu
+en RST received
+zh 收到 RST
+
+§ Un segment manque avant celui-ci : ${h.nom} le garde de côté et redemande la suite attendue.
+en A segment is missing before this one: ${h.nom} keeps it aside and asks again for the one it expects next.
+zh 这个报文段之前少了一个：${h.nom} 先把它放一边，再次请求下一个应到的报文段。
+
+§ segment hors séquence, ACK dupliqué
+en out-of-order segment, duplicate ACK
+zh 乱序报文段，重复 ACK
+
+§ Port ${this.lport} : ${n} octets reçus dans l'ordre, remis à ${this.prog}.
+en Port ${this.lport}: ${n} bytes received in order, handed to ${this.prog}.
+zh 端口 ${this.lport}：按顺序收到 ${n} 字节，交给 ${this.prog}。
+
+§ ${this.rip} annonce qu'il n'a plus rien à dire (FIN).
+en ${this.rip} announces it has nothing more to say (FIN).
+zh ${this.rip} 宣布它没有别的要说了（FIN）。
+
+§ FIN reçu
+en FIN received
+zh 收到 FIN
+
+§ les deux disent au revoir en même temps
+en both say goodbye at the same time
+zh 双方同时道别
+
+§ Port TCP ${t.dport} ouvert : le programme ${e.prog} y attend des clients.
+en TCP port ${t.dport} open: the program ${e.prog} is waiting there for clients.
+zh TCP 端口 ${t.dport} 开着：程序 ${e.prog} 在那里等客户端。
+
+§ Aucun programme n'écoute sur le port TCP ${t.dport} : ${this.nom} refuse la connexion (RST).
+en No program is listening on TCP port ${t.dport}: ${this.nom} refuses the connection (RST).
+zh 没有程序监听 TCP 端口 ${t.dport}：${this.nom} 拒绝连接（RST）。
+
+§ TCP ${t.dport} fermé → RST
+en TCP ${t.dport} closed → RST
+zh TCP ${t.dport} 关闭 → RST
+
+§ ${i.src}:${t.sport} → ${i.dst}:${t.dport} SYN, socket en LISTEN
+en ${i.src}:${t.sport} → ${i.dst}:${t.dport} SYN, socket in LISTEN
+zh ${i.src}:${t.sport} → ${i.dst}:${t.dport} SYN，套接字处于 LISTEN

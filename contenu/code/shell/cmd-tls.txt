@@ -1,0 +1,29 @@
+# Les textes de web/js/shell/cmd-tls.js, traduits (voir outils/textes_code.py).
+
+§ Le laboratoire ne pose pas les questions une à une : donnez le sujet avec -subj "/CN=nom.du.site"\n
+en The lab doesn't ask the questions one by one: give the subject with -subj "/CN=name.of.the.site"\n
+zh 实验室不会一个一个地提问：请用 -subj "/CN=网站名" 给出主题\n
+
+§ s_client: -connect hôte:port\n
+en s_client: -connect host:port\n
+zh s_client: -connect 主机:端口\n
+
+§ openssl envoie ce que vous avez tapé, dans le tunnel chiffré.
+en openssl sends what you typed, inside the encrypted tunnel.
+zh openssl 把您输入的内容放进加密隧道发送。
+
+§ Le laboratoire ne pose pas de questions : donnez le ou les noms avec -d marche.reseau.fr\n
+en The lab doesn't ask questions: give the name or names with -d marche.reseau.fr\n
+zh 实验室不会提问：请用 -d marche.reseau.fr 给出一个或多个名字\n
+
+§ Le laboratoire connaît le plugin apache : certbot --apache -d nom, ou certbot certonly --webroot -w dossier -d nom.\n
+en The lab knows the apache plugin: certbot --apache -d name, or certbot certonly --webroot -w folder -d name.\n
+zh 实验室认识 apache 插件：certbot --apache -d 名字，或者 certbot certonly --webroot -w 文件夹 -d 名字。\n
+
+§ Le laboratoire connaît --webroot -w dossier (ou --apache).\n
+en The lab knows --webroot -w folder (or --apache).\n
+zh 实验室认识 --webroot -w 文件夹（或 --apache）。\n
+
+§ (aucun)
+en (none)
+zh (none)

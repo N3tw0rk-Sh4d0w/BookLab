@@ -1,0 +1,7 @@
+# Les textes de web/js/net/netns.js, traduits (voir outils/textes_code.py).
+
+§ RTNETLINK answers: Invalid argument (seules les cartes veth se déplacent dans ce simulateur)
+en RTNETLINK answers: Invalid argument (only veth cards can be moved in this simulator)
+zh RTNETLINK answers: Invalid argument（在这个模拟器里只有 veth 网卡可以移动）
+
+§ RTNETLINK answers: No space left on device

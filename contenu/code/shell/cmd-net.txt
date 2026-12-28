@@ -1,0 +1,181 @@
+# Les textes de web/js/shell/cmd-net.js, traduits (voir outils/textes_code.py).
+
+§ Attention : ${c.ip} est l'adresse ${IP.net(c.ip, c.p) === c.ip ? 'du réseau lui-même' : 'de diffusion'} en /${c.p}. Aucune machine ne devrait la porter.\n
+en Warning: ${c.ip} is the ${IP.net(c.ip, c.p) === c.ip ? 'network address itself' : 'broadcast address'} in /${c.p}. No machine should have it.\n
+zh 注意：在 /${c.p} 中，${c.ip} 是${IP.net(c.ip, c.p) === c.ip ? '网络地址本身' : '广播地址'}。任何机器都不应该使用它。\n
+
+§ La carte ${f.nom} de ${h.nom} se présentera maintenant sous l'adresse ${f.mac}.
+en ${h.nom}'s card ${f.nom} will now show up with the address ${f.mac}.
+zh ${h.nom} 的网卡 ${f.nom} 今后将以地址 ${f.mac} 出现。
+
+§ adresse MAC modifiée par logiciel
+en MAC address changed by software
+zh MAC 地址被软件修改
+
+§ ping prépare sa question n° ${s} : « ${nom}, tu es là ? »
+en ping prepares its question no. ${s}: “${nom}, are you there?”
+zh ping 准备第 ${s} 个问题：“${nom}，你在吗？”
+
+§ ICMP${v === 6 ? 'v6' : ''} echo request id ${id} seq ${s}, ${taille} octets de données
+en ICMP${v === 6 ? 'v6' : ''} echo request id ${id} seq ${s}, ${taille} bytes of data
+zh ICMP${v === 6 ? 'v6' : ''} echo request id ${id} seq ${s}，${taille} 字节数据
+
+§ ${x.nom} envoie un paquet qui ne pourra traverser que ${U.plural(ttl, 'routeur')} (TTL ${ttl}).
+en ${x.nom} sends a packet that can only cross ${U.plural(ttl, 'router')} (TTL ${ttl}).
+zh ${x.nom} 发出一个只能经过 ${ttl} 台路由器的数据包（TTL ${ttl}）。
+
+§ que 1 routeur
+en cross 1 router
+zh 只能经过 1 台路由器
+
+§ qu\'un seul saut
+en make a single hop
+zh 只能走一跳
+
+§ sonde UDP vers le port ${port}, TTL ${ttl}
+en UDP probe to port ${port}, TTL ${ttl}
+zh 发往端口 ${port} 的 UDP 探测，TTL ${ttl}
+
+§ Usage: traceroute [-n] [-I] [-m max] hôte\n
+en Usage: traceroute [-n] [-I] [-m max] host\n
+zh Usage: traceroute [-n] [-I] [-m max] 主机\n
+
+§ arping: indiquez une adresse de votre réseau local, par exemple : arping -c 3 192.168.0.1\n
+en arping: give an address on your local network, for example: arping -c 3 192.168.0.1\n
+zh arping: 请给出本地网络上的一个地址，例如：arping -c 3 192.168.0.1\n
+
+§ Impossible de trouver la MAC de ${d}\n
+en Unable to find the MAC of ${d}\n
+zh 找不到 ${d} 的 MAC\n
+
+§ ${h.nom} ment : il prétend que ${T.spa} est la carte ${T.sha}.
+en ${h.nom} is lying: it claims that ${T.spa} is card ${T.sha}.
+zh ${h.nom} 在撒谎：它声称 ${T.spa} 是网卡 ${T.sha}。
+
+§ ${h.nom} envoie un message ARP fabriqué.
+en ${h.nom} sends a forged ARP message.
+zh ${h.nom} 发出一条伪造的 ARP 消息。
+
+§ ;; communications error: aucun serveur DNS dans /etc/resolv.conf\n;; no servers could be reached\n
+en ;; communications error: no DNS server in /etc/resolv.conf\n;; no servers could be reached\n
+zh ;; communications error: /etc/resolv.conf 里没有 DNS 服务器\n;; no servers could be reached\n
+
+§ ;; communications error: aucun serveur DNS dans /etc/resolv.conf\n;; no servers could be reached
+en ;; communications error: no DNS server in /etc/resolv.conf\n;; no servers could be reached
+zh ;; communications error: /etc/resolv.conf 里没有 DNS 服务器\n;; no servers could be reached
+
+§ *** UnKnown ne parvient pas à trouver ${r[0]} : Non-existent domain
+en *** UnKnown can't find ${r[0]}: Non-existent domain
+zh *** UnKnown 找不到 ${r[0]}: Non-existent domain
+
+§ Réponse ne faisant pas autorité :
+en Non-authoritative answer:
+zh Non-authoritative answer:
+
+§ Usage: getent base [clé ...]\n
+en Usage: getent database [key ...]\n
+zh Usage: getent database [key ...]\n
+
+§ ${x.nom} envoie le texte tapé au clavier.
+en ${x.nom} sends the text typed on the keyboard.
+zh ${x.nom} 发送键盘输入的文字。
+
+§ nc envoie le texte tapé au clavier.
+en nc sends the text typed on the keyboard.
+zh nc 发送键盘输入的文字。
+
+§ usage : nc [-lzvu] hôte port\n
+en usage: nc [-lzvu] host port\n
+zh usage: nc [-lzvu] 主机 端口\n
+
+§ nc envoie le texte tapé au clavier, sans ouvrir de connexion.
+en nc sends the text typed on the keyboard, without opening a connection.
+zh nc 发送键盘输入的文字，不建立连接。
+
+§ Usage : telnet hôte [port]\n
+en Usage: telnet host [port]\n
+zh Usage: telnet 主机 [端口]\n
+
+§ telnet envoie ce que vous tapez… en clair, mot de passe compris.
+en telnet sends what you type… in clear, password included.
+zh telnet 发送您输入的内容……全是明文，连密码也是。
+
+§ usage: ssh [-p port] [utilisateur@]hôte [commande]\n
+en usage: ssh [-p port] [user@]host [command]\n
+zh usage: ssh [-p 端口] [用户@]主机 [命令]\n
+
+§ ssh envoie votre mot de passe… mais chiffré : personne ne peut le lire en route.
+en ssh sends your password… but encrypted: nobody can read it on the way.
+zh ssh 发送您的密码……但是加密的：途中没人能读。
+
+§ authentification, chiffrée
+en authentication, encrypted
+zh 认证，已加密
+
+§ ssh chiffre ce que vous tapez avant de l\'envoyer.
+en ssh encrypts what you type before sending it.
+zh ssh 先把您输入的内容加密再发送。
+
+§ nmap envoie une sonde UDP vers le port ${p}.
+en nmap sends a UDP probe to port ${p}.
+zh nmap 向端口 ${p} 发出一个 UDP 探测。
+
+§ " (précise d\'abord -p tcp ou -p udp)
+en " (specify -p tcp or -p udp first)
+zh "（请先指定 -p tcp 或 -p udp）
+
+§ il manque la décision : -j ACCEPT, -j DROP, -j REJECT…
+en the decision is missing: -j ACCEPT, -j DROP, -j REJECT…
+zh 缺少决定：-j ACCEPT、-j DROP、-j REJECT……
+
+§ ${r.cible} se place dans la table nat, chaîne ${/DNAT|REDIRECT/.test(r.cible) ? 'PREROUTING' : 'POSTROUTING'}.
+en ${r.cible} goes in the nat table, ${/DNAT|REDIRECT/.test(r.cible) ? 'PREROUTING' : 'POSTROUTING'} chain.
+zh ${r.cible} 放在 nat 表的 ${/DNAT|REDIRECT/.test(r.cible) ? 'PREROUTING' : 'POSTROUTING'} 链里。
+
+§ il manque --to-${r.cible === 'DNAT' ? 'destination' : 'source'}
+en --to-${r.cible === 'DNAT' ? 'destination' : 'source'} is missing
+zh 缺少 --to-${r.cible === 'DNAT' ? 'destination' : 'source'}
+
+§ Usage: ip [ -4 | -6 | -br ] { address | link | route | neigh } { show | add | del | set } ...\nExemples : ip a      ip r      ip neigh      ip addr add 192.168.0.1/24 dev eth0      ip route add default via 192.168.0.254
+en Usage: ip [ -4 | -6 | -br ] { address | link | route | neigh } { show | add | del | set } ...\nExamples: ip a      ip r      ip neigh      ip addr add 192.168.0.1/24 dev eth0      ip route add default via 192.168.0.254
+zh Usage: ip [ -4 | -6 | -br ] { address | link | route | neigh } { show | add | del | set } ...\n示例：ip a      ip r      ip neigh      ip addr add 192.168.0.1/24 dev eth0      ip route add default via 192.168.0.254
+
+§ Error: arguments manquants. Exemple : ip route add 192.168.1.0/24 via 192.168.0.254
+en Error: missing arguments. Example: ip route add 192.168.1.0/24 via 192.168.0.254
+zh Error: 缺少参数。示例：ip route add 192.168.1.0/24 via 192.168.0.254
+
+§ rdisc6: interface inconnue\n
+en rdisc6: unknown interface\n
+zh rdisc6: 未知接口\n
+
+§ Usage : arp-sk -w -d <cible> -S <ip usurpée>:<ma MAC> -D <ip cible> [-i eth0] [-c nombre]\n
+en Usage: arp-sk -w -d <target> -S <spoofed ip>:<my MAC> -D <target ip> [-i eth0] [-c count]\n
+zh Usage: arp-sk -w -d <目标> -S <冒充的 ip>:<我的 MAC> -D <目标 ip> [-i eth0] [-c 次数]\n
+
+§ Usage : arpspoof -i eth0 -t <cible> <adresse usurpée>\n
+en Usage: arpspoof -i eth0 -t <target> <spoofed address>\n
+zh Usage: arpspoof -i eth0 -t <目标> <冒充的地址>\n
+
+§ sonde ICMP TTL ${ttl}
+en ICMP probe TTL ${ttl}
+zh ICMP 探测 TTL ${ttl}
+
+§ sonde UDP ${p}
+en UDP probe ${p}
+zh UDP 探测 ${p}
+
+§ Usage : nslookup nom [serveur]\n
+en Usage: nslookup name [server]\n
+zh Usage: nslookup 名称 [服务器]\n
+
+§ Usage : nmap [-sn] [-sU] [-Pn] [-p ports] cible\n
+en Usage: nmap [-sn] [-sU] [-Pn] [-p ports] target\n
+zh Usage: nmap [-sn] [-sU] [-Pn] [-p ports] 目标\n
+
+§ no command specified\nExemples : iptables -L -n   iptables -A INPUT -p tcp --dport 22 -j ACCEPT   iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+en no command specified\nExamples: iptables -L -n   iptables -A INPUT -p tcp --dport 22 -j ACCEPT   iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+zh no command specified\n示例：iptables -L -n   iptables -A INPUT -p tcp --dport 22 -j ACCEPT   iptables -t nat -A POSTROUTING -o eth1 -j MASQUERADE
+
+§ *:80  ${v.servername || '(défaut)'} (${v.fic})
+en *:80  ${v.servername || '(default)'} (${v.fic})
+zh *:80  ${v.servername || '(default)'} (${v.fic})

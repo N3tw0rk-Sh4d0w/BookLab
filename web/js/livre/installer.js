@@ -75,8 +75,10 @@
       el('p', {}, RX.t('Une fois installé, BookLab s\'ouvre comme une application et marche sans connexion, laboratoires compris.')),
       el('p', { class: 'pg-geste' }, geste()),
       el('h3', {}, RX.t('Ou en un seul fichier')),
-      el('p', { class: 'pg-aide' }, RX.t('Tout BookLab dans un fichier HTML d\'environ 4 Mo : il s\'ouvre dans n\'importe quel navigateur, même sans connexion, et se partage par clé USB ou par message. Quand il a une connexion, il vous prévient si une version plus récente est sortie.')),
-      el('p', { class: 'pg-b' }, el('a', { class: 'btn fort', href: (RX.RACINE || '') + (RX.FICHIER || 'booklab-reseaux-tcpip.html'), download: RX.FICHIER || 'booklab-reseaux-tcpip.html' }, RX.t('Télécharger le fichier'))));
+      el('p', { class: 'pg-aide' }, RX.t('Tout BookLab dans un fichier HTML d\'environ 7 Mo : il s\'ouvre dans n\'importe quel navigateur, même sans connexion, et se partage par clé USB ou par message. Quand il a une connexion, il vous prévient si une version plus récente est sortie.')),
+      el('p', { class: 'pg-b' }, el('a', { class: 'btn fort', href: (RX.RACINE || '') + (RX.FICHIER || 'booklab-reseaux-tcpip.html'), download: RX.FICHIER || 'booklab-reseaux-tcpip.html' }, RX.t('Télécharger le fichier'))),
+      /* Un fichier par langue : chacun ne contient que la sienne, pour rester léger. */
+      el('p', { class: 'pg-aide' }, RX.t('Dans une autre langue : '), Object.entries(RX.LANGUES).filter(([k]) => k !== RX.LANGUE).map(([k, l], i) => { const f = 'booklab-reseaux-tcpip' + (k === 'fr' ? '' : '-' + k) + '.html'; return [i ? ' · ' : '', el('a', { href: (RX.RACINE || '') + f, download: f, lang: k === 'zh' ? 'zh-Hans' : k }, l.nom)]; })));
   };
   RX.installable = () => !!enLigne && !installee();
 

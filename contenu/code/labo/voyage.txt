@@ -1,0 +1,1106 @@
+# Les textes de web/js/labo/voyage.js, traduits (voir outils/textes_code.py).
+
+§ Vous lancez la commande
+en You run the command
+zh 你运行命令
+
+§ Trouver la carte réseau du voisin (ARP)
+en Finding the neighbour's network card (ARP)
+zh 寻找邻居的网卡（ARP）
+
+§ Trouver la carte réseau du voisin (NDP)
+en Finding the neighbour's network card (NDP)
+zh 寻找邻居的网卡（NDP）
+
+§ Obtenir une adresse (DHCP)
+en Getting an address (DHCP)
+zh 获取地址（DHCP）
+
+§ Trouver l\'adresse IP du nom (DNS)
+en Finding the name's IP address (DNS)
+zh 查找名字对应的 IP 地址（DNS）
+
+§ La question (ping)
+en The question (ping)
+zh 问题（ping）
+
+§ La réponse (ping)
+en The answer (ping)
+zh 回答（ping）
+
+§ Les sondes de traceroute
+en The traceroute probes
+zh traceroute 的探测包
+
+§ Un routeur prévient : le paquet a fait trop de sauts
+en A router warns: the packet made too many hops
+zh 一台路由器发出警告：数据包跳数太多
+
+§ Un message d\'erreur
+en An error message
+zh 一条错误消息
+
+§ Ouvrir la connexion (TCP)
+en Opening the connection (TCP)
+zh 建立连接（TCP）
+
+§ Fermer la connexion (TCP)
+en Closing the connection (TCP)
+zh 关闭连接（TCP）
+
+§ La conversation chiffrée (SSH)
+en The encrypted conversation (SSH)
+zh 加密的对话（SSH）
+
+§ La poignée de main chiffrée (TLS)
+en The encrypted handshake (TLS)
+zh 加密握手（TLS）
+
+§ QUIC : connexion et données chiffrées
+en QUIC: connection and encrypted data
+zh QUIC：连接和加密数据
+
+§ La demande et la page (HTTP)
+en The request and the page (HTTP)
+zh 请求和页面（HTTP）
+
+§ Les données
+en The data
+zh 数据
+
+§ Dans la machine
+en Inside the machine
+zh 在机器内部
+
+§ Le résultat à l\'écran
+en The result on screen
+zh 屏幕上的结果
+
+§ Application
+zh 应用
+
+§ Transport
+zh 传输
+
+§ Réseau
+en Network
+zh 网络
+
+§ Liaison
+en Link
+zh 链路
+
+§ Physique
+en Physical
+zh 物理
+
+§ tout le monde
+en everyone
+zh 所有人
+
+§ ff:ff:ff:ff:ff:ff (tout le monde)
+en ff:ff:ff:ff:ff:ff (everyone)
+zh ff:ff:ff:ff:ff:ff（所有人）
+
+§ ${(Math.round(t * 100) / 100).toString().replace('.', ',')} ms
+en ${(Math.round(t * 100) / 100).toString()} ms
+zh ${(Math.round(t * 100) / 100).toString()} 毫秒
+
+§ ${(t / 1000).toFixed(2).replace('.', ',')} s
+en ${(t / 1000).toFixed(2)} s
+zh ${(t / 1000).toFixed(2)} 秒
+
+§ refus
+en refused
+zh 拒绝
+
+§ d\'accord
+en all right
+zh 好的
+
+§ on se parle ?
+en shall we talk?
+zh 我们聊聊？
+
+§ j\'ai fini
+en I'm done
+zh 我说完了
+
+§ données
+en data
+zh 数据
+
+§ bien reçu
+en got it
+zh 收到了
+
+§ ARP · qui a ${p.arp.tpa} ?
+en ARP · who has ${p.arp.tpa}?
+zh ARP · 谁是 ${p.arp.tpa}？
+
+§ ARP · « Qui a ${p.arp.tpa} ? »
+en ARP · "Who has ${p.arp.tpa}?"
+zh ARP · “谁是 ${p.arp.tpa}？”
+
+§ ARP · ${p.arp.spa} est à ${p.arp.sha}
+en ARP · ${p.arp.spa} is at ${p.arp.sha}
+zh ARP · ${p.arp.spa} 位于 ${p.arp.sha}
+
+§ ARP · « ${p.arp.spa}, c'est moi${nomMac(sim, p.arp.sha) ? ' : ' + nomMac(sim, p.arp.sha) : ''} »
+en ARP · "${p.arp.spa}, that's me${nomMac(sim, p.arp.sha) ? ': ' + nomMac(sim, p.arp.sha) : ''}"
+zh ARP · “${p.arp.spa}，就是我${nomMac(sim, p.arp.sha) ? '：' + nomMac(sim, p.arp.sha) : ''}”
+
+§ ICMP · ${RX.codec.nomICMP(i, p.ip.v === 6)}${i.seq !== undefined ? ' n° ' + i.seq : ''}
+en ICMP · ${RX.codec.nomICMP(i, p.ip.v === 6)}${i.seq !== undefined ? ' no. ' + i.seq : ''}
+zh ICMP · ${RX.codec.nomICMP(i, p.ip.v === 6)}${i.seq !== undefined ? ' 第 ' + i.seq + ' 号' : ''}
+
+§ Ping · « Es-tu là ? » n° ${i.seq}
+en Ping · "Are you there?" no. ${i.seq}
+zh Ping · “你在吗？” 第 ${i.seq} 号
+
+§ Ping · « Oui, je suis là ! » n° ${i.seq}
+en Ping · "Yes, I'm here!" no. ${i.seq}
+zh Ping · “在，我在这儿！” 第 ${i.seq} 号
+
+§ Message d'erreur · ${RX.codec.nomICMP(i, p.ip.v === 6)}
+en Error message · ${RX.codec.nomICMP(i, p.ip.v === 6)}
+zh 错误消息 · ${RX.codec.nomICMP(i, p.ip.v === 6)}
+
+§ Message Web · 
+en Web message · 
+zh Web 消息 · 
+
+§ Chiffré · 
+en Encrypted · 
+zh 已加密 · 
+
+§ QUIC · données chiffrées
+en QUIC · encrypted data
+zh QUIC · 加密数据
+
+§ Données · ${p.data.length} octets
+en Data · ${p.data.length} bytes
+zh 数据 · ${p.data.length} 字节
+
+§ Votre message · ${p.data.length} octets
+en Your message · ${p.data.length} bytes
+zh 你的消息 · ${p.data.length} 字节
+
+§ TCP · port ${p.tcp.sport} → port ${p.tcp.dport} · « ${DRAPEAUX(p.tcp.flags)} »
+en TCP · port ${p.tcp.sport} → port ${p.tcp.dport} · "${DRAPEAUX(p.tcp.flags)}"
+zh TCP · 端口 ${p.tcp.sport} → 端口 ${p.tcp.dport} · “${DRAPEAUX(p.tcp.flags)}”
+
+§ UDP · port ${p.udp.sport} → port ${p.udp.dport}
+en UDP · port ${p.udp.sport} → port ${p.udp.dport}
+zh UDP · 端口 ${p.udp.sport} → 端口 ${p.udp.dport}
+
+§ Ethernet · ${p.eth.src} → ${b ? 'tout le monde' : p.eth.dst}
+en Ethernet · ${p.eth.src} → ${b ? 'everyone' : p.eth.dst}
+zh Ethernet · ${p.eth.src} → ${b ? '所有人' : p.eth.dst}
+
+§ Ethernet · carte ${ns ? 'de ' + ns : p.eth.src} → ${b ? 'toutes les cartes' : nd ? 'carte de ' + nd : p.eth.dst}
+en Ethernet · card ${ns ? 'of ' + ns : p.eth.src} → ${b ? 'all cards' : nd ? 'card of ' + nd : p.eth.dst}
+zh Ethernet · ${ns ? ns + ' 的网卡' : '网卡 ' + p.eth.src} → ${b ? '所有网卡' : nd ? nd + ' 的网卡' : p.eth.dst}
+
+§ tous
+en all
+zh 所有
+
+§ une carte
+en a card
+zh 一块网卡
+
+§ 802.11 · ${R.wds ? 'de borne à borne' : R.ds === 1 ? 'vers la borne ' + r.bssid : 'depuis la borne ' + r.bssid}${R.prot ? ' · chiffré' : ''}
+en 802.11 · ${R.wds ? 'access point to access point' : R.ds === 1 ? 'to the access point ' + r.bssid : 'from the access point ' + r.bssid}${R.prot ? ' · encrypted' : ''}
+zh 802.11 · ${R.wds ? '接入点到接入点' : R.ds === 1 ? '发往接入点 ' + r.bssid : '来自接入点 ' + r.bssid}${R.prot ? ' · 已加密' : ''}
+
+§ Wi-Fi · de borne à borne${R.prot ? ' · chiffré' : ''}
+en Wi-Fi · access point to access point${R.prot ? ' · encrypted' : ''}
+zh Wi-Fi · 接入点到接入点${R.prot ? ' · 已加密' : ''}
+
+§ Wi-Fi · ${nm(m(10))} → ${borne} → ${nm(m(16))}${R.prot ? ' · chiffré' : ''}
+en Wi-Fi · ${nm(m(10))} → ${borne} → ${nm(m(16))}${R.prot ? ' · encrypted' : ''}
+zh Wi-Fi · ${nm(m(10))} → ${borne} → ${nm(m(16))}${R.prot ? ' · 已加密' : ''}
+
+§ Wi-Fi · ${borne} → ${nm(m(4))}${R.prot ? ' · chiffré' : ''}
+en Wi-Fi · ${borne} → ${nm(m(4))}${R.prot ? ' · encrypted' : ''}
+zh Wi-Fi · ${borne} → ${nm(m(4))}${R.prot ? ' · 已加密' : ''}
+
+§ la borne
+en the access point
+zh 接入点
+
+§ la box 
+en the box 
+zh 家用路由器 
+
+§ la box
+en the box
+zh 家用路由器
+
+§ contrôle
+en check
+zh 校验
+
+§ Table de routage
+en Routing table
+zh 路由表
+
+§ Destination
+zh 目的地
+
+§ Passer par
+en Via
+zh 经由
+
+§ Carte
+en Card
+zh 网卡
+
+§ par défaut
+en default
+zh 默认
+
+§ directement
+en directly
+zh 直连
+
+§ absente
+en missing
+zh 缺失
+
+§ Cache ARP (les voisins connus)
+en ARP cache (known neighbours)
+zh ARP 缓存（已知的邻居）
+
+§ Adresse IP
+en IP address
+zh IP 地址
+
+§ Carte (MAC)
+en Card (MAC)
+zh 网卡（MAC）
+
+§ Machine
+en Machine
+zh 机器
+
+§ Table des adresses MAC du switch
+en The switch's MAC address table
+zh 交换机的 MAC 地址表
+
+§ Prise
+en Port
+zh 端口
+
+§ Table de traduction (NAT)
+en Translation table (NAT)
+zh 转换表（NAT）
+
+§ Dedans
+en Inside
+zh 内部
+
+§ Dehors
+en Outside
+zh 外部
+
+§ Correspondant
+en Remote end
+zh 对端
+
+§ Vous tapez dans la console du switch
+en You type in the switch's console
+zh 你在交换机的控制台里输入
+
+§ Un switch qu'on peut configurer a son propre petit système. Sa console lit votre ligne, « ${E.e.cmd} », et s'en occupe elle-même : elle va lire, ou changer, ce que la puce du switch garde en mémoire.
+en A switch you can configure has its own little system. Its console reads your line, "${E.e.cmd}", and handles it itself: it goes and reads, or changes, what the switch's chip keeps in memory.
+zh 可配置的交换机有自己的小系统。它的控制台读取你输入的“${E.e.cmd}”，自己处理：去读取或修改交换机芯片存在内存里的内容。
+
+§ Vous tapez la commande, puis Entrée
+en You type the command, then Enter
+zh 你输入命令，然后按回车
+
+§ ${n ? n.nom : 'La machine'} reçoit votre ligne : « ${E.e.cmd} ». La première à la lire, c'est ${win ? 'l\'invite de commandes' : 'le shell'}, le programme qui attend vos ordres dans le terminal. Elle repère le nom du programme à lancer, ${prog}, le cherche sur le disque et demande au système de le démarrer.
+en ${n ? n.nom : 'The machine'} receives your line: "${E.e.cmd}". The first to read it is ${win ? 'the command prompt' : 'the shell'}, the program waiting for your orders in the terminal. It spots the name of the program to start, ${prog}, looks for it on the disk and asks the system to start it.
+zh ${n ? n.nom : '机器'} 收到你输入的这一行：“${E.e.cmd}”。第一个读它的是${win ? '命令提示符' : ' shell'}，也就是在终端里等你下命令的程序。它找出要启动的程序名 ${prog}，在磁盘上找到它，然后请系统启动它。
+
+§ L'invite de commandes (cmd.exe) appelle CreateProcess() pour lancer ${prog}.exe.
+en The command prompt (cmd.exe) calls CreateProcess() to start ${prog}.exe.
+zh 命令提示符（cmd.exe）调用 CreateProcess() 来启动 ${prog}.exe。
+
+§ Le shell, ici bash, fait un fork() puis un exec() : le système copie le shell, puis remplace la copie par ${prog}, trouvé dans /usr/bin.
+en The shell, here bash, does a fork() then an exec(): the system copies the shell, then replaces the copy with ${prog}, found in /usr/bin.
+zh shell（这里是 bash）先 fork() 再 exec()：系统复制一份 shell，再用在 /usr/bin 里找到的 ${prog} 替换这份副本。
+
+§ Le programme ${prog} démarre
+en The program ${prog} starts
+zh 程序 ${prog} 启动
+
+§ Le système donne à ${prog} un peu de mémoire, un numéro, et le fait tourner. Une règle compte pour toute la suite : un programme n'a pas le droit de toucher la carte réseau. Pour envoyer quoi que ce soit, il devra le demander au noyau, le cœur du système, celui qui commande le matériel.
+en The system gives ${prog} a bit of memory, a number, and runs it. One rule matters for everything that follows: a program isn't allowed to touch the network card. To send anything at all, it will have to ask the kernel, the heart of the system, the one that controls the hardware.
+zh 系统给 ${prog} 分配一点内存和一个编号，让它运行起来。有一条规则对后面的一切都很重要：程序无权直接碰网卡。要发送任何东西，它都必须请求内核，也就是系统的核心、掌管硬件的那一部分。
+
+§ ${prog} devient un processus (PID ${pid(prog)}). Il vit dans l'« espace utilisateur », la zone où les programmes n'accèdent pas directement au matériel ; le noyau, lui, vit dans l'« espace noyau ».
+en ${prog} becomes a process (PID ${pid(prog)}). It lives in "user space", the zone where programs don't access the hardware directly; the kernel lives in "kernel space".
+zh ${prog} 成为一个进程（PID ${pid(prog)}）。它生活在“用户空间”，那里的程序不能直接访问硬件；内核则生活在“内核空间”。
+
+§ le programme
+en the program
+zh 程序
+
+§ ${prog} passe la main au noyau
+en ${prog} hands over to the kernel
+zh ${prog} 把控制权交给内核
+
+§ La question est prête. ${prog} la tend au noyau en franchissant la frontière en pointillés : en dessous, c'est le système. Un programme ne descend pas tout seul ; il fait une demande officielle, un « appel système », et le noyau prend le message en charge.
+en The question is ready. ${prog} hands it to the kernel, crossing the dotted boundary: below it is the system. A program doesn't go down on its own; it makes an official request, a "system call", and the kernel takes charge of the message.
+zh 问题准备好了。${prog} 越过那条虚线边界，把它交给内核：虚线以下就是系统。程序不会自己往下走；它提出一个正式请求，即“系统调用”，由内核接管这条消息。
+
+§ L'appel s'appelle sendto(). ${prog} a d'abord ouvert une prise réseau (un socket) de type ICMP. Le processeur passe alors du mode utilisateur au mode noyau (${sys}).
+en The call is named sendto(). ${prog} first opened a network socket of type ICMP. The processor then switches from user mode to kernel mode (${sys}).
+zh 这个调用叫 sendto()。${prog} 先打开了一个 ICMP 类型的网络套接字。然后处理器从用户态切换到内核态（${sys}）。
+
+§ ${prog} demande une connexion
+en ${prog} asks for a connection
+zh ${prog} 请求建立连接
+
+§ Avant d'envoyer son message, ${prog} veut une ligne fiable avec le serveur. Il demande au noyau de l'ouvrir, puis attend, endormi : c'est le noyau qui va discuter avec l'autre machine à sa place.
+en Before sending its message, ${prog} wants a reliable line to the server. It asks the kernel to open it, then waits, asleep: it's the kernel that will talk with the other machine on its behalf.
+zh 在发送消息之前，${prog} 想要一条通往服务器的可靠线路。它请内核去建立，然后睡着等待：和另一台机器交涉的是内核。
+
+§ Appel système connect() sur une prise TCP (un socket). Le noyau va envoyer un premier segment SYN.
+en connect() system call on a TCP socket. The kernel will send a first SYN segment.
+zh 在 TCP 套接字上调用 connect() 系统调用。内核将发出第一个 SYN 报文段。
+
+§ ${prog} donne son message au noyau
+en ${prog} gives its message to the kernel
+zh ${prog} 把消息交给内核
+
+§ Le message est prêt. ${prog} le confie au noyau : les octets sont recopiés de la mémoire du programme vers celle du système. À partir d'ici, ${prog} n'y touche plus.
+en The message is ready. ${prog} entrusts it to the kernel: the bytes are copied from the program's memory to the system's. From here on, ${prog} doesn't touch them any more.
+zh 消息准备好了。${prog} 把它托付给内核：字节从程序的内存复制到系统的内存。从这里开始，${prog} 不再碰它们。
+
+§ Appel système ${win ? 'send()' : 'write()'} ; les octets vont dans le tampon d'envoi de la prise TCP.
+en ${win ? 'send()' : 'write()'} system call; the bytes go into the TCP socket's send buffer.
+zh ${win ? 'send()' : 'write()'} 系统调用；字节进入 TCP 套接字的发送缓冲区。
+
+§ ${prog} confie son message au noyau
+en ${prog} entrusts its message to the kernel
+zh ${prog} 把消息托付给内核
+
+§ ${prog} donne au noyau son message, l'adresse du destinataire et le numéro de sa porte (le port). Pas de connexion à ouvrir : on envoie, tout simplement.
+en ${prog} gives the kernel its message, the recipient's address and the number of its door (the port). No connection to open: you just send.
+zh ${prog} 把消息、接收方的地址和它的门牌号（端口）交给内核。不用建立连接：直接发送就是了。
+
+§ Appel système sendto() sur une prise UDP (un socket).
+en sendto() system call on a UDP socket.
+zh 在 UDP 套接字上调用 sendto() 系统调用。
+
+§ ${prog} prépare tout lui-même
+en ${prog} prepares everything itself
+zh ${prog} 自己准备一切
+
+§ ${prog} cherche une adresse IP pour cette machine : elle n'en a pas encore. Impossible de prendre le chemin habituel. Il fabrique donc lui-même la trame entière, et le noyau l'envoie telle quelle.
+en ${prog} is looking for an IP address for this machine: it doesn't have one yet. The usual route is impossible. So it builds the whole frame itself, and the kernel sends it as it is.
+zh ${prog} 在为这台机器寻找 IP 地址：它还没有地址。走寻常路是不可能的。于是它自己构造整个帧，由内核原样发出。
+
+§ Prise « brute » AF_PACKET : le programme écrit tous les en-têtes, jusqu\'à Ethernet.
+en "Raw" AF_PACKET socket: the program writes every header, down to Ethernet.
+zh “原始”AF_PACKET 套接字：程序自己写所有头部，一直到以太网层。
+
+§ ${l.debit >= 1000 ? (l.debit / 1000).toString().replace('.', ',') + ' Gbit/s' : l.debit + ' Mbit/s'}
+en ${l.debit >= 1000 ? (l.debit / 1000).toString() + ' Gbit/s' : l.debit + ' Mbit/s'}
+zh ${l.debit >= 1000 ? (l.debit / 1000).toString() + ' Gbit/s' : l.debit + ' Mbit/s'}
+
+§ Votre message fait la queue
+en Your message queues up
+zh 你的消息在排队
+
+§ La trame est prête, au bord de la sortie. Elle entre dans une file d\'attente : quand beaucoup de paquets sortent en même temps, ils passent chacun leur tour. Ici, la file est vide : elle passe aussitôt.
+en The frame is ready, at the edge of the exit. It enters a queue: when many packets go out at once, they each take their turn. Here, the queue is empty: it goes straight through.
+zh 帧准备好了，站在出口边上。它进入一个队列：很多数据包同时出去时，要轮流通过。这里队列是空的：它马上就过去了。
+
+§ Cette file s'appelle la qdisc (queueing discipline), sur la carte ${E.e.iface || ''}. Elle se règle avec la commande tc.
+en This queue is called the qdisc (queueing discipline), on card ${E.e.iface || ''}. It's set with the tc command.
+zh 这个队列叫 qdisc（queueing discipline，排队规则），位于网卡 ${E.e.iface || ''} 上。可以用 tc 命令来设置。
+
+§ Le pilote prévient la carte
+en The driver alerts the card
+zh 驱动程序通知网卡
+
+§ Le pilote est un petit morceau du système écrit pour ce modèle précis de carte réseau. Il dépose la trame dans une zone de mémoire que la carte sait lire, puis il lui fait signe : il y a du travail.
+en The driver is a small piece of the system written for this precise model of network card. It places the frame in a memory zone the card can read, then signals to it: there's work to do.
+zh 驱动程序是专门为这一型号网卡编写的系统小部件。它把帧放进网卡能读取的一块内存区域，然后给网卡打个招呼：有活儿干了。
+
+§ Cette zone est l\'anneau d\'émission (TX ring), une liste circulaire de cases que la carte vide une à une.
+en This zone is the transmit ring (TX ring), a circular list of slots the card empties one by one.
+zh 这块区域是发送环（TX ring），一个环形的槽位列表，网卡逐个把它们清空。
+
+§ La carte Wi-Fi change d\'enveloppe
+en The Wi-Fi card changes envelope
+zh Wi-Fi 网卡更换信封
+
+§ Surprise : le système a donné à la carte Wi-Fi une trame Ethernet, comme à n'importe quelle carte. Mais dans l'air, il faut une autre enveloppe. La carte retire l'en-tête Ethernet et met un en-tête Wi-Fi à trois adresses : ${nomBorne(sim, r.borne)}, qui va capter la trame, l'émetteur, et la vraie destination. ${r.protege ? 'Puis elle chiffre tout le contenu avec la clé du Wi-Fi : un voisin qui capte les ondes ne lira que du bruit.' : 'Ce Wi-Fi est ouvert : le contenu part en clair, lisible par tous.'} Enfin, comme sur un câble, un code de contrôle à la fin.
+en Surprise: the system handed the Wi-Fi card an Ethernet frame, as it would to any card. But in the air, another envelope is needed. The card removes the Ethernet header and puts on a Wi-Fi header with three addresses: ${nomBorne(sim, r.borne)}, which will pick up the frame, the sender, and the real destination. ${r.protege ? 'Then it encrypts all the content with the Wi-Fi key: a neighbour picking up the waves will read nothing but noise.' : 'This Wi-Fi is open: the content goes out in the clear, readable by all.'} Finally, as on a cable, a check code at the end.
+zh 意外的是：系统交给 Wi-Fi 网卡的是一个以太网帧，就像交给任何网卡一样。但在空中，需要另一种信封。网卡去掉以太网头部，换上一个带三个地址的 Wi-Fi 头部：将接收这个帧的 ${nomBorne(sim, r.borne)}、发送方，以及真正的目的地。${r.protege ? '然后它用 Wi-Fi 密钥加密全部内容：截获电波的邻居只能读到噪声。' : '这个 Wi-Fi 是开放的：内容以明文发出，谁都能读。'}最后，和在线缆上一样，末尾加一个校验码。
+
+§ En-tête 802.11${onde ? ` sur le réseau « ${onde.ssid} » (BSSID ${onde.bssid})` : ''}${r.protege ? `, chiffrement ${onde && onde.sec !== '--' ? onde.sec : 'WPA2'} (AES-CCMP), avec un en-tête de chiffrement et un sceau d'intégrité (MIC). Le simulateur brouille les octets pour le montrer, sans faire un vrai AES` : ''}. Devant, la puce radio ajoute un préambule radio. La vue Trame montre cette trame Wi-Fi champ par champ.
+en 802.11 header${onde ? ` on the network "${onde.ssid}" (BSSID ${onde.bssid})` : ''}${r.protege ? `, ${onde && onde.sec !== '--' ? onde.sec : 'WPA2'} encryption (AES-CCMP), with an encryption header and an integrity seal (MIC). The simulator scrambles the bytes to show it, without doing real AES` : ''}. In front, the radio chip adds a radio preamble. The Frame view shows this Wi-Fi frame field by field.
+zh 802.11 头部${onde ? `，网络“${onde.ssid}”（BSSID ${onde.bssid}）` : ''}${r.protege ? `，${onde && onde.sec !== '--' ? onde.sec : 'WPA2'} 加密（AES-CCMP），带加密头部和完整性校验（MIC）。模拟器打乱字节来示意，并没有做真正的 AES` : ''}。前面，无线电芯片会加上无线电前导码。“帧”视图会逐个字段展示这个 Wi-Fi 帧。
+
+§ La carte réseau prépare le départ
+en The network card prepares the departure
+zh 网卡准备出发
+
+§ La carte vient chercher la trame elle-même, dans la mémoire, sans déranger le processeur. Devant, elle ajoute un préambule : une suite de 1 et de 0 alternés, qui aide la machine d\'en face à se caler sur le rythme. Derrière, un code de contrôle de 4 octets calculé sur toute la trame : si un seul bit s\'abîme en route, l\'autre côté s\'en apercevra.
+en The card fetches the frame itself, from memory, without disturbing the processor. In front, it adds a preamble: a series of alternating 1s and 0s that helps the machine opposite lock onto the rhythm. Behind, a 4-byte check code computed over the whole frame: if a single bit gets damaged on the way, the other side will notice.
+zh 网卡自己从内存里取出帧，不打扰处理器。在前面，它加上前导码：一串交替的 1 和 0，帮助对面的机器对准节奏。在后面，加上对整个帧计算出的 4 字节校验码：途中哪怕坏了一个比特，对方也能发现。
+
+§ Accès direct à la mémoire : DMA. Préambule : 7 octets 10101010, puis 10101011 (le délimiteur de début). Le code de contrôle est un CRC-32, dans le champ FCS.
+en Direct memory access: DMA. Preamble: 7 bytes 10101010, then 10101011 (the start delimiter). The check code is a CRC-32, in the FCS field.
+zh 直接内存访问：DMA。前导码：7 个字节的 10101010，然后是 10101011（帧起始定界符）。校验码是 CRC-32，位于 FCS 字段。
+
+§ ${nomBorne(sim, E.node)} relaie par les ondes
+en ${nomBorne(sim, E.node)} relays over the airwaves
+zh ${nomBorne(sim, E.node)} 通过无线电中继
+
+§ ${nomBorne(sim, E.node)} récrit la trame pour l'air
+en ${nomBorne(sim, E.node)} rewrites the frame for the air
+zh ${nomBorne(sim, E.node)} 把帧改写成适合空中传输的形式
+
+§ La trame repart en Wi-Fi vers une autre borne, ${dest}. Entre deux bornes, l'enveloppe Wi-Fi porte quatre adresses : la borne qui reçoit, celle qui émet, la vraie destination et la vraie source.${r.protege ? ' Le contenu est chiffré, comme toujours sur ce réseau.' : ''}
+en The frame leaves again over Wi-Fi to another access point, ${dest}. Between two access points, the Wi-Fi envelope carries four addresses: the receiving access point, the sending one, the real destination and the real source.${r.protege ? ' The content is encrypted, as always on this network.' : ''}
+zh 帧再次通过 Wi-Fi 发往另一个接入点 ${dest}。在两个接入点之间，Wi-Fi 信封带四个地址：接收的接入点、发送的接入点、真正的目的地和真正的来源。${r.protege ? '内容是加密的，这个网络上一向如此。' : ''}
+
+§ La trame doit partir en Wi-Fi vers ${dest}. La borne retire l'enveloppe Ethernet et met une enveloppe Wi-Fi : la destination, elle-même comme émettrice, et la source d'origine.${r.protege ? ` Puis elle chiffre le contenu avec la clé convenue avec ${dest} au moment de sa connexion.` : ''}
+en The frame must go out over Wi-Fi to ${dest}. The access point removes the Ethernet envelope and puts on a Wi-Fi envelope: the destination, itself as sender, and the original source.${r.protege ? ` Then it encrypts the content with the key agreed with ${dest} when it connected.` : ''}
+zh 帧必须通过 Wi-Fi 发往 ${dest}。接入点去掉以太网信封，换上 Wi-Fi 信封：目的地、作为发送方的自己，以及最初的来源。${r.protege ? `然后用 ${dest} 连接时商定的密钥加密内容。` : ''}
+
+§ Trame 802.11 « To DS + From DS », dite à quatre adresses (WDS, utilisée par les systèmes mesh).
+en 802.11 "To DS + From DS" frame, known as four-address (WDS, used by mesh systems).
+zh 802.11 “To DS + From DS” 帧，即所谓四地址帧（WDS，网状系统使用）。
+
+§ Trame 802.11 « From DS » : adresse 1 = destination, adresse 2 = BSSID, adresse 3 = source.
+en 802.11 "From DS" frame: address 1 = destination, address 2 = BSSID, address 3 = source.
+zh 802.11 “From DS” 帧：地址 1 = 目的地，地址 2 = BSSID，地址 3 = 来源。
+
+§ ${nom(E.node)} renvoie la trame par la prise ${E.e.iface}
+en ${nom(E.node)} sends the frame out through port ${E.e.iface}
+zh ${nom(E.node)} 从端口 ${E.e.iface} 发出帧
+
+§ Le switch ne fabrique rien et ne modifie rien : il recopie la trame telle qu\'elle est arrivée, octet pour octet, vers la prise de sortie.
+en The switch makes nothing and changes nothing: it copies the frame exactly as it arrived, byte for byte, to the outgoing port.
+zh 交换机什么也不制造、什么也不修改：它把帧原样逐字节复制到出口端口。
+
+§ ${nom(E.node)} répète le signal
+en ${nom(E.node)} repeats the signal
+zh ${nom(E.node)} 重复信号
+
+§ Le hub n\'a pas de mémoire et ne lit rien. Le signal électrique qui entre par une prise est amplifié, et ressort aussitôt par toutes les autres.
+en The hub has no memory and reads nothing. The electrical signal coming in on one port is amplified, and goes straight back out on all the others.
+zh 集线器没有记忆，什么也不读。从一个端口进来的电信号被放大，立刻从所有其他端口出去。
+
+§ Sur ce câble en cuivre à ${vite}, chaque bit devient une petite variation de tension. Deux paires de fils travaillent : une pour envoyer, une pour recevoir. Les bits ne passent pas tels quels : ils sont regroupés et récrits pour que le signal ne reste jamais plat trop longtemps, sinon l'autre côté perdrait le rythme.
+en On this copper cable at ${vite}, each bit becomes a small variation in voltage. Two pairs of wires do the work: one to send, one to receive. The bits don't go through as they are: they're grouped and rewritten so the signal never stays flat for too long, otherwise the other side would lose the rhythm.
+zh 在这根 ${vite} 的铜缆上，每个比特都变成一次小小的电压变化。两对导线在工作：一对发送，一对接收。比特并不是原样通过的：它们被分组并改写，让信号不会长时间保持平直，否则对方会失去节奏。
+
+§ 100BASE-TX : codage 4B5B (4 bits deviennent 5), puis MLT-3, qui envoie le signal sur trois niveaux de tension.
+en 100BASE-TX: 4B5B coding (4 bits become 5), then MLT-3, which sends the signal on three voltage levels.
+zh 100BASE-TX：4B5B 编码（4 个比特变成 5 个），再用 MLT-3，以三个电压电平发送信号。
+
+§ Sur ce câble en cuivre à ${vite}, les quatre paires de fils travaillent en même temps, et dans les deux sens. À chaque instant, plusieurs bits partent d'un coup, codés en cinq niveaux de tension différents.
+en On this copper cable at ${vite}, all four pairs of wires work at the same time, in both directions. At each instant, several bits leave at once, coded on five different voltage levels.
+zh 在这根 ${vite} 的铜缆上，四对导线同时工作，而且双向传输。每一瞬间都有好几个比特同时出发，用五个不同的电压电平编码。
+
+§ 1000BASE-T : codage PAM-5 sur les 4 paires ; chaque côté retire de ce qu\'il entend l\'écho de ce qu\'il envoie lui-même.
+en 1000BASE-T: PAM-5 coding on the 4 pairs; each side removes from what it hears the echo of what it sends itself.
+zh 1000BASE-T：在 4 对线上使用 PAM-5 编码；每一端都从听到的信号中去掉自己发出信号的回声。
+
+§ Ici, une fibre optique à ${vite}. Un minuscule laser s'allume et s'éteint des milliards de fois par seconde : allumé, c'est un 1 ; éteint, un 0. Cette lumière, invisible à l'œil, reste prisonnière du fil de verre en rebondissant sur ses parois.
+en Here, an optical fibre at ${vite}. A tiny laser switches on and off billions of times a second: on is a 1; off, a 0. This light, invisible to the eye, stays trapped in the glass thread, bouncing off its walls.
+zh 这里是一根 ${vite} 的光纤。一个微小的激光器每秒亮灭数十亿次：亮是 1，灭是 0。这种肉眼看不见的光被困在玻璃丝里，在内壁上来回反射。
+
+§ Lumière infrarouge (1310 ou 1550 nm). La réflexion totale garde la lumière dans le cœur de la fibre.
+en Infrared light (1310 or 1550 nm). Total internal reflection keeps the light in the core of the fibre.
+zh 红外光（1310 或 1550 nm）。全反射让光留在光纤的纤芯里。
+
+§ Pas de câble : vos bits partent en ondes radio${onde ? `, sur le canal ${onde.canal}, à ${(onde.freq / 1000).toFixed(1).replace('.', ',')} GHz` : ''}. L'air est partagé par tous les appareils autour. Alors la carte écoute d'abord : si quelqu'un parle, elle attend. Si c'est libre, elle patiente encore un petit temps tiré au hasard, puis elle se lance. Ce tour de parole évite que deux appareils parlent ensemble et se brouillent.${autres ? ` Autour d'ici, ${autres} autres réseaux Wi-Fi utilisent aussi les ondes, chacun sur son canal, comme des stations de radio.` : ''}
+en No cable: your bits leave as radio waves${onde ? `, on channel ${onde.canal}, at ${(onde.freq / 1000).toFixed(1)} GHz` : ''}. The air is shared by every device around. So the card listens first: if someone is talking, it waits. If it's free, it waits a little longer, for a random moment, then goes. This turn-taking stops two devices talking at once and jamming each other.${autres ? ` Around here, ${autres} other Wi-Fi networks also use the airwaves, each on its own channel, like radio stations.` : ''}
+zh 没有线缆：你的比特以无线电波的形式出发${onde ? `，在信道 ${onde.canal} 上，频率 ${(onde.freq / 1000).toFixed(1)} GHz` : ''}。空中由周围所有设备共享。所以网卡先听：有人在说话，它就等。空闲了，它还要再等一个随机的短暂时间，然后才开始发送。这种轮流发言避免两台设备同时说话、互相干扰。${autres ? `这附近还有 ${autres} 个其他 Wi-Fi 网络也在使用电波，各占一个信道，就像各个电台一样。` : ''}
+
+§ Écouter avant de parler : CSMA/CA. Les bits sont répartis sur des centaines de petites fréquences voisines (OFDM)${onde ? `. Norme Wi-Fi 802.11${onde.norme}, canal de ${onde.largeur} MHz` : ''}.
+en Listen before talking: CSMA/CA. The bits are spread over hundreds of small neighbouring frequencies (OFDM)${onde ? `. Wi-Fi standard 802.11${onde.norme}, ${onde.largeur} MHz channel` : ''}.
+zh 先听后说：CSMA/CA。比特分散在数百个相邻的小频率上（OFDM）${onde ? `。Wi-Fi 标准 802.11${onde.norme}，${onde.largeur} MHz 信道` : ''}。
+
+§ La puce physique transforme les bits en signal pour ce support (${sup}).
+en The physical chip turns the bits into a signal for this medium (${sup}).
+zh 物理层芯片把比特转换成适合这种介质（${sup}）的信号。
+
+§ Vos bits deviennent des ondes radio
+en Your bits become radio waves
+zh 你的比特变成无线电波
+
+§ Vos bits deviennent de la lumière
+en Your bits become light
+zh 你的比特变成光
+
+§ Vos bits deviennent de l\'électricité
+en Your bits become electricity
+zh 你的比特变成电
+
+§ à la vitesse de la lumière, 300 000 km par seconde
+en at the speed of light, 300,000 km per second
+zh 以光速，每秒 30 万公里
+
+§ à environ 200 000 km par seconde, les deux tiers de la vitesse de la lumière
+en at about 200,000 km per second, two-thirds of the speed of light
+zh 以大约每秒 20 万公里，即光速的三分之二
+
+§ dans l\'air
+en into the air
+zh 到空中
+
+§ dans la fibre
+en into the fibre
+zh 到光纤里
+
+§ sur le câble
+en onto the cable
+zh 到线缆上
+
+§  Chaque case qui défile est un bit : pleine pour un 1, vide pour un 0, haute ou basse comme le signal. Huit cases font un octet.
+en  Each box scrolling past is a bit: filled for a 1, empty for a 0, high or low like the signal. Eight boxes make a byte.
+zh  每个滚过的方格是一个比特：实心为 1，空心为 0，像信号一样有高有低。八个方格组成一个字节。
+
+§ Le signal se perd
+en The signal is lost
+zh 信号丢失了
+
+§ Des copies partent vers ${dest}
+en Copies go out to ${dest}
+zh 副本发往 ${dest}
+
+§ En route vers ${dest}
+en On the way to ${dest}
+zh 前往 ${dest}
+
+§ Le signal file ${vitesse}. Poser vos ${b.length} octets ${support} prend ${ms(tr)} ; ce lien ajoute ensuite ${ms(l ? l.lat : 0)} de délai${sup === 'wifi' ? ', surtout l\'attente de son tour pour parler' : ' (la distance et les équipements traversés)'}.
+en The signal travels ${vitesse}. Putting your ${b.length} bytes ${support} takes ${ms(tr)}; this link then adds ${ms(l ? l.lat : 0)} of delay${sup === 'wifi' ? ', mostly waiting for its turn to talk' : ' (the distance and the equipment crossed)'}.
+zh 信号${vitesse}传播。把你的 ${b.length} 个字节放${support}需要 ${ms(tr)}；这条链路随后还会增加 ${ms(l ? l.lat : 0)} 的延迟${sup === 'wifi' ? '，主要是等待轮到自己发言' : '（距离和途经的设备）'}。
+
+§ ${b.length} octets, soit ${b.length * 8} bits, les uns derrière les autres.
+en ${b.length} bytes, that is ${b.length * 8} bits, one behind the other.
+zh ${b.length} 个字节，也就是 ${b.length * 8} 个比特，一个接一个。
+
+§  La même trame part sur ${E.vers.length} câbles à la fois.
+en  The same frame goes out on ${E.vers.length} cables at once.
+zh  同一个帧同时从 ${E.vers.length} 根线缆发出。
+
+§  À l'arrivée, ${dest} renverra aussitôt un petit accusé de réception radio ; sans lui, l'émetteur aurait recommencé.
+en  On arrival, ${dest} will immediately send back a small radio acknowledgement; without it, the sender would have tried again.
+zh  到达后，${dest} 会立刻发回一个小小的无线电确认；没有它，发送方就会重发。
+
+§ ${nomBorne(sim, E.node)} capte la trame
+en ${nomBorne(sim, E.node)} picks up the frame
+zh ${nomBorne(sim, E.node)} 接收到帧
+
+§ La borne capte les ondes et vérifie le code de contrôle. Tout va bien : elle renvoie aussitôt un petit accusé de réception radio.${r.protege ? ' Puis elle déchiffre le contenu,' : ' Puis elle'} retire l'enveloppe Wi-Fi et remet une enveloppe Ethernet ordinaire, pour la suite du voyage.
+en The access point picks up the waves and checks the check code. All is well: it immediately sends back a small radio acknowledgement.${r.protege ? ' Then it decrypts the content,' : ' Then it'} removes the Wi-Fi envelope and puts on an ordinary Ethernet envelope, for the rest of the journey.
+zh 接入点接收电波并核对校验码。一切正常：它立刻发回一个小小的无线电确认。${r.protege ? '然后它解密内容，' : '然后它'}去掉 Wi-Fi 信封，换上普通的以太网信封，继续后面的旅程。
+
+§ L\'accusé (ACK 802.11) part après une très courte pause, le SIFS (16 µs en 5 GHz), avant que quiconque puisse reprendre la parole.
+en The acknowledgement (802.11 ACK) leaves after a very short pause, the SIFS (16 µs at 5 GHz), before anyone else can take the floor.
+zh 确认帧（802.11 ACK）在一个极短的间隔后发出，即 SIFS（5 GHz 下为 16 µs），赶在任何其他设备开口之前。
+
+§ La trame entre dans ${nom(E.node)}
+en The frame enters ${nom(E.node)}
+zh 帧进入 ${nom(E.node)}
+
+§ Le switch retransforme le signal en bits et range toute la trame dans sa mémoire. Il attend le dernier octet, puis refait le calcul du code de contrôle. Une trame abîmée s'arrête ici, sans aller plus loin.
+en The switch turns the signal back into bits and stores the whole frame in its memory. It waits for the last byte, then redoes the check code calculation. A damaged frame stops here, going no further.
+zh 交换机把信号重新变成比特，并把整个帧存进内存。它等到最后一个字节，然后重新计算校验码。损坏的帧就止步于此，不再往前走。
+
+§ Mode « stocker puis renvoyer » (store-and-forward) ; la puce physique (PHY) retire le préambule, puis le CRC est vérifié.
+en "Store-and-forward" mode; the physical chip (PHY) removes the preamble, then the CRC is checked.
+zh “存储转发”（store-and-forward）模式；物理层芯片（PHY）去掉前导码，然后核对 CRC。
+
+§ L\'antenne capte les ondes
+en The antenna picks up the waves
+zh 天线接收电波
+
+§ La lumière redevient des bits
+en The light becomes bits again
+zh 光重新变成比特
+
+§ Le signal redevient des bits
+en The signal becomes bits again
+zh 信号重新变成比特
+
+§ ${sup === 'wifi' ? `L'antenne de ${nom(E.node)} capte les ondes` : sup === 'fibre' ? `Un capteur de lumière de ${nom(E.node)} reçoit les éclats` : `La carte de ${nom(E.node)} reçoit le signal`}, et la puce retrouve les bits. Elle repère le préambule, se cale sur son rythme, puis le jette : il ne servait qu'à ça.
+en ${sup === 'wifi' ? `${nom(E.node)}'s antenna picks up the waves` : sup === 'fibre' ? `A light sensor in ${nom(E.node)} receives the flashes` : `${nom(E.node)}'s card receives the signal`}, and the chip recovers the bits. It spots the preamble, locks onto its rhythm, then throws it away: that's all it was for.
+zh ${sup === 'wifi' ? `${nom(E.node)} 的天线接收电波` : sup === 'fibre' ? `${nom(E.node)} 的光传感器接收闪光` : `${nom(E.node)} 的网卡接收信号`}，芯片还原出比特。它找到前导码，对准它的节奏，然后把它丢掉：前导码的用处仅此而已。
+
+§ Le capteur est une photodiode ; la puce physique (PHY) récupère l\'horloge dans le signal.
+en The sensor is a photodiode; the physical chip (PHY) recovers the clock from the signal.
+zh 传感器是一个光电二极管；物理层芯片（PHY）从信号中恢复时钟。
+
+§ La puce physique (PHY) récupère l\'horloge dans le signal grâce au préambule.
+en The physical chip (PHY) recovers the clock from the signal thanks to the preamble.
+zh 物理层芯片（PHY）借助前导码从信号中恢复时钟。
+
+§ ${nom(E.node)} : « pas pour moi »
+en ${nom(E.node)}: "not for me"
+zh ${nom(E.node)}：“不是给我的”
+
+§ ${E.e.s} C'est la carte elle-même qui compare l'adresse de destination à la sienne : la trame est jetée sans même déranger le processeur.
+en ${E.e.s} It's the card itself that compares the destination address with its own: the frame is dropped without even disturbing the processor.
+zh ${E.e.s}由网卡自己把目的地址和本机地址比较：帧被丢弃，甚至没有惊动处理器。
+
+§ La carte Wi-Fi vérifie, remercie, déchiffre
+en The Wi-Fi card checks, says thanks, decrypts
+zh Wi-Fi 网卡核对、致谢、解密
+
+§ La carte lit la première adresse : la trame est bien pour elle${bc ? ' (une trame pour tous)' : ''}. Elle vérifie le code de contrôle et renvoie tout de suite un accusé de réception radio.${r.protege ? ' Puis elle déchiffre le contenu et' : ' Puis elle'} retire l'enveloppe Wi-Fi : le système recevra une trame Ethernet, comme d'une carte ordinaire.
+en The card reads the first address: the frame is indeed for it${bc ? ' (a frame for everyone)' : ''}. It checks the check code and immediately sends back a radio acknowledgement.${r.protege ? ' Then it decrypts the content and' : ' Then it'} removes the Wi-Fi envelope: the system will receive an Ethernet frame, as if from an ordinary card.
+zh 网卡读取第一个地址：这个帧确实是给它的${bc ? '（一个发给所有人的帧）' : ''}。它核对校验码，并立刻发回无线电确认。${r.protege ? '然后它解密内容，并' : '然后它'}去掉 Wi-Fi 信封：系统收到的会是一个以太网帧，就像来自普通网卡一样。
+
+§ Pour Linux, une carte Wi-Fi se présente comme une carte Ethernet : la conversion 802.11 ⇄ Ethernet se fait dans la pile Wi-Fi (mac80211) ou dans la puce elle-même.
+en To Linux, a Wi-Fi card presents itself as an Ethernet card: the 802.11 ⇄ Ethernet conversion happens in the Wi-Fi stack (mac80211) or in the chip itself.
+zh 对 Linux 来说，Wi-Fi 网卡看起来就像以太网网卡：802.11 ⇄ 以太网的转换在 Wi-Fi 协议栈（mac80211）或芯片本身中完成。
+
+§ La carte vérifie l\'adresse et le contrôle
+en The card checks the address and the check code
+zh 网卡核对地址和校验码
+
+§ La carte lit d'abord l'adresse de destination. ${bc ? 'C\'est l\'adresse « tout le monde » : elle garde la trame.' : 'C\'est la sienne : elle garde la trame.'} Puis elle refait le calcul du code de contrôle et le compare à celui qui est arrivé : identiques, rien ne s'est abîmé en route.
+en The card first reads the destination address. ${bc ? 'It\'s the "everyone" address: it keeps the frame.' : 'It\'s its own: it keeps the frame.'} Then it redoes the check code calculation and compares it with the one that arrived: identical, nothing got damaged on the way.
+zh 网卡先读目的地址。${bc ? '这是“所有人”地址：它留下这个帧。' : '这是它自己的地址：它留下这个帧。'}然后它重新计算校验码，与收到的比较：完全一致，说明途中没有损坏。
+
+§ Adresse de destination : ${p && p.eth ? p.eth.dst : '?'}. Le contrôle est un CRC-32 (champ FCS).
+en Destination address: ${p && p.eth ? p.eth.dst : '?'}. The check is a CRC-32 (FCS field).
+zh 目的地址：${p && p.eth ? p.eth.dst : '?'}。校验采用 CRC-32（FCS 字段）。
+
+§ La carte réveille le processeur
+en The card wakes the processor
+zh 网卡唤醒处理器
+
+§ La carte dépose la trame dans la mémoire de la machine, puis envoie un signal électrique au processeur : une interruption. Il lâche ce qu\'il faisait, et le pilote récupère la trame pour la donner au noyau.
+en The card places the frame in the machine's memory, then sends an electrical signal to the processor: an interrupt. It drops what it was doing, and the driver collects the frame to give it to the kernel.
+zh 网卡把帧放进机器的内存，然后给处理器发一个电信号：中断。处理器放下手头的事，由驱动程序取出帧交给内核。
+
+§ Copie par DMA, puis IRQ (interrupt request). Quand les trames arrivent en rafale, Linux arrête les interruptions et va les chercher par paquets (NAPI).
+en Copy by DMA, then IRQ (interrupt request). When frames arrive in bursts, Linux stops the interrupts and fetches them in batches (NAPI).
+zh 先用 DMA 复制，再发 IRQ（中断请求）。帧成批涌来时，Linux 会停止中断，改为批量去取（NAPI）。
+
+§ ${n.nom} : le programme reçoit son message
+en ${n.nom}: the program receives its message
+zh ${n.nom}：程序收到它的消息
+
+§  Le programme attendait, endormi. Le noyau le réveille et lui remet les données.
+en  The program was waiting, asleep. The kernel wakes it and hands it the data.
+zh  程序本来在睡着等待。内核把它唤醒，把数据交给它。
+
+§ Le programme était bloqué dans un appel read() ou recv().
+en The program was blocked in a read() or recv() call.
+zh 程序阻塞在 read() 或 recv() 调用中。
+
+§ ${prog} écrit son message
+en ${prog} writes its message
+zh ${prog} 写下它的消息
+
+§ ${n.nom} : le programme répond
+en ${n.nom}: the program answers
+zh ${n.nom}：程序作出回应
+
+§  Pour l'instant, ce n'est que du contenu : le programme ne sait rien des adresses, des câbles ou des routeurs. Ce sont les couches du dessous qui vont s'en occuper, chacune à son tour.
+en  For now, it's only content: the program knows nothing about addresses, cables or routers. The layers below will take care of that, each in turn.
+zh  目前这只是内容：程序对地址、线缆和路由器一无所知。下面的各层会轮流处理这些事。
+
+§ TCP colle sur le message une étiquette d\'au moins 20 octets. On y trouve les deux numéros de porte, les ports, pour retrouver le bon programme de chaque côté, et des compteurs qui servent à remettre les morceaux dans l\'ordre et à dire ce qui est bien arrivé. 
+en TCP sticks a label of at least 20 bytes on the message. It holds the two door numbers, the ports, to find the right program on each side, and counters used to put the pieces back in order and to say what has arrived safely. 
+zh TCP 在消息上贴一张至少 20 字节的标签。上面有两个门牌号，即端口，用来在两边找到正确的程序；还有一些计数器，用来把各个片段按顺序重组，并说明哪些已经安全到达。
+
+§ Ici, c\'est un refus : « personne n\'écoute à cette porte ».
+en Here, it's a refusal: "nobody is listening at this door".
+zh 这里是一个拒绝：“这扇门后没有人在听”。
+
+§ Ce premier message demande : « on peut se parler ? »
+en This first message asks: "can we talk?"
+zh 这第一条消息问的是：“我们能说话吗？”
+
+§ La réponse du serveur : « d\'accord. Et toi, tu m\'entends ? »
+en The server's answer: "all right. And you, can you hear me?"
+zh 服务器的回答：“好的。那你听得到我吗？”
+
+§ Un simple « bien reçu ». Le noyau l\'envoie tout seul, le programme n\'en sait rien.
+en A simple "got it". The kernel sends it on its own; the program knows nothing about it.
+zh 一句简单的“收到了”。由内核自己发出，程序对此一无所知。
+
+§ « J\'ai fini de parler. »
+en "I've finished talking."
+zh “我说完了。”
+
+§ Les données du programme voyagent dans ce segment.
+en The program's data travels in this segment.
+zh 程序的数据就在这个报文段里传送。
+
+§ En-tête TCP : port source, port de destination, numéro de séquence, numéro d'acquittement, drapeaux (${f ? RX.codec.nomFlags(f) : 'aucun'}), fenêtre, somme de contrôle.
+en TCP header: source port, destination port, sequence number, acknowledgement number, flags (${f ? RX.codec.nomFlags(f) : 'none'}), window, checksum.
+zh TCP 头部：源端口、目的端口、序列号、确认号、标志（${f ? RX.codec.nomFlags(f) : '无'}）、窗口、校验和。
+
+§ UDP colle une toute petite étiquette de 8 octets : le port de départ, le port d\'arrivée, la longueur, et un contrôle. Pas de connexion, pas d\'accusé de réception : le message part, c\'est tout. 
+en UDP sticks on a tiny 8-byte label: the departure port, the arrival port, the length, and a check. No connection, no acknowledgement: the message goes, that's all. 
+zh UDP 贴一张只有 8 字节的小标签：出发端口、到达端口、长度和校验。没有连接，没有确认：消息发出去，仅此而已。
+
+§ Le port d\'arrivée dit quel programme le recevra de l\'autre côté.
+en The arrival port says which program will receive it on the other side.
+zh 到达端口说明对面由哪个程序接收。
+
+§ TCP tient une fiche pour chaque connexion. Il ne fait confiance à rien : chaque étape doit être confirmée par l\'autre côté avant de passer à la suivante.
+en TCP keeps a record for each connection. It trusts nothing: each step must be confirmed by the other side before moving on to the next.
+zh TCP 为每个连接维护一份记录。它什么都不轻信：每一步都必须得到对方确认，才进入下一步。
+
+§ ${prog} fabrique sa question
+en ${prog} builds its question
+zh ${prog} 构造它的问题
+
+§ ${e.s} La question est minuscule : quelques octets qui disent « es-tu là ? », un numéro pour la reconnaître au retour, et l'heure du départ, pour mesurer la durée du voyage. Pas de port, pas de connexion : ce message ira directement dans l'enveloppe IP.
+en ${e.s} The question is tiny: a few bytes saying "are you there?", a number to recognise it on the way back, and the departure time, to measure how long the journey takes. No port, no connection: this message will go straight into the IP envelope.
+zh ${e.s}这个问题非常小：几个字节，说的是“你在吗？”，一个用于回程时辨认它的编号，以及出发时间，用来测量旅程的时长。没有端口，没有连接：这条消息会直接装进 IP 信封。
+
+§ Message ICMP de type 8 (demande d\'écho), code 0 : somme de contrôle, identifiant, numéro de séquence, puis 56 octets de données. Il est encore dans la mémoire du programme.
+en ICMP message type 8 (echo request), code 0: checksum, identifier, sequence number, then 56 bytes of data. It's still in the program's memory.
+zh ICMP 消息类型 8（回显请求），代码 0：校验和、标识符、序列号，然后是 56 字节的数据。它还在程序的内存里。
+
+§ ${n.nom} répond, sans réveiller aucun programme
+en ${n.nom} answers, without waking any program
+zh ${n.nom} 作出回应，没有唤醒任何程序
+
+§ ${e.s} C'est le noyau de ${n.nom} lui-même qui répond : aucun programme n'est dérangé. Il garde le même numéro et les mêmes données, change la question en réponse, et inverse les adresses.
+en ${e.s} It's ${n.nom}'s kernel itself that answers: no program is disturbed. It keeps the same number and the same data, turns the question into an answer, and swaps the addresses.
+zh ${e.s}回应的是 ${n.nom} 的内核本身：没有惊动任何程序。它保留同样的编号和数据，把问题变成回答，并交换地址。
+
+§ Le type passe de 8 (demande d\'écho) à 0 (réponse d\'écho) ; la somme de contrôle est recalculée.
+en The type goes from 8 (echo request) to 0 (echo reply); the checksum is recalculated.
+zh 类型从 8（回显请求）变为 0（回显应答）；校验和重新计算。
+
+§ La réponse revient à ${prog}
+en The answer comes back to ${prog}
+zh 回答回到 ${prog}
+
+§ ${e.s} Le noyau reconnaît le numéro et rend la réponse à ${prog}, qui attendait. ${prog} relit l'heure de départ cachée dans le message et la compare à l'heure actuelle : voilà la durée de l'aller-retour, celle qu'il affiche.
+en ${e.s} The kernel recognises the number and hands the answer to ${prog}, which was waiting. ${prog} rereads the departure time hidden in the message and compares it with the current time: that's the round-trip time, the one it displays.
+zh ${e.s}内核认出编号，把回答交给正在等待的 ${prog}。${prog} 读出藏在消息里的出发时间，和当前时间比较：这就是往返时间，也就是它显示的那个。
+
+§ ping attendait dans recvmsg() ; le noyau a retrouvé sa prise grâce à l\'identifiant ICMP.
+en ping was waiting in recvmsg(); the kernel found its socket thanks to the ICMP identifier.
+zh ping 在 recvmsg() 中等待；内核借助 ICMP 标识符找到了它的套接字。
+
+§ Aucune route : le paquet ne partira pas
+en No route: the packet won't leave
+zh 没有路由：数据包发不出去
+
+§ ${e.s} Le noyau ne devine jamais : sans ligne qui convient dans sa table, et sans route par défaut, il refuse d'envoyer. ${prog} reçoit une erreur, « Network is unreachable » (réseau injoignable), et l'affiche. Rien n'est parti.
+en ${e.s} The kernel never guesses: with no matching line in its table, and no default route, it refuses to send. ${prog} gets an error, "Network is unreachable", and displays it. Nothing went out.
+zh ${e.s}内核从不猜测：路由表里没有匹配的行，也没有默认路由，它就拒绝发送。${prog} 收到一个错误“Network is unreachable”（网络不可达），并把它显示出来。什么也没发出去。
+
+§ Par où passer ? La table de routage
+en Which way? The routing table
+zh 走哪条路？路由表
+
+§ ${e.s}${nv('route') ? ' Le noyau ouvre sa table de routage : une liste de destinations avec, pour chacune, la sortie à prendre. Il garde la ligne la plus précise qui correspond. Elle dit par quelle carte sortir, et à qui confier le paquet : directement au destinataire, ou à un routeur qui le fera suivre.' : ''}
+en ${e.s}${nv('route') ? ' The kernel opens its routing table: a list of destinations with, for each one, the exit to take. It keeps the most specific matching line. It says which card to go out through, and who to entrust the packet to: directly to the recipient, or to a router that will forward it.' : ''}
+zh ${e.s}${nv('route') ? '内核打开它的路由表：一张目的地列表，每个目的地都写着该走的出口。它选用匹配的行中最精确的那一行。这一行说明从哪块网卡出去，以及把数据包交给谁：直接交给接收方，或者交给一台会转发它的路由器。' : ''}
+
+§ Règle du « plus long préfixe » : /32 bat /24, qui bat /0 (la route par défaut).
+en "Longest prefix" rule: /32 beats /24, which beats /0 (the default route).
+zh “最长前缀”规则：/32 胜过 /24，/24 胜过 /0（默认路由）。
+
+§ L\'enveloppe IP
+en The IP envelope
+zh IP 信封
+
+§ La route est connue : IP met le message dans son enveloppe. Dessus, l'adresse de départ, l'adresse d'arrivée, et un compteur de sauts, le TTL, réglé à ${p && p.ip ? p.ip.ttl : 64}. Chaque routeur traversé lui retire 1 ; à zéro, le paquet est détruit. Ainsi, un paquet égaré ne tourne jamais en rond pour toujours.
+en The route is known: IP puts the message in its envelope. On it, the departure address, the arrival address, and a hop counter, the TTL, set to ${p && p.ip ? p.ip.ttl : 64}. Each router crossed takes 1 off it; at zero, the packet is destroyed. That way, a lost packet never goes round in circles for ever.
+zh 路由确定了：IP 把消息装进信封。信封上写着出发地址、到达地址，还有一个跳数计数器 TTL，设为 ${p && p.ip ? p.ip.ttl : 64}。每经过一台路由器减 1；减到零，数据包就被销毁。这样，迷路的数据包永远不会无休止地兜圈子。
+
+§ En-tête IPv4 de 20 octets : version, longueur, identifiant, drapeaux, TTL (le compteur de sauts), protocole transporté, somme de contrôle de l\'en-tête, adresses source et destination.
+en 20-byte IPv4 header: version, length, identifier, flags, TTL (the hop counter), protocol carried, header checksum, source and destination addresses.
+zh 20 字节的 IPv4 头部：版本、长度、标识符、标志、TTL（跳数计数器）、所载协议、头部校验和、源地址和目的地址。
+
+§ À quelle carte remettre le paquet ?
+en Which card to hand the packet to?
+zh 把数据包交给哪块网卡？
+
+§ ${e.s}${nv('arpcache') ? ' Sur le câble, on ne s\'adresse pas à une adresse IP mais à une carte réseau, par son adresse MAC, le numéro gravé dans chaque carte. Le noyau regarde dans son carnet des voisins s\'il connaît déjà la bonne carte.' : ''}
+en ${e.s}${nv('arpcache') ? ' On the cable, you don\'t address an IP address but a network card, by its MAC address, the number engraved in every card. The kernel checks its book of neighbours to see if it already knows the right card.' : ''}
+zh ${e.s}${nv('arpcache') ? '在线缆上，收件对象不是 IP 地址，而是网卡，用的是它的 MAC 地址，即刻在每块网卡里的编号。内核翻看它的邻居簿，看看是否已经知道正确的网卡。' : ''}
+
+§ Ce carnet est le cache ARP (commande ip neigh).
+en This book is the ARP cache (ip neigh command).
+zh 这本簿子就是 ARP 缓存（ip neigh 命令）。
+
+§ Alors on demande, à voix haute : « Qui a l'adresse ${p.arp.tpa} ? Répondez à ma carte. » Ce message ARP est glissé directement dans une trame adressée à tout le monde : toutes les machines du réseau local vont l'entendre.
+en So it asks, out loud: "Who has the address ${p.arp.tpa}? Answer my card." This ARP message is slipped straight into a frame addressed to everyone: every machine on the local network will hear it.
+zh 于是它大声询问：“谁有地址 ${p.arp.tpa}？请回复我的网卡。”这条 ARP 消息直接放进一个发给所有人的帧：本地网络上的每台机器都会听到。
+
+§ Seule la machine concernée répond, et cette fois directement à la carte qui a posé la question : plus besoin de crier.
+en Only the machine concerned answers, and this time directly to the card that asked the question: no need to shout any more.
+zh 只有相关的那台机器回答，而且这次直接回复给提问的网卡：不用再喊了。
+
+§ Message ARP de 28 octets, opération ${p.arp.op} (${p.arp.op === 1 ? 'question' : 'réponse'}) ; trame Ethernet de type 0x0806${p.arp.op === 1 ? ' vers ff:ff:ff:ff:ff:ff' : ''}.
+en 28-byte ARP message, operation ${p.arp.op} (${p.arp.op === 1 ? 'question' : 'answer'}); Ethernet frame of type 0x0806${p.arp.op === 1 ? ' to ff:ff:ff:ff:ff:ff' : ''}.
+zh 28 字节的 ARP 消息，操作码 ${p.arp.op}（${p.arp.op === 1 ? '询问' : '回答'}）；以太网帧类型 0x0806${p.arp.op === 1 ? '，发往 ff:ff:ff:ff:ff:ff' : ''}。
+
+§ L\'enveloppe Ethernet
+en The Ethernet envelope
+zh 以太网信封
+
+§ ${e.s}${nv('trame') ? ' Dernière enveloppe : Ethernet. Elle porte l\'adresse de la carte d\'arrivée, celle de la carte de départ, et le genre de ce qu\'il y a dedans. Elle ne sert que sur ce câble-ci : à chaque routeur, elle est jetée et refaite.' : ''}
+en ${e.s}${nv('trame') ? ' Last envelope: Ethernet. It carries the address of the arrival card, that of the departure card, and the kind of thing inside. It\'s only used on this cable: at each router, it\'s thrown away and remade.' : ''}
+zh ${e.s}${nv('trame') ? '最后一层信封：以太网。它带着到达网卡的地址、出发网卡的地址，以及里面所装内容的类型。它只在这一段线缆上有用：每到一台路由器，它就被丢掉再重新做一个。' : ''}
+
+§ En-tête Ethernet II de 14 octets : MAC destination, MAC source, type (0x0800 = IPv4, 0x0806 = ARP, 0x86DD = IPv6).
+en 14-byte Ethernet II header: destination MAC, source MAC, type (0x0800 = IPv4, 0x0806 = ARP, 0x86DD = IPv6).
+zh 14 字节的 Ethernet II 头部：目的 MAC、源 MAC、类型（0x0800 = IPv4，0x0806 = ARP，0x86DD = IPv6）。
+
+§ ${n.nom} ouvre l'enveloppe Ethernet
+en ${n.nom} opens the Ethernet envelope
+zh ${n.nom} 打开以太网信封
+
+§ ${e.s}${nv('recue') ? ` Le noyau lit le genre écrit sur l'enveloppe : il lui dit à qui passer le contenu. Ici, ${p && p.arp ? 'un message ARP' : 'un paquet IP : au tour de la couche 3'}.` : ''}
+en ${e.s}${nv('recue') ? ` The kernel reads the kind written on the envelope: it tells it who to pass the content to. Here, ${p && p.arp ? 'an ARP message' : 'an IP packet: over to layer 3'}.` : ''}
+zh ${e.s}${nv('recue') ? `内核读取信封上写的类型：它说明该把内容交给谁。这里是${p && p.arp ? '一条 ARP 消息' : '一个 IP 数据包：轮到第 3 层了'}。` : ''}
+
+§ ${n.nom} : c'est bien pour moi
+en ${n.nom}: it's for me all right
+zh ${n.nom}：确实是给我的
+
+§ ${e.s}${nv('local') ? ' IP vérifie que l\'adresse d\'arrivée est bien la sienne et que l\'enveloppe n\'est pas abîmée. Puis il regarde ce qu\'elle transporte, pour savoir à qui la remettre.' : ''}
+en ${e.s}${nv('local') ? ' IP checks that the arrival address is indeed its own and that the envelope isn\'t damaged. Then it looks at what it carries, to know who to hand it to.' : ''}
+zh ${e.s}${nv('local') ? 'IP 核对到达地址确实是自己的，信封也没有损坏。然后看看里面装的是什么，以便知道该交给谁。' : ''}
+
+§ Champ Protocole de l\'en-tête IP : 1 = ICMP, 6 = TCP, 17 = UDP.
+en Protocol field of the IP header: 1 = ICMP, 6 = TCP, 17 = UDP.
+zh IP 头部的协议字段：1 = ICMP，6 = TCP，17 = UDP。
+
+§ Le port ${e.port || ''} : quel programme attend ?
+en Port ${e.port || ''}: which program is waiting?
+zh 端口 ${e.port || ''}：哪个程序在等待？
+
+§ ${e.s}${nv('port') ? ' Le noyau cherche le programme qui écoute derrière ce numéro de porte, lui dépose les données et le réveille.' : ''}
+en ${e.s}${nv('port') ? ' The kernel looks for the program listening behind this door number, drops the data off with it and wakes it.' : ''}
+zh ${e.s}${nv('port') ? '内核寻找在这个门牌号后面监听的程序，把数据交给它，并唤醒它。' : ''}
+
+§ Le noyau cherche la prise (socket) liée à ce port.
+en The kernel looks for the socket bound to this port.
+zh 内核寻找绑定到这个端口的套接字。
+
+§ ${n.nom} fait suivre le paquet
+en ${n.nom} forwards the packet
+zh ${n.nom} 转发数据包
+
+§ ${e.s}${nv('relaie') ? ' Le paquet n\'est pas pour ce routeur : il le fait suivre. Au passage, il retire 1 au compteur de sauts (le TTL) et refait le contrôle de l\'enveloppe IP, puisqu\'il vient de la modifier. Les adresses IP, elles, ne changent pas.' : ''}
+en ${e.s}${nv('relaie') ? ' The packet isn\'t for this router: it forwards it. On the way, it takes 1 off the hop counter (the TTL) and redoes the IP envelope\'s check, since it has just changed it. The IP addresses don\'t change.' : ''}
+zh ${e.s}${nv('relaie') ? '这个数据包不是给这台路由器的：它把它转发出去。途中，它把跳数计数器（TTL）减 1，并重新计算 IP 信封的校验，因为它刚改动过。IP 地址则保持不变。' : ''}
+
+§ Le compteur de sauts s\'appelle le TTL (time to live) ; la somme de contrôle de l\'en-tête IP est recalculée.
+en The hop counter is called the TTL (time to live); the IP header checksum is recalculated.
+zh 跳数计数器叫 TTL（time to live，生存时间）；IP 头部校验和会重新计算。
+
+§ ${n.nom} apprend qui est branché où
+en ${n.nom} learns who is plugged in where
+zh ${n.nom} 学习谁接在哪里
+
+§ ${e.s}${nv('cam') ? ' Le switch lit l\'adresse de départ de chaque trame et retient la prise par laquelle elle est entrée. Il se fabrique ainsi, tout seul, le plan de qui est branché où.' : ''}
+en ${e.s}${nv('cam') ? ' The switch reads the departure address of each frame and remembers the port it came in on. That way it builds, all by itself, the map of who is plugged in where.' : ''}
+zh ${e.s}${nv('cam') ? '交换机读取每个帧的出发地址，并记住它是从哪个端口进来的。这样它就自己绘出了一张谁接在哪里的地图。' : ''}
+
+§ C\'est la table des adresses MAC (table CAM), commande show mac address-table.
+en It's the MAC address table (CAM table), command show mac address-table.
+zh 这就是 MAC 地址表（CAM 表），命令是 show mac address-table。
+
+§ ${n.nom} choisit une seule prise
+en ${n.nom} chooses a single port
+zh ${n.nom} 只选一个端口
+
+§ ${e.s}${nv('commute') ? ' Le switch cherche l\'adresse d\'arrivée dans sa table, en quelques milliardièmes de seconde. La trame ne sortira que par la bonne prise : les autres machines ne la verront jamais.' : ''}
+en ${e.s}${nv('commute') ? ' The switch looks up the arrival address in its table, in a few billionths of a second. The frame will only go out through the right port: the other machines will never see it.' : ''}
+zh ${e.s}${nv('commute') ? '交换机在几十亿分之一秒内在表中查到到达地址。帧只会从正确的端口出去：其他机器永远看不到它。' : ''}
+
+§ Une puce spécialisée (ASIC) et une mémoire très rapide (CAM) font la recherche.
+en A specialised chip (ASIC) and very fast memory (CAM) do the lookup.
+zh 由专用芯片（ASIC）和极快的存储器（CAM）完成查找。
+
+§ ${n.nom} copie la trame partout
+en ${n.nom} copies the frame everywhere
+zh ${n.nom} 把帧复制到所有地方
+
+§ ${e.s}${nv('inonde') ? ' Adresse inconnue, ou trame pour tout le monde : le switch la recopie sur toutes ses autres prises. Seule la bonne carte la gardera.' : ''}
+en ${e.s}${nv('inonde') ? ' Unknown address, or a frame for everyone: the switch copies it to all its other ports. Only the right card will keep it.' : ''}
+zh ${e.s}${nv('inonde') ? '地址未知，或者是发给所有人的帧：交换机把它复制到所有其他端口。只有正确的网卡会留下它。' : ''}
+
+§ ${n.nom} répète tout
+en ${n.nom} repeats everything
+zh ${n.nom} 重复一切
+
+§ ${n.nom} change l'adresse de départ
+en ${n.nom} changes the departure address
+zh ${n.nom} 更改出发地址
+
+§ ${e.s}${nv('nat') ? ' Les adresses privées (192.168…, 10…) ne sortent jamais sur Internet. La box remplace l\'adresse de départ par la sienne et note l\'échange dans un carnet : à la réponse, elle fera l\'inverse.' : ''}
+en ${e.s}${nv('nat') ? ' Private addresses (192.168…, 10…) never go out on the Internet. The box replaces the departure address with its own and notes the swap in a book: for the answer, it will do the reverse.' : ''}
+zh ${e.s}${nv('nat') ? '私有地址（192.168……、10……）从不出现在互联网上。家用路由器把出发地址换成自己的，并把这次替换记在簿子上：回答到来时，它会做相反的替换。' : ''}
+
+§ Traduction d\'adresses (NAT) ; la table garde l\'adresse et le port d\'origine.
+en Address translation (NAT); the table keeps the original address and port.
+zh 地址转换（NAT）；表中保存原来的地址和端口。
+
+§ adresse changée
+en address changed
+zh 地址已更改
+
+§ Le pare-feu de ${n.nom} décide
+en ${n.nom}'s firewall decides
+zh ${n.nom} 的防火墙作出决定
+
+§ ${e.s}${nv('pare') ? ' Le pare-feu compare le paquet à ses règles, une par une, dans l\'ordre. La première qui correspond décide : il passe, ou il est jeté.' : ''}
+en ${e.s}${nv('pare') ? ' The firewall compares the packet with its rules, one by one, in order. The first that matches decides: it goes through, or it\'s dropped.' : ''}
+zh ${e.s}${nv('pare') ? '防火墙按顺序逐条把数据包和规则比较。第一条匹配的规则说了算：放行，或者丢弃。' : ''}
+
+§ Le paquet s\'arrête ici. Personne n\'est forcément prévenu : c\'est à l\'expéditeur de remarquer qu\'aucune réponse ne revient.
+en The packet stops here. Nobody is necessarily warned: it's up to the sender to notice that no answer comes back.
+zh 数据包止步于此。不一定有人会收到通知：要靠发送方自己发现没有回答回来。
+
+§ Pendant la question ARP, le paquet patientait dans une petite salle d\'attente du noyau. Maintenant que la carte du voisin est connue, il repart là où il s\'était arrêté.
+en During the ARP question, the packet was waiting in a small waiting room in the kernel. Now that the neighbour's card is known, it sets off again from where it had stopped.
+zh ARP 询问期间，数据包在内核的一个小候车室里等着。现在邻居的网卡已经知道了，它从停下的地方重新出发。
+
+§ Le noyau note cette adresse dans son carnet des voisins pour quelques minutes : les prochains paquets n\'auront pas besoin de redemander.
+en The kernel notes this address in its book of neighbours for a few minutes: the next packets won't need to ask again.
+zh 内核把这个地址记在邻居簿上，保存几分钟：后面的数据包就不用再问了。
+
+§ Le cube lumineux qui vient d\'apparaître, c\'est ce message. Vous allez le suivre jusqu\'au bout.
+en The glowing cube that has just appeared is this message. You'll follow it all the way.
+zh 刚刚出现的发光方块就是这条消息。你会一路跟着它走到底。
+
+§ ICMP · demande d\'écho
+en ICMP · echo request
+zh ICMP · 回显请求
+
+§ Ping · « Es-tu là ? »
+en Ping · "Are you there?"
+zh Ping · “你在吗？”
+
+§  Tout ce voyage, que vous venez de suivre pas à pas, a duré en vrai ${ms(duree)}${duree < 1000 ? ' : moins qu\'un clignement d\'œil' : ''}.
+en  This whole journey, which you've just followed step by step, really lasted ${ms(duree)}${duree < 1000 ? ': less than the blink of an eye' : ''}.
+zh  你刚刚一步步跟随的整个旅程，实际只用了 ${ms(duree)}${duree < 1000 ? '：比眨一下眼还快' : ''}。
+
+§ Le résultat s\'affiche dans votre terminal
+en The result appears in your terminal
+zh 结果显示在你的终端里
+
+§ La commande est terminée
+en The command has finished
+zh 命令已经结束
+
+§ ${V.prog} écrit ses lignes, et le terminal les affiche.
+en ${V.prog} writes its lines, and the terminal displays them.
+zh ${V.prog} 写下它的输出行，终端把它们显示出来。
+
+§ ${V.prog} n'affiche rien : sous Linux, une commande qui réussit se tait souvent.
+en ${V.prog} displays nothing: on Linux, a command that succeeds often keeps quiet.
+zh ${V.prog} 什么也没显示：在 Linux 上，成功的命令往往一声不响。
+
+§ la table de routage
+en the routing table
+zh 路由表
+
+§ Elle demande au noyau sa table de routage : la liste des réseaux qu\'il sait joindre, et par où.
+en It asks the kernel for its routing table: the list of networks it knows how to reach, and through where.
+zh 它向内核要路由表：内核知道如何到达的网络列表，以及经由哪里。
+
+§ le cache ARP
+en the ARP cache
+zh ARP 缓存
+
+§ Elle demande au noyau son carnet des voisins : les machines proches dont il connaît la carte réseau.
+en It asks the kernel for its book of neighbours: the nearby machines whose network card it knows.
+zh 它向内核要邻居簿：内核知道其网卡的附近机器。
+
+§ les cartes réseau
+en the network cards
+zh 网卡
+
+§ Elle demande au noyau la liste de ses cartes réseau, avec leurs adresses MAC et IP, et leur état.
+en It asks the kernel for the list of its network cards, with their MAC and IP addresses, and their state.
+zh 它向内核要网卡列表，包括它们的 MAC 和 IP 地址以及状态。
+
+§ les prises ouvertes
+en the open sockets
+zh 打开的套接字
+
+§ Elle demande au noyau la liste des prises réseau ouvertes : quels programmes écoutent, derrière quels numéros de porte (les ports), et avec qui ils parlent.
+en It asks the kernel for the list of open network sockets: which programs are listening, behind which door numbers (the ports), and who they're talking to.
+zh 它向内核要打开的网络套接字列表：哪些程序在监听，在哪个门牌号（端口）后面，在和谁说话。
+
+§ les règles du pare-feu
+en the firewall rules
+zh 防火墙规则
+
+§ Elle lit ou change les règles du pare-feu, rangées dans le noyau.
+en It reads or changes the firewall rules, kept in the kernel.
+zh 它读取或修改存放在内核里的防火墙规则。
+
+§ la table des adresses MAC
+en the MAC address table
+zh MAC 地址表
+
+§ La console demande à la puce du switch ce qu\'elle a appris : quelle carte est derrière quelle prise.
+en The console asks the switch's chip what it has learnt: which card is behind which port.
+zh 控制台向交换机芯片询问它学到了什么：哪块网卡在哪个端口后面。
+
+§ Rien ne part sur le réseau
+en Nothing goes out on the network
+zh 没有任何东西发到网络上
+
+§ ${V.prog} travaille sans le réseau : il lit des fichiers, calcule, écrit. Rien ne descend sous la couche 7, aucune trame ne quitte ${n ? n.nom : 'la machine'}.
+en ${V.prog} works without the network: it reads files, computes, writes. Nothing goes below layer 7, no frame leaves ${n ? n.nom : 'the machine'}.
+zh ${V.prog} 不需要网络就能工作：它读文件、计算、写入。没有任何东西下到第 7 层以下，没有帧离开 ${n ? n.nom : '这台机器'}。
+
+§ ${V.prog} interroge le noyau
+en ${V.prog} queries the kernel
+zh ${V.prog} 询问内核
+
+§ ${m[3]} La question ne quitte pas la machine : elle passe directement du programme au noyau, par un appel système.
+en ${m[3]} The question doesn't leave the machine: it goes straight from the program to the kernel, through a system call.
+zh ${m[3]}这个询问不离开机器：它通过系统调用，从程序直接到达内核。
+
+§ Le programme passe par Netlink, une prise spéciale du noyau qui ne sort jamais de la machine.
+en The program goes through Netlink, a special kernel socket that never leaves the machine.
+zh 程序经由 Netlink，这是内核的一种特殊套接字，从不离开机器。
+
+§ Ce vieux programme lit des fichiers que le noyau fabrique à la volée, dans /proc/net.
+en This old program reads files the kernel produces on the fly, in /proc/net.
+zh 这个老程序读取内核在 /proc/net 中即时生成的文件。
+
+§ Les règles vivent dans Netfilter, la partie pare-feu du noyau Linux.
+en The rules live in Netfilter, the firewall part of the Linux kernel.
+zh 规则存放在 Netfilter 中，这是 Linux 内核的防火墙部分。
+
+§ Le noyau modifie ${m[2]}
+en The kernel changes ${m[2]}
+zh 内核修改${m[2]}
+
+§ Le noyau lit ${m[2]}
+en The kernel reads ${m[2]}
+zh 内核读取${m[2]}
+
+§ Le noyau change ${m[2]} tout de suite. Les prochains paquets en tiendront compte. Aucune trame n'est partie : c'est un réglage de la machine.
+en The kernel changes ${m[2]} straight away. The next packets will take it into account. No frame went out: it's a setting on the machine.
+zh 内核立即修改${m[2]}。后面的数据包会按新设置处理。没有帧发出去：这是机器本身的一项设置。
+
+§ Le noyau recopie ${m[2]} vers le programme. Aucune trame ne part sur le câble : tout se passe dans la machine, couche ${m[1]}.
+en The kernel copies ${m[2]} over to the program. No frame goes out on the cable: everything happens inside the machine, at layer ${m[1]}.
+zh 内核把${m[2]}复制给程序。没有帧发到线缆上：一切都发生在机器内部，在第 ${m[1]} 层。

@@ -1,0 +1,189 @@
+# Les textes de web/js/labo/coupe.js, traduits (voir outils/textes_code.py).
+
+§ écrit
+en writes
+zh 写入
+
+§ fichier hosts
+en hosts file
+zh hosts 文件
+
+§ cache DNS
+en DNS cache
+zh DNS 缓存
+
+§ cherche
+en searches
+zh 查找
+
+§ fichier de zone
+en zone file
+zh 区域文件
+
+§ quel site ?
+en which site?
+zh 哪个网站？
+
+§ état TCP
+en TCP state
+zh TCP 状态
+
+§ bon port
+en right port
+zh 端口正确
+
+§ port fermé
+en port closed
+zh 端口关闭
+
+§ refus
+en refusal
+zh 拒绝
+
+§ au revoir
+en goodbye
+zh 再见
+
+§ dans le désordre
+en out of order
+zh 乱序
+
+§ table de routage
+en routing table
+zh 路由表
+
+§ adresse IP
+en IP address
+zh IP 地址
+
+§ pour moi-même
+en for myself
+zh 给我自己
+
+§ cache ARP
+en ARP cache
+zh ARP 缓存
+
+§ note l\'adresse
+en notes the address
+zh 记下地址
+
+§ paquet libéré
+en packet released
+zh 数据包放行
+
+§ sans réponse
+en no answer
+zh 没有回应
+
+§ message ARP
+en ARP message
+zh ARP 消息
+
+§ ARP reçu
+en ARP received
+zh 收到 ARP
+
+§ message NDP
+en NDP message
+zh NDP 消息
+
+§ adresse créée
+en address created
+zh 地址已生成
+
+§ erreur ICMP
+en ICMP error
+zh ICMP 错误
+
+§ mise en trame
+en framing
+zh 封装成帧
+
+§ signal
+en signal
+zh 信号
+
+§ trame lue
+en frame read
+zh 读取帧
+
+§ pas pour moi
+en not for me
+zh 不是给我的
+
+§ arrivé
+en arrived
+zh 已到达
+
+§ pare-feu
+en firewall
+zh 防火墙
+
+§ journal
+en log
+zh 日志
+
+§ fragments
+en fragments
+zh 分片
+
+§ jeté
+en dropped
+zh 丢弃
+
+§ perdu
+en lost
+zh 丢失
+
+§ conflit
+en conflict
+zh 冲突
+
+§ apprend
+en learns
+zh 学习
+
+§ une seule prise
+en a single port
+zh 只走一个端口
+
+§ copie partout
+en copies everywhere
+zh 到处复制
+
+§ répète tout
+en repeats everything
+zh 全部重复
+
+§ prise bloquée
+en port blocked
+zh 端口被阻断
+
+§ réglage
+en setting
+zh 设置
+
+§ câble
+en cable
+zh 线缆
+
+§ Tapez une commande. Vous verrez ici l\'intérieur de chaque machine traversée, de l\'application jusqu\'au câble.
+en Type a command. You'll see here the inside of every machine it passes through, from the application down to the cable.
+zh 输入一条命令。你会在这里看到它经过的每台机器的内部，从应用一直到线缆。
+
+§ Ouvrir 
+en Open 
+zh 打开 
+
+§ En-tête Ethernet
+en Ethernet header
+zh 以太网头部
+
+§ données
+en data
+zh 数据
+
+§ copie aussi vers 
+en copies also to 
+zh 同时复制给 

@@ -1,0 +1,24 @@
+# Les textes de web/js/labo/echelle.js, traduits (voir outils/textes_code.py).
+
+§ Ici, chaque message échangé apparaîtra comme une flèche, dans l\'ordre où il part.
+en Here, every message exchanged will appear as an arrow, in the order it leaves.
+zh 这里，每条交换的消息都会显示为一个箭头，按发出的顺序排列。
+
+§ par 
+en via 
+zh 经由 
+
+§  ms
+zh  毫秒
+
+§  (à tous)
+en  (to all)
+zh （发给所有人）
+
+§ Masquer les messages ARP des autres machines
+en Hide ARP messages between the other machines
+zh 隐藏其他机器之间的 ARP 消息
+
+§ Montrer aussi ${this.caches} message${this.caches > 1 ? 's' : ''} ARP entre les autres machines
+en Also show ${this.caches} ARP message${this.caches > 1 ? 's' : ''} between the other machines
+zh 同时显示其他机器之间的 ${this.caches} 条 ARP 消息

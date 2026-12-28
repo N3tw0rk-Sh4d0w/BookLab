@@ -1,0 +1,17 @@
+# Les textes de web/js/livre/progression.js, traduits (voir outils/textes_code.py).
+
+§ Fermer
+en Close
+zh 关闭
+
+§ code inconnu
+en unknown code
+zh 未知代码
+
+§ version inconnue
+en unknown version
+zh 未知版本
+
+§ Annuler
+en Cancel
+zh 取消

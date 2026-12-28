@@ -1,0 +1,413 @@
+# Les textes de web/js/labo/labo.js, traduits (voir outils/textes_code.py).
+
+§ Pas à pas
+en Step by step
+zh 逐步
+
+§ La commande racontée en images, appareil par appareil, enveloppe par enveloppe
+en The command told in pictures, device by device, envelope by envelope
+zh 用图像讲述命令，一台设备接一台设备，一层信封接一层信封
+
+§ Les couches de chaque machine, avec le paquet qui les traverse
+en The layers of each machine, with the packet passing through them
+zh 每台机器的各层，以及穿过它们的数据包
+
+§ Réseau
+en Network
+zh 网络
+
+§ Le plan et les câbles
+en The map and the cables
+zh 平面图和线缆
+
+§ Échelle
+en Timeline
+zh 时序
+
+§ Les messages dans l\'ordre du temps
+en The messages in time order
+zh 按时间顺序排列的消息
+
+§ Les octets, champ par champ
+en The bytes, field by field
+zh 字节，逐个字段
+
+§ Récit
+en Story
+zh 叙述
+
+§ Toutes les étapes, en phrases
+en Every step, in sentences
+zh 所有步骤，用句子讲出来
+
+§ une question, une réponse
+en one question, one answer
+zh 一个问题，一个回答
+
+§ ce que Koffi a retenu
+en what Koffi remembered
+zh Koffi 记住了什么
+
+§ un paquet trop gros, découpé
+en a packet too big, cut up
+zh 一个太大的数据包，被切开
+
+§ le hub répète à tous
+en the hub repeats to everyone
+zh 集线器向所有人重复
+
+§ le switch apprend
+en the switch learns
+zh 交换机在学习
+
+§ ce qu\'il a appris
+en what it learnt
+zh 它学到了什么
+
+§ d\'un bout à l\'autre
+en from one end to the other
+zh 从一端到另一端
+
+§ la tempête
+en the storm
+zh 风暴
+
+§ même VLAN, autre switch
+en same VLAN, another switch
+zh 同一 VLAN，另一台交换机
+
+§ d\'un VLAN à l\'autre, par le routeur
+en from one VLAN to another, through the router
+zh 从一个 VLAN 到另一个，经过路由器
+
+§ sa table de routage
+en its routing table
+zh 它的路由表
+
+§ à travers le routeur
+en across the router
+zh 穿过路由器
+
+§ le chemin
+en the path
+zh 路径
+
+§ la table du routeur
+en the router's table
+zh 路由器的表
+
+§ d\'un réseau à l\'autre
+en from one network to another
+zh 从一个网络到另一个
+
+§ la table de PC 192.168.0.1
+en the table of PC 192.168.0.1
+zh PC 192.168.0.1 的表
+
+§ de bout en bout
+en end to end
+zh 端到端
+
+§ une redirection ICMP
+en an ICMP redirect
+zh 一次 ICMP 重定向
+
+§ la mort d\'un paquet
+en the death of a packet
+zh 一个数据包之死
+
+§ la boucle vue de loin
+en the loop seen from afar
+zh 远看环路
+
+§ tout est normal
+en all is normal
+zh 一切正常
+
+§ un mot de passe en clair
+en a password in the clear
+zh 明文密码
+
+§ le même, chiffré
+en the same, encrypted
+zh 同样的内容，加密后
+
+§ une page Web
+en a web page
+zh 一个网页
+
+§ un port fermé
+en a closed port
+zh 一个关闭的端口
+
+§ qui écoute ?
+en who's listening?
+zh 谁在监听？
+
+§ une réponse signée
+en a signed answer
+zh 一个签名的回答
+
+§ vérifier soi-même
+en checking for yourself
+zh 自己核验
+
+§ une signature cassée
+en a broken signature
+zh 一个损坏的签名
+
+§ DNS chiffré (DoT)
+en encrypted DNS (DoT)
+zh 加密的 DNS（DoT）
+
+§ DNS dans HTTPS (DoH)
+en DNS inside HTTPS (DoH)
+zh HTTPS 里的 DNS（DoH）
+
+§ le grand voyage
+en the long journey
+zh 漫长的旅程
+
+§ les routeurs du chemin
+en the routers along the path
+zh 沿途的路由器
+
+§ côté Windows
+en on the Windows side
+zh Windows 这边
+
+§ l\'adresse privée se perd
+en the private address gets lost
+zh 私有地址丢失了
+
+§ activer le NAT
+en turning NAT on
+zh 开启 NAT
+
+§ qui est venu ?
+en who came by?
+zh 谁来过？
+
+§ une adresse en 100.64
+en an address in 100.64
+zh 一个 100.64 开头的地址
+
+§ quelqu\'un a une adresse ?
+en anyone have an address?
+zh 有人有地址吗？
+
+§ personne ne répond encore
+en nobody answers yet
+zh 还没有人回应
+
+§ personne n\'écoute
+en nobody's listening
+zh 没有人在监听
+
+§ une adresse toute seule
+en an address all by itself
+zh 自己生成的地址
+
+§ demander le préfixe
+en asking for the prefix
+zh 请求前缀
+
+§ un ping en IPv6
+en a ping over IPv6
+zh 一个 IPv6 ping
+
+§ Votre réseau
+en Your network
+zh 你的网络
+
+§ Lecture ou pause (Espace)
+en Play or pause (Space)
+zh 播放或暂停（空格键）
+
+§ Niveau de détail
+en Level of detail
+zh 详细程度
+
+§ Débutant
+en Beginner
+zh 入门
+
+§ Étape précédente (←)
+en Previous step (←)
+zh 上一步（←）
+
+§ Étape suivante (→)
+en Next step (→)
+zh 下一步（→）
+
+§ Aller à la fin
+en Go to the end
+zh 跳到结尾
+
+§ Suivre la dernière commande en 3D, de l\'intérieur des machines
+en Follow the last command in 3D, from inside the machines
+zh 以 3D 方式从机器内部跟随最后一条命令
+
+§ Voir les tables de cette machine
+en See this machine's tables
+zh 查看这台机器的表
+
+§ Ouvrir un second terminal sur cette machine
+en Open a second terminal on this machine
+zh 在这台机器上打开第二个终端
+
+§ Remettre le réseau dans son état de départ
+en Put the network back in its starting state
+zh 把网络恢复到初始状态
+
+§ Plein écran
+en Full screen
+zh 全屏
+
+§ Aucune machine. Ajoutez un PC, un switch, un routeur, puis reliez-les : chaque machine posée a son propre terminal.
+en No machines. Add a PC, a switch, a router, then connect them: every machine you place has its own terminal.
+zh 还没有机器。添加一台 PC、一台交换机、一台路由器，再把它们连起来：放上的每台机器都有自己的终端。
+
+§ Réseau saturé
+en Network saturated
+zh 网络饱和
+
+§ Attente : ${x < 1000 ? Math.round(x) + ' ms' : (x / 1000).toFixed(x < 10000 ? 1 : 0).replace('.', ',') + ' s'} passée${x >= 2000 ? 's' : ''}
+en Waited ${x < 1000 ? Math.round(x) + ' ms' : (x / 1000).toFixed(x < 10000 ? 1 : 0) + ' s'}
+zh 已等待 ${x < 1000 ? Math.round(x) + ' 毫秒' : (x / 1000).toFixed(x < 10000 ? 1 : 0) + ' 秒'}
+
+§ En accéléré
+en Fast-forward
+zh 快进
+
+§ Console de 
+en Console of 
+zh 控制台：
+
+§ . Tapez help pour la liste des commandes.
+en . Type help for the list of commands.
+zh 。输入 help 查看命令列表。
+
+§ Réussie
+en Done
+zh 已完成
+
+§ Panne réparée
+en Fault fixed
+zh 故障已修复
+
+§ TP réussi
+en Exercise passed
+zh 练习通过
+
+§ Panne à réparer
+en Fault to fix
+zh 待修复的故障
+
+§ Étape ${i + 1} sur ${E.length}
+en Step ${i + 1} of ${E.length}
+zh 第 ${i + 1} 步，共 ${E.length} 步
+
+§ Un indice
+en A hint
+zh 提示
+
+§ étape
+
+§ \x1b[32mFichier ${s[1].fichier} écrit :\x1b[0m\n${s[1].texte}
+en \x1b[32mFile ${s[1].fichier} written:\x1b[0m\n${s[1].texte}
+zh \x1b[32m已写入文件 ${s[1].fichier}：\x1b[0m\n${s[1].texte}
+
+§ Déplacer
+en Move
+zh 移动
+
+§ Copier une adresse Web qui contient ce réseau
+en Copy a web address that contains this network
+zh 复制一个包含此网络的网址
+
+§ Adresse copiée
+en Address copied
+zh 地址已复制
+
+§ Coupe
+en Cutaway
+zh 剖面
+
+§ Trame
+en Frame
+zh 帧
+
+§ Laboratoire : 
+en Lab: 
+zh 实验室：
+
+§ Vitesse
+en Speed
+zh 速度
+
+§ Expert
+en Expert
+zh 专家
+
+§ Tables
+en Tables
+zh 表
+
+§ Escape
+
+§ Essayez
+en Try it
+zh 试一试
+
+§ Progression
+en Progress
+zh 进度
+
+§ Continuer
+en Continue
+zh 继续
+
+§ Montrer
+en Show
+zh 显示
+
+§ Relier
+en Connect
+zh 连接
+
+§ Effacer
+en Clear
+zh 清除
+
+§ Windows
+
+§ Serveur
+en Server
+zh 服务器
+
+§ Routeur
+en Router
+zh 路由器
+
+§ Switch
+
+§ Ajouter
+en Add
+zh 添加
+
+§ Partager
+en Share
+zh 分享
+
+§ Suivre en 3D
+en Follow in 3D
+zh 3D 跟随
+
+§ aucune route
+en no route
+zh 没有路由
+
+§ en IPv6, tout droit
+en straight through, over IPv6
+zh 走 IPv6，一路直达

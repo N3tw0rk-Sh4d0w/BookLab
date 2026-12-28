@@ -1,0 +1,1012 @@
+# Les textes de web/js/livre/anims-modernes.js, traduits (voir outils/textes_code.py).
+
+§ portée longue, murs bien traversés, mais seulement trois canaux qui ne se chevauchent pas : 1, 6 et 11.
+en long range, gets through walls well, but only three channels that don't overlap: 1, 6 and 11.
+zh 覆盖远，穿墙能力强，但互不重叠的信道只有三个：1、6 和 11。
+
+§ Imprimante
+en Printer
+zh 打印机
+
+§ Café du coin
+en Corner café
+zh 街角咖啡馆
+
+§ beaucoup plus de place, de larges canaux, mais une portée plus courte. Les canaux 52 à 144 imposent à la box d\'écouter les radars météo et de leur céder la place (DFS).
+en far more room and wide channels, but a shorter range. On channels 52 to 144 the box must listen for weather radars and give way to them (DFS).
+zh 空间大得多，信道也宽，但覆盖更短。在 52 到 144 号信道上，家用路由器必须监听气象雷达，并给它们让路（DFS）。
+
+§ Voisin du dessus
+en Upstairs neighbour
+zh 楼上邻居
+
+§ une bande immense, réservée aux appareils récents (Wi-Fi 6E et 7) : presque personne, mais une portée courte, souvent limitée à la pièce.
+en a huge band, kept for recent devices (Wi-Fi 6E and 7): almost nobody there, but short range, often just the one room.
+zh 一条极宽的频段，只给较新的设备用（Wi-Fi 6E 和 7）：几乎没人，但覆盖短，常常出不了房间。
+
+§ Fréquence, en MHz
+en Frequency, in MHz
+zh 频率（MHz）
+
+§ Votre box déborde sur ${bout.join(', ')} : leurs signaux se mélangent aux vôtres sans qu'aucun ne comprenne l'autre. C'est le pire cas, du bruit pur.
+en Your box spills over onto ${bout.join(', ')}: their signals mix with yours and nobody understands anybody. This is the worst case, pure noise.
+zh 您的路由器溢出到了 ${bout.join('、')} 的频段：它们的信号和您的混在一起，谁也听不懂谁。这是最糟的情况，纯粹的噪声。
+
+§ Vous êtes sur le même canal que ${meme.join(', ')}. Ce n'est pas si grave : vos box s'entendent et parlent chacune à leur tour. Mais vous partagez le temps d'antenne.
+en You are on the same channel as ${meme.join(', ')}. Not that bad: your boxes can hear each other and take turns. But you share the airtime.
+zh 您和 ${meme.join('、')} 在同一个信道上。这并不太糟：路由器之间互相听得见，会轮流说话。只是播出时间要分着用。
+
+§ Personne d'autre sur ce canal : tout le temps d'antenne est pour vous.
+en Nobody else on this channel: all the airtime is yours.
+zh 这个信道上没有别人：播出时间全归您。
+
+§  Un canal de ${w} MHz va plus vite qu'un de 20, mais il occupe plus de place : ${libres > 1 ? `on n'en loge que ${libres} environ` : 'il n\'y en a qu\'un'} dans la bande.
+en  A ${w} MHz channel is faster than a 20 MHz one, but it takes more room: ${libres > 1 ? `only about ${libres} fit` : 'just one fits'} in the band.
+zh  ${w} MHz 的信道比 20 MHz 的快，但占的地方也大：这个频段里${libres > 1 ? `大约只放得下 ${libres} 个` : '只放得下一个'}。
+
+§ Largeur
+en Width
+zh 宽度
+
+§ Canal
+en Channel
+zh 信道
+
+§ Choisir un canal Wi-Fi
+en Choosing a Wi-Fi channel
+zh 选择 Wi-Fi 信道
+
+§ Bande
+en Band
+zh 频段
+
+§ Balise : « Je suis Sô, canal 36, WPA3 »
+en Beacon: “I am Sô, channel 36, WPA3”
+zh 信标：“我是 Sô，36 信道，WPA3”
+
+§ La box crie son nom dix fois par seconde. C\'est cette balise qui fait apparaître le réseau dans la liste de votre téléphone.
+en The box shouts its name ten times a second. This beacon is what makes the network show up in your phone's list.
+zh 路由器每秒喊十次自己的名字。正是这个信标让网络出现在手机的列表里。
+
+§ Il voit le nom du réseau et sa sécurité, comme tout le monde.
+en They see the network name and its security, like everyone else.
+zh 他看到网络名称和安全方式，和所有人一样。
+
+§ Sondage : « Sô, tu es là ? »
+en Probe: “Sô, are you there?”
+zh 探测：“Sô，你在吗？”
+
+§ Le téléphone n\'attend pas forcément la balise : il demande. Pour ne pas être pisté, il utilise ici une adresse MAC inventée, propre à ce réseau.
+en The phone doesn't necessarily wait for the beacon: it asks. To avoid being tracked, it uses a made-up MAC address here, specific to this network.
+zh 手机不一定等信标，它会主动询问。为了不被追踪，它在这里用的是一个编出来的 MAC 地址，只用于这个网络。
+
+§ Il voit une adresse MAC… qui n\'est pas la vraie adresse du téléphone.
+en They see a MAC address… which is not the phone's real one.
+zh 他看到一个 MAC 地址……但那不是手机的真实地址。
+
+§ Réponse : « Oui, voici mes capacités »
+en Response: “Yes, here is what I can do”
+zh 响应：“在，这是我的能力”
+
+§ Débits possibles, largeurs de canal, Wi-Fi 6 ou 7 : chacun sait maintenant ce que l\'autre sait faire.
+en Possible speeds, channel widths, Wi-Fi 6 or 7: each now knows what the other can do.
+zh 可用速率、信道宽度、Wi-Fi 6 还是 7：双方现在都知道对方能做什么了。
+
+§ Rien d\'intéressant.
+en Nothing interesting.
+zh 没什么有用的。
+
+§ SAE Commit : un nombre tiré du mot de passe
+en SAE Commit: a number derived from the password
+zh SAE Commit：由密码算出的一个数
+
+§ WPA3 commence par une poignée de main appelée SAE (ou « Dragonfly »). Chacun envoie un nombre calculé à partir du mot de passe et d\'un tirage au hasard. Le mot de passe, lui, ne voyage jamais.
+en WPA3 starts with a handshake called SAE (or “Dragonfly”). Each side sends a number computed from the password and a random draw. The password itself never travels.
+zh WPA3 以一种叫 SAE（又名 “Dragonfly”）的握手开始。双方各发一个数，由密码和一次随机抽取算出。密码本身从不在空中传送。
+
+§ Il enregistre ces nombres, mais ils ne lui servent à rien : impossible d\'essayer des mots de passe chez lui ensuite.
+en They record these numbers, but they're no use: there's no way to try passwords against them at home later.
+zh 他把这些数记了下来，但毫无用处：事后回家也没法拿它们去试密码。
+
+§ SAE Commit : le nombre de la box
+en SAE Commit: the box's number
+zh SAE Commit：路由器的数
+
+§ La box fait de même, avec son propre tirage.
+en The box does the same, with its own random draw.
+zh 路由器也这样做，用的是它自己的随机数。
+
+§ Même chose : inexploitable.
+en Same again: useless to him.
+zh 同上：没法利用。
+
+§ SAE Confirm : « J\'ai trouvé la même clé que toi »
+en SAE Confirm: “I found the same key as you”
+zh SAE Confirm：“我算出了和你一样的密钥”
+
+§ Chacun combine ce qu\'il a reçu avec le mot de passe et obtient une clé. Si les deux connaissent le même mot de passe, ils trouvent la même clé, et ils le prouvent.
+en Each combines what it received with the password and gets a key. If both know the same password, they get the same key, and they prove it.
+zh 双方把收到的东西和密码结合，各得出一把密钥。如果两边知道的是同一个密码，密钥就一样，而且它们会证明这一点。
+
+§ Rien. Et même si le mot de passe fuit un jour, les échanges enregistrés aujourd\'hui resteront illisibles.
+en Nothing. And even if the password leaks one day, today's recorded exchanges will stay unreadable.
+zh 什么也没有。即使密码哪天泄露，今天录下的通信依然无法读懂。
+
+§ Les deux ont prouvé qu\'ils connaissaient le mot de passe, sans jamais l\'écrire sur les ondes.
+en Both have proved they know the password, without ever writing it on the air.
+zh 双方都证明了自己知道密码，却从没把它写到电波上。
+
+§ Association : « Je voudrais rejoindre le réseau »
+en Association: “I'd like to join the network”
+zh 关联：“我想加入网络”
+
+§ Le téléphone demande sa place, comme on s\'inscrit à l\'accueil.
+en The phone asks for its place, like signing in at reception.
+zh 手机申请一个位置，就像在前台登记。
+
+§ Il voit qu\'un appareil rejoint le réseau.
+en They see a device joining the network.
+zh 他看到有一台设备加入了网络。
+
+§ Réponse : « Bienvenue, tu es le numéro 3 »
+en Response: “Welcome, you are number 3”
+zh 响应：“欢迎，你是 3 号”
+
+§ La box lui donne un numéro d\'association. Il reste à fabriquer les clés de chiffrement du trafic.
+en The box gives it an association number. What's left is making the keys that will encrypt the traffic.
+zh 路由器给它一个关联编号。剩下的就是生成加密流量用的密钥。
+
+§ Poignée de main 1/4 : un nombre au hasard (ANonce)
+en Handshake 1/4: a random number (ANonce)
+zh 握手 1/4：一个随机数（ANonce）
+
+§ Les quatre messages EAPOL fabriquent, à partir de la clé SAE et de deux tirages au hasard, la clé qui chiffrera tout le trafic de ce téléphone.
+en The four EAPOL messages build, from the SAE key and two random draws, the key that will encrypt all of this phone's traffic.
+zh 四条 EAPOL 消息由 SAE 密钥加上两个随机数，生成加密这部手机全部流量的密钥。
+
+§ Poignée de main 2/4 : un autre nombre (SNonce) et une signature
+en Handshake 2/4: another number (SNonce) and a signature
+zh 握手 2/4：另一个数（SNonce）和一个签名
+
+§ Le téléphone répond par son propre tirage, signé : la preuve qu\'il a bien la clé.
+en The phone answers with its own random draw, signed: proof that it really has the key.
+zh 手机用自己的随机数回应，并加上签名：证明它确实有那把密钥。
+
+§ Poignée de main 3/4 : la clé de groupe, chiffrée
+en Handshake 3/4: the group key, encrypted
+zh 握手 3/4：组密钥，已加密
+
+§ La box envoie la clé commune pour les messages adressés à tous (diffusion).
+en The box sends the shared key for messages addressed to everyone (broadcast).
+zh 路由器发来公共密钥，用于发给所有人的消息（广播）。
+
+§ Elle est chiffrée.
+en It is encrypted.
+zh 它是加密的。
+
+§ Poignée de main 4/4 : « Clés installées »
+en Handshake 4/4: “Keys installed”
+zh 握手 4/4：“密钥已安装”
+
+§ C\'est prêt : à partir d\'ici, tout ce qui passe entre les deux est chiffré.
+en Ready: from here on, everything between the two is encrypted.
+zh 准备完毕：从这里起，两者之间的一切都加密了。
+
+§ À partir d\'ici, il ne voit plus que du bruit chiffré.
+en From here on, all they see is encrypted noise.
+zh 从这里起，他只能看到加密后的噪声。
+
+§ DHCP : « Il me faut une adresse IP »
+en DHCP: “I need an IP address”
+zh DHCP：“我需要一个 IP 地址”
+
+§ Le Wi-Fi est en place : maintenant, c\'est comme si un câble était branché. Le téléphone demande une adresse IP, exactement comme sur Ethernet.
+en Wi-Fi is up: now it's as if a cable were plugged in. The phone asks for an IP address, exactly as on Ethernet.
+zh Wi-Fi 建好了：现在就像插上了一根网线。手机请求 IP 地址，和以太网上一模一样。
+
+§ Chiffré : il ne voit même pas que c\'est une demande DHCP.
+en Encrypted: they can't even tell it's a DHCP request.
+zh 已加密：他连这是一次 DHCP 请求都看不出来。
+
+§ Adresse, masque, passerelle et serveur DNS : le téléphone est sur le réseau.
+en Address, mask, gateway and DNS server: the phone is on the network.
+zh 地址、掩码、网关和 DNS 服务器：手机上网了。
+
+§ Chiffré.
+en Encrypted.
+zh 已加密。
+
+§ Balise : « Je suis Sô, canal 36, WPA2 »
+en Beacon: “I am Sô, channel 36, WPA2”
+zh 信标：“我是 Sô，36 信道，WPA2”
+
+§ En WPA2, cette étape est une simple formalité héritée des années 2000. La vraie preuve du mot de passe se fera dans la poignée de main à quatre messages.
+en With WPA2, this step is a mere formality inherited from the 2000s. The real proof of the password comes in the four-message handshake.
+zh 在 WPA2 中，这一步只是 2000 年代遗留下来的形式。真正证明密码是在四次握手里。
+
+§ Formalité.
+en A formality.
+zh 走个形式。
+
+§ la clé SAE
+en the SAE key
+zh SAE 密钥
+
+§ le mot de passe
+en the password
+zh 密码
+
+§ Danger : avec les messages 1 et 2 enregistrés, il peut rentrer chez lui et essayer des milliards de mots de passe sur sa carte graphique, sans que la box ne le sache. Un mot de passe court tombe en quelques minutes.
+en Danger: with messages 1 and 2 recorded, the spy can go home and try billions of passwords on a graphics card, without the box ever knowing. A short password falls in a few minutes.
+zh 危险：录下第 1 和第 2 条消息后，他可以回家用显卡试上几十亿个密码，路由器毫不知情。短密码几分钟就会被破解。
+
+§ Balise : « Je suis Cafe-du-coin, ouvert »
+en Beacon: “I am Cafe-du-coin, open”
+zh 信标：“我是 Cafe-du-coin，开放网络”
+
+§ Il lit tout : la demande DHCP, le nom de votre téléphone, puis chaque site visité sans HTTPS.
+en They read everything: the DHCP request, your phone's name, then every site visited without HTTPS.
+zh 他什么都能读：DHCP 请求、手机的名字，以及之后每个没用 HTTPS 的网站。
+
+§ Échange entre le téléphone et la borne
+en Exchange between the phone and the access point
+zh 手机与接入点之间的交换
+
+§ Téléphone de Sèna
+en Sèna's phone
+zh Sèna 的手机
+
+§ Borne du café
+en Café access point
+zh 咖啡馆接入点
+
+§ Box Sô
+en Sô box
+zh Sô 路由器
+
+§ L\'espion à côté, avec une carte Wi-Fi qui écoute tout : 
+en The spy next door, with a Wi-Fi card that listens to everything: 
+zh 旁边的窃听者，拿着一块什么都听的 Wi-Fi 网卡：
+
+§ Connecté. 
+en Connected. 
+zh 已连接。
+
+§ Avec WPA3, l\'espion a tout enregistré, et il n\'en tire rien.
+en With WPA3, the spy recorded everything and gets nothing out of it.
+zh 在 WPA3 下，窃听者录下了一切，却什么也得不到。
+
+§ Avec WPA2, tout le trafic est chiffré… mais l\'espion repart avec de quoi attaquer le mot de passe chez lui. D\'où l\'intérêt d\'un mot de passe long, et de WPA3.
+en With WPA2, all the traffic is encrypted… but the spy leaves with enough to attack the password at home. Hence a long password, and WPA3.
+zh 在 WPA2 下，流量全都加密了……但窃听者带走了回家攻击密码所需的材料。所以密码要长，最好用 WPA3。
+
+§ Sur un réseau ouvert, rien n\'est chiffré par le Wi-Fi. Seuls HTTPS, ou un VPN, protègent ce que vous faites.
+en On an open network, nothing is encrypted by the Wi-Fi. Only HTTPS, or a VPN, protects what you do.
+zh 在开放网络上，Wi-Fi 不做任何加密。只有 HTTPS 或 VPN 能保护您的操作。
+
+§ Appuyez sur « Message suivant » pour voir le premier échange.
+en Press “Next message” to see the first exchange.
+zh 点击“下一条消息”查看第一次交换。
+
+§ Se connecter à un réseau Wi-Fi
+en Connecting to a Wi-Fi network
+zh 连接 Wi-Fi 网络
+
+§ Sécurité
+en Security
+zh 安全
+
+§ Ouvert
+en Open
+zh 开放
+
+§ Recommencer
+en Start again
+zh 重新开始
+
+§ Cotonou
+zh 科托努
+
+§ Abomey
+zh 阿波美
+
+§ Parakou
+zh 帕拉库
+
+§ Djougou
+zh 朱古
+
+§ Natitingou
+zh 纳蒂廷古
+
+§ Six routeurs et le coût de chaque lien
+en Six routers and the cost of each link
+zh 六台路由器和每条链路的开销
+
+§ Routeur
+en Router
+zh 路由器
+
+§ Distance
+en Distance
+zh 距离
+
+§ Chemin
+en Path
+zh 路径
+
+§ Premier saut (ce que garde la table)
+en First hop (what the table keeps)
+zh 第一跳（路由表保存的内容）
+
+§ Au départ, ${N[src][0]} ne connaît que lui-même : distance 0. Les autres sont à l'infini (∞). Il possède pourtant la carte complète, avec le coût de chaque lien : c'est la base de données d'OSPF. Appuyez sur « Étape suivante ».
+en At the start, ${N[src][0]} only knows itself: distance 0. The others are at infinity (∞). Yet it has the full map, with the cost of every link: that's the OSPF database. Press “Next step”.
+zh 一开始，${N[src][0]} 只认识自己：距离为 0。其他路由器都在无穷远（∞）。但它手里有完整的地图和每条链路的开销：这就是 OSPF 数据库。点击“下一步”。
+
+§ Terminé. 
+en Done. 
+zh 完成。
+
+§ Les liens en couleur forment l'arbre des plus courts chemins, vu de ${N[src][0]}. Sa table de routage ne garde que la dernière colonne du tableau : pour chaque destination, à quel voisin passer le paquet.
+en The coloured links form the shortest-path tree, as seen from ${N[src][0]}. Its routing table only keeps the last column: for each destination, which neighbour to hand the packet to.
+zh 彩色的链路组成了从 ${N[src][0]} 看出去的最短路径树。它的路由表只保留表格最后一列：每个目的地，该把数据包交给哪个邻居。
+
+§ On commence par ${N[u][0]} lui-même. 
+en We start with ${N[u][0]} itself. 
+zh 先从 ${N[u][0]} 自己开始。
+
+§ ${N[u][0]} est le plus proche des routeurs pas encore traités (${D[u]}) : sa distance est maintenant définitive. 
+en ${N[u][0]} is the closest of the routers not yet handled (${D[u]}): its distance is now final. 
+zh ${N[u][0]} 是尚未处理的路由器中最近的（${D[u]}）：它的距离现在定下来了。
+
+§ On regarde ses voisins, et on garde ce qui raccourcit : ${maj.join(' ; ')}.
+en We look at its neighbours and keep whatever makes a path shorter: ${maj.join('; ')}.
+zh 查看它的邻居，凡是能缩短路径的都记下：${maj.join('；')}。
+
+§ Passer par lui ne raccourcit le chemin d\'aucun voisin.
+en Going through it doesn't shorten the path to any neighbour.
+zh 经过它并不能缩短到任何邻居的路径。
+
+§ Le calcul de Dijkstra, pas à pas
+en Dijkstra's algorithm, step by step
+zh Dijkstra 算法，一步一步
+
+§ Départ
+en Start
+zh 起点
+
+§ Panne
+en Failure
+zh 故障
+
+§ Aucune
+en None
+zh 无
+
+§ Étape suivante
+en Next step
+zh 下一步
+
+§ La fenêtre de congestion de TCP, tour après tour
+en TCP's congestion window, round after round
+zh TCP 拥塞窗口，一轮又一轮
+
+§ segments en vol (fenêtre de congestion)
+en segments in flight (congestion window)
+zh 在途报文段（拥塞窗口）
+
+§ capacité du chemin
+en path capacity
+zh 路径容量
+
+§ Après ${T} allers-retours : fenêtre de 
+en After ${T} round trips: window of 
+zh ${T} 次往返之后：窗口为 
+
+§  segments. Le chemin a été utilisé à 
+en  segments. The path was used at 
+zh  个报文段。路径平均利用率为 
+
+§ La connexion vient de s\'ouvrir.
+en The connection has just opened.
+zh 连接刚刚建立。
+
+§ La connexion s'ouvre. TCP ne sait rien du chemin : ni son débit, ni s'il est encombré. Il commence prudemment, avec une fenêtre de 10 segments, soit environ 14 Ko envoyés avant d'attendre le premier accusé de réception. Algorithme choisi : ${algo === 'reno' ? 'Reno, le classique' : 'CUBIC, celui de Linux, Windows et macOS'}.
+en The connection opens. TCP knows nothing about the path: neither its speed nor whether it's congested. It starts carefully, with a window of 10 segments, about 14 KB sent before waiting for the first acknowledgement. Chosen algorithm: ${algo === 'reno' ? 'Reno, the classic' : 'CUBIC, the one used by Linux, Windows and macOS'}.
+zh 连接建立了。TCP 对路径一无所知：不知道速率，也不知道是否拥堵。它谨慎起步，窗口为 10 个报文段，也就是在等第一个确认之前先发出约 14 KB。所选算法：${algo === 'reno' ? 'Reno，经典算法' : 'CUBIC，Linux、Windows 和 macOS 用的就是它'}。
+
+§ Trop de segments en vol : la file d'attente d'un routeur déborde et un segment est perdu. L'émetteur le remarque grâce à trois accusés de réception en double. 
+en Too many segments in flight: a router's queue overflows and a segment is lost. The sender notices thanks to three duplicate acknowledgements. 
+zh 在途报文段太多：某台路由器的队列溢出，一个报文段丢了。发送方收到三个重复确认，从而察觉。
+
+§ Un segment se perd en route (un brouillage Wi-Fi, par exemple). 
+en A segment gets lost on the way (Wi-Fi interference, for example). 
+zh 一个报文段在途中丢失（比如 Wi-Fi 干扰）。
+
+§ Fin de la démonstration. 
+en End of the demonstration. 
+zh 演示结束。
+
+§ Voyez la scie : Reno monte doucement, se heurte à la capacité, coupe en deux, et recommence. En moyenne, il laisse une partie du chemin inutilisée. Essayez CUBIC pour comparer.
+en See the saw: Reno climbs slowly, hits the capacity, halves, and starts again. On average it leaves part of the path unused. Try CUBIC to compare.
+zh 看这把锯子：Reno 慢慢爬升，碰到容量上限就减半，然后重来。平均下来，它总会留下一部分路径没用上。试试 CUBIC 对比一下。
+
+§ CUBIC remonte vite juste après une perte, ralentit en approchant de l\'ancien maximum, puis accélère à nouveau pour sonder s\'il y a plus de place. Il remplit mieux les liens rapides et lointains.
+en CUBIC climbs back fast just after a loss, slows down as it nears the old maximum, then speeds up again to probe for more room. It fills fast, long-distance links better.
+zh CUBIC 在丢包后迅速回升，接近原来的最大值时放慢，然后再次加速，试探还有没有更多空间。在又快又远的链路上，它利用得更充分。
+
+§ Démarrage lent (slow start) : chaque accusé de réception ajoute un segment à la fenêtre, donc elle double à chaque aller-retour : ${Math.round(av)} → ${Math.round(W1)}. Le nom est trompeur : c'est une croissance très rapide.
+en Slow start: each acknowledgement adds one segment to the window, so it doubles every round trip: ${Math.round(av)} → ${Math.round(W1)}. The name is misleading: this is very fast growth.
+zh 慢启动：每个确认都给窗口加一个报文段，所以每次往返窗口翻倍：${Math.round(av)} → ${Math.round(W1)}。名字有误导性：这其实是非常快的增长。
+
+§ Évitement de congestion : au-dessus du seuil, Reno n'ajoute plus qu'un segment par aller-retour (${Math.round(W1)}). Il s'approche de la limite à petits pas.
+en Congestion avoidance: above the threshold, Reno only adds one segment per round trip (${Math.round(W1)}). It edges towards the limit in small steps.
+zh 拥塞避免：超过阈值后，Reno 每次往返只加一个报文段（${Math.round(W1)}）。它小步靠近上限。
+
+§ CUBIC remonte vers l'ancien maximum (${Math.round(wmax)}) : vite au début, puis de plus en plus doucement (${Math.round(av)} → ${Math.round(W1)}).
+en CUBIC climbs back towards the old maximum (${Math.round(wmax)}): fast at first, then more and more gently (${Math.round(av)} → ${Math.round(W1)}).
+zh CUBIC 向原来的最大值（${Math.round(wmax)}）回升：一开始很快，然后越来越缓（${Math.round(av)} → ${Math.round(W1)}）。
+
+§ CUBIC a dépassé l'ancien maximum sans perte : il accélère pour voir s'il y a plus de place (${Math.round(av)} → ${Math.round(W1)}).
+en CUBIC has passed the old maximum without a loss: it speeds up to see if there's more room (${Math.round(av)} → ${Math.round(W1)}).
+zh CUBIC 超过了原来的最大值且没有丢包：它加速看看还有没有更多空间（${Math.round(av)} → ${Math.round(W1)}）。
+
+§ Reno divise sa fenêtre par deux : ${Math.round(W1)}, et ce sera aussi le nouveau seuil.
+en Reno halves its window: ${Math.round(W1)}, which also becomes the new threshold.
+zh Reno 把窗口减半：${Math.round(W1)}，这也成为新的阈值。
+
+§ CUBIC ne garde que 70 % de sa fenêtre (${Math.round(W1)}) et retient l'ancien maximum (${Math.round(wmax)}) pour y revenir vite.
+en CUBIC keeps only 70% of its window (${Math.round(W1)}) and remembers the old maximum (${Math.round(wmax)}) to get back there quickly.
+zh CUBIC 只保留 70% 的窗口（${Math.round(W1)}），并记住原来的最大值（${Math.round(wmax)}），以便快速回到那里。
+
+§ TCP ne sait pas faire la différence avec un embouteillage : il réduit sa fenêtre quand même, à ${Math.round(W1)}. C'est pour ça que TCP classique est mal à l'aise sur un Wi-Fi ou une 4G qui perdent des paquets.
+en TCP can't tell this apart from a traffic jam: it cuts its window anyway, to ${Math.round(W1)}. That's why classic TCP struggles on Wi-Fi or 4G links that lose packets.
+zh TCP 分不清这和拥堵有什么区别：照样缩小窗口，降到 ${Math.round(W1)}。这就是为什么传统 TCP 在会丢包的 Wi-Fi 或 4G 上表现不佳。
+
+§ Rien ne revient pendant longtemps : le délai de retransmission (RTO) expire. C'est le pire cas. TCP repart de 1 segment, en démarrage lent, avec un seuil fixé à ${Math.round(seuil)}.
+en Nothing comes back for a long time: the retransmission timeout (RTO) expires. This is the worst case. TCP restarts from 1 segment, in slow start, with the threshold set to ${Math.round(seuil)}.
+zh 很长时间什么也没回来：重传超时（RTO）到期。这是最糟的情况。TCP 从 1 个报文段重新开始慢启动，阈值设为 ${Math.round(seuil)}。
+
+§ Le contrôle de congestion de TCP
+en TCP congestion control
+zh TCP 拥塞控制
+
+§ Algorithme
+en Algorithm
+zh 算法
+
+§ Reno
+
+§ Perdre un segment
+en Lose a segment
+zh 丢一个报文段
+
+§ Délai dépassé
+en Timeout
+zh 超时
+
+§ Ouvrir une connexion et demander une page
+en Opening a connection and asking for a page
+zh 建立连接并请求一个页面
+
+§ la page
+en the page
+zh 页面
+
+§ Avec TCP, il faut d\'abord ouvrir la connexion (un aller-retour), puis négocier le chiffrement (un deuxième), avant de demander la page (un troisième). QUIC fait les deux premiers en même temps : la page arrive un aller-retour plus tôt. Entre Cotonou et un serveur à Paris, c\'est environ 100 ms de gagnées sur chaque nouvelle connexion.
+en With TCP, you first open the connection (one round trip), then negotiate encryption (a second), before asking for the page (a third). QUIC does the first two at once: the page arrives one round trip earlier. Between Cotonou and a server in Paris, that's about 100 ms saved on every new connection.
+zh 用 TCP 时，先要建立连接（一次往返），再协商加密（第二次），然后才能请求页面（第三次）。QUIC 把前两步合在一起：页面早一次往返到达。在科托努和巴黎的服务器之间，每条新连接大约能省下 100 毫秒。
+
+§ Trois fichiers en parallèle, et un paquet perdu
+en Three files in parallel, and one lost packet
+zh 三个文件并行，丢了一个包
+
+§ ACK en double : il manque un morceau
+en Duplicate ACK: a piece is missing
+zh 重复 ACK：少了一块
+
+§ style.css, renvoyé
+en style.css, resent
+zh style.css，重传
+
+§ GET sur les flux 0, 4 et 8
+en GET on streams 0, 4 and 8
+zh 在流 0、4、8 上 GET
+
+§ ACK : il manque le flux 0
+en ACK: stream 0 is missing something
+zh ACK：流 0 缺了一块
+
+§ flux 0 : style.css, renvoyé
+en stream 0: style.css, resent
+zh 流 0：style.css，重传
+
+§ TCP ne connaît qu\'un seul flot d\'octets. Le morceau perdu bloque tout ce qui est arrivé derrière lui, même app.js et la photo, qui n\'ont rien à voir : c\'est le blocage en tête de file. QUIC transporte chaque fichier dans son propre flux : seule la feuille de style attend son renvoi, les deux autres sont déjà utilisables.
+en TCP only knows a single stream of bytes. The lost piece holds up everything that arrived after it, even app.js and the photo, which have nothing to do with it: this is head-of-line blocking. QUIC carries each file in its own stream: only the style sheet waits for its resend, the other two are already usable.
+zh TCP 只认识一条字节流。丢失的那一块会卡住它后面到达的所有数据，连毫不相干的 app.js 和照片也一样：这就是队头阻塞。QUIC 让每个文件走自己的流：只有样式表要等重传，另外两个已经可以用了。
+
+§ Le téléphone passe du Wi-Fi à la 4G
+en The phone switches from Wi-Fi to 4G
+zh 手机从 Wi-Fi 切换到 4G
+
+§ vidéo (par le Wi-Fi)
+en video (over Wi-Fi)
+zh 视频（经 Wi-Fi）
+
+§ vidéo… le Wi-Fi est coupé
+en video… the Wi-Fi is cut
+zh 视频……Wi-Fi 断了
+
+§ SYN (depuis la 4G)
+en SYN (from 4G)
+zh SYN（来自 4G）
+
+§ Finished + GET, reprendre à 3,2 Mo
+en Finished + GET, resume at 3.2 MB
+zh Finished + GET，从 3.2 MB 处继续
+
+§ vidéo (par la 4G)
+en video (over 4G)
+zh 视频（经 4G）
+
+§ même identifiant de connexion, PATH_CHALLENGE
+en same connection ID, PATH_CHALLENGE
+zh 相同的连接 ID，PATH_CHALLENGE
+
+§ PATH_RESPONSE + la suite de la vidéo
+en PATH_RESPONSE + the rest of the video
+zh PATH_RESPONSE + 视频的后续部分
+
+§ Une connexion TCP est liée aux deux adresses IP. Quand le téléphone change d\'adresse, elle meurt : il faut tout rouvrir, chiffrement compris, puis redemander la suite. Une connexion QUIC est repérée par son identifiant, pas par les adresses. Le téléphone continue depuis sa nouvelle adresse ; le serveur vérifie juste qu\'il peut le joindre là (PATH_CHALLENGE), et la vidéo reprend après un seul aller-retour.
+en A TCP connection is tied to both IP addresses. When the phone changes address, it dies: everything has to be reopened, encryption included, then the rest requested again. A QUIC connection is identified by its ID, not by the addresses. The phone carries on from its new address; the server just checks it can reach it there (PATH_CHALLENGE), and the video resumes after a single round trip.
+zh TCP 连接绑定在两个 IP 地址上。手机一换地址，连接就断了：一切都要重新建立，包括加密，然后再重新请求后面的内容。QUIC 连接靠的是连接 ID，而不是地址。手机从新地址继续通信；服务器只需确认在新地址能联系到它（PATH_CHALLENGE），一次往返后视频就接着播放。
+
+§ TCP + TLS contre QUIC, sur une échelle de temps
+en TCP + TLS versus QUIC, on a timeline
+zh TCP + TLS 对比 QUIC，按时间轴展示
+
+§ reçu, mais bloqué
+en received, but blocked
+zh 已收到，但被卡住
+
+§ Client
+en Client
+zh 客户端
+
+§ Serveur
+en Server
+zh 服务器
+
+§ ${S.titre}. Le temps descend : chaque ligne horizontale vaut un demi-aller-retour (RTT). À gauche TCP avec TLS 1.3, à droite QUIC.
+en ${S.titre}. Time flows downwards: each horizontal line is half a round trip (RTT). TCP with TLS 1.3 on the left, QUIC on the right.
+zh ${S.titre}。时间向下流动：每条横线代表半次往返（RTT）。左边是 TCP 加 TLS 1.3，右边是 QUIC。
+
+§ Résultat. 
+en Result. 
+zh 结果。
+
+§ Situation
+en Situation
+zh 场景
+
+§ Ouvrir
+en Open
+zh 建立连接
+
+§ Un paquet perdu
+en A lost packet
+zh 丢一个包
+
+§ Rejouer
+en Replay
+zh 重播
+
+§ Fifamè redemande son panier, en HTTP
+en Fifamè asks for her basket again, over HTTP
+zh Fifamè 通过 HTTP 再次查看购物篮
+
+§ Un aller-retour et c\'est fini. Mais rien n\'est protégé : ni ce qui est demandé, ni ce qui est répondu, ni le cookie qui prouve qui est Fifamè.
+en One round trip and it's done. But nothing is protected: not what is asked, not what is answered, not the cookie that proves who Fifamè is.
+zh 一次往返就完事。但什么都没受保护：请求的内容、回应的内容，还有证明 Fifamè 身份的 cookie。
+
+§ L\'espion lit tout : l\'adresse demandée, le cookie de session, le contenu du panier. En recopiant le cookie, il devient Fifamè aux yeux du site. Il pourrait aussi changer la réponse en route : rien ne permettrait de s\'en apercevoir.
+en The spy reads everything: the requested address, the session cookie, the basket's contents. By copying the cookie, they become Fifamè in the site's eyes. They could also change the response on the way, and nothing would show it.
+zh 窃听者什么都读得到：请求的地址、会话 cookie、购物篮的内容。复制这个 cookie，他在网站眼里就成了 Fifamè。他还能在途中篡改回应，而且没人能察觉。
+
+§ La même chose en HTTPS (TLS 1.3)
+en The same thing over HTTPS (TLS 1.3)
+zh 同样的操作，换成 HTTPS（TLS 1.3）
+
+§ ClientHello : versions, suites, clé X25519 (moitié client)
+en ClientHello: versions, suites, X25519 key (client half)
+zh ClientHello：版本、密码套件、X25519 密钥（客户端那一半）
+
+§ ServerHello : suite choisie, clé X25519 (moitié serveur)
+en ServerHello: chosen suite, X25519 key (server half)
+zh ServerHello：选定的套件、X25519 密钥（服务器那一半）
+
+§ Un seul aller-retour avant de pouvoir parler HTTP. Chaque côté a envoyé une moitié d\'échange de clés : en les combinant, ils obtiennent le même secret, qui n\'a jamais circulé. Le serveur a prouvé qui il est en signant l\'échange avec la clé privée de son certificat.
+en A single round trip before HTTP can start. Each side sent half of a key exchange: by combining them, they get the same secret, which never travelled. The server proved who it is by signing the exchange with its certificate's private key.
+zh 只需一次往返就能开始说 HTTP。双方各发了密钥交换的一半：组合起来就得到同一个秘密，而它从未在网上传过。服务器用证书的私钥签署这次交换，证明了自己的身份。
+
+§ L\'espion voit les adresses IP, l\'heure et la taille des messages, et le nom du site dans le ClientHello (le SNI). Tout le reste est du bruit. Et s\'il modifie un seul octet, le contrôle d\'intégrité le détecte et la connexion est coupée.
+en The spy sees the IP addresses, the time and size of the messages, and the site name in the ClientHello (the SNI). Everything else is noise. And if a single byte is changed, the integrity check spots it and the connection is cut.
+zh 窃听者看得到 IP 地址、消息的时间和大小，还有 ClientHello 里的网站名（SNI）。其余全是噪声。只要他改动一个字节，完整性校验就会发现，连接随即断开。
+
+§ Une requête HTTP, puis HTTPS, vue par les deux bouts ou par un espion
+en An HTTP request, then HTTPS, seen from both ends or by a spy
+zh 一次 HTTP 请求，再一次 HTTPS 请求，从两端或从窃听者的角度看
+
+§ Fifamè
+zh Fifamè
+
+§ le client
+en the client
+zh 客户端
+
+§ Allada
+zh 阿拉达
+
+§ Wi-Fi, box, opérateur…
+en Wi-Fi, box, operator…
+zh Wi-Fi、路由器、运营商……
+
+§ ${S.titre}. Le temps descend. ${vue === 'espion' ? 'Au milieu, ce que lit quelqu\'un placé sur le chemin.' : 'Au-dessus de chaque flèche, ce que contient le message.'}${sc === 'tls' ? ' La connexion TCP est déjà ouverte.' : ''}
+en ${S.titre}. Time flows downwards. ${vue === 'espion' ? 'In the middle, what someone on the path can read.' : 'Above each arrow, what the message contains.'}${sc === 'tls' ? ' The TCP connection is already open.' : ''}
+zh ${S.titre}。时间向下流动。${vue === 'espion' ? '中间是路径上的人能读到的内容。' : '每个箭头上方是消息的内容。'}${sc === 'tls' ? 'TCP 连接已经建立。' : ''}
+
+§ secret partagé : tout ce qui suit est chiffré
+en shared secret: everything after this is encrypted
+zh 共享秘密：此后一切都加密
+
+§ Ce qu\'il faut voir. 
+en What to notice. 
+zh 要注意的地方。
+
+§ Ce que voit un espion
+en What a spy sees
+zh 窃听者看到的
+
+§ Protocole
+en Protocol
+zh 协议
+
+§ Regard
+en View
+zh 视角
+
+§ Les deux bouts
+en Both ends
+zh 两端
+
+§ Un espion
+en A spy
+zh 窃听者
+
+§ Une maison, sa box et Internet
+en A house, its box and the Internet
+zh 一个家庭、它的路由器和互联网
+
+§ PC de Sèna
+en Sèna's PC
+zh Sèna 的电脑
+
+§ Téléphone
+en Phone
+zh 手机
+
+§ Opérateur (CGNAT)
+en Operator (CGNAT)
+zh 运营商（CGNAT）
+
+§ Site de Bio
+en Bio's site
+zh Bio 的网站
+
+§ tout le monde
+en everyone
+zh 任何人
+
+§ Table de la box
+en The box's table
+zh 路由器的表
+
+§ Table de l\'opérateur
+en The operator's table
+zh 运营商的表
+
+§ Dedans
+en Inside
+zh 内部
+
+§ Dehors
+en Outside
+zh 外部
+
+§ Correspondant
+en Peer
+zh 对端
+
+§ La maison : 192.168.0.0/24, des adresses privées
+en The house: 192.168.0.0/24, private addresses
+zh 家里：192.168.0.0/24，私有地址
+
+§ Internet
+en Internet
+zh 互联网
+
+§ ✕ jeté
+en ✕ dropped
+zh ✕ 丢弃
+
+§ La box remplace l'adresse privée ${N[qui][3]} par la sienne, ${pub()}, et note la correspondance dans sa table.
+en The box replaces the private address ${N[qui][3]} with its own, ${pub()}, and notes the mapping in its table.
+zh 路由器把私有地址 ${N[qui][3]} 换成自己的 ${pub()}，并在表里记下这条对应关系。
+
+§ Le port ${port} est déjà pris dans la table par une autre machine : la box prend ${p} à la place. C'est grâce aux ports que des milliers de connexions tiennent derrière une seule adresse.
+en Port ${port} is already taken in the table by another machine: the box uses ${p} instead. Ports are what let thousands of connections fit behind a single address.
+zh 端口 ${port} 在表里已经被另一台机器占用：路由器改用 ${p}。正是靠端口，成千上万条连接才能挤在同一个地址后面。
+
+§ Deuxième traduction, chez l'opérateur : 100.64.0.47 n'est pas une adresse publique. L'opérateur la remplace par ${PUBLIC}, qu'il partage entre des centaines de clients.
+en Second translation, at the operator: 100.64.0.47 is not a public address. The operator replaces it with ${PUBLIC}, which it shares between hundreds of customers.
+zh 第二次转换，在运营商那里：100.64.0.47 不是公网地址。运营商把它换成 ${PUBLIC}，这个地址由几百个客户共用。
+
+§ Le site de Bio ne voit que ${PUBLIC}:${q}. Il répond à cette adresse.
+en Bio's site only sees ${PUBLIC}:${q}. It replies to that address.
+zh Bio 的网站只看到 ${PUBLIC}:${q}，就回复到这个地址。
+
+§ L\'opérateur retrouve la ligne dans sa table, et rend le paquet à la box.
+en The operator finds the line in its table and hands the packet back to the box.
+zh 运营商在表里找到那一行，把数据包交还给路由器。
+
+§ La box cherche ${pub()}:${p} dans sa table : c'est ${src}. Elle remet l'adresse d'origine et livre la réponse.
+en The box looks up ${pub()}:${p} in its table: it's ${src}. It puts back the original address and delivers the reply.
+zh 路由器在表里查找 ${pub()}:${p}：是 ${src}。它换回原来的地址，把回复送达。
+
+§ Réponse livrée. 
+en Reply delivered. 
+zh 回复已送达。
+
+§ Deux tables, deux traductions, et ni Sèna ni Bio ne s\'en aperçoivent.
+en Two tables, two translations, and neither Sèna nor Bio notices a thing.
+zh 两张表，两次转换，Sèna 和 Bio 都毫无察觉。
+
+§ Sèna n\'a rien remarqué. La ligne reste dans la table tant que la connexion vit, puis la box l\'oublie.
+en Sèna noticed nothing. The line stays in the table as long as the connection lives, then the box forgets it.
+zh Sèna 什么也没发现。只要连接还在，这一行就留在表里，之后路由器就把它忘了。
+
+§ Le paquet arrive chez l\'opérateur, à qui appartient 82.238.22.47. Sa table ne contient aucune ligne pour le port 80 : il jette le paquet. Votre redirection, sur la box, ne sera jamais consultée. C\'est la limite du CGNAT.
+en The packet reaches the operator, which owns 82.238.22.47. Its table has no line for port 80: it drops the packet. Your forwarding rule, on the box, will never be consulted. That's the limit of CGNAT.
+zh 数据包到了运营商那里，82.238.22.47 归它所有。它的表里没有端口 80 的条目：于是丢弃数据包。您在路由器上设的转发永远不会被查到。这就是 CGNAT 的局限。
+
+§ Aucune ligne de la table ne correspond : personne dans la maison n\'a rien demandé. La box ne sait pas à qui remettre ce paquet, elle le jette. C\'est pour ça qu\'on dit que la NAT « protège » : par accident.
+en No line in the table matches: nobody in the house asked for anything. The box doesn't know who to hand this packet to, so it drops it. That's why people say NAT “protects”: by accident.
+zh 表里没有任何一行匹配：家里没人请求过什么。路由器不知道该把这个包交给谁，就丢掉了。这就是人们说 NAT 能“保护”的原因：纯属意外。
+
+§ La redirection est dans la table : tout ce qui arrive sur le port 80 va chez Ouidah. La box change la destination.
+en The forwarding rule is in the table: everything arriving on port 80 goes to Ouidah. The box changes the destination.
+zh 转发规则在表里：所有到达端口 80 的都转给 Ouidah。路由器改写了目的地址。
+
+§ Ouidah répond. À l\'aller, la destination avait changé ; au retour, c\'est la source que la box doit remettre.
+en Ouidah replies. On the way in, the destination had changed; on the way back, it's the source the box has to restore.
+zh Ouidah 回复。进来时改的是目的地址；回去时，路由器要还原的是源地址。
+
+§ Le site répond. 
+en The site replies. 
+zh 网站回复了。
+
+§ Afi croit parler à 82.238.22.47 : il ne saura jamais qu\'une autre machine se cache derrière.
+en Afi thinks she's talking to 82.238.22.47: she'll never know another machine is hiding behind it.
+zh Afi 以为自己在和 82.238.22.47 通信：她永远不会知道背后还藏着另一台机器。
+
+§ La table de traduction de la box
+en The box's translation table
+zh 路由器的地址转换表
+
+§ Sèna visite un site
+en Sèna visits a site
+zh Sèna 访问一个网站
+
+§ Le téléphone aussi
+en The phone too
+zh 手机也来
+
+§ Redirection du port 80
+en Port 80 forwarding
+zh 端口 80 转发
+
+§ fermée
+en closed
+zh 关闭
+
+§ Une ligne fixe est ajoutée à la table : port 80 vers Ouidah.
+en A fixed line is added to the table: port 80 to Ouidah.
+zh 表里加了一条固定的行：端口 80 转给 Ouidah。
+
+§ La redirection est retirée.
+en The forwarding rule is removed.
+zh 转发规则已删除。
+
+§ Opérateur
+en Operator
+zh 运营商
+
+§ La box n\'a plus qu\'une adresse partagée, 100.64.0.47. L\'opérateur traduit une seconde fois.
+en The box now only has a shared address, 100.64.0.47. The operator translates a second time.
+zh 路由器现在只有一个共享地址 100.64.0.47。运营商再转换一次。
+
+§ La box a sa propre adresse publique.
+en The box has its own public address.
+zh 路由器有自己的公网地址。
+
+§ Faites sortir un paquet de la maison et regardez la table se remplir. Puis essayez dans l\'autre sens.
+en Make a packet leave the house and watch the table fill up. Then try the other way round.
+zh 让一个数据包从家里出去，看看表是怎么填满的。然后反过来试试。
+
+§ Canaux Wi-Fi
+en Wi-Fi channels
+zh Wi-Fi 信道
+
+§ Votre box
+en Your box
+zh 您的路由器
+
+§ canal ${moi.lab} · ${w} MHz
+en channel ${moi.lab} · ${w} MHz
+zh ${moi.lab} 信道 · ${w} MHz
+
+§ ${b} GHz : 
+en ${String(b).replace(',', '.')} GHz: 
+zh ${String(b).replace(',', '.')} GHz：
+
+§ 2,4 GHz
+en 2.4 GHz
+zh 2.4 GHz
+
+§ SAE Confirm : « Moi aussi »
+en SAE Confirm: “Me too”
+zh SAE Confirm：“我也是”
+
+§ Rien.
+en Nothing.
+zh 什么也没有。
+
+§ Rien d\'utile.
+en Nothing useful.
+zh 没什么有用的。
+
+§ Rien d\'utile en WPA3.
+en Nothing useful with WPA3.
+zh 在 WPA3 下没什么有用的。
+
+§ DHCP : « Prends 192.168.0.52 »
+en DHCP: “Take 192.168.0.52”
+zh DHCP：“给你 192.168.0.52”
+
+§ Authentification : « Bonjour »
+en Authentication: “Hello”
+zh 认证：“你好”
+
+§ Message suivant
+en Next message
+zh 下一条消息
+
+§ Tout jouer
+en Play all
+zh 全部播放
+
+§ Porto-Novo
+zh 波多诺伏
+
+§  (provisoire)
+en  (provisional)
+zh （暂定）
+
+§ Abomey–Parakou
+zh 阿波美–帕拉库
+
+§ Parakou–Djougou
+zh 帕拉库–朱古
+
+§ Tout calculer
+en Compute all
+zh 全部计算
+
+§ temps (en allers-retours)
+en time (in round trips)
+zh 时间（往返次数）
+
+§ seuil (ssthresh) : ${Math.round(seuil)}
+en threshold (ssthresh): ${Math.round(seuil)}
+zh 阈值（ssthresh）：${Math.round(seuil)}
+
+§  en moyenne.
+en  on average.
+zh 。
+
+§  %
+en %
+zh %
+
+§ Aller-retour suivant
+en Next round trip
+zh 下一次往返
+
+§ ServerHello, certificat, Finished
+en ServerHello, certificate, Finished
+zh ServerHello、证书、Finished
+
+§ Initial : ClientHello
+en Initial: ClientHello
+zh Initial：ClientHello
+
+§ flux 0 : style.css
+en stream 0: style.css
+zh 流 0：style.css
+
+§ flux 4 : app.js
+en stream 4: app.js
+zh 流 4：app.js
+
+§ flux 8 : photo.jpg
+en stream 8: photo.jpg
+zh 流 8：photo.jpg
+
+§ ${premier ? '1er fichier utilisable : ' : 'page : '}${String(Math.round((f[1] + 1) / 2 * 100) / 100).replace('.', ',')} RTT
+en ${premier ? 'first usable file: ' : 'page: '}${String(Math.round((f[1] + 1) / 2 * 100) / 100)} RTT
+zh ${premier ? '第一个可用文件：' : '页面：'}${String(Math.round((f[1] + 1) / 2 * 100) / 100)} RTT
+
+§ TCP + TLS contre QUIC
+en TCP + TLS versus QUIC
+zh TCP + TLS 对比 QUIC
+
+§ certificat, signature (CERT verify), Finished
+en certificate, signature (CertificateVerify), Finished
+zh 证书、签名（CertificateVerify）、Finished
+
+§ 17 03 03 05 2a · 9f 3c e1 7a 0b 52 …  (1 322 octets)
+en 17 03 03 05 2a · 9f 3c e1 7a 0b 52 …  (1,322 bytes)
+zh 17 03 03 05 2a · 9f 3c e1 7a 0b 52 …  （1322 字节）
+
+§ Finished, puis GET /panier, Cookie: …
+en Finished, then GET /panier, Cookie: …
+zh Finished，然后 GET /panier, Cookie: …
+
+§ 17 03 03 00 35 · 4d a1 08 fe c2 …  (58 octets) · 17 03 03 00 5b · e3 77 …
+en 17 03 03 00 35 · 4d a1 08 fe c2 …  (58 bytes) · 17 03 03 00 5b · e3 77 …
+zh 17 03 03 00 35 · 4d a1 08 fe c2 …  （58 字节） · 17 03 03 00 5b · e3 77 …
+
+§ 17 03 03 02 3e · 0c 91 5f b4 …  (582 octets)
+en 17 03 03 02 3e · 0c 91 5f b4 …  (582 bytes)
+zh 17 03 03 02 3e · 0c 91 5f b4 …  （582 字节）
+
+§ L\'espion
+en The spy
+zh 窃听者
+
+§ Ouidah, serveur
+en Ouidah, server
+zh Ouidah，服务器
+
+§ Box
+en Box
+zh 路由器
+
+§ redirection (fixe)
+en forwarding (fixed)
+zh 转发（固定）
+
+§ vide
+en empty
+zh 空
+
+§ port 80 → Ouidah
+zh 端口 80 → Ouidah
+
+§ Afi visite votre site
+en Afi visits your site
+zh Afi 访问您的网站
+
+§ adresse publique
+en public address
+zh 公网地址

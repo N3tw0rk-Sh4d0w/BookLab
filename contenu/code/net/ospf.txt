@@ -1,0 +1,73 @@
+# Les textes de web/js/net/ospf.js, traduits (voir outils/textes_code.py).
+
+§ Préfixe invalide
+en Invalid prefix
+zh 前缀无效
+
+§ ${this.h.nom} envoie un Hello OSPF sur ${f.nom} : « Je suis ${this.rid}, qui est là ? »
+en ${this.h.nom} sends an OSPF Hello on ${f.nom}: “I am ${this.rid}, who's there?”
+zh ${this.h.nom} 在 ${f.nom} 上发出 OSPF Hello：“我是 ${this.rid}，谁在那儿？”
+
+§ ${this.h.nom} ignore le Hello de ${m.rid} : leurs minuteries ne sont pas réglées pareil.
+en ${this.h.nom} ignores ${m.rid}'s Hello: their timers aren't set the same way.
+zh ${this.h.nom} 忽略 ${m.rid} 的 Hello：双方的计时器设置不一样。
+
+§ Hello : timers différents
+en Hello: different timers
+zh Hello：计时器不同
+
+§ ${this.h.nom} ignore le Hello de ${m.rid} : ils ne sont pas sur le même réseau (masques différents).
+en ${this.h.nom} ignores ${m.rid}'s Hello: they aren't on the same network (different masks).
+zh ${this.h.nom} 忽略 ${m.rid} 的 Hello：它们不在同一个网络（掩码不同）。
+
+§ Hello : masque différent
+en Hello: different mask
+zh Hello：掩码不同
+
+§ ${this.h.nom} reçoit le Hello de ${m.rid}, qui le cite : ils se connaissent tous les deux.
+en ${this.h.nom} receives the Hello from ${m.rid}, which mentions it: they both know each other.
+zh ${this.h.nom} 收到 ${m.rid} 的 Hello，里面提到了自己：双方互相认识了。
+
+§ ${this.h.nom} découvre ${m.rid} sur ${dev}.
+en ${this.h.nom} discovers ${m.rid} on ${dev}.
+zh ${this.h.nom} 在 ${dev} 上发现了 ${m.rid}。
+
+§ Hello de ${m.rid} : ${moi ? '2-Way' : 'Init'}
+en Hello from ${m.rid}: ${moi ? '2-Way' : 'Init'}
+zh 来自 ${m.rid} 的 Hello：${moi ? '2-Way' : 'Init'}
+
+§ ${this.h.nom} et ${m.rid} ont échangé leurs bases : ils sont voisins complets (Full).
+en ${this.h.nom} and ${m.rid} have swapped their databases: they are full neighbours (Full).
+zh ${this.h.nom} 和 ${m.rid} 交换了数据库：成为完全邻居（Full）。
+
+§ ${this.h.nom} envoie toute sa base de données des liens à ${v.rid}.
+en ${this.h.nom} sends its whole link-state database to ${v.rid}.
+zh ${this.h.nom} 把整个链路状态数据库发给 ${v.rid}。
+
+§ ${this.h.nom} fait suivre une mise à jour (LS-Update) à ${v.rid} : ${lsas.length > 1 ? lsas.length + ' fiches' : 'la fiche de ' + lsas[0].rid}.
+en ${this.h.nom} passes an update (LS-Update) on to ${v.rid}: ${lsas.length > 1 ? lsas.length + ' records' : 'the record of ' + lsas[0].rid}.
+zh ${this.h.nom} 把一个更新（LS-Update）转给 ${v.rid}：${lsas.length > 1 ? lsas.length + ' 条记录' : lsas[0].rid + ' 的记录'}。
+
+§ ${this.h.nom} recalcule tous ses chemins (algorithme de Dijkstra) : ${R.size} réseau(x) appris par OSPF.
+en ${this.h.nom} recomputes all its paths (Dijkstra's algorithm): ${R.size} network(s) learnt through OSPF.
+zh ${this.h.nom} 重新计算所有路径（Dijkstra 算法）：通过 OSPF 学到 ${R.size} 个网络。
+
+§ OSPFv2 ${TYPES[m.t]}, routeur ${this.rid}, zone ${AIRE}
+en OSPFv2 ${TYPES[m.t]}, router ${this.rid}, area ${AIRE}
+zh OSPFv2 ${TYPES[m.t]}，路由器 ${this.rid}，区域 ${AIRE}
+
+§ ${this.h.nom} perd son voisin OSPF ${r} : ${!f || !this.parle(f) ? 'le lien est tombé' : 'aucun Hello depuis 40 secondes'}.
+en ${this.h.nom} loses its OSPF neighbour ${r}: ${!f || !this.parle(f) ? 'the link went down' : 'no Hello for 40 seconds'}.
+zh ${this.h.nom} 失去了 OSPF 邻居 ${r}：${!f || !this.parle(f) ? '链路断了' : '40 秒没有收到 Hello'}。
+
+§ voisin ${r} : Full → Down
+en neighbour ${r}: Full → Down
+zh 邻居 ${r}：Full → Down
+
+§ voisin ${m.rid} : Full
+en neighbour ${m.rid}: Full
+zh 邻居 ${m.rid}：Full
+
+§ SPF n° ${this.nSpf} : ${D.size} routeur(s) joignable(s), ${R.size} route(s)
+en SPF no. ${this.nSpf}: ${D.size} reachable router(s), ${R.size} route(s)
+zh 第 ${this.nSpf} 次 SPF：可达路由器 ${D.size} 台，路由 ${R.size} 条

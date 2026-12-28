@@ -1,0 +1,17 @@
+# Les textes de web/js/labo/lecteur.js, traduits (voir outils/textes_code.py).
+
+§ Lent
+en Slow
+zh 慢
+
+§ Normal
+en Normal
+zh 正常
+
+§ Rapide
+en Fast
+zh 快
+
+§ Direct
+en Instant
+zh 即时

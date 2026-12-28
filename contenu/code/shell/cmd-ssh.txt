@@ -1,0 +1,177 @@
+# Les textes de web/js/shell/cmd-ssh.js, traduits (voir outils/textes_code.py).
+
+§ SSH_MSG_CHANNEL_DATA, canal ${this.id}, ${b.length} octets (chiffré)
+en SSH_MSG_CHANNEL_DATA, channel ${this.id}, ${b.length} bytes (encrypted)
+zh SSH_MSG_CHANNEL_DATA，通道 ${this.id}，${b.length} 字节（已加密）
+
+§ SFTP (dans le canal)
+en SFTP (inside the channel)
+zh SFTP（在通道里）
+
+§ ${NOMS_MSG[m.t] || m.t}${m.m ? ' (' + m.m + ')' : ''}${m.type ? ' (' + m.type + ')' : ''}, chiffré
+en ${NOMS_MSG[m.t] || m.t}${m.m ? ' (' + m.m + ')' : ''}${m.type ? ' (' + m.type + ')' : ''}, encrypted
+zh ${NOMS_MSG[m.t] || m.t}${m.m ? ' (' + m.m + ')' : ''}${m.type ? ' (' + m.type + ')' : ''}，已加密
+
+§ ${r.v.data.length} octets relayés
+en ${r.v.data.length} bytes relayed
+zh 转发了 ${r.v.data.length} 字节
+
+§ ${h.nom} raccroche : trop d'essais ratés pour ${user}.
+en ${h.nom} hangs up: too many failed attempts for ${user}.
+zh ${h.nom} 挂断了：${user} 失败的尝试太多。
+
+§ ${h.nom} refuse et rappelle les méthodes encore possibles : ${methodes()}.
+en ${h.nom} refuses and recalls the methods still possible: ${methodes()}.
+zh ${h.nom} 拒绝，并重申还可以用的方法：${methodes()}。
+
+§ ${h.nom} connaît cette clé publique (elle est dans authorized_keys) : « prouvez que vous avez la clé privée qui va avec ».
+en ${h.nom} knows this public key (it's in authorized_keys): “prove you have the private key that goes with it”.
+zh ${h.nom} 认识这把公钥（它在 authorized_keys 里）：“证明你有与之配对的私钥”。
+
+§ ${h.nom} vérifie la signature avec la clé publique : elle est bonne. Bienvenue, ${user}.
+en ${h.nom} checks the signature with the public key: it's good. Welcome, ${user}.
+zh ${h.nom} 用公钥验证签名：没问题。欢迎，${user}。
+
+§ ${h.nom} compare le mot de passe à l'empreinte de /etc/shadow : c'est le bon.
+en ${h.nom} compares the password with the fingerprint in /etc/shadow: it's the right one.
+zh ${h.nom} 把密码和 /etc/shadow 里的指纹比对：正确。
+
+§ ${h.nom} renvoie ce qu'affiche la commande.
+en ${h.nom} sends back what the command displays.
+zh ${h.nom} 送回命令的输出。
+
+§ La commande est finie sur ${h.nom} (code ${code || 0}).
+en The command has finished on ${h.nom} (code ${code || 0}).
+zh 命令在 ${h.nom} 上执行完毕（代码 ${code || 0}）。
+
+§ ${h.nom} répond : ${o.err}.
+en ${h.nom} replies: ${o.err}.
+zh ${h.nom} 回复：${o.err}。
+
+§ ${h.nom} envoie le contenu du fichier, chiffré.
+en ${h.nom} sends the file's contents, encrypted.
+zh ${h.nom} 发送文件内容，已加密。
+
+§ ${h.nom} ne peut pas ouvrir le tunnel vers ${m.hote}:${m.port} : ${r}.
+en ${h.nom} can't open the tunnel to ${m.hote}:${m.port}: ${r}.
+zh ${h.nom} 无法打开通往 ${m.hote}:${m.port} 的隧道：${r}。
+
+§ ${h.nom} a ouvert la connexion vers ${m.hote}:${m.port} : le tunnel est prêt.
+en ${h.nom} has opened the connection to ${m.hote}:${m.port}: the tunnel is ready.
+zh ${h.nom} 已建立到 ${m.hote}:${m.port} 的连接：隧道就绪。
+
+§ ${h.nom} sort les octets du tunnel et les envoie à ${m.hote}:${m.port}, comme s'ils venaient de lui.
+en ${h.nom} takes the bytes out of the tunnel and sends them to ${m.hote}:${m.port}, as if they came from itself.
+zh ${h.nom} 把字节从隧道里取出，发给 ${m.hote}:${m.port}，就像是它自己发的一样。
+
+§ ${h.nom} remet la réponse de ${m.hote}:${m.port} dans le tunnel, chiffrée.
+en ${h.nom} puts ${m.hote}:${m.port}'s reply back into the tunnel, encrypted.
+zh ${h.nom} 把 ${m.hote}:${m.port} 的回复加密后放回隧道。
+
+§ ${h.nom} se présente : « je parle SSH version 2, logiciel ${VERSION} ».
+en ${h.nom} introduces itself: “I speak SSH version 2, software ${VERSION}”.
+zh ${h.nom} 自我介绍：“我说 SSH 第 2 版，软件是 ${VERSION}”。
+
+§ bannière SSH, en clair
+en SSH banner, in clear
+zh SSH 标识，明文
+
+§ ${h.nom} envoie sa part du secret et sa clé publique de machine (${TYPES[keys[alg].t].court}), encore en clair : c'est elle que le client compare à son known_hosts.
+en ${h.nom} sends its share of the secret and its machine public key (${TYPES[keys[alg].t].court}), still in clear: that's what the client compares with its known_hosts.
+zh ${h.nom} 发送它那一份秘密和本机公钥（${TYPES[keys[alg].t].court}），此时仍是明文：客户端正是拿它和 known_hosts 比对。
+
+§ SSH_MSG_KEX_ECDH_REPLY, mlkem768x25519-sha256 + clé de machine
+en SSH_MSG_KEX_ECDH_REPLY, mlkem768x25519-sha256 + machine key
+zh SSH_MSG_KEX_ECDH_REPLY，mlkem768x25519-sha256 + 主机密钥
+
+§ ${h.nom} accepte d'ouvrir un canal de session.
+en ${h.nom} agrees to open a session channel.
+zh ${h.nom} 同意打开一个会话通道。
+
+§ ${h.nom} se présente à son tour : « ${VERSION} ».
+en ${h.nom} introduces itself in turn: “${VERSION}”.
+zh ${h.nom} 也自我介绍：“${VERSION}”。
+
+§ ${h.nom} propose ses algorithmes et envoie sa part du secret : un échange de clés hybride (ML-KEM 768, résistant aux ordinateurs quantiques, plus X25519).
+en ${h.nom} offers its algorithms and sends its share of the secret: a hybrid key exchange (ML-KEM 768, resistant to quantum computers, plus X25519).
+zh ${h.nom} 提出它支持的算法，并发送它那一份秘密：一种混合密钥交换（抗量子计算机的 ML-KEM 768，加上 X25519）。
+
+§ ${h.nom} demande : « je suis ${o.user}, comment puis-je prouver qui je suis ? »
+en ${h.nom} asks: “I am ${o.user}, how can I prove who I am?”
+zh ${h.nom} 问：“我是 ${o.user}，我怎样证明自己的身份？”
+
+§ ${h.nom} propose sa clé publique ${f.replace(/.*\//, '')} : « acceptez-vous cette clé pour ${o.user} ? »
+en ${h.nom} offers its public key ${f.replace(/.*\//, '')}: “do you accept this key for ${o.user}?”
+zh ${h.nom} 出示公钥 ${f.replace(/.*\//, '')}：“你接受用这把钥匙登录 ${o.user} 吗？”
+
+§ ${h.nom} signe le numéro de cette session avec sa clé privée. La clé privée, elle, ne quitte jamais ${h.nom}.
+en ${h.nom} signs this session's number with its private key. The private key itself never leaves ${h.nom}.
+zh ${h.nom} 用私钥签署这个会话的编号。私钥本身从不离开 ${h.nom}。
+
+§ ${h.nom} envoie le mot de passe. Il voyage dans le tunnel chiffré : personne ne peut le lire en route, mais le serveur, lui, le voit.
+en ${h.nom} sends the password. It travels in the encrypted tunnel: nobody can read it on the way, but the server does see it.
+zh ${h.nom} 发送密码。它在加密隧道里传送：途中没人能读，但服务器能看到它。
+
+§ ${x.h.nom} demande au serveur d'ouvrir une connexion vers ${quoi.hote}:${quoi.port} et de la faire passer dans le tunnel.
+en ${x.h.nom} asks the server to open a connection to ${quoi.hote}:${quoi.port} and pass it through the tunnel.
+zh ${x.h.nom} 请服务器打开一条通往 ${quoi.hote}:${quoi.port} 的连接，并让它穿过隧道。
+
+§ ${x.h.nom} ouvre un canal pour une session.
+en ${x.h.nom} opens a channel for a session.
+zh ${x.h.nom} 为一个会话打开通道。
+
+§ Fin de la connexion : « au revoir ».
+en End of the connection: “goodbye”.
+zh 连接结束：“再见”。
+
+§ Ce que vous tapez part dans le tunnel, chiffré.
+en What you type goes into the tunnel, encrypted.
+zh 您输入的内容进入隧道，已加密。
+
+§ ssh reçoit la connexion locale sur le port ${lp} et la fait entrer dans le tunnel chiffré.
+en ssh receives the local connection on port ${lp} and lets it into the encrypted tunnel.
+zh ssh 在端口 ${lp} 上接收本地连接，把它送进加密隧道。
+
+§ La réponse sort du tunnel : ssh la remet au programme qui s'était connecté au port ${lp}.
+en The reply comes out of the tunnel: ssh hands it to the program that had connected to port ${lp}.
+zh 回复从隧道里出来：ssh 把它交给连接到端口 ${lp} 的那个程序。
+
+§ ${x.h.nom} demande l'exécution d'une seule commande : « ${cmd} ». Pas de shell, pas d'invite.
+en ${x.h.nom} asks for a single command to be run: “${cmd}”. No shell, no prompt.
+zh ${x.h.nom} 只请求执行一条命令：“${cmd}”。没有 shell，也没有提示符。
+
+§ ${x.h.nom} demande un terminal et un shell sur la machine distante.
+en ${x.h.nom} asks for a terminal and a shell on the remote machine.
+zh ${x.h.nom} 请求在远程机器上开一个终端和一个 shell。
+
+§ Ce que vous tapez part dans le tunnel, chiffré. Même les touches une à une : personne en route ne sait ce que vous écrivez.
+en What you type goes into the tunnel, encrypted. Even the keystrokes one by one: nobody on the way knows what you're writing.
+zh 您输入的内容进入隧道，已加密。即使是一个一个的按键：途中也没人知道您在写什么。
+
+§ ${x.h.nom} demande le sous-système sftp : un petit protocole de fichiers, à l'intérieur du tunnel.
+en ${x.h.nom} asks for the sftp subsystem: a small file protocol, inside the tunnel.
+zh ${x.h.nom} 请求 sftp 子系统：隧道里的一个小型文件协议。
+
+§ ${x.h.nom} envoie le fichier ${m.nom} (${U.utf8(m.data).length} octets), chiffré.
+en ${x.h.nom} sends the file ${m.nom} (${U.utf8(m.data).length} bytes), encrypted.
+zh ${x.h.nom} 发送文件 ${m.nom}（${U.utf8(m.data).length} 字节），已加密。
+
+§ ${x.h.nom} demande le fichier ${m.p}.
+en ${x.h.nom} asks for the file ${m.p}.
+zh ${x.h.nom} 请求文件 ${m.p}。
+
+§ ssh-copy-id fait lancer sur le serveur : « ${cmd} ».
+en ssh-copy-id has the server run: “${cmd}”.
+zh ssh-copy-id 让服务器执行：“${cmd}”。
+
+§ La clé PUBLIQUE part vers le serveur. Elle n\'a rien de secret : elle sert seulement à vérifier vos signatures.
+en The PUBLIC key goes to the server. There's nothing secret about it: it's only used to check your signatures.
+zh 公钥发往服务器。它没有任何秘密：只用来验证您的签名。
+
+§ ${x.h.nom} demande l'exécution d'une commande : « ${cmd.length > 60 ? cmd.slice(0, 57) + '…' : cmd} ».
+en ${x.h.nom} asks for a command to be run: “${cmd.length > 60 ? cmd.slice(0, 57) + '…' : cmd}”.
+zh ${x.h.nom} 请求执行一条命令：“${cmd.length > 60 ? cmd.slice(0, 57) + '…' : cmd}”。
+
+§ Les données de la commande partent dans le tunnel, chiffrées.
+en The command's data goes into the tunnel, encrypted.
+zh 命令的数据进入隧道，已加密。

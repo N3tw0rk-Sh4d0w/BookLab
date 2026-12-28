@@ -1,0 +1,33 @@
+# Les textes de web/js/labo/reseau.js, traduits (voir outils/textes_code.py).
+
+§ Plan du réseau
+en Network map
+zh 网络平面图
+
+§ Câble entre ${l.a.n.nom} et ${l.b.n.nom}
+en Cable between ${l.a.n.nom} and ${l.b.n.nom}
+zh ${l.a.n.nom} 与 ${l.b.n.nom} 之间的线缆
+
+§  % perdus
+en  % lost
+zh  % 丢失
+
+§ Plus aucune prise libre sur ${i ? b.nom : a.nom}.
+en No free port left on ${i ? b.nom : a.nom}.
+zh ${i ? b.nom : a.nom} 上已经没有空闲端口了。
+
+§ Couper le câble
+en Cut the cable
+zh 剪断线缆
+
+§ Rebrancher
+en Plug back in
+zh 重新接上
+
+§ Paquets perdus
+en Packets lost
+zh 丢包
+
+§ Latence
+en Latency
+zh 延迟

@@ -1,0 +1,5 @@
+# Les textes de web/js/shell/cmd-frr.js, traduits (voir outils/textes_code.py).
+
+§ FRRouting 10.2 (simulé).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.
+en FRRouting 10.2 (simulated).\nCopyright 1996-2005 Kunihiro Ishiguro, et al.
+zh FRRouting 10.2（模拟）。\nCopyright 1996-2005 Kunihiro Ishiguro, et al.

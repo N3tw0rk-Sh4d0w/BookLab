@@ -1,0 +1,23 @@
+# Les textes de web/js/labo/chemins.js, traduits (voir outils/textes_code.py).
+
+§ Application
+zh 应用
+
+§ Transport
+zh 传输
+
+§ Réseau
+en Network
+zh 网络
+
+§ Liaison
+en Link
+zh 链路
+
+§ Physique
+en Physical
+zh 物理
+
+§ Données
+en Data
+zh 数据

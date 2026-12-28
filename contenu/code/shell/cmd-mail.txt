@@ -1,0 +1,253 @@
+# Les textes de web/js/shell/cmd-mail.js, traduits (voir outils/textes_code.py).
+
+§ ${h.nom} applique la politique DMARC de ${deDom} : « rejeter ce qui échoue ». Ni SPF ni DKIM ne prouvent que ce message vient de ${deDom}. Il est refusé avant d'entrer.
+en ${h.nom} applies ${deDom}'s DMARC policy: “reject what fails”. Neither SPF nor DKIM proves this message comes from ${deDom}. It is refused before it gets in.
+zh ${h.nom} 执行 ${deDom} 的 DMARC 策略：“未通过的一律拒收”。SPF 和 DKIM 都无法证明这封邮件来自 ${deDom}。它在进门之前就被拒绝了。
+
+§ ${h.nom} range le message dans la boîte de ${d.user} : le fichier /var/mail/${d.user}. Le voyage est fini.
+en ${h.nom} files the message in ${d.user}'s mailbox: the file /var/mail/${d.user}. The journey is over.
+zh ${h.nom} 把邮件放进 ${d.user} 的邮箱：文件 /var/mail/${d.user}。旅程结束。
+
+§ livré dans /var/mail/${d.user}
+en delivered to /var/mail/${d.user}
+zh 已投递到 /var/mail/${d.user}
+
+§ ${h.nom} cherche où livrer le courrier de ${dom} : il demande au DNS l'enregistrement MX. Réponse : ${cibles.map(c => c.nom).join(', ')}.
+en ${h.nom} looks for where to deliver mail for ${dom}: it asks DNS for the MX record. Answer: ${cibles.map(c => c.nom).join(', ')}.
+zh ${h.nom} 要找出 ${dom} 的邮件该投递到哪里：它向 DNS 查询 MX 记录。回答：${cibles.map(c => c.nom).join('、')}。
+
+§ le message ${q.id}
+en message ${q.id}
+zh 邮件 ${q.id}
+
+§ ${cb.nom} a répondu « ${code} » : il a pris le message en charge. Pour ${h.nom}, le travail est fini.
+en ${cb.nom} answered “${code}”: it has taken charge of the message. For ${h.nom}, the job is done.
+zh ${cb.nom} 回答了 “${code}”：它接手了这封邮件。对 ${h.nom} 来说，任务完成了。
+
+§ se présente (EHLO) et demande ce que le serveur sait faire
+en introduces itself (EHLO) and asks what the server can do
+zh 自我介绍（EHLO），并询问服务器能做什么
+
+§ se présente (HELO, l\'ancienne façon)
+en introduces itself (HELO, the old way)
+zh 自我介绍（HELO，老办法）
+
+§ demande à passer en chiffré (STARTTLS)
+en asks to switch to encryption (STARTTLS)
+zh 请求改用加密（STARTTLS）
+
+§ donne son identifiant et son mot de passe (AUTH)
+en gives its username and password (AUTH)
+zh 提供用户名和密码（AUTH）
+
+§ annonce l\'expéditeur de l\'enveloppe (MAIL FROM)
+en announces the envelope sender (MAIL FROM)
+zh 宣布信封上的发件人（MAIL FROM）
+
+§ annonce un destinataire (RCPT TO)
+en announces a recipient (RCPT TO)
+zh 宣布一个收件人（RCPT TO）
+
+§ annonce qu\'il va envoyer le message (DATA)
+en announces it's going to send the message (DATA)
+zh 宣布要发送邮件了（DATA）
+
+§ dit au revoir (QUIT)
+en says goodbye (QUIT)
+zh 道别（QUIT）
+
+§ efface la transaction en cours (RSET)
+en clears the current transaction (RSET)
+zh 清除当前事务（RSET）
+
+§ vérifie que le serveur est là (NOOP)
+en checks the server is there (NOOP)
+zh 确认服务器还在（NOOP）
+
+§ ${h.nom} envoie l'identifiant, en base64 (ce n'est pas un chiffrement).
+en ${h.nom} sends the username, in base64 (that isn't encryption).
+zh ${h.nom} 发送用户名，用 base64 编码（这不是加密）。
+
+§ ${h.nom} envoie le mot de passe, en base64. Sans TLS, n'importe qui pourrait le relire.
+en ${h.nom} sends the password, in base64. Without TLS, anyone could read it back.
+zh ${h.nom} 发送密码，用 base64 编码。没有 TLS 的话，谁都能把它读出来。
+
+§ ${h.nom} envoie ${o.quoi || 'le message'} : les en-têtes, une ligne vide, le texte, puis un point seul sur sa ligne pour dire « fini ».${chiffre ? ' Tout passe dans le tunnel TLS.' : ' En clair : chaque routeur sur le chemin peut le lire.'}
+en ${h.nom} sends ${o.quoi || 'the message'}: the headers, a blank line, the text, then a dot alone on its line to say “done”.${chiffre ? ' Everything goes through the TLS tunnel.' : ' In clear: every router on the way can read it.'}
+zh ${h.nom} 发送${o.quoi || '邮件'}：先是头部，一个空行，正文，最后单独一行一个点，表示“完了”。${chiffre ? '全部走 TLS 隧道。' : '明文传输：路上每台路由器都能读到。'}
+
+§ est prêt
+en is ready
+zh 准备好了
+
+§ dit au revoir et raccroche
+en says goodbye and hangs up
+zh 道别并挂断
+
+§ répond « d\'accord »
+en replies “OK”
+zh 回答“好的”
+
+§ accepte l\'identifiant et le mot de passe
+en accepts the username and password
+zh 接受用户名和密码
+
+§ attend la suite de l\'authentification
+en waits for the rest of the authentication
+zh 等待认证的后续步骤
+
+§ dit « allez-y, j\'écoute ; finissez par un point seul sur une ligne »
+en says “go ahead, I'm listening; end with a dot alone on a line”
+zh 说“请讲，我在听；最后单独一行写一个点结束”
+
+§ refuse pour l\'instant (code 4xx : réessayez plus tard)
+en refuses for now (code 4xx: try again later)
+zh 暂时拒绝（4xx 代码：稍后再试）
+
+§ refuse pour de bon (code 5xx)
+en refuses for good (code 5xx)
+zh 永久拒绝（5xx 代码）
+
+§ répond
+en replies
+zh 回复
+
+§ ${h.nom} décroche et se présente : « 220, ici ${P.nom}, serveur de courrier Postfix ». Il attend qu'on lui parle.
+en ${h.nom} picks up and introduces itself: “220, this is ${P.nom}, Postfix mail server”. It waits to be spoken to.
+zh ${h.nom} 接起来并自我介绍：“220，这里是 ${P.nom}，Postfix 邮件服务器”。它等着对方开口。
+
+§ ${h.nom} répond à ${ctx.helo} et donne la liste de ce qu'il sait faire${!ctx.tls && P.val('smtpd_tls_cert_file') ? ', dont STARTTLS : passer en chiffré' : ''}${ctx.authOk ? ', dont AUTH : vérifier un mot de passe' : ''}.
+en ${h.nom} answers ${ctx.helo} and lists what it can do${!ctx.tls && P.val('smtpd_tls_cert_file') ? ', including STARTTLS: switching to encryption' : ''}${ctx.authOk ? ', including AUTH: checking a password' : ''}.
+zh ${h.nom} 回应 ${ctx.helo}，并列出它能做的事${!ctx.tls && P.val('smtpd_tls_cert_file') ? '，其中有 STARTTLS：改用加密' : ''}${ctx.authOk ? '，其中有 AUTH：验证密码' : ''}。
+
+§ ${h.nom} dit « allez-y » : la poignée de main TLS commence. Tout ce qui suit sera chiffré.
+en ${h.nom} says “go ahead”: the TLS handshake starts. Everything that follows will be encrypted.
+zh ${h.nom} 说“开始吧”：TLS 握手开始。之后的一切都会加密。
+
+§ ${h.nom} demande l'identifiant (« VXNlcm5hbWU6 », c'est « Username: » en base64).
+en ${h.nom} asks for the username (“VXNlcm5hbWU6” is “Username:” in base64).
+zh ${h.nom} 要用户名（“VXNlcm5hbWU6” 就是 base64 编码的 “Username:”）。
+
+§ ${h.nom} demande le mot de passe (« UGFzc3dvcmQ6 », c'est « Password: » en base64).
+en ${h.nom} asks for the password (“UGFzc3dvcmQ6” is “Password:” in base64).
+zh ${h.nom} 要密码（“UGFzc3dvcmQ6” 就是 base64 编码的 “Password:”）。
+
+§ ${h.nom} a demandé à Dovecot de vérifier le mot de passe de ${u} : c'est bon. ${ctx.ip} peut maintenant envoyer du courrier vers n'importe où.
+en ${h.nom} asked Dovecot to check ${u}'s password: it's fine. ${ctx.ip} can now send mail anywhere.
+zh ${h.nom} 请 Dovecot 验证 ${u} 的密码：没问题。${ctx.ip} 现在可以向任何地方发邮件了。
+
+§ SASL ${meth} : ${u} authentifié
+en SASL ${meth}: ${u} authenticated
+zh SASL ${meth}：${u} 已认证
+
+§ ${h.nom} note l'expéditeur de l'enveloppe : <${m[1]}>. Il ne vérifie encore rien : il attend les destinataires.
+en ${h.nom} notes the envelope sender: <${m[1]}>. It isn't checking anything yet: it's waiting for the recipients.
+zh ${h.nom} 记下信封上的发件人：<${m[1]}>。它还什么都没检查：在等收件人。
+
+§ ${h.nom} refuse : sur ce port, on ne dépose du courrier qu'après s'être identifié (AUTH).
+en ${h.nom} refuses: on this port, mail can only be dropped off after signing in (AUTH).
+zh ${h.nom} 拒绝：在这个端口上，必须先登录（AUTH）才能投递邮件。
+
+§ ${h.nom} ne connaît personne qui s'appelle ${loc} ici : refusé.
+en ${h.nom} knows nobody called ${loc} here: refused.
+zh ${h.nom} 这里没有叫 ${loc} 的人：拒收。
+
+§ ${h.nom} refuse de relayer : ${dom} n'est pas un domaine d'ici, et ${ctx.ip} n'est ni une machine de confiance ni un utilisateur identifié. Sinon, n'importe qui pourrait se servir de lui pour envoyer du spam.
+en ${h.nom} refuses to relay: ${dom} isn't a local domain, and ${ctx.ip} is neither a trusted machine nor a signed-in user. Otherwise anyone could use it to send spam.
+zh ${h.nom} 拒绝转发：${dom} 不是本地域名，${ctx.ip} 既不是可信机器，也不是已登录的用户。否则谁都能拿它来发垃圾邮件。
+
+§ ${h.nom} vérifie SPF : la liste publiée par ${envd} (« ${r.rec} ») n'autorise pas ${ctx.ip} à envoyer son courrier. Refusé.
+en ${h.nom} checks SPF: the list published by ${envd} (“${r.rec}”) doesn't allow ${ctx.ip} to send its mail. Refused.
+zh ${h.nom} 检查 SPF：${envd} 公布的列表（“${r.rec}”）不允许 ${ctx.ip} 代发它的邮件。拒收。
+
+§ SPF fail pour ${envd} depuis ${ctx.ip}
+en SPF fail for ${envd} from ${ctx.ip}
+zh SPF fail：${envd}，来自 ${ctx.ip}
+
+§ ${h.nom} refuse : SPF a échoué.
+en ${h.nom} refuses: SPF failed.
+zh ${h.nom} 拒绝：SPF 未通过。
+
+§ ${h.nom} vérifie SPF : il lit l'enregistrement TXT de ${envd} (« ${r.rec} »). ${ctx.ip} y est autorisé (${r.mec}) : SPF pass.
+en ${h.nom} checks SPF: it reads ${envd}'s TXT record (“${r.rec}”). ${ctx.ip} is allowed there (${r.mec}): SPF pass.
+zh ${h.nom} 检查 SPF：读取 ${envd} 的 TXT 记录（“${r.rec}”）。${ctx.ip} 在允许之列（${r.mec}）：SPF pass。
+
+§ ${h.nom} vérifie SPF pour ${envd} : résultat « ${r.r} ». Pas de refus, mais il le note dans un en-tête.
+en ${h.nom} checks SPF for ${envd}: result “${r.r}”. No refusal, but it notes it in a header.
+zh ${h.nom} 检查 ${envd} 的 SPF：结果是 “${r.r}”。不拒收，但会记在一个头部里。
+
+§ SPF ${r.r} pour ${envd}
+en SPF ${r.r} for ${envd}
+zh SPF ${r.r}：${envd}
+
+§ ${h.nom} accepte le destinataire <${a}>.
+en ${h.nom} accepts the recipient <${a}>.
+zh ${h.nom} 接受收件人 <${a}>。
+
+§ ${h.nom} refuse le message, après l'avoir lu en entier : la politique DMARC du domaine affiché dans « From » le demande.
+en ${h.nom} refuses the message, after reading it in full: the DMARC policy of the domain shown in “From” asks for it.
+zh ${h.nom} 在读完整封邮件后拒收：这是 “From” 里所示域名的 DMARC 策略要求的。
+
+§ ${h.nom} répond « 250 » : il prend le message en charge, sous le numéro ${r.id}. C'est maintenant SA responsabilité de le livrer.
+en ${h.nom} replies “250”: it takes charge of the message, under number ${r.id}. Delivering it is now ITS responsibility.
+zh ${h.nom} 回复 “250”：它接手了这封邮件，编号 ${r.id}。现在投递它是它的责任了。
+
+§ Postfix ramasse le message déposé par ${m.user} (le programme pickup) et lui donne un numéro : ${id}.
+en Postfix picks up the message dropped off by ${m.user} (the pickup program) and gives it a number: ${id}.
+zh Postfix 收走 ${m.user} 投递的邮件（由 pickup 程序负责），并给它一个编号：${id}。
+
+§ ${h.nom} (Dovecot) répond${tls ? ', dans le tunnel chiffré' : ''}.
+en ${h.nom} (Dovecot) replies${tls ? ', inside the encrypted tunnel' : ''}.
+zh ${h.nom}（Dovecot）回复${tls ? '，在加密隧道里' : ''}。
+
+§ ${h.nom} décroche : « Dovecot est prêt ».${tls ? '' : ' Sa liste de capacités dit LOGINDISABLED : pas de mot de passe tant que la connexion n\'est pas chiffrée.'}
+en ${h.nom} picks up: “Dovecot is ready”.${tls ? '' : ' Its list of capabilities says LOGINDISABLED: no password while the connection isn\'t encrypted.'}
+zh ${h.nom} 接起来：“Dovecot 准备好了”。${tls ? '' : '它的能力列表写着 LOGINDISABLED：连接没加密之前不收密码。'}
+
+§ ${h.nom} refuse le mot de passe : il est arrivé en clair. Dovecot prévient même que, si quelqu'un écoutait, il l'a vu passer.
+en ${h.nom} refuses the password: it arrived in clear. Dovecot even warns that, if someone was listening, they saw it go by.
+zh ${h.nom} 拒绝这个密码：它是明文发来的。Dovecot 甚至提醒，如果有人在偷听，密码已经被看到了。
+
+§ ${h.nom} a vérifié le mot de passe de ${u} : la boîte aux lettres est ouverte.
+en ${h.nom} has checked ${u}'s password: the mailbox is open.
+zh ${h.nom} 验证了 ${u} 的密码：邮箱打开了。
+
+§ ${h.nom} ouvre la boîte : ${n} message${n > 1 ? 's' : ''}, dont ${nv} pas encore lu${nv > 1 ? 's' : ''}.
+en ${h.nom} opens the mailbox: ${n} message${n > 1 ? 's' : ''}, of which ${nv} not yet read.
+zh ${h.nom} 打开邮箱：共 ${n} 封邮件，其中 ${nv} 封未读。
+
+§ ${h.nom} envoie ce qu'on lui a demandé, message par message. Les nombres entre accolades { } annoncent la taille, en octets, du texte qui suit.
+en ${h.nom} sends what was asked for, message by message. The numbers in braces { } give the size, in bytes, of the text that follows.
+zh ${h.nom} 逐封发送所请求的内容。花括号 { } 里的数字表示后面文本的大小，单位是字节。
+
+§ swaks --to adresse [--from adresse] [--server hôte] [--port n] [--tls] [--auth] [--auth-user u] [--header "Nom: valeur"] [--body texte]
+en swaks --to address [--from address] [--server host] [--port n] [--tls] [--auth] [--auth-user u] [--header "Name: value"] [--body text]
+zh swaks --to 地址 [--from 地址] [--server 主机] [--port n] [--tls] [--auth] [--auth-user u] [--header "名称: 值"] [--body 文本]
+
+§ le message de test
+en the test message
+zh 测试邮件
+
+§ openssl se présente au serveur (EHLO), en clair.
+en openssl introduces itself to the server (EHLO), in clear.
+zh openssl 向服务器自我介绍（EHLO），明文。
+
+§ openssl demande à passer en chiffré (STARTTLS).
+en openssl asks to switch to encryption (STARTTLS).
+zh openssl 请求改用加密（STARTTLS）。
+
+§ le message
+en the message
+zh 邮件
+
+§ curl envoie la commande IMAP ${t.split(' ')[0]}${t.startsWith('LOGIN') ? ' (identifiant et mot de passe)' : ''}.
+en curl sends the IMAP command ${t.split(' ')[0]}${t.startsWith('LOGIN') ? ' (username and password)' : ''}.
+zh curl 发送 IMAP 命令 ${t.split(' ')[0]}${t.startsWith('LOGIN') ? '（用户名和密码）' : ''}。
+
+§ ${h.nom} ${DIT_C[k] || 'parle au serveur'}${chiffre ? ', dans le tunnel chiffré' : ', en clair'}.
+en ${h.nom} ${DIT_C[k] || 'talks to the server'}${chiffre ? ', inside the encrypted tunnel' : ', in clear'}.
+zh ${h.nom} ${DIT_C[k] || '和服务器对话'}${chiffre ? '，在加密隧道里' : '，明文'}。
+
+§ ${h.nom} (Postfix) ${DIT_S(code)}${ctx.tls ? ', dans le tunnel chiffré' : ''}.
+en ${h.nom} (Postfix) ${DIT_S(code)}${ctx.tls ? ', inside the encrypted tunnel' : ''}.
+zh ${h.nom}（Postfix）${DIT_S(code)}${ctx.tls ? '，在加密隧道里' : ''}。

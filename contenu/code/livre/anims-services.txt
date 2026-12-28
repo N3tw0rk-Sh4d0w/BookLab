@@ -1,0 +1,781 @@
+# Les textes de web/js/livre/anims-services.js, traduits (voir outils/textes_code.py).
+
+§ Navigateur
+en Browser
+zh 浏览器
+
+§ demande une page
+en asks for a page
+zh 请求一个页面
+
+§ Messagerie
+en Mail app
+zh 邮件客户端
+
+§ relève le courrier
+en checks the mail
+zh 收取邮件
+
+§ ouvre une session
+en opens a session
+zh 打开一个会话
+
+§ Serveur de mail
+en Mail server
+zh 邮件服务器
+
+§ Deux machines et leurs ports
+en Two machines and their ports
+zh 两台机器和它们的端口
+
+§ Le serveur
+en The server
+zh 服务器
+
+§ ${CL[i][0]} ${CL[i][3]}. Le système lui prête un port libre, ${port[i]}, et la demande vise le port ${CL[i][2]}.
+en ${CL[i][0]} ${CL[i][3]}. The system lends it a free port, ${port[i]}, and the request is aimed at port ${CL[i][2]}.
+zh ${CL[i][0]}${CL[i][3]}。系统借给它一个空闲端口 ${port[i]}，请求的目标是端口 ${CL[i][2]}。
+
+§ Personne n\'écoute sur le port 80 : le serveur répond par un refus (RST). C\'est le « Connection refused » de curl.
+en Nobody is listening on port 80: the server answers with a refusal (RST). That's curl's “Connection refused”.
+zh 端口 80 上没有人在监听：服务器回了一个拒绝（RST）。这就是 curl 里的 “Connection refused”。
+
+§ Le système du serveur lit le port ${CL[i][2]} : c'est pour « ${SE[i][0]} ».
+en The server's system reads port ${CL[i][2]}: it's for “${SE[i][0]}”.
+zh 服务器的系统读到端口 ${CL[i][2]}：这是给“${SE[i][0]}”的。
+
+§ La réponse échange les deux ports : elle part du ${CL[i][2]} et vise le ${port[i]}.
+en The reply swaps the two ports: it leaves from ${CL[i][2]} and is aimed at ${port[i]}.
+zh 回复把两个端口对调：从 ${CL[i][2]} 发出，发往 ${port[i]}。
+
+§ Votre machine lit le port ${port[i]} et remet la réponse à la bonne application : ${CL[i][0].toLowerCase()}. Sans les ports, elle ne saurait pas à qui la donner.
+en Your machine reads port ${port[i]} and hands the reply to the right application (${CL[i][0]}). Without ports, it wouldn't know who to give it to.
+zh 您的机器读到端口 ${port[i]}，把回复交给正确的应用：${CL[i][0]}。没有端口，它就不知道该交给谁。
+
+§ À qui remettre le message ?
+en Who gets the message?
+zh 消息交给谁？
+
+§ Demander une page
+en Ask for a page
+zh 请求页面
+
+§ Serveur web allumé
+en Web server on
+zh Web 服务器开启
+
+§ éteint
+en off
+zh 关闭
+
+§ Le port 80 est maintenant fermé. Redemandez une page.
+en Port 80 is now closed. Ask for a page again.
+zh 端口 80 现在关闭了。再请求一次页面试试。
+
+§ Le port 80 est de nouveau ouvert.
+en Port 80 is open again.
+zh 端口 80 又打开了。
+
+§ Cliquez sur une application, à gauche.
+en Click an application, on the left.
+zh 点击左边的一个应用。
+
+§ « ${h.match(/[^0-9a-f]/i)[0]} » n'est pas un chiffre hexadécimal.
+en “${h.match(/[^0-9a-f]/i)[0]}” is not a hexadecimal digit.
+zh “${h.match(/[^0-9a-f]/i)[0]}” 不是十六进制数字。
+
+§ Il manque un chiffre : les octets vont par deux.
+en A digit is missing: bytes come in pairs.
+zh 少了一个数字：字节是两位一组的。
+
+§ Trame en hexadécimal
+en Frame in hexadecimal
+zh 十六进制的帧
+
+§ Une trame Ethernet commence par 14 octets au moins : deux adresses MAC et un type.
+en An Ethernet frame starts with at least 14 bytes: two MAC addresses and a type.
+zh 以太网帧开头至少有 14 个字节：两个 MAC 地址和一个类型。
+
+§  Les cartes réseau retirent le CRC avant de donner la trame au système : nous l\'avons recalculé.
+en  Network cards strip the CRC before handing the frame to the system: we've recomputed it.
+zh 网卡在把帧交给系统之前会去掉 CRC：这里是我们重新算出来的。
+
+§ Cette trame est coupée ou d\'un type que le décodeur ne connaît pas.
+en This frame is cut short, or of a type the decoder doesn't know.
+zh 这个帧被截断了，或者是解码器不认识的类型。
+
+§ Décodeur de trames
+en Frame decoder
+zh 帧解码器
+
+§ La trame du livre
+en The book's frame
+zh 书中的那个帧
+
+§ Arbre des noms de domaine
+en Domain name tree
+zh 域名树
+
+§ De la machine à la racine : 
+en From the machine to the root: 
+zh 从主机到根：
+
+§ Le nom complet se lit de bas en haut : ${sel}. (avec le point final, qui est la racine).
+en The full name reads from bottom to top: ${sel}. (with the final dot, which is the root).
+zh 完整的名字从下往上读：${sel}.（最后那个点就是根）。
+
+§ Votre serveur DNS ne connaît pas ${sel}. Il commence par la racine, et redescend l'arbre.
+en Your DNS server doesn't know ${sel}. It starts at the root and works its way down the tree.
+zh 您的 DNS 服务器不知道 ${sel}。它从根开始，沿着树往下找。
+
+§ la racine
+en the root
+zh 根服务器
+
+§ le serveur de ${k}
+en the server for ${k}
+zh ${k} 的服务器
+
+§ le serveur de .${k}
+en the server for .${k}
+zh .${k} 的服务器
+
+§ « Où est ${sel} ? » demandé à ${qui}. 
+en “Where is ${sel}?” asked of ${qui}. 
+zh 向${qui}询问：“${sel} 在哪？” 
+
+§ Il le sait, et donne l\'adresse IP.
+en It knows, and gives the IP address.
+zh 它知道，给出了 IP 地址。
+
+§ ${k === '.' ? 'Elle' : 'Il'} ne sait pas, mais indique le serveur de ${s.includes('.') ? s : '.' + s}.
+en It doesn't know, but points to the server for ${s.includes('.') ? s : '.' + s}.
+zh 它不知道，但指向了 ${s.includes('.') ? s : '.' + s} 的服务器。
+
+§ Trouvé. Votre serveur DNS garde la réponse en mémoire : la prochaine fois, il ne demandera rien à personne.
+en Found. Your DNS server keeps the answer in memory: next time, it won't need to ask anyone.
+zh 找到了。您的 DNS 服务器会把答案记在内存里：下次就不用再问任何人。
+
+§ L\'arbre des noms
+en The name tree
+zh 域名树
+
+§ Résoudre ce nom
+en Resolve this name
+zh 解析这个名字
+
+§ MX de lagune.example ?
+en MX for lagune.example?
+zh lagune.example 的 MX？
+
+§ Il demande d\'abord au DNS quel serveur reçoit le courrier de lagune.example…
+en It first asks DNS which server receives mail for lagune.example…
+zh 它先问 DNS：哪台服务器接收 lagune.example 的邮件……
+
+§ … c\'est mx.lagune.example : Grand-Popo.
+en … it's mx.lagune.example: Grand-Popo.
+zh ……是 mx.lagune.example：Grand-Popo。
+
+§ Plus tard, le portable d\'Ablavi relève le courrier en IMAP, chiffré, avec son mot de passe.
+en Later, Ablavi's laptop fetches the mail over IMAP, encrypted, with her password.
+zh 后来，Ablavi 的笔记本用 IMAP 收取邮件，加密传输，用的是她的密码。
+
+§ le message
+en the message
+zh 邮件
+
+§ Le message s\'affiche dans sa messagerie.
+en The message shows up in her mail app.
+zh 邮件出现在她的邮箱里。
+
+§ Fifamè écrit à Ablavi
+en Fifamè writes to Ablavi
+zh Fifamè 给 Ablavi 写信
+
+§ Fifamè
+
+§ son téléphone
+en her phone
+zh 她的手机
+
+§ Bohicon
+
+§ SMTP 587 · mot de passe
+en SMTP 587 · password
+zh SMTP 587 · 密码
+
+§ Le téléphone de Fifamè dépose le message chez Bohicon, le serveur de reseau.fr : port 587, chiffré, mot de passe exigé. C\'est la soumission.
+en Fifamè's phone drops the message off at Bohicon, the reseau.fr server: port 587, encrypted, password required. This is submission.
+zh Fifamè 的手机把邮件交给 Bohicon，也就是 reseau.fr 的服务器：端口 587，加密，需要密码。这一步叫提交。
+
+§ signé reseau.fr
+en signed reseau.fr
+zh reseau.fr 签名
+
+§ Bohicon signe le message avec la clé privée DKIM de reseau.fr.
+en Bohicon signs the message with reseau.fr's private DKIM key.
+zh Bohicon 用 reseau.fr 的 DKIM 私钥给邮件签名。
+
+§ Bohicon livre le message à Grand-Popo, de serveur à serveur, sur le port 25.
+en Bohicon delivers the message to Grand-Popo, server to server, on port 25.
+zh Bohicon 把邮件投递给 Grand-Popo，服务器对服务器，走端口 25。
+
+§ TXT de reseau.fr ?
+en TXT for reseau.fr?
+zh reseau.fr 的 TXT？
+
+§ Grand-Popo lit dans le DNS ce que publie reseau.fr : sa règle SPF, sa clé DKIM, sa politique DMARC.
+en Grand-Popo reads in DNS what reseau.fr publishes: its SPF rule, its DKIM key, its DMARC policy.
+zh Grand-Popo 在 DNS 里读取 reseau.fr 公布的内容：SPF 规则、DKIM 密钥、DMARC 策略。
+
+§ mx -all · clé ed25519 · p=reject
+en mx -all · ed25519 key · p=reject
+zh mx -all · ed25519 密钥 · p=reject
+
+§ l\'adresse 203.0.113.3 est bien celle d\'un MX de reseau.fr
+en address 203.0.113.3 really is one of reseau.fr's MX
+zh 地址 203.0.113.3 确实是 reseau.fr 的 MX 之一
+
+§ la signature correspond à la clé publiée
+en the signature matches the published key
+zh 签名与公布的密钥相符
+
+§ le From annonce reseau.fr, et c\'est bien reseau.fr qui a été vérifié
+en the From says reseau.fr, and reseau.fr is indeed what was checked
+zh From 写的是 reseau.fr，被验证的也正是 reseau.fr
+
+§ Trois vérifications au vert : le message vient bien de reseau.fr, et personne ne l\'a modifié en route.
+en Three green checks: the message really comes from reseau.fr, and nobody changed it on the way.
+zh 三项检查全部通过：邮件确实来自 reseau.fr，途中没人改过。
+
+§ 07:35 : quelqu\'un se fait passer pour la banque
+en 07:35: someone poses as the bank
+zh 07:35：有人冒充银行
+
+§ Escroc
+en Scammer
+zh 骗子
+
+§ Une machine inconnue, 192.0.2.66, rédige un message et écrit « From: info@banque.example ». Rien ne l\'en empêche : ce n\'est qu\'une ligne de texte.
+en An unknown machine, 192.0.2.66, writes a message and puts “From: info@banque.example”. Nothing stops it: it's just a line of text.
+zh 一台陌生机器 192.0.2.66 写了一封邮件，填上 “From: info@banque.example”。没有什么能阻止它：这不过是一行文字。
+
+§ Elle se connecte directement à Grand-Popo.
+en It connects straight to Grand-Popo.
+zh 它直接连到 Grand-Popo。
+
+§ TXT de banque.example ?
+en TXT for banque.example?
+zh banque.example 的 TXT？
+
+§ Grand-Popo consulte ce que publie banque.example…
+en Grand-Popo checks what banque.example publishes…
+zh Grand-Popo 查看 banque.example 公布的内容……
+
+§ l\'enveloppe annonce courriel-gratuit.example, qui ne publie aucune règle
+en the envelope says courriel-gratuit.example, which publishes no rule
+zh 信封上写的是 courriel-gratuit.example，它没有公布任何规则
+
+§ aucune signature de banque.example
+en no signature from banque.example
+zh 没有 banque.example 的签名
+
+§ rien ne prouve que le message vient de banque.example, qui demande p=reject
+en nothing proves the message comes from banque.example, which asks for p=reject
+zh 没有任何证据表明邮件来自 banque.example，而它要求 p=reject
+
+§ 550 : refusé (DMARC)
+en 550: rejected (DMARC)
+zh 550：拒收（DMARC）
+
+§ Grand-Popo refuse le message avant même de l\'accepter. Il n\'atteindra jamais la boîte d\'Ablavi.
+en Grand-Popo rejects the message before even accepting it. It will never reach Ablavi's inbox.
+zh Grand-Popo 还没接收就拒绝了这封邮件。它永远到不了 Ablavi 的收件箱。
+
+§ Refusé. Ablavi ne verra jamais ce message : seule une ligne du journal de Grand-Popo en garde la trace.
+en Rejected. Ablavi will never see this message: only a line in Grand-Popo's log keeps a trace of it.
+zh 已拒收。Ablavi 永远不会看到这封邮件：只有 Grand-Popo 日志里的一行记录着它。
+
+§ 08:41 : le même, avec un domaine sosie
+en 08:41: the same, with a lookalike domain
+zh 08:41：同一个人，换了个仿冒域名
+
+§ signé banque-exemple.fr
+en signed banque-exemple.fr
+zh banque-exemple.fr 签名
+
+§ Une heure plus tard, la même machine revient. L\'escroc a acheté banque-exemple.fr, un nom qui ressemble à celui de la banque. Il écrit en son nom et signe avec sa propre clé DKIM.
+en An hour later, the same machine comes back. The scammer has bought banque-exemple.fr, a name that looks like the bank's. They write in its name and sign with their own DKIM key.
+zh 一小时后，同一台机器又来了。骗子买下了 banque-exemple.fr，一个和银行很像的名字。骗子以它的名义写信，并用自己的 DKIM 密钥签名。
+
+§ Il se connecte à Grand-Popo, proprement, en TLS.
+en It connects to Grand-Popo, properly, over TLS.
+zh 它规规矩矩地通过 TLS 连到 Grand-Popo。
+
+§ TXT de banque-exemple.fr ?
+en TXT for banque-exemple.fr?
+zh banque-exemple.fr 的 TXT？
+
+§ Grand-Popo consulte ce que publie banque-exemple.fr…
+en Grand-Popo checks what banque-exemple.fr publishes…
+zh Grand-Popo 查看 banque-exemple.fr 公布的内容……
+
+§ 192.0.2.66 est autorisé… par l\'escroc lui-même
+en 192.0.2.66 is authorised… by the scammer themselves
+zh 192.0.2.66 是被授权的……授权者正是骗子自己
+
+§ signé avec la clé que l\'escroc a publiée
+en signed with the key the scammer published
+zh 用骗子公布的密钥签名
+
+§ le From annonce banque-exemple.fr, et c\'est bien ce domaine qui est vérifié
+en the From says banque-exemple.fr, and that's indeed the domain being checked
+zh From 写的是 banque-exemple.fr，被验证的也正是这个域名
+
+§ Tout est au vert, et c\'est pourtant un faux. Les vérifications disent quel domaine a envoyé le message, pas si ce domaine est honnête : banque-exemple.fr n\'est pas banque.example.
+en Everything is green, and yet it's a fake. The checks tell you which domain sent the message, not whether that domain is honest: banque-exemple.fr is not banque.example.
+zh 全部通过，可它仍是假的。这些检查只说明邮件是哪个域名发的，不说明这个域名是否诚实：banque-exemple.fr 不是 banque.example。
+
+§ Le trajet d\'un e-mail, de l\'expéditeur à la boîte de réception
+en An e-mail's journey, from sender to inbox
+zh 一封电子邮件的旅程：从发件人到收件箱
+
+§ Kétou
+
+§ le DNS
+en DNS
+zh DNS
+
+§ Ablavi
+
+§ Le trajet d\'un e-mail
+en An e-mail's journey
+zh 电子邮件的旅程
+
+§ Message
+en Message
+zh 邮件
+
+§ Un vrai
+en A genuine one
+zh 真的
+
+§ Un imposteur
+en An impostor
+zh 冒充者
+
+§ Un sosie
+en A lookalike
+zh 仿冒者
+
+§ Rejouer
+en Replay
+zh 重播
+
+§ Un visiteur
+en A visitor
+zh 一位访客
+
+§ Quelqu\'un ouvre le site en HTTPS.
+en Someone opens the site over HTTPS.
+zh 有人通过 HTTPS 打开网站。
+
+§ Edem
+
+§ Kétou (DNS)
+
+§ La réponse à une question DNS que Savalou vient de poser. Le port 41873 n\'est ouvert par aucune règle.
+en The reply to a DNS question Savalou has just asked. Port 41873 isn't opened by any rule.
+zh Savalou 刚问过的一个 DNS 问题的回答。没有任何规则打开端口 41873。
+
+§ Inconnu
+en Stranger
+zh 陌生人
+
+§ Un robot essaie le port 22, comme sur des millions d\'autres adresses.
+en A bot tries port 22, as it does on millions of other addresses.
+zh 一个机器人在试端口 22，就像它在几百万个别的地址上做的那样。
+
+§ Puis le port de MySQL, au cas où.
+en Then the MySQL port, just in case.
+zh 然后是 MySQL 的端口，碰碰运气。
+
+§ Avec la ligne « established »
+en With the “established” line
+zh 有 “established” 这一行
+
+§ Sans elle
+en Without it
+zh 没有这一行
+
+§ La chaîne input de Savalou : les règles lues de haut en bas
+en Savalou's input chain: the rules, read from top to bottom
+zh Savalou 的 input 链：规则从上往下读
+
+§ Savalou
+
+§ Cinq paquets arrivent sur Savalou. Chacun descend la liste jusqu\'à la première règle qui lui correspond.
+en Five packets reach Savalou. Each goes down the list until the first rule that matches it.
+zh 五个数据包到达 Savalou。每个都沿着列表往下走，直到遇到第一条匹配的规则。
+
+§ Les mêmes paquets, sans la règle « ct state established,related accept ».
+en The same packets, without the “ct state established,related accept” rule.
+zh 同样的数据包，但去掉了 “ct state established,related accept” 这条规则。
+
+§  Noté dans le journal du noyau, puis on continue.
+en  Written to the kernel log, then on to the next rule.
+zh  记入内核日志，然后继续。
+
+§ Accepté par « ${fin.t} ».
+en Accepted by “${fin.t}”.
+zh 被 “${fin.t}” 接受。
+
+§ Jeté par « ${fin.t} ».
+en Dropped by “${fin.t}”.
+zh 被 “${fin.t}” 丢弃。
+
+§ Aucune règle ne l\'accepte : la politique le jette, sans réponse.
+en No rule accepts it: the policy drops it, without a reply.
+zh 没有规则接受它：默认策略把它丢掉，不作回应。
+
+§ ${n} paquets sur 5 entrent. La réponse du DNS passe alors qu'aucun port n'est ouvert pour elle : le noyau se souvient que Savalou a posé la question.
+en ${n} packets out of 5 get in. The DNS reply gets through although no port is open for it: the kernel remembers that Savalou asked the question.
+zh 5 个数据包中有 ${n} 个进入。DNS 回答没有对应的开放端口，却照样通过：内核记得是 Savalou 问的问题。
+
+§ ${n} paquets sur 5 seulement. La réponse du DNS est jetée : sans mémoire, le pare-feu ne sait pas qu'elle répond à une question de Savalou. Plus de DNS, plus de mises à jour, plus rien.
+en Only ${n} packets out of 5. The DNS reply is dropped: with no memory, the firewall doesn't know it answers a question from Savalou. No more DNS, no more updates, nothing.
+zh 5 个数据包中只有 ${n} 个。DNS 回答被丢掉了：没有记忆，防火墙不知道它是在回答 Savalou 的问题。没了 DNS，就没了更新，什么都没了。
+
+§ Le pare-feu de Savalou
+en Savalou's firewall
+zh Savalou 的防火墙
+
+§ Règles
+en Rules
+zh 规则
+
+§ la box (NAT)
+en the box (NAT)
+zh 家用路由器（NAT）
+
+§ Internet
+en Internet
+zh 互联网
+
+§ Lokossa
+
+§ Edem tape ssh admin@10.0.0.2. Le paquet est ordinaire : il part de 10.8.0.2, son adresse dans le tunnel, vers Lokossa. La route de 10.0.0.0/24 mène à wg0.
+en Edem types ssh admin@10.0.0.2. The packet is ordinary: it leaves from 10.8.0.2, his address in the tunnel, towards Lokossa. The route for 10.0.0.0/24 leads to wg0.
+zh Edem 输入 ssh admin@10.0.0.2。这个数据包很普通：从他在隧道里的地址 10.8.0.2 发往 Lokossa。去往 10.0.0.0/24 的路由指向 wg0。
+
+§ WireGuard · données · compteur 7
+en WireGuard · data · counter 7
+zh WireGuard · 数据 · 计数器 7
+
+§ chiffré
+en encrypted
+zh 已加密
+
+§ WireGuard chiffre le paquet entier, en-tête IP compris, et le glisse dans un datagramme UDP adressé à Savalou. Le paquet d\'origine devient la charge utile d\'un autre.
+en WireGuard encrypts the whole packet, IP header included, and slips it into a UDP datagram addressed to Savalou. The original packet becomes the payload of another.
+zh WireGuard 把整个数据包连同 IP 头一起加密，塞进一个发往 Savalou 的 UDP 数据报。原来的数据包成了另一个包的载荷。
+
+§ La box traduit l\'adresse et le port de départ, comme pour n\'importe quel datagramme UDP. Elle ne sait pas qu\'il y a un tunnel, et n\'a pas besoin de le savoir.
+en The box translates the source address and port, as for any UDP datagram. It doesn't know there's a tunnel, and doesn't need to.
+zh 家用路由器转换源地址和源端口，和对待任何 UDP 数据报一样。它不知道里面有隧道，也不需要知道。
+
+§ Sur Internet, un curieux voit qui parle à qui, quand, et combien. Il ne voit ni Lokossa, ni SSH, ni le port 22 : tout cela est à l\'intérieur, chiffré.
+en On the Internet, an onlooker sees who talks to whom, when, and how much. They see neither Lokossa, nor SSH, nor port 22: all that is inside, encrypted.
+zh 在互联网上，旁观者能看到谁和谁通信、什么时候、多少数据。看不到 Lokossa，看不到 SSH，也看不到端口 22：这些都在里面，加密了。
+
+§ Savalou reconnaît la session, déchiffre, et vérifie que 10.8.0.2 fait bien partie des AllowedIPs de ce pair. Le compteur, lui, empêche de rejouer un vieux paquet.
+en Savalou recognises the session, decrypts, and checks that 10.8.0.2 is among this peer's AllowedIPs. The counter, for its part, prevents replaying an old packet.
+zh Savalou 认出会话，解密，并核实 10.8.0.2 属于这个对端的 AllowedIPs。计数器则防止旧数据包被重放。
+
+§ L\'emballage est jeté. Pour le noyau de Savalou, le paquet vient d\'arriver par la carte wg0, tout simplement.
+en The wrapping is thrown away. For Savalou's kernel, the packet simply came in through the wg0 card.
+zh 外层包装被扔掉。在 Savalou 的内核看来，这个数据包就是从 wg0 网卡进来的，仅此而已。
+
+§ Savalou le fait suivre sur son réseau privé. Lokossa reçoit une connexion de 10.8.0.2 et répond à sa passerelle, Savalou, qui refera le chemin dans l\'autre sens.
+en Savalou forwards it on its private network. Lokossa receives a connection from 10.8.0.2 and replies to its gateway, Savalou, which will make the trip back the other way.
+zh Savalou 把它转发到自己的私有网络。Lokossa 收到来自 10.8.0.2 的连接，回复给自己的网关 Savalou，再由它沿原路返回。
+
+§ Un paquet SSH emballé par WireGuard, de la maison d\'Edem jusqu\'à Lokossa
+en An SSH packet wrapped by WireGuard, from Edem's home to Lokossa
+zh 一个由 WireGuard 封装的 SSH 数据包，从 Edem 家到 Lokossa
+
+§ Un paquet SSH part du portable d\'Edem vers Lokossa, qui n\'a pas d\'adresse publique.
+en An SSH packet leaves Edem's laptop for Lokossa, which has no public address.
+zh 一个 SSH 数据包从 Edem 的笔记本发往没有公网地址的 Lokossa。
+
+§ Un paquet dans un paquet : l\'intérieur voyage chiffré, l\'extérieur n\'est qu\'une enveloppe UDP ordinaire entre deux adresses publiques.
+en A packet inside a packet: the inside travels encrypted, the outside is just an ordinary UDP envelope between two public addresses.
+zh 包中有包：里面的加密传输，外面只是两个公网地址之间一个普通的 UDP 信封。
+
+§ Le tunnel, vu de près
+en The tunnel, up close
+zh 近看隧道
+
+§ Avec --bwlimit
+en With --bwlimit
+zh 加上 --bwlimit
+
+§ La file d\'attente devant la ligne de 20 Mbit/s du bureau
+en The queue in front of the office's 20 Mbit/s line
+zh 办公室 20 Mbit/s 线路前的队列
+
+§ Akouvi
+
+§ envoie des photos
+en sends photos
+zh 发送照片
+
+§ Codjo
+
+§ un simple ping
+en a simple ping
+zh 一个简单的 ping
+
+§ Couffo
+
+§ le routeur
+en the router
+zh 路由器
+
+§ la file d\'attente de la ligne
+en the line's queue
+zh 线路的队列
+
+§ rclone envoie aussi vite que TCP le lui permet : plus vite que la ligne ne peut emporter.
+en rclone sends as fast as TCP lets it: faster than the line can carry.
+zh rclone 在 TCP 允许的范围内全速发送：超过了线路的承载能力。
+
+§ rclone est plafonné à 1 Mio/s, à peu près 8 Mbit/s : moins que ce que la ligne emporte.
+en rclone is capped at 1 MiB/s, roughly 8 Mbit/s: less than the line carries.
+zh rclone 被限制在 1 MiB/s，大约 8 Mbit/s：低于线路的承载能力。
+
+§ Chaque trame d\'Akouvi entre dans la file. La ligne n\'en fait sortir qu\'une à la fois, à son rythme : la file se remplit.
+en Each of Akouvi's frames joins the queue. The line only lets one out at a time, at its own pace: the queue fills up.
+zh Akouvi 的每一帧都进入队列。线路按自己的节奏一次只放出一帧：队列越排越满。
+
+§ Les trames d\'Akouvi arrivent moins vite que la ligne ne les emporte : la file reste presque vide.
+en Akouvi's frames arrive more slowly than the line carries them off: the queue stays almost empty.
+zh Akouvi 的帧到达得比线路送走得慢：队列几乎一直是空的。
+
+§ Codjo envoie un ping. Il prend sa place au bout de la file, derrière les photos.
+en Codjo sends a ping. It takes its place at the end of the queue, behind the photos.
+zh Codjo 发了一个 ping。它排到队尾，在照片后面。
+
+§ le ping de Codjo attend depuis ${attente} ms
+en Codjo's ping has been waiting for ${attente} ms
+zh Codjo 的 ping 已经等了 ${attente} ms
+
+§ Le ping sort après ${attente} ms d'attente.
+en The ping gets out after waiting ${attente} ms.
+zh 等了 ${attente} ms 之后，ping 才出去。
+
+§  Il n\'a rien de lourd : il a seulement attendu son tour derrière les photos. Un aller-retour en paie deux fois le prix si l\'autre sens est saturé aussi.
+en  There's nothing heavy about it: it simply waited its turn behind the photos. A round trip pays twice if the other direction is saturated too.
+zh  它一点都不大：只是在照片后面排队而已。如果反方向也堵了，一次往返就要付两倍的代价。
+
+§  La file était vide : il passe presque aussitôt.
+en  The queue was empty: it goes through almost at once.
+zh  队列是空的：它几乎立刻就通过了。
+
+§ Une ligne saturée a une file pleine, et tout le monde y attend. Rien n'est cassé ; chaque paquet est simplement en retard de ${attente} ms.
+en A saturated line has a full queue, and everyone waits in it. Nothing is broken; each packet is simply ${attente} ms late.
+zh 饱和的线路队列是满的，所有人都在里面等。什么都没坏，只是每个数据包都晚了 ${attente} ms。
+
+§ La ligne n\'est plus jamais pleine : la file se vide entre deux trames, et le ping de Codjo passe sans attendre.
+en The line is never full any more: the queue empties between two frames, and Codjo's ping goes through without waiting.
+zh 线路再也不会被占满：两帧之间队列就清空了，Codjo 的 ping 不用等就通过了。
+
+§ Envoi
+en Sending
+zh 发送方式
+
+§ Avec DHCP snooping
+en With DHCP snooping
+zh 开启 DHCP snooping
+
+§ Deux serveurs DHCP répondent à la demande de Sèna
+en Two DHCP servers answer Sèna's request
+zh 两台 DHCP 服务器回应 Sèna 的请求
+
+§ Sèna
+
+§ Gbégamey
+
+§ le switch
+en the switch
+zh 交换机
+
+§ Sota
+
+§ le vrai serveur
+en the real server
+zh 真正的服务器
+
+§ un faux serveur
+en a fake server
+zh 一台假服务器
+
+§ Fa0/1 · de confiance
+en Fa0/1 · trusted
+zh Fa0/1 · 可信
+
+§ Sèna ouvre son portable. Il n\'a pas encore d\'adresse : il la demande à tout le réseau.
+en Sèna opens her laptop. It has no address yet: it asks the whole network for one.
+zh Sèna 打开笔记本电脑。它还没有地址：于是向整个网络索要。
+
+§ DHCPDISCOVER · à tous
+en DHCPDISCOVER · to everyone
+zh DHCPDISCOVER · 发给所有人
+
+§ C\'est une diffusion : le switch la copie sur toutes ses prises. Les deux serveurs l\'entendent.
+en It's a broadcast: the switch copies it onto all its ports. Both servers hear it.
+zh 这是广播：交换机把它复制到所有端口。两台服务器都听到了。
+
+§ L\'inconnu est branché tout près et répond sans réfléchir. Sota, au bout d\'un câble plus long, répond un peu après.
+en The stranger is plugged in close by and answers without thinking. Sota, at the end of a longer cable, answers a little later.
+zh 陌生设备就插在旁边，不假思索就回应了。Sota 在一根更长的网线那头，回应得稍晚一些。
+
+§ Sèna prend la première offre reçue.
+en Sèna takes the first offer received.
+zh Sèna 采用了收到的第一个报价。
+
+§  Rien ne la distingue d\'une vraie : même format, même port, seule l\'adresse de la passerelle change.
+en  Nothing sets it apart from a real one: same format, same port, only the gateway address differs.
+zh  它和真的毫无区别：格式一样，端口一样，只有网关地址不同。
+
+§ L\'offre de Sota arrive ensuite. Trop tard : Sèna a déjà choisi, et le dit à tout le réseau.
+en Sota's offer arrives next. Too late: Sèna has already chosen, and tells the whole network so.
+zh Sota 的报价随后才到。太晚了：Sèna 已经选好，并告诉了整个网络。
+
+§ Désormais, tout ce que Sèna envoie vers Internet passe d\'abord par l\'inconnu, qui le relaie. Elle ne remarque rien.
+en From now on, everything Sèna sends to the Internet goes through the stranger first, who relays it. She notices nothing.
+zh 从此，Sèna 发往互联网的一切都先经过那个陌生设备，由它转发。她毫无察觉。
+
+§ ✗ jetée à la prise Fa0/7
+en ✗ dropped at port Fa0/7
+zh ✗ 在端口 Fa0/7 被丢弃
+
+§ Le switch voit une réponse de serveur arriver par Fa0/7, une prise ordinaire. 
+en The switch sees a server reply arriving on Fa0/7, an ordinary port. 
+zh 交换机看到一个服务器回应从 Fa0/7 进来，那是个普通端口。
+
+§ Il la jette
+en It drops it
+zh 它把回应丢掉
+
+§ , et le note dans son journal.
+en , and notes it in its log.
+zh ，并记入日志。
+
+§ L\'offre de Sota arrive par Fa0/1, déclarée « de confiance » : elle passe. Au passage, le switch note quelle adresse Sèna a reçue, et sur quelle prise.
+en Sota's offer arrives on Fa0/1, declared “trusted”: it goes through. Along the way, the switch notes which address Sèna received, and on which port.
+zh Sota 的报价从被声明为“可信”的 Fa0/1 进来：放行。顺便，交换机记下了 Sèna 拿到的地址和所在端口。
+
+§ Le faux serveur parle dans le vide. Le switch a gardé une trace utile : la table des liaisons, qui servira aussi contre les mensonges ARP.
+en The fake server is talking to nobody. The switch has kept a useful record: the bindings table, which will also help against ARP lies.
+zh 假服务器白费口舌。交换机留下了一份有用的记录：绑定表，它还能用来对付 ARP 欺骗。
+
+§ Deux serveurs répondent
+en Two servers answer
+zh 两台服务器回应
+
+§ Réseau
+en Network
+zh 网络
+
+§ Terminal SSH
+en SSH terminal
+zh SSH 终端
+
+§ Serveur web
+en Web server
+zh Web 服务器
+
+§ Serveur SSH
+en SSH server
+zh SSH 服务器
+
+§ Votre machine
+en Your machine
+zh 您的机器
+
+§ racine
+en root
+zh 根
+
+§ extensions
+en extensions
+zh 顶级域
+
+§ domaines
+en domains
+zh 域名
+
+§ machines
+en machines
+zh 主机
+
+§ son portable
+en her laptop
+zh 她的笔记本
+
+§ Edem se connecte en SSH depuis chez lui.
+en Edem connects over SSH from home.
+zh Edem 在家里通过 SSH 连接。
+
+§ policy drop : personne n\'a dit oui
+en policy drop: nobody said yes
+zh policy drop：没有规则放行
+
+§ ses programmes
+en its programs
+zh 它的程序
+
+§ routeurs, curieux
+en routers, onlookers
+zh 路由器、旁观者
+
+§ rclone sans limite
+en rclone with no limit
+zh 不限速的 rclone
+
+§ Attendre son tour
+en Waiting your turn
+zh 排队等候
+
+§ Sans protection
+en Without protection
+zh 无防护
+
+§ passerelle : ?
+en gateway: ?
+zh 网关：?
+
+§ Fa0/7 · ordinaire
+en Fa0/7 · ordinary
+zh Fa0/7 · 普通
+
+§ OFFER · passerelle 10.20.0.66
+en OFFER · gateway 10.20.0.66
+zh OFFER · 网关 10.20.0.66
+
+§ passerelle : 10.20.0.66
+en gateway: 10.20.0.66
+zh 网关：10.20.0.66
+
+§ OFFER · passerelle 10.20.0.1
+en OFFER · gateway 10.20.0.1
+zh OFFER · 网关 10.20.0.1
+
+§ passerelle : 10.20.0.1
+en gateway: 10.20.0.1
+zh 网关：10.20.0.1
+
+§ RST → ${port[i]}
+en RST → ${port[i]}
+zh RST → ${port[i]}

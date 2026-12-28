@@ -1,0 +1,41 @@
+# Les textes de web/js/shell/cmd-docker.js, traduits (voir outils/textes_code.py).
+
+§ Le DNS intégré de Docker connaît « ${nom} » : ${trouve ? 'c\'est le conteneur ' + trouve : 'mais ce conteneur n\'est pas sur un réseau commun'}.
+en Docker's built-in DNS knows “${nom}”: ${trouve ? 'it\'s the container ' + trouve : 'but this container isn\'t on a shared network'}.
+zh Docker 内置的 DNS 认识 “${nom}”：${trouve ? '它是容器 ' + trouve : '但这个容器不在共同的网络上'}。
+
+§ DNS intégré : ${nom} → ${trouve || 'NXDOMAIN'}
+en built-in DNS: ${nom} → ${trouve || 'NXDOMAIN'}
+zh 内置 DNS：${nom} → ${trouve || 'NXDOMAIN'}
+
+§ Le DNS intégré de Docker ne connaît pas « ${nom} » : il transmet la question au serveur DNS de l'hôte, ${amont}.
+en Docker's built-in DNS doesn't know “${nom}”: it passes the question to the host's DNS server, ${amont}.
+zh Docker 内置的 DNS 不认识 “${nom}”：它把问题转给宿主机的 DNS 服务器 ${amont}。
+
+§ Le DNS intégré répond.
+en The built-in DNS replies.
+zh 内置 DNS 作出回答。
+
+§ DNS réponse ${R.an.map(a => a.data).join(', ') || (R.rcode === 3 ? 'NXDOMAIN' : 'vide')}
+en DNS reply ${R.an.map(a => a.data).join(', ') || (R.rcode === 3 ? 'NXDOMAIN' : 'empty')}
+zh DNS 回答 ${R.an.map(a => a.data).join(', ') || (R.rcode === 3 ? 'NXDOMAIN' : '空')}
+
+§ (un terminal interactif dans un conteneur n\'est pas simulé : donnez la commande à lancer, par exemple docker run --rm alpine ip a)
+en (an interactive terminal inside a container isn't simulated: give the command to run, for example docker run --rm alpine ip a)
+zh （容器里的交互式终端没有模拟：请给出要运行的命令，例如 docker run --rm alpine ip a）
+
+§ (le conteneur tourne au premier plan ; dans le simulateur, il continue en arrière-plan. Ajoutez -d la prochaine fois.)
+en (the container runs in the foreground; in the simulator, it carries on in the background. Add -d next time.)
+zh （容器在前台运行；在模拟器里它会转到后台继续运行。下次请加上 -d。）
+
+§ (un terminal interactif dans un conteneur n\'est pas simulé : donnez la commande, par exemple docker exec 
+en (an interactive terminal inside a container isn't simulated: give the command, for example docker exec 
+zh （容器里的交互式终端没有模拟：请给出命令，例如 docker exec 
+
+§ docker-proxy relaie ${x.data.length} octets.
+en docker-proxy relays ${x.data.length} bytes.
+zh docker-proxy 转发了 ${x.data.length} 字节。
+
+§ forward vers ${amont}
+en forward to ${amont}
+zh 转发到 ${amont}

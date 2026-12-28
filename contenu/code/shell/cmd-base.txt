@@ -1,0 +1,121 @@
+# Les textes de web/js/shell/cmd-base.js, traduits (voir outils/textes_code.py).
+
+§ ln: ici, seuls les liens symboliques (ln -s) sont pris en charge\n
+en ln: only symbolic links (ln -s) are supported here\n
+zh ln: 这里只支持符号链接（ln -s）\n
+
+§ (ce terminal reste ouvert)
+en (this terminal stays open)
+zh （这个终端保持打开）
+
+§ ${x.a[0]}: indiquez un fichier, par exemple : nano /etc/hosts\n
+en ${x.a[0]}: name a file, for example: nano /etc/hosts\n
+zh ${x.a[0]}: 请指定一个文件，例如：nano /etc/hosts\n
+
+§ ${f} est un dossier\n
+en ${f} is a folder\n
+zh ${f} 是一个文件夹\n
+
+§ éditeur non disponible ici\n
+en editor not available here\n
+zh 这里没有可用的编辑器\n
+
+§ (installez-le d'abord : apt install ${n})\n
+en (install it first: apt install ${n})\n
+zh （先安装：apt install ${n}）\n
+
+§ (${n} est installé mais n'a pas démarré : ${e.split('\n')[0]})
+en (${n} is installed but hasn't started: ${e.split('\n')[0]})
+zh （${n} 已安装但没有启动：${e.split('\n')[0]}）
+
+§ (redémarrage : la configuration non enregistrée dans /etc est perdue)
+en (restart: configuration not saved in /etc is lost)
+zh （重启：没有保存到 /etc 的配置都丢失了）
+
+§ ifup: adresse invalide pour ${c.dev}\n
+en ifup: invalid address for ${c.dev}\n
+zh ifup: ${c.dev} 的地址无效\n
+
+§ Commandes disponibles dans ce laboratoire :\n
+en Commands available in this lab:\n
+zh 本实验室可用的命令：\n
+
+§ Voir et régler le réseau
+en See and set up the network
+zh 查看和配置网络
+
+§ Calculer
+en Calculate
+zh 计算
+
+§ Tester
+en Test
+zh 测试
+
+§ Espionner
+en Spy
+zh 监听
+
+§ Noms et Web
+en Names and Web
+zh 名称与 Web
+
+§ Filtrer et traduire
+en Filter and translate
+zh 过滤与转换
+
+§ Fichiers
+en Files
+zh 文件
+
+§ Services
+en Services
+zh 服务
+
+§ \nman <commande> pour l\'aide, expliquer <ligne> pour décortiquer une commande avant de la lancer.
+en \nman <command> for help, expliquer <line> to break a command down before running it.
+zh \nman <命令> 查看帮助，expliquer <命令行> 在运行之前逐项拆解一条命令。
+
+§ Je ne connais pas « ${a[0]} ».\n
+en I don't know “${a[0]}”.\n
+zh 我不认识 “${a[0]}”。\n
+
+§   ${U.pad(w + v, 16)} ${k ? k : RX.ip.ok(w) ? 'une adresse IP' : RX.ip.cidr(w) ? `un réseau : ${RX.ip.net(RX.ip.cidr(w).ip, RX.ip.cidr(w).p)}, ${RX.ip.count(RX.ip.cidr(w).p)} machines possibles` : x.h.ifs.has(w) ? 'une carte réseau de cette machine' : /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(w) ? 'un nom de machine, à traduire par le DNS' : 'argument'}
+en   ${U.pad(w + v, 16)} ${k ? k : RX.ip.ok(w) ? 'an IP address' : RX.ip.cidr(w) ? `a network: ${RX.ip.net(RX.ip.cidr(w).ip, RX.ip.cidr(w).p)}, ${RX.ip.count(RX.ip.cidr(w).p)} possible machines` : x.h.ifs.has(w) ? 'a network card of this machine' : /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(w) ? 'a machine name, for DNS to translate' : 'argument'}
+zh   ${U.pad(w + v, 16)} ${k ? k : RX.ip.ok(w) ? '一个 IP 地址' : RX.ip.cidr(w) ? `一个网络：${RX.ip.net(RX.ip.cidr(w).ip, RX.ip.cidr(w).p)}，可容纳 ${RX.ip.count(RX.ip.cidr(w).p)} 台机器` : x.h.ifs.has(w) ? '本机的一块网卡' : /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(w) ? '一个机器名，由 DNS 翻译' : '参数'}
+
+§ Usage: grep [OPTION]... MOTIF [FICHIER]...\n
+en Usage: grep [OPTION]... PATTERNS [FILE]...\n
+zh Usage: grep [OPTION]... PATTERNS [FILE]...\n
+
+§ grep: motif invalide\n
+en grep: invalid pattern\n
+zh grep: 无效的模式\n
+
+§ Usage: service <nom> {start|stop|restart|reload|status}\n
+en Usage: service <name> {start|stop|restart|reload|status}\n
+zh Usage: service <名称> {start|stop|restart|reload|status}\n
+
+§ Usage : apt install <paquet>. Paquets disponibles ici : 
+en Usage: apt install <package>. Packages available here: 
+zh 用法：apt install <软件包>。这里可用的软件包：
+
+§ ifup: interface inconnue : ${c.dev}\n
+en ifup: unknown interface: ${c.dev}\n
+zh ifup: 未知接口：${c.dev}\n
+
+§ Routage dynamique
+en Dynamic routing
+zh 动态路由
+
+§ ${n.toUpperCase()}\n\n  ${a.r}\n\nEXEMPLES
+en ${n.toUpperCase()}\n\n  ${a.r}\n\nEXAMPLES
+zh ${n.toUpperCase()}\n\n  ${a.r}\n\n示例
+
+§ \nREMARQUE\n  
+en \nNOTE\n  
+zh \n备注\n  
+
+§ Usage : expliquer "ping -c 3 192.168.0.1"
+en Usage: expliquer "ping -c 3 192.168.0.1"
+zh 用法：expliquer "ping -c 3 192.168.0.1"

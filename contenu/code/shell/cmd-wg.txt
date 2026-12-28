@@ -1,0 +1,9 @@
+# Les textes de web/js/shell/cmd-wg.js, traduits (voir outils/textes_code.py).
+
+§ wg-quick : AllowedIPs = 0.0.0.0/0 (tout faire passer par le tunnel) demande des règles de routage par marque, que ce simulateur ne reproduit pas encore. Indiquez les réseaux à joindre.
+en wg-quick : AllowedIPs = 0.0.0.0/0 (send everything through the tunnel) needs policy routing by mark, which this simulator doesn't reproduce yet. List the networks to reach instead.
+zh wg-quick : AllowedIPs = 0.0.0.0/0（让所有流量走隧道）需要按标记的策略路由，这个模拟器暂时还做不到。请列出要访问的网络。
+
+§ wg-quick : au démarrage, Endpoint doit être une adresse IP dans /etc/wireguard/${n}.conf
+en wg-quick: at start-up, Endpoint must be an IP address in /etc/wireguard/${n}.conf
+zh wg-quick：启动时，/etc/wireguard/${n}.conf 里的 Endpoint 必须是 IP 地址

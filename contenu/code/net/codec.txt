@@ -1,0 +1,865 @@
+# Les textes de web/js/net/codec.js, traduits (voir outils/textes_code.py).
+
+§ Masque de sous-réseau
+en Subnet mask
+zh 子网掩码
+
+§ Nom de la machine
+en Host name
+zh 主机名
+
+§ Nom de domaine
+en Domain name
+zh 域名
+
+§ Adresse IP demandée
+en Requested IP address
+zh 请求的 IP 地址
+
+§ Durée du bail (s)
+en Lease time (s)
+zh 租期（秒）
+
+§ Type de message DHCP
+en DHCP message type
+zh DHCP 消息类型
+
+§ Identifiant du serveur
+en Server identifier
+zh 服务器标识
+
+§ Paramètres demandés
+en Requested parameters
+zh 请求的参数
+
+§ Réponse écho (pong)
+en Echo reply (pong)
+zh 回显应答（pong）
+
+§ Ralentissement (obsolète)
+en Source quench (obsolete)
+zh 源抑制（已废弃）
+
+§ Redirection
+en Redirect
+zh 重定向
+
+§ Demande d\'écho (ping)
+en Echo request (ping)
+zh 回显请求（ping）
+
+§ Durée de vie expirée
+en Time exceeded
+zh 生存时间耗尽
+
+§ Problème de paramètre
+en Parameter problem
+zh 参数问题
+
+§ réseau inaccessible
+en network unreachable
+zh 网络不可达
+
+§ hôte inaccessible
+en host unreachable
+zh 主机不可达
+
+§ fragmentation nécessaire mais interdite (DF)
+en fragmentation needed but forbidden (DF)
+zh 需要分片但被禁止（DF）
+
+§ échec de la route source
+en source route failed
+zh 源路由失败
+
+§ réseau inconnu
+en unknown network
+zh 未知网络
+
+§ hôte inconnu
+en unknown host
+zh 未知主机
+
+§ réseau interdit par l\'administrateur
+en network prohibited by the administrator
+zh 网络被管理员禁止
+
+§ hôte interdit par l\'administrateur
+en host prohibited by the administrator
+zh 主机被管理员禁止
+
+§ communication interdite par un filtre
+en communication prohibited by a filter
+zh 通信被过滤器禁止
+
+§ Sollicitation de routeur (RS)
+en Router solicitation (RS)
+zh 路由器请求（RS）
+
+§ Annonce de routeur (RA)
+en Router advertisement (RA)
+zh 路由器通告（RA）
+
+§ Sollicitation de voisin (NS)
+en Neighbour solicitation (NS)
+zh 邻居请求（NS）
+
+§ Annonce de voisin (NA)
+en Neighbour advertisement (NA)
+zh 邻居通告（NA）
+
+§ Délai de réassemblage dépassé
+en Reassembly time exceeded
+zh 重组超时
+
+§ ARP : annonce, « ${p.arp.spa} c'est moi »
+en ARP: announcement, “${p.arp.spa} is me”
+zh ARP：通告，“${p.arp.spa} 就是我”
+
+§ ARP : qui a ${p.arp.tpa} ? répondre à ${p.arp.spa}
+en ARP: who has ${p.arp.tpa}? tell ${p.arp.spa}
+zh ARP：谁有 ${p.arp.tpa}？请告诉 ${p.arp.spa}
+
+§ ARP : ${p.arp.spa} est à ${p.arp.sha}
+en ARP: ${p.arp.spa} is at ${p.arp.sha}
+zh ARP：${p.arp.spa} 在 ${p.arp.sha}
+
+§ Trame de type 0x
+en Frame of type 0x
+zh 帧类型 0x
+
+§ Fragment IP, suite à l'octet ${p.ip.off}
+en IP fragment, continuing at byte ${p.ip.off}
+zh IP 分片，从第 ${p.ip.off} 字节继续
+
+§ DNS : réponse ${q.type} ${q.name} ${m.rcode ? RCODE[m.rcode] : m.an.length ? '→ ' + dns.texte(m.an.filter(r => r.type !== 'RRSIG').pop() || m.an[0]) : m.ns.some(r => r.type === 'NS') ? '(renvoi)' : '(vide)'}
+en DNS: answer ${q.type} ${q.name} ${m.rcode ? RCODE[m.rcode] : m.an.length ? '→ ' + dns.texte(m.an.filter(r => r.type !== 'RRSIG').pop() || m.an[0]) : m.ns.some(r => r.type === 'NS') ? '(referral)' : '(empty)'}
+zh DNS：回答 ${q.type} ${q.name} ${m.rcode ? RCODE[m.rcode] : m.an.length ? '→ ' + dns.texte(m.an.filter(r => r.type !== 'RRSIG').pop() || m.an[0]) : m.ns.some(r => r.type === 'NS') ? '（转介）' : '（空）'}
+
+§  (chiffré)
+en  (encrypted)
+zh （已加密）
+
+§ OSPF : Hello de ${m.rid}
+en OSPF: Hello from ${m.rid}
+zh OSPF：来自 ${m.rid} 的 Hello
+
+§ OSPF : mise à jour, ${(m.lsas || []).length} fiche(s)
+en OSPF: update, ${(m.lsas || []).length} record(s)
+zh OSPF：更新，${(m.lsas || []).length} 条记录
+
+§ poignée de main chiffrée
+en encrypted handshake
+zh 加密的握手
+
+§ données chiffrées
+en encrypted data
+zh 加密的数据
+
+§ changement de chiffrement
+en change of cipher
+zh 更换加密方式
+
+§  (tout le monde)
+en  (everyone)
+zh （所有人）
+
+§ Étiquette 802.1Q
+en 802.1Q tag
+zh 802.1Q 标签
+
+§ Type (protocole au-dessus)
+en Type (protocol above)
+zh 类型（上层协议）
+
+§ Type de matériel
+en Hardware type
+zh 硬件类型
+
+§ Type de protocole
+en Protocol type
+zh 协议类型
+
+§ 6 et 4 octets
+en 6 and 4 bytes
+zh 6 字节和 4 字节
+
+§ Opération
+en Operation
+zh 操作
+
+§  = réponse
+en  = reply
+zh  = 应答
+
+§ MAC de l\'émetteur
+en Sender MAC
+zh 发送方 MAC
+
+§ IP de l\'émetteur
+en Sender IP
+zh 发送方 IP
+
+§ MAC de la cible
+en Target MAC
+zh 目标 MAC
+
+§ IP de la cible
+en Target IP
+zh 目标 IP
+
+§ Bourrage
+en Padding
+zh 填充
+
+§ Octets de bourrage
+en Padding bytes
+zh 填充字节
+
+§ ${fin - utile} octets à zéro pour atteindre le minimum de 64
+en ${fin - utile} zero bytes to reach the minimum of 64
+zh ${fin - utile} 个零字节，补足最小的 64 字节
+
+§ Contrôle de la trame
+en Frame check
+zh 帧校验
+
+§ Version
+en Version
+zh 版本
+
+§ Classe et étiquette de flux
+en Traffic class and flow label
+zh 流量类别和流标签
+
+§ Longueur des données
+en Payload length
+zh 载荷长度
+
+§ En-tête suivant
+en Next header
+zh 下一个头部
+
+§ Limite de sauts
+en Hop limit
+zh 跳数限制
+
+§ DF (ne pas fragmenter)
+en DF (don't fragment)
+zh DF（不分片）
+
+§ MF (il y a une suite)
+en MF (more fragments)
+zh MF（后面还有分片）
+
+§ Version et longueur d\'en-tête
+en Version and header length
+zh 版本和头部长度
+
+§ Qualité de service (DSCP)
+en Quality of service (DSCP)
+zh 服务质量（DSCP）
+
+§ Identification
+en Identification
+zh 标识
+
+§ Drapeaux et position
+en Flags and offset
+zh 标志和偏移
+
+§ TTL (durée de vie)
+en TTL (time to live)
+zh TTL（生存时间）
+
+§ Protocole au-dessus
+en Protocol above
+zh 上层协议
+
+§ Somme de contrôle
+en Checksum
+zh 校验和
+
+§ Suite du fragment
+en Fragment continuation
+zh 分片后续
+
+§ Données
+en Data
+zh 数据
+
+§ Numéro de séquence
+en Sequence number
+zh 序列号
+
+§ Numéro d\'acquittement
+en Acknowledgement number
+zh 确认号
+
+§ Longueur d\'en-tête
+en Header length
+zh 头部长度
+
+§ Drapeaux
+en Flags
+zh 标志
+
+§ Fenêtre
+en Window
+zh 窗口
+
+§ Options
+en Options
+zh 选项
+
+§ échelle ×
+en scale ×
+zh 缩放 ×
+
+§ Longueur
+en Length
+zh 长度
+
+§ Type
+en Type
+zh 类型
+
+§ Code
+en Code
+zh 代码
+
+§ Identifiant
+en Identifier
+zh 标识符
+
+§ Reste de l\'en-tête
+en Rest of the header
+zh 头部其余部分
+
+§ inutilisé
+en unused
+zh 未使用
+
+§ Découverte de voisins
+en Neighbour discovery
+zh 邻居发现
+
+§ Annonce de routeur
+en Router advertisement
+zh 路由器通告
+
+§ Préfixe annoncé
+en Advertised prefix
+zh 通告的前缀
+
+§ Données du ping
+en Ping data
+zh ping 数据
+
+§ Contenu
+en Contents
+zh 内容
+
+§  octets de remplissage
+en  padding bytes
+zh  个填充字节
+
+§ Hello
+
+§ mise à jour des liens (LS-Update)
+en link-state update (LS-Update)
+zh 链路状态更新（LS-Update）
+
+§ Routeur qui envoie (Router ID)
+en Sending router (Router ID)
+zh 发送的路由器（Router ID）
+
+§ Minuteries
+en Timers
+zh 计时器
+
+§ Hello toutes les ${m.hello} s, déclaré mort après ${m.dead} s
+en Hello every ${m.hello} s, declared dead after ${m.dead} s
+zh 每 ${m.hello} 秒一次 Hello，${m.dead} 秒后判定失联
+
+§ Masque du réseau
+en Network mask
+zh 网络掩码
+
+§ Voisins déjà entendus
+en Neighbours already heard
+zh 已经听到的邻居
+
+§ Fiche du routeur 
+en Router record 
+zh 路由器记录 
+
+§ voisin ${x.rid} (coût ${x.cout})
+en neighbour ${x.rid} (cost ${x.cout})
+zh 邻居 ${x.rid}（开销 ${x.cout}）
+
+§ réseau ${x.net}/${x.p} (coût ${x.cout})
+en network ${x.net}/${x.p} (cost ${x.cout})
+zh 网络 ${x.net}/${x.p}（开销 ${x.cout}）
+
+§ Longueur du message
+en Message length
+zh 消息长度
+
+§ réponse
+en answer
+zh 回答
+
+§ fait autorité (AA)
+en authoritative (AA)
+zh 权威（AA）
+
+§ récursion demandée (RD)
+en recursion desired (RD)
+zh 请求递归（RD）
+
+§ récursion possible (RA)
+en recursion available (RA)
+zh 可以递归（RA）
+
+§ Compteurs
+en Counters
+zh 计数
+
+§ ${m.qd.length} question, ${m.an.length} réponse, ${m.ns.length} autorité, ${m.ar.length} additionnel
+en ${m.qd.length} question, ${m.an.length} answer, ${m.ns.length} authority, ${m.ar.length} additional
+zh ${m.qd.length} 个问题，${m.an.length} 个回答，${m.ns.length} 个权威，${m.ar.length} 个附加
+
+§ Question
+en Question
+zh 问题
+
+§ Réponse
+en Answer
+zh 回答
+
+§ Autorité
+en Authority
+zh 权威
+
+§ Additionnel
+en Additional
+zh 附加
+
+§ Sens
+en Direction
+zh 方向
+
+§ 1 = du client
+en 1 = from the client
+zh 1 = 来自客户端
+
+§ 2 = du serveur
+en 2 = from the server
+zh 2 = 来自服务器
+
+§ Numéro de transaction
+en Transaction number
+zh 事务编号
+
+§ IP actuelle du client
+en Client's current IP
+zh 客户端当前 IP
+
+§ Relais traversés
+en Relays crossed
+zh 经过的中继数
+
+§ Adresse du relais
+en Relay address
+zh 中继地址
+
+§ 0.0.0.0 (pas de relais)
+en 0.0.0.0 (no relay)
+zh 0.0.0.0（没有中继）
+
+§ MAC du client
+en Client MAC
+zh 客户端 MAC
+
+§ fin des en-têtes
+en end of headers
+zh 头部结束
+
+§ Ligne d\'état
+en Status line
+zh 状态行
+
+§ Requête
+en Request
+zh 请求
+
+§ Corps
+en Body
+zh 正文
+
+§ QUIC, paquet 1-RTT (en-tête court)
+en QUIC, 1-RTT packet (short header)
+zh QUIC，1-RTT 包（短头部）
+
+§ Forme
+en Form
+zh 形式
+
+§ en-tête long, type ${q.type}
+en long header, type ${q.type}
+zh 长头部，类型 ${q.type}
+
+§ en-tête court : la connexion est établie
+en short header: the connection is established
+zh 短头部：连接已建立
+
+§ Identifiant de destination
+en Destination ID
+zh 目的 ID
+
+§ Identifiant de source
+en Source ID
+zh 源 ID
+
+§ Numéro de paquet
+en Packet number
+zh 包编号
+
+§ ${Q.nomTrames(f)}. Protégé par une clé que tout le monde peut calculer${f.some(x => x[1] === 'ClientHello') ? ' : le nom du site, ' + (f.find(x => x[1] === 'ClientHello')[2].sni) + ', reste lisible' : ''}.
+en ${Q.nomTrames(f)}. Protected by a key anyone can compute${f.some(x => x[1] === 'ClientHello') ? ': the site name, ' + (f.find(x => x[1] === 'ClientHello')[2].sni) + ', stays readable' : ''}.
+zh ${Q.nomTrames(f)}。用一把人人都能算出的密钥保护${f.some(x => x[1] === 'ClientHello') ? '：网站名 ' + (f.find(x => x[1] === 'ClientHello')[2].sni) + ' 仍然可读' : ''}。
+
+§ chiffré : seuls le client et le serveur peuvent le lire
+en encrypted: only the client and the server can read it
+zh 已加密：只有客户端和服务器能读
+
+§ nom demandé visible en clair : 
+en requested name visible in clear: 
+zh 请求的名字以明文可见：
+
+§  illisibles pour un espion
+en  unreadable to a spy
+zh ，窃听者无法读取
+
+§ vers la borne (To DS)
+en to the access point (To DS)
+zh 发往接入点（To DS）
+
+§ depuis la borne (From DS)
+en from the access point (From DS)
+zh 来自接入点（From DS）
+
+§ de borne à borne (To DS + From DS)
+en access point to access point (To DS + From DS)
+zh 接入点到接入点（To DS + From DS）
+
+§ Wi-Fi 802.11 (en-tête radio)
+en Wi-Fi 802.11 (radio header)
+zh Wi-Fi 802.11（无线头部）
+
+§ Contrôle de trame
+en Frame control
+zh 帧控制
+
+§ données QoS, ${nomDS}${R.prot ? ', chiffrée' : ''}
+en QoS data, ${nomDS}${R.prot ? ', encrypted' : ''}
+zh QoS 数据，${nomDS}${R.prot ? '，已加密' : ''}
+
+§ Durée réservée
+en Reserved duration
+zh 预留时长
+
+§ 44 µs : le temps de l\'accusé de réception
+en 44 µs: the time for the acknowledgement
+zh 44 µs：确认帧所需的时间
+
+§ Adresse 1 : borne qui reçoit
+en Address 1: receiving access point
+zh 地址 1：接收的接入点
+
+§ Adresse 2 : borne qui émet
+en Address 2: sending access point
+zh 地址 2：发送的接入点
+
+§ Adresse 1 : la borne (BSSID)
+en Address 1: the access point (BSSID)
+zh 地址 1：接入点（BSSID）
+
+§ Adresse 2 : l\'émetteur
+en Address 2: the sender
+zh 地址 2：发送方
+
+§ Adresse 3 : la destination finale
+en Address 3: the final destination
+zh 地址 3：最终目的地
+
+§ Adresse 1 : le destinataire
+en Address 1: the recipient
+zh 地址 1：接收方
+
+§ Adresse 2 : la borne (BSSID)
+en Address 2: the access point (BSSID)
+zh 地址 2：接入点（BSSID）
+
+§ Adresse 3 : la source d\'origine
+en Address 3: the original source
+zh 地址 3：原始来源
+
+§ Contrôle QoS
+en QoS control
+zh QoS 控制
+
+§ priorité 0 (ordinaire)
+en priority 0 (ordinary)
+zh 优先级 0（普通）
+
+§ Chiffrement (en-tête CCMP)
+en Encryption (CCMP header)
+zh 加密（CCMP 头部）
+
+§ Clé utilisée
+en Key used
+zh 使用的密钥
+
+§ n° 0, numéro étendu
+en no. 0, extended number
+zh 0 号，扩展编号
+
+§ Contenu chiffré
+en Encrypted contents
+zh 加密内容
+
+§ ${R.corps} octets illisibles sans la clé du Wi-Fi (étiquette LLC, puis le paquet ${R.eth.ip ? 'IP' : R.eth.arp ? 'ARP' : ''})
+en ${R.corps} bytes unreadable without the Wi-Fi key (LLC tag, then the ${R.eth.ip ? 'IP' : R.eth.arp ? 'ARP' : ''} packet)
+zh 没有 Wi-Fi 密钥就读不懂的 ${R.corps} 字节（先是 LLC 标签，然后是 ${R.eth.ip ? 'IP' : R.eth.arp ? 'ARP' : ''} 数据包）
+
+§ Sceau d\'intégrité (MIC)
+en Integrity seal (MIC)
+zh 完整性校验（MIC）
+
+§ 8 octets : prouve que personne n\'a modifié la trame
+en 8 bytes: proves nobody has altered the frame
+zh 8 字节：证明没人改动过这个帧
+
+§ Étiquette LLC/SNAP
+en LLC/SNAP tag
+zh LLC/SNAP 标签
+
+§ En-tête SNAP
+en SNAP header
+zh SNAP 头部
+
+§ Le paquet IP
+en The IP packet
+zh IP 数据包
+
+§ Le message ARP
+en The ARP message
+zh ARP 消息
+
+§ ${R.corps - 8} octets, en clair : ce Wi-Fi n'est pas protégé
+en ${R.corps - 8} bytes, in clear: this Wi-Fi isn't protected
+zh ${R.corps - 8} 字节，明文：这个 Wi-Fi 没有保护
+
+§  : 
+en : 
+zh ：
+
+§ nom DNS invalide
+en invalid DNS name
+zh DNS 名称无效
+
+§ Passerelle (routeur)
+en Gateway (router)
+zh 网关（路由器）
+
+§ Serveurs DNS
+en DNS servers
+zh DNS 服务器
+
+§ Destination inaccessible
+en Destination unreachable
+zh 目的地不可达
+
+§ protocole inaccessible
+en protocol unreachable
+zh 协议不可达
+
+§ port inaccessible
+en port unreachable
+zh 端口不可达
+
+§ Paquet trop gros
+en Packet too big
+zh 数据包太大
+
+§ type 
+zh 类型 
+
+§ code 
+zh 代码 
+
+§ ICMPv6 : 
+en ICMPv6: 
+zh ICMPv6：
+
+§ ICMP : 
+en ICMP: 
+zh ICMP：
+
+§ DNS : question ${q.type} ${q.name}
+en DNS: question ${q.type} ${q.name}
+zh DNS：问题 ${q.type} ${q.name}
+
+§ DHCP : 
+en DHCP: 
+zh DHCP：
+
+§ HTTP : 
+en HTTP: 
+zh HTTP：
+
+§ TLS : 
+en TLS: 
+zh TLS：
+
+§ QUIC : 
+en QUIC: 
+zh QUIC：
+
+§ OSPF : 
+en OSPF: 
+zh OSPF：
+
+§ TCP : ${nomFlags(p.tcp.flags)}${p.data.length ? ', ' + p.data.length + ' octets' : ''}
+en TCP: ${nomFlags(p.tcp.flags)}${p.data.length ? ', ' + p.data.length + ' bytes' : ''}
+zh TCP：${nomFlags(p.tcp.flags)}${p.data.length ? '，' + p.data.length + ' 字节' : ''}
+
+§ UDP : ${p.udp.sport} → ${p.udp.dport}, ${p.data.length} octets
+en UDP: ${p.udp.sport} → ${p.udp.dport}, ${p.data.length} bytes
+zh UDP：${p.udp.sport} → ${p.udp.dport}，${p.data.length} 字节
+
+§ IP, protocole 
+en IP, protocol 
+zh IP，协议 
+
+§ aucun drapeau
+en no flags
+zh 没有标志
+
+§ MAC destination
+en Destination MAC
+zh 目的 MAC
+
+§ MAC source
+en Source MAC
+zh 源 MAC
+
+§ Longueurs d\'adresses
+en Address lengths
+zh 地址长度
+
+§  = question
+en  = question
+zh  = 问题
+
+§  (inconnue)
+en  (unknown)
+zh （未知）
+
+§  (correct)
+en  (correct)
+zh （正确）
+
+§  (FAUX)
+en  (WRONG)
+zh （错误）
+
+§ Paquet d\'origine : IPv6
+en Original packet: IPv6
+zh 原始数据包：IPv6
+
+§ IP source
+en Source IP
+zh 源 IP
+
+§ IP destination
+en Destination IP
+zh 目的 IP
+
+§ aucun
+en none
+zh 无
+
+§ Paquet d\'origine : IPv4
+en Original packet: IPv4
+zh 原始数据包：IPv4
+
+§  octets
+en  bytes
+zh  字节
+
+§ Longueur totale
+en Total length
+zh 总长度
+
+§ , position 
+en , offset 
+zh ，偏移 
+
+§  (correcte)
+en  (correct)
+zh （正确）
+
+§  (FAUSSE)
+en  (WRONG)
+zh （错误）
+
+§ Port source
+en Source port
+zh 源端口
+
+§ Port destination
+en Destination port
+zh 目的端口
+
+§ Pointeur urgent
+en Urgent pointer
+zh 紧急指针
+
+§ Meilleure passerelle
+en Better gateway
+zh 更好的网关
+
+§ Adresse cible
+en Target address
+zh 目标地址
+
+§ Zone (area)
+en Area
+zh 区域（area）
+
+§ « Votre » adresse IP
+en “Your” IP address
+zh “您的” IP 地址
+
+§ Ligne vide
+en Empty line
+zh 空行
+
+§ QUIC, paquet ${q.type}
+en QUIC, ${q.type} packet
+zh QUIC，${q.type} 包
+
+§ Adresse 3 : destination finale
+en Address 3: final destination
+zh 地址 3：最终目的地
+
+§ Adresse 4 : source d\'origine
+en Address 4: original source
+zh 地址 4：原始来源
+
+§ Wi-Fi : ${nomDS}${R.prot ? ', chiffrée' : ''} · ${resume(R.eth)}
+en Wi-Fi: ${nomDS}${R.prot ? ', encrypted' : ''} · ${resume(R.eth)}
+zh Wi-Fi：${nomDS}${R.prot ? '，已加密' : ''} · ${resume(R.eth)}

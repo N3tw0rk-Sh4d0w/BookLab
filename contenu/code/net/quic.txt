@@ -1,0 +1,49 @@
+# Les textes de web/js/net/quic.js, traduits (voir outils/textes_code.py).
+
+§ Pas de réponse : ${h.nom} renvoie son paquet Initial.
+en No reply: ${h.nom} resends its Initial packet.
+zh 没有回应：${h.nom} 重发它的 Initial 包。
+
+§ ${h.nom} ouvre une connexion QUIC vers ${hote}. Un seul paquet Initial, gonflé à 1200 octets, contient déjà le ClientHello de TLS 1.3 : transport et chiffrement se négocient en même temps.
+en ${h.nom} opens a QUIC connection to ${hote}. A single Initial packet, padded to 1200 bytes, already holds the TLS 1.3 ClientHello: transport and encryption are negotiated at the same time.
+zh ${h.nom} 向 ${hote} 建立 QUIC 连接。一个填充到 1200 字节的 Initial 包里已经装着 TLS 1.3 的 ClientHello：传输和加密同时协商。
+
+§ Toujours rien : ${h.nom} renvoie sa requête.
+en Still nothing: ${h.nom} resends its request.
+zh 还是没有：${h.nom} 重发请求。
+
+§ ${h.nom} termine la poignée de main et, dans le même datagramme, envoie déjà sa requête HTTP/3 sur le flux n° 0. Un seul aller-retour a suffi.
+en ${h.nom} finishes the handshake and, in the same datagram, already sends its HTTP/3 request on stream 0. A single round trip was enough.
+zh ${h.nom} 完成握手，并在同一个数据报里就发出了流 0 上的 HTTP/3 请求。一次往返就够了。
+
+§ QUIC Handshake Finished + 1-RTT : requête HTTP/3
+en QUIC Handshake Finished + 1-RTT: HTTP/3 request
+zh QUIC Handshake Finished + 1-RTT：HTTP/3 请求
+
+§ ${h.nom} ferme la connexion : une seule trame CONNECTION_CLOSE. Pas d'adieux en quatre temps comme avec TCP.
+en ${h.nom} closes the connection: a single CONNECTION_CLOSE frame. No four-step goodbye as with TCP.
+zh ${h.nom} 关闭连接：只需一个 CONNECTION_CLOSE 帧。不像 TCP 那样四步道别。
+
+§ ${h.nom} répond par un paquet Initial (ServerHello) et un paquet Handshake qui commence le certificat, chiffré.
+en ${h.nom} answers with an Initial packet (ServerHello) and a Handshake packet that starts the certificate, encrypted.
+zh ${h.nom} 回复一个 Initial 包（ServerHello）和一个 Handshake 包，后者以加密形式开始传送证书。
+
+§ ${h.nom} envoie la fin du certificat et son Finished : de son côté, la poignée de main est faite.
+en ${h.nom} sends the end of the certificate and its Finished: on its side, the handshake is done.
+zh ${h.nom} 发送证书的剩余部分和它的 Finished：在它这边，握手完成了。
+
+§ ${h.nom} envoie la suite de la réponse (${i + 1}/${c.rep.length}).
+en ${h.nom} sends the rest of the response (${i + 1}/${c.rep.length}).
+zh ${h.nom} 发送响应的后续部分（${i + 1}/${c.rep.length}）。
+
+§ ${h.nom} répond sur le même flux n° 0 : les en-têtes HTTP/3, puis la page.
+en ${h.nom} replies on the same stream 0: the HTTP/3 headers, then the page.
+zh ${h.nom} 在同一个流 0 上回复：先是 HTTP/3 头部，然后是页面。
+
+§ QUIC 1-RTT : réponse HTTP/3${c.rep.length > 1 ? ` (${i + 1}/${c.rep.length})` : ''}
+en QUIC 1-RTT: HTTP/3 response${c.rep.length > 1 ? ` (${i + 1}/${c.rep.length})` : ''}
+zh QUIC 1-RTT：HTTP/3 响应${c.rep.length > 1 ? `（${i + 1}/${c.rep.length}）` : ''}
+
+§ Caddy répond${c.alpn === 'h2' ? ' en HTTP/2' : ''}, dans la connexion chiffrée.
+en Caddy replies${c.alpn === 'h2' ? ' over HTTP/2' : ''}, inside the encrypted connection.
+zh Caddy${c.alpn === 'h2' ? '使用 HTTP/2 ' : ''}在加密连接里回复。

@@ -1,0 +1,628 @@
+# Les textes de web/js/labo/voyage3d.js, traduits (voir outils/textes_code.py).
+
+§ Application
+zh 应用
+
+§ Transport
+zh 传输
+
+§ Réseau
+en Network
+zh 网络
+
+§ Liaison
+en Link
+zh 链路
+
+§ Physique
+en Physical
+zh 物理
+
+§ Invite de commandes
+en Command prompt
+zh 命令提示符
+
+§ Shell (bash)
+en Shell (bash)
+zh Shell（bash）
+
+§ lit votre ligne
+en reads your line
+zh 读取你输入的行
+
+§ Processus ${prog}
+en Process ${prog}
+zh 进程 ${prog}
+
+§ Programme ${prog}
+en Program ${prog}
+zh 程序 ${prog}
+
+§ espace utilisateur · PID ${1000 + (prog.length * 397) % 8000}
+en user space · PID ${1000 + (prog.length * 397) % 8000}
+zh 用户空间 · PID ${1000 + (prog.length * 397) % 8000}
+
+§ en marche
+en running
+zh 运行中
+
+§ Appel système
+en System call
+zh 系统调用
+
+§ programme → noyau
+en program → kernel
+zh 程序 → 内核
+
+§ File d\'attente
+en Queue
+zh 队列
+
+§ chacun son tour
+en each in turn
+zh 依次排队
+
+§ Pilote de la carte
+en Card driver
+zh 网卡驱动程序
+
+§ noyau ${sys} · anneau TX/RX
+en ${sys} kernel · TX/RX ring
+zh ${sys} 内核 · TX/RX 环
+
+§ un morceau du noyau ${sys}
+en a piece of the ${sys} kernel
+zh ${sys} 内核的一部分
+
+§ Carte Wi-Fi
+en Wi-Fi card
+zh Wi-Fi 网卡
+
+§ Carte réseau
+en Network card
+zh 网卡
+
+§ DMA · 802.11 · chiffrement
+en DMA · 802.11 · encryption
+zh DMA · 802.11 · 加密
+
+§ DMA · préambule · CRC
+en DMA · preamble · CRC
+zh DMA · 前导码 · CRC
+
+§ prépare et vérifie
+en prepares and checks
+zh 准备并校验
+
+§ Radio
+zh 无线电
+
+§ Puce du signal
+en Signal chip
+zh 信号芯片
+
+§ bits ⇄ ondes
+en bits ⇄ waves
+zh 比特 ⇄ 电波
+
+§ bits ⇄ lumière
+en bits ⇄ light
+zh 比特 ⇄ 光
+
+§ bits ⇄ électricité
+en bits ⇄ electricity
+zh 比特 ⇄ 电
+
+§ Borne Wi-Fi de la box
+en The box's Wi-Fi access point
+zh 家用路由器的 Wi-Fi 接入点
+
+§ Puce du switch (ASIC)
+en Switch chip (ASIC)
+zh 交换机芯片（ASIC）
+
+§ Cerveau du switch
+en Switch brain
+zh 交换机的大脑
+
+§ ondes ⇄ câble
+en waves ⇄ cable
+zh 电波 ⇄ 线缆
+
+§ mémoire · table MAC
+en memory · MAC table
+zh 内存 · MAC 表
+
+§ sa table des prises
+en its table of ports
+zh 它的端口表
+
+§ Écran
+en Screen
+zh 屏幕
+
+§ \n(dans la box)
+en \n(in the box)
+zh \n（在家用路由器里）
+
+§ ↑ espace des programmes\n↓ noyau (le système)
+en ↑ program space\n↓ kernel (the system)
+zh ↑ 程序空间\n↓ 内核（系统）
+
+§ octet ${k + 1}
+en byte ${k + 1}
+zh 第 ${k + 1} 字节
+
+§ + ${vers.length - 1} autre${vers.length > 2 ? 's' : ''}
+en + ${vers.length - 1} other${vers.length > 2 ? 's' : ''}
+zh + 另外 ${vers.length - 1} 个
+
+§ ${p.bytes ? p.bytes.length : '?'} octets = ${p.bytes ? p.bytes.length * 8 : '?'} bits, à la file
+en ${p.bytes ? p.bytes.length : '?'} bytes = ${p.bytes ? p.bytes.length * 8 : '?'} bits, in single file
+zh ${p.bytes ? p.bytes.length : '?'} 字节 = ${p.bytes ? p.bytes.length * 8 : '?'} 比特，排成一列
+
+§ noyau
+en kernel
+zh 内核
+
+§ Le noyau
+en The kernel
+zh 内核
+
+§ Le cœur du système d\'exploitation. Lui seul commande le matériel : la carte réseau, la mémoire, le processeur. Les programmes doivent lui demander.
+en The heart of the operating system. It alone controls the hardware: the network card, the memory, the processor. Programs have to ask it.
+zh 操作系统的核心。只有它能控制硬件：网卡、内存、处理器。程序必须向它请求。
+
+§ appel système
+en system call
+zh 系统调用
+
+§ La demande officielle d\'un programme au noyau : « envoie ceci », « lis cela ». C\'est la seule porte entre les deux.
+en A program's official request to the kernel: "send this", "read that". It's the only door between the two.
+zh 程序向内核提出的正式请求：“发送这个”“读取那个”。这是两者之间唯一的门。
+
+§ Le pilote
+en The driver
+zh 驱动程序
+
+§ Le morceau du système écrit pour un modèle précis de matériel. Il sait parler à cette carte-là.
+en The piece of the system written for a precise model of hardware. It knows how to talk to that particular card.
+zh 为某一型号硬件专门编写的系统部件。它懂得如何和那块网卡对话。
+
+§ interruption
+en interrupt
+zh 中断
+
+§ Une interruption
+en An interrupt
+zh 中断
+
+§ Un signal électrique qui fait lâcher au processeur ce qu\'il faisait, pour s\'occuper d\'un appareil qui a besoin de lui.
+en An electrical signal that makes the processor drop what it was doing, to deal with a device that needs it.
+zh 一个电信号，让处理器放下手头的事，去处理需要它的设备。
+
+§ préambule
+en preamble
+zh 前导码
+
+§ Le préambule
+en The preamble
+zh 前导码
+
+§ Une suite de 1 et de 0 alternés envoyée avant la trame, pour que le récepteur se cale sur le rythme des bits.
+en A series of alternating 1s and 0s sent before the frame, so that the receiver locks onto the rhythm of the bits.
+zh 在帧之前发送的一串交替的 1 和 0，让接收方对准比特的节奏。
+
+§ code de contrôle
+en check code
+zh 校验码
+
+§ Le code de contrôle
+en The check code
+zh 校验码
+
+§ Un nombre calculé à partir de tous les octets de la trame. Le récepteur refait le calcul : s\'il trouve autre chose, un bit s\'est abîmé.
+en A number computed from all the bytes of the frame. The receiver redoes the calculation: if it gets something else, a bit has been damaged.
+zh 根据帧的所有字节计算出的一个数。接收方重新计算：如果结果不同，就说明有比特损坏了。
+
+§ compteur de sauts
+en hop counter
+zh 跳数计数器
+
+§ Le compteur de sauts
+en The hop counter
+zh 跳数计数器
+
+§ Un nombre dans l\'enveloppe IP, baissé de 1 par chaque routeur. À zéro, le paquet est détruit : il ne tournera jamais en rond pour toujours.
+en A number in the IP envelope, lowered by 1 by each router. At zero, the packet is destroyed: it will never go round in circles for ever.
+zh IP 信封里的一个数，每台路由器把它减 1。减到零，数据包就被销毁：它永远不会无休止地兜圈子。
+
+§  Retour
+en  Back
+zh  返回
+
+§ Plan précédent (←)
+en Previous shot (←)
+zh 上一个镜头（←）
+
+§ Retour
+en Back
+zh 返回
+
+§ Continuer ▶
+en Continue ▶
+zh 继续 ▶
+
+§ Continuer (Espace ou →)
+en Continue (Space or →)
+zh 继续（空格键或 →）
+
+§ Lecture auto
+en Auto play
+zh 自动播放
+
+§ Avancer tout seul (A)
+en Move on by itself (A)
+zh 自动前进（A）
+
+§ Le trajet
+en The route
+zh 路线
+
+§ Replier ou déplier le commentaire
+en Fold or unfold the commentary
+zh 折叠或展开解说
+
+§ Explication
+en Explanation
+zh 解说
+
+§ Terminal
+zh 终端
+
+§ Ce que montre le panneau
+en What the panel shows
+zh 面板显示的内容
+
+§ Sinon, ce qui a déjà été expliqué passe en accéléré
+en Otherwise, what has already been explained goes by in fast-forward
+zh 否则，已经讲解过的部分会快进
+
+§ S\'arrêter partout
+en Stop everywhere
+zh 每处都停
+
+§ Vue simple
+en Simple view
+zh 简易视图
+
+§ Passer de la 3D à une vue simple, et inversement
+en Switch from 3D to a simple view, and back
+zh 在 3D 和简易视图之间切换
+
+§ Glissez pour tourner autour, molette ou deux doigts pour vous approcher, double-clic pour revenir.
+en Drag to turn around, scroll wheel or two fingers to come closer, double-click to go back.
+zh 拖动可以环绕查看，用滚轮或双指可以拉近，双击可以复位。
+
+§ votre machine
+en your machine
+zh 你的机器
+
+§ Terminal de ${this.nomS}
+en ${this.nomS}'s terminal
+zh ${this.nomS} 的终端
+
+§ votre commande
+en your command
+zh 你的命令
+
+§ Terminal de ${D.nom}
+en ${D.nom}'s terminal
+zh ${D.nom} 的终端
+
+§ sa carte réseau, vue par tcpdump
+en its network card, seen by tcpdump
+zh 它的网卡，tcpdump 看到的样子
+
+§ ce qui s\'y affiche
+en what shows up there
+zh 那里显示的内容
+
+§ Chez ${D.nom}, personne ne tape rien : le système répond tout seul. Voici ce qu'afficherait tcpdump, un outil qui écoute sa carte réseau.
+en At ${D.nom}, nobody types anything: the system answers on its own. Here's what tcpdump, a tool that listens to its network card, would show.
+zh 在 ${D.nom} 那边，没有人输入任何东西：系统自己作出回应。下面是 tcpdump（一个监听网卡的工具）会显示的内容。
+
+§ nouvelle commande…
+en new command…
+zh 新命令……
+
+§ une autre commande, puis Entrée
+en another command, then Enter
+zh 另一条命令，然后回车
+
+§ Taper une commande sur ${this.nomS} et la suivre en 3D
+en Type a command on ${this.nomS} and follow it in 3D
+zh 在 ${this.nomS} 上输入一条命令，并以 3D 方式跟随它
+
+§ L\'essentiel
+en Key moments
+zh 精华
+
+§ Ne garder que les moments clés du voyage (E)
+en Keep only the key moments of the journey (E)
+zh 只保留旅程中的关键时刻（E）
+
+§ Terminaux
+en Terminals
+zh 终端
+
+§ Afficher ou cacher les terminaux (T)
+en Show or hide the terminals (T)
+zh 显示或隐藏终端（T）
+
+§ Voyage en 3D : 
+en 3D journey: 
+zh 3D 旅程：
+
+§ Voyage du message
+en The message's journey
+zh 消息的旅程
+
+§ Vue d\'ensemble
+en Overview
+zh 全景
+
+§ Voir tout le réseau d\'en haut (V)
+en See the whole network from above (V)
+zh 从上方查看整个网络（V）
+
+§ Options et étapes du voyage
+en Journey options and steps
+zh 旅程的选项和步骤
+
+§ Fermer 
+en Close 
+zh 关闭 
+
+§ Revenir au labo (Échap)
+en Back to the lab (Esc)
+zh 返回实验室（Esc）
+
+§ Glissez le panneau vers la gauche pour avancer, vers la droite pour revenir. La poignée le replie ; ⋯ réunit les options.
+en Swipe the panel left to move on, right to go back. The handle folds it away; ⋯ gathers the options.
+zh 向左滑动面板前进，向右滑动后退。拖柄可以把它收起；⋯ 汇集了各种选项。
+
+§ ⏸ Pause
+zh ⏸ 暂停
+
+§ ▶ Auto
+en ▶ Auto
+zh ▶ 自动
+
+§ Options du voyage
+en Journey options
+zh 旅程选项
+
+§ Affichage
+en Display
+zh 显示
+
+§ L'essentiel (${E.length} étapes sur ${this.V.plans.length})
+en Key moments (${E.length} steps out of ${this.V.plans.length})
+zh 精华（${this.V.plans.length} 步中的 ${E.length} 步）
+
+§ Vue d\'ensemble du réseau
+en Network overview
+zh 网络全景
+
+§ Vue simple, sans 3D
+en Simple view, without 3D
+zh 简易视图，不用 3D
+
+§ Revenir à la 3D
+en Back to 3D
+zh 回到 3D
+
+§ S\'arrêter à chaque étape
+en Stop at every step
+zh 每一步都停
+
+§ Aller à
+en Go to
+zh 跳转到
+
+§ Vue 3D
+en 3D view
+zh 3D 视图
+
+§ L'essentiel : ${this.liste.length} moments clés sur ${this.V.plans.length} étapes.
+en Key moments: ${this.liste.length} key moments out of ${this.V.plans.length} steps.
+zh 精华：${this.V.plans.length} 步中的 ${this.liste.length} 个关键时刻。
+
+§ Tout le voyage : ${this.V.plans.length} étapes.
+en The whole journey: ${this.V.plans.length} steps.
+zh 整个旅程：${this.V.plans.length} 步。
+
+§ Pourquoi cette ligne ?
+en Why this line?
+zh 为什么有这一行？
+
+§ le terminal de ${this.nomS}
+en ${this.nomS}'s terminal
+zh ${this.nomS} 的终端
+
+§ la capture chez ${this.nomD}
+en the capture at ${this.nomD}
+zh ${this.nomD} 处的抓包
+
+§ le terminal de ${this.nomD}
+en ${this.nomD}'s terminal
+zh ${this.nomD} 的终端
+
+§ Une ligne dans ${qui}
+en A line in ${qui}
+zh ${qui}中的一行
+
+§ Fermer l\'explication
+en Close the explanation
+zh 关闭解说
+
+§ Pas d\'explication détaillée pour cette ligne-là.
+en No detailed explanation for that line.
+zh 这一行没有详细解说。
+
+§ Revoir le moment où elle s'affiche (plan ${l.n + 1})
+en Replay the moment it appears (shot ${l.n + 1})
+zh 重看它出现的那一刻（第 ${l.n + 1} 个镜头）
+
+§ Elle s\'affiche à ce plan-ci.
+en It appears at this shot.
+zh 它就在这个镜头出现。
+
+§ La carte graphique a lâché la 3D : la suite du voyage passe en vue simple.
+en The graphics card gave up on 3D: the rest of the journey switches to the simple view.
+zh 显卡撑不住 3D 了：后面的旅程改用简易视图。
+
+§ Cet appareil peine avec la 3D : la suite passe en vue simple. Le bouton « Vue 3D », en haut, la remet.
+en This device is struggling with 3D: the rest switches to the simple view. The "3D view" button, at the top, brings it back.
+zh 这台设备运行 3D 有些吃力：后面改用简易视图。顶部的“3D 视图”按钮可以恢复。
+
+§ l\'essentiel
+en key moments
+zh 精华
+
+§ dans l\'air
+en in the air
+zh 在空中
+
+§ dans la fibre
+en in the fibre
+zh 在光纤里
+
+§ sur le câble
+en on the cable
+zh 在线缆上
+
+§ Le temps réel écoulé depuis Entrée, dans le réseau simulé
+en Real time elapsed since Enter, in the simulated network
+zh 自按下回车以来，模拟网络中实际流逝的时间
+
+§ déjà vu, en accéléré
+en already seen, fast-forwarded
+zh 已看过，快进
+
+§ Ce qu\'il y a dedans, champ par champ
+en What's inside, field by field
+zh 里面有什么，逐个字段
+
+§ ${nS.length} lignes s'affichent dans le terminal de ${this.nomS}
+en ${nS.length} lines appear in ${this.nomS}'s terminal
+zh ${this.nomS} 的终端里出现了 ${nS.length} 行
+
+§ Une ligne s'affiche dans le terminal de ${this.nomS}
+en A line appears in ${this.nomS}'s terminal
+zh ${this.nomS} 的终端里出现了一行
+
+§ Touchez une ligne du terminal pour la faire expliquer.
+en Tap a line in the terminal to have it explained.
+zh 点一下终端里的某一行，就能看到它的解说。
+
+§ Chez ${this.nomD}, tcpdump note ${nD.length > 1 ? 'ces lignes' : 'cette ligne'}
+en At ${this.nomD}, tcpdump notes ${nD.length > 1 ? 'these lines' : 'this line'}
+zh 在 ${this.nomD} 那边，tcpdump 记下了${nD.length > 1 ? '这几行' : '这一行'}
+
+§ Le terminal de ${this.nomD} affiche ${nD.length > 1 ? 'ces lignes' : 'cette ligne'}
+en ${this.nomD}'s terminal shows ${nD.length > 1 ? 'these lines' : 'this line'}
+zh ${this.nomD} 的终端显示了${nD.length > 1 ? '这几行' : '这一行'}
+
+§ Pour les curieux
+en For the curious
+zh 给好奇的人
+
+§ Votre voyage
+en Your journey
+zh 你的旅程
+
+§  machine${B.machines > 1 ? 's' : ''}
+en  machine${B.machines > 1 ? 's' : ''}
+zh  台机器${B.machines > 1 ? '' : ''}
+
+§  passage${B.trames > 1 ? 's' : ''} sur un support
+en  pass${B.trames > 1 ? 'es' : ''} over a medium
+zh  次经过传输介质${B.trames > 1 ? '' : ''}
+
+§  en vrai
+en  in real time
+zh  实际用时
+
+§ ↺ Revoir depuis le début
+en ↺ Replay from the start
+zh ↺ 从头重看
+
+§ À vous : tapez une autre commande dans le terminal de ${this.nomS}, et suivez-la à son tour.
+en Your turn: type another command in ${this.nomS}'s terminal, and follow it in turn.
+zh 轮到你了：在 ${this.nomS} 的终端里输入另一条命令，再跟随它走一遍。
+
+§ Taper une commande
+en Type a command
+zh 输入一条命令
+
+§ Ce voyage compte ${P.length} étapes. Vous suivez l'essentiel : ${E.length} moments clés, dont chaque ligne qui s'affiche à l'écran.
+en This journey has ${P.length} steps. You're following the key moments: ${E.length} of them, including every line that appears on screen.
+zh 这段旅程共有 ${P.length} 步。你正在看精华：${E.length} 个关键时刻，包括屏幕上出现的每一行。
+
+§ Ce voyage compte ${P.length} étapes. Pour aller droit aux moments clés, passez en mode « l'essentiel » : ${E.length} étapes, dont chaque ligne qui s'affiche à l'écran.
+en This journey has ${P.length} steps. To go straight to the key moments, switch to "key moments" mode: ${E.length} steps, including every line that appears on screen.
+zh 这段旅程共有 ${P.length} 步。想直奔关键时刻，可以切换到“精华”模式：${E.length} 步，包括屏幕上出现的每一行。
+
+§ Voir tout le voyage
+en See the whole journey
+zh 查看整个旅程
+
+§ Voir l\'essentiel
+en See the key moments
+zh 查看精华
+
+§ Terminer ✓
+en Finish ✓
+zh 完成 ✓
+
+§ Qu\'est-ce que c\'est ?
+en What's this?
+zh 这是什么？
+
+§ « ${cmd.split(/\s+/)[0] === 'sudo' ? cmd.split(/\s+/)[1] : cmd.split(/\s+/)[0]} » occupe tout l'écran : lancez-le dans le terminal du salon.
+en "${cmd.split(/\s+/)[0] === 'sudo' ? cmd.split(/\s+/)[1] : cmd.split(/\s+/)[0]}" takes over the whole screen: run it in the sandbox terminal.
+zh “${cmd.split(/\s+/)[0] === 'sudo' ? cmd.split(/\s+/)[1] : cmd.split(/\s+/)[0]}” 会占满整个屏幕：请在沙盒的终端里运行它。
+
+§ Cette commande n\'a pas pu être suivie.
+en This command couldn't be followed.
+zh 无法跟随这条命令。
+
+§ Rien à suivre pour cette commande.
+en Nothing to follow for this command.
+zh 这条命令没有什么可跟随的。
+
+§ « ${cmd} » ne s'arrête pas tout seul : il a été arrêté comme avec Ctrl+C au bout de 10 secondes.
+en "${cmd}" doesn't stop on its own: it was stopped as if with Ctrl+C after 10 seconds.
+zh “${cmd}” 不会自己停下：10 秒后像按了 Ctrl+C 一样被停止了。
+
+§ « ${cmd} » attendait que vous tapiez quelque chose : il a été arrêté comme avec Ctrl+C. Pour dialoguer avec un programme, utilisez le terminal du salon.
+en "${cmd}" was waiting for you to type something: it was stopped as if with Ctrl+C. To interact with a program, use the sandbox terminal.
+zh “${cmd}” 在等你输入内容：它像按了 Ctrl+C 一样被停止了。要和程序交互，请使用沙盒的终端。
+
+§ Cette commande a déclenché trop d\'événements : son début n\'est plus dans la mémoire du simulateur. Relancez-la pour la suivre en 3D.
+en This command set off too many events: its start is no longer in the simulator's memory. Run it again to follow it in 3D.
+zh 这条命令引发了太多事件：它的开头已经不在模拟器的内存里了。重新运行它，才能以 3D 方式跟随。
+
+§ Ce terminal n\'est plus ouvert.
+en This terminal is no longer open.
+zh 这个终端已经关闭了。
+
+§ Le terminal de ${T.t.n.nom} attend encore la fin de la commande précédente. Terminez-la dans le salon (Ctrl+C), puis revenez.
+en ${T.t.n.nom}'s terminal is still waiting for the previous command to finish. Finish it in the sandbox (Ctrl+C), then come back.
+zh ${T.t.n.nom} 的终端还在等上一条命令结束。请在沙盒里结束它（Ctrl+C），然后再回来。
+
+§2 pilote
+en driver
+zh 驱动程序

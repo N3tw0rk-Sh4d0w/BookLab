@@ -1,0 +1,5 @@
+# Les textes de web/js/shell/cmd-mobile.js, traduits (voir outils/textes_code.py).
+
+§ Usage:\n  mmcli [OPTION…] - Control and monitor the ModemManager\n\n  -L, --list-modems      la liste des modems\n  -m, --modem=0          un modem (ajoutez --signal-get pour la qualité radio)\n  -b, --bearer=0         la connexion de données (le « bearer ») et son adresse
+en Usage:\n  mmcli [OPTION…] - Control and monitor the ModemManager\n\n  -L, --list-modems      the list of modems\n  -m, --modem=0          a modem (add --signal-get for the radio quality)\n  -b, --bearer=0         the data connection (the “bearer”) and its address
+zh Usage:\n  mmcli [OPTION…] - Control and monitor the ModemManager\n\n  -L, --list-modems      调制解调器列表\n  -m, --modem=0          一个调制解调器（加上 --signal-get 查看信号质量）\n  -b, --bearer=0         数据连接（“bearer”）及其地址

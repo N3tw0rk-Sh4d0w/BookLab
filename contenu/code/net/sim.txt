@@ -1,0 +1,152 @@
+# Les textes de web/js/net/sim.js, traduits (voir outils/textes_code.py).
+
+§ nœud en double : 
+en duplicate node: 
+zh 节点重复：
+
+§ prise inconnue : ${A.id}/${ia} ou ${B.id}/${ib}
+en unknown port: ${A.id}/${ia} or ${B.id}/${ib}
+zh 未知端口：${A.id}/${ia} 或 ${B.id}/${ib}
+
+§ prise déjà utilisée : ${pa.lien ? A.id + '/' + ia : B.id + '/' + ib}
+en port already in use: ${pa.lien ? A.id + '/' + ia : B.id + '/' + ib}
+zh 端口已被占用：${pa.lien ? A.id + '/' + ia : B.id + '/' + ib}
+
+§ Le câble entre ${l.a.n.nom} et ${l.b.n.nom} est rebranché.
+en The cable between ${l.a.n.nom} and ${l.b.n.nom} is plugged back in.
+zh ${l.a.n.nom} 和 ${l.b.n.nom} 之间的线缆重新接上了。
+
+§ Le câble entre ${l.a.n.nom} et ${l.b.n.nom} est coupé.
+en The cable between ${l.a.n.nom} and ${l.b.n.nom} is cut.
+zh ${l.a.n.nom} 和 ${l.b.n.nom} 之间的线缆断了。
+
+§ porteuse détectée
+en carrier detected
+zh 检测到载波
+
+§ perte de porteuse (NO-CARRIER)
+en carrier lost (NO-CARRIER)
+zh 载波丢失（NO-CARRIER）
+
+§ Rien n'est branché sur ${i} : la trame n'ira nulle part.
+en Nothing is plugged into ${i}: the frame won't go anywhere.
+zh ${i} 上什么也没接：帧哪儿也去不了。
+
+§ ${i} : pas de porteuse
+en ${i}: no carrier
+zh ${i}：没有载波
+
+§ Le câble est coupé : la trame est perdue.
+en The cable is cut: the frame is lost.
+zh 线缆断了：帧丢失了。
+
+§ Le réseau est saturé : la trame est abandonnée.
+en The network is saturated: the frame is dropped.
+zh 网络饱和：帧被丢弃。
+
+§ file d'émission pleine, plus de ${this.maxVol} trames en vol
+en transmit queue full, more than ${this.maxVol} frames in flight
+zh 发送队列已满，在途帧超过 ${this.maxVol} 个
+
+§ La trame part sur le câble vers ${dest.n.nom}.
+en The frame goes out on the cable towards ${dest.n.nom}.
+zh 帧沿着线缆发往 ${dest.n.nom}。
+
+§ ${octets.length} octets sur ${i}, ${duree.toFixed(3)} ms d'émission + ${l.lat} ms de propagation${gi ? ` + ${gi} ms de gigue (le délai de ce lien varie d'une trame à l'autre)` : ''}${fq ? ` + ${fq} ms d'attente dans la file, derrière un transfert qui sature le lien` : ''}
+en ${octets.length} bytes on ${i}, ${duree.toFixed(3)} ms to transmit + ${l.lat} ms of propagation${gi ? ` + ${gi} ms of jitter (this link's delay varies from one frame to the next)` : ''}${fq ? ` + ${fq} ms waiting in the queue, behind a transfer that saturates the link` : ''}
+zh ${i} 上 ${octets.length} 字节，发送 ${duree.toFixed(3)} 毫秒 + 传播 ${l.lat} 毫秒${gi ? ` + 抖动 ${gi} 毫秒（这条链路的延迟每一帧都不一样）` : ''}${fq ? ` + 在队列里等待 ${fq} 毫秒，排在一个占满链路的传输后面` : ''}
+
+§ La trame s\'est perdue en route.
+en The frame got lost on the way.
+zh 帧在途中丢失了。
+
+§ perte aléatoire (${l.perte} %)
+en random loss (${l.perte}%)
+zh 随机丢包（${l.perte}%）
+
+§ câble coupé pendant le transit
+en cable cut during transit
+zh 传输途中线缆断了
+
+§ ${this.nom} ne lit rien : il répète le signal sur toutes ses autres prises.
+en ${this.nom} reads nothing: it repeats the signal on all its other ports.
+zh ${this.nom} 什么也不读：它把信号复制到其他所有端口。
+
+§ répéteur : ${i} → ${s.join(', ') || 'aucun port'}
+en repeater: ${i} → ${s.join(', ') || 'no port'}
+zh 中继器：${i} → ${s.join(', ') || '没有端口'}
+
+§ ${this.nom} a bloqué la prise ${i} pour éviter une boucle : trame ignorée.
+en ${this.nom} has blocked port ${i} to avoid a loop: frame ignored.
+zh ${this.nom} 为了避免环路阻塞了端口 ${i}：帧被忽略。
+
+§ STP : port ${i} en état BLOCKING
+en STP: port ${i} in BLOCKING state
+zh STP：端口 ${i} 处于 BLOCKING 状态
+
+§ Trame étiquetée VLAN ${f.vlan.id} sur une prise du VLAN ${p.vlan} : rejetée.
+en Frame tagged VLAN ${f.vlan.id} on a VLAN ${p.vlan} port: rejected.
+zh 带 VLAN ${f.vlan.id} 标签的帧进了 VLAN ${p.vlan} 的端口：拒收。
+
+§ port access, étiquette 802.1Q inattendue
+en access port, unexpected 802.1Q tag
+zh access 端口，出现了意外的 802.1Q 标签
+
+§ ${this.nom} apprend : la machine ${src} est derrière la prise ${i}${vt}.
+en ${this.nom} learns: machine ${src} is behind port ${i}${vt}.
+zh ${this.nom} 学到：机器 ${src} 在端口 ${i} 后面${vt}。
+
+§ CAM : ${src} déplacée de ${vu.port} vers ${i}
+en CAM: ${src} moved from ${vu.port} to ${i}
+zh CAM：${src} 从 ${vu.port} 移到 ${i}
+
+§ CAM : nouvelle entrée ${src} → ${i}, vlan ${v}
+en CAM: new entry ${src} → ${i}, vlan ${v}
+zh CAM：新条目 ${src} → ${i}，vlan ${v}
+
+§ Le destinataire est du même côté que l'expéditeur : ${this.nom} ne renvoie rien.
+en The recipient is on the same side as the sender: ${this.nom} sends nothing back.
+zh 接收方和发送方在同一边：${this.nom} 不转发。
+
+§ filtrage : ${dst} est aussi sur ${i}
+en filtering: ${dst} is also on ${i}
+zh 过滤：${dst} 也在 ${i} 上
+
+§ ${this.nom} trouve ${dst} dans sa table : prise ${d.port}, et elle seule.
+en ${this.nom} finds ${dst} in its table: port ${d.port}, and only that one.
+zh ${this.nom} 在表里找到了 ${dst}：端口 ${d.port}，只发这一个。
+
+§ La trame est pour tout le monde : ${this.nom} la copie sur toutes ses autres prises${vt}.
+en The frame is for everyone: ${this.nom} copies it onto all its other ports${vt}.
+zh 这个帧是给所有人的：${this.nom} 把它复制到其他所有端口${vt}。
+
+§ Trame multidiffusion : ${this.nom} la copie partout${vt}.
+en Multicast frame: ${this.nom} copies it everywhere${vt}.
+zh 组播帧：${this.nom} 把它复制到各处${vt}。
+
+§ ${this.nom} ne sait pas encore où est ${dst} : il copie la trame partout, sauf d'où elle vient${vt}.
+en ${this.nom} doesn't know yet where ${dst} is: it copies the frame everywhere, except where it came from${vt}.
+zh ${this.nom} 还不知道 ${dst} 在哪：它把帧复制到各处，除了来的那个端口${vt}。
+
+§ simulation sans fin
+en endless simulation
+zh 模拟无法结束
+
+§ ${i} : NO-CARRIER
+en ${i}: NO-CARRIER
+zh ${i}：NO-CARRIER
+
+§  (VLAN ${v})
+zh （VLAN ${v}）
+
+§ CAM : ${dst} → ${d.port}
+en CAM: ${dst} → ${d.port}
+zh CAM：${dst} → ${d.port}
+
+§ unicast inconnu
+en unknown unicast
+zh 未知单播
+
+§  : inondation ${i} → ${s.join(', ') || 'aucun port'}
+en : flooding ${i} → ${s.join(', ') || 'no port'}
+zh ：泛洪 ${i} → ${s.join(', ') || '没有端口'}

@@ -1,0 +1,509 @@
+# Les textes de web/js/labo/film.js, traduits (voir outils/textes_code.py).
+
+§ Données
+en Data
+zh 数据
+
+§ De
+en From
+zh 来自
+
+§ Message
+zh 消息
+
+§ Application
+zh 应用
+
+§ Transport
+zh 传输
+
+§ Réseau
+en Network
+zh 网络
+
+§ Liaison
+en Link
+zh 链路
+
+§ Physique
+en Physical
+zh 物理
+
+§ tout le monde
+en everyone
+zh 所有人
+
+§ ARP : une question
+en ARP: a question
+zh ARP：一个问题
+
+§ ARP : une réponse
+en ARP: an answer
+zh ARP：一个回答
+
+§ Question
+en Question
+zh 问题
+
+§ Qui a l'adresse 
+en Who has the address 
+zh 谁有地址 
+
+§ Répondre à
+en Reply to
+zh 回复给
+
+§ Réponse
+en Answer
+zh 回答
+
+§  est la carte 
+en  is the card 
+zh  是网卡 
+
+§ « tu es là ? » n° ${i.seq}
+en "are you there?" no. ${i.seq}
+zh “你在吗？” 第 ${i.seq} 号
+
+§ « oui, je suis là ! » n° ${i.seq}
+en "yes, I'm here!" no. ${i.seq}
+zh “在，我在这儿！” 第 ${i.seq} 号
+
+§ ${p.data ? p.data.length : 0} octets
+en ${p.data ? p.data.length : 0} bytes
+zh ${p.data ? p.data.length : 0} 字节
+
+§ Contenu
+en Content
+zh 内容
+
+§ DNS : 
+en DNS: 
+zh DNS：
+
+§ ${p.data.length} octets
+en ${p.data.length} bytes
+zh ${p.data.length} 字节
+
+§ Port source
+en Source port
+zh 源端口
+
+§ Port destination
+en Destination port
+zh 目的端口
+
+§ Drapeaux
+en Flags
+zh 标志
+
+§ Vers
+en To
+zh 发往
+
+§ De la carte
+en From the card
+zh 来自网卡
+
+§ Vers la carte
+en To the card
+zh 发往网卡
+
+§ le switch ne lit que cette enveloppe
+en the switch only reads this envelope
+zh 交换机只读这一层信封
+
+§ Trouver la carte réseau (ARP)
+en Finding the network card (ARP)
+zh 寻找网卡（ARP）
+
+§ Trouver la carte réseau (NDP)
+en Finding the network card (NDP)
+zh 寻找网卡（NDP）
+
+§ Obtenir une adresse (DHCP)
+en Getting an address (DHCP)
+zh 获取地址（DHCP）
+
+§ Trouver l\'adresse IP du nom (DNS)
+en Finding the name's IP address (DNS)
+zh 查找名字对应的 IP 地址（DNS）
+
+§ La question (ICMP)
+en The question (ICMP)
+zh 问题（ICMP）
+
+§ La réponse (ICMP)
+en The answer (ICMP)
+zh 回答（ICMP）
+
+§ Les sondes de traceroute
+en The traceroute probes
+zh traceroute 的探测包
+
+§ Un routeur prévient : TTL à 0 (ICMP)
+en A router warns: TTL at 0 (ICMP)
+zh 一台路由器发出警告：TTL 为 0（ICMP）
+
+§ Un message d\'erreur (ICMP)
+en An error message (ICMP)
+zh 一条错误消息（ICMP）
+
+§ Ouvrir la connexion (TCP)
+en Opening the connection (TCP)
+zh 建立连接（TCP）
+
+§ Mettre en place le chiffrement (TLS)
+en Setting up encryption (TLS)
+zh 建立加密（TLS）
+
+§ Demander et recevoir la page (HTTP)
+en Asking for and receiving the page (HTTP)
+zh 请求并接收页面（HTTP）
+
+§ Dialoguer en chiffré (SSH)
+en Talking in encrypted form (SSH)
+zh 加密对话（SSH）
+
+§ Échanger les données
+en Exchanging the data
+zh 交换数据
+
+§ Fermer la connexion (TCP)
+en Closing the connection (TCP)
+zh 关闭连接（TCP）
+
+§ Tapez une commande, puis Entrée.
+en Type a command, then Enter.
+zh 输入一条命令，然后按回车。
+
+§ Vous la verrez se dérouler ici, étape par étape : chaque appareil traversé, chaque enveloppe ajoutée ou ouverte, jusqu\'à la réponse qui s\'affiche dans votre terminal.
+en You'll watch it unfold here, step by step: every device crossed, every envelope added or opened, right up to the answer shown in your terminal.
+zh 你会在这里一步步看到它的经过：经过的每台设备，加上或打开的每一层信封，直到显示在你终端里的回答。
+
+§ Le chemin : 
+en The path: 
+zh 路径：
+
+§ vous êtes ici
+en you are here
+zh 你在这里
+
+§ À côté du chemin : ${(sim.noeuds.get(e.node) || {}).nom} reçoit aussi une copie.
+en Off the path: ${(sim.noeuds.get(e.node) || {}).nom} also gets a copy.
+zh 路径之外：${(sim.noeuds.get(e.node) || {}).nom} 也收到了一份副本。
+
+§ Pendant ce temps, ${(sim.noeuds.get(this.cmd) || {}).nom} attend : ce voyage-ci se fait sans lui, pour préparer sa réponse.
+en Meanwhile, ${(sim.noeuds.get(this.cmd) || {}).nom} waits: this leg of the journey happens without it, to prepare its answer.
+zh 与此同时，${(sim.noeuds.get(this.cmd) || {}).nom} 在等待：这一段旅程不需要它参与，是为了准备它的回答。
+
+§ Les phases de la commande
+en The phases of the command
+zh 命令的各个阶段
+
+§ Un switch n\'a que deux couches : il lit les adresses MAC, jamais les adresses IP.
+en A switch has only two layers: it reads MAC addresses, never IP addresses.
+zh 交换机只有两层：它读 MAC 地址，从不读 IP 地址。
+
+§ Un hub n\'a qu\'une couche : il répète le signal, sans rien lire.
+en A hub has only one layer: it repeats the signal, without reading anything.
+zh 集线器只有一层：它重复信号，什么都不读。
+
+§ Vous tapez la commande, puis Entrée
+en You type the command, then Enter
+zh 你输入命令，然后按回车
+
+§ Entrée ⏎
+en Enter ⏎
+zh 回车 ⏎
+
+§ Le système lance le programme demandé. Il travaille en couche 7 : pour l\'instant, rien n\'est encore parti sur le réseau.
+en The system starts the program you asked for. It works at layer 7: for now, nothing has gone out on the network yet.
+zh 系统启动你要求的程序。它在第 7 层工作：此时还没有任何东西发到网络上。
+
+§ Le signal se perd
+en The signal is lost
+zh 信号丢失了
+
+§ Sur le câble${v.length ? ' vers ' + v.join(', ') : ''} : des bits
+en On the cable${v.length ? ' to ' + v.join(', ') : ''}: bits
+zh 线缆上${v.length ? '（发往 ' + v.join('、') + '）' : ''}：比特
+
+§ La carte réseau transforme les ${b.length} octets de la trame en ${b.length * 8} bits, envoyés un par un sous forme de signal. Le câble ne sait rien des adresses : il transporte, c'est tout.
+en The network card turns the frame's ${b.length} bytes into ${b.length * 8} bits, sent one by one as a signal. The cable knows nothing about addresses: it carries, that's all.
+zh 网卡把帧的 ${b.length} 个字节变成 ${b.length * 8} 个比特，以信号形式逐个发出。线缆对地址一无所知：它只负责运送。
+
+§ Couche ${e.L} : ${NOMS[e.L] || ''}
+en Layer ${e.L}: ${NOMS[e.L] || ''}
+zh 第 ${e.L} 层：${NOMS[e.L] || ''}
+
+§ « tu es là ? »
+en "are you there?"
+zh “你在吗？”
+
+§ 56 octets
+en 56 bytes
+zh 56 字节
+
+§ Le paquet, vu par ${n.nom || ''}
+en The packet, as seen by ${n.nom || ''}
+zh ${n.nom || ''} 眼中的数据包
+
+§ ${n.nom} ajoute une enveloppe : couche ${e.L}
+en ${n.nom} adds an envelope: layer ${e.L}
+zh ${n.nom} 加上一层信封：第 ${e.L} 层
+
+§ ${n.nom} ouvre l'enveloppe de la couche ${pr.L}
+en ${n.nom} opens the layer ${pr.L} envelope
+zh ${n.nom} 打开第 ${pr.L} 层的信封
+
+§ ${n.nom} fait suivre le paquet : le TTL baisse de 1
+en ${n.nom} forwards the packet: the TTL goes down by 1
+zh ${n.nom} 转发数据包：TTL 减 1
+
+§ Ce que la machine consulte : sa table de routage
+en What the machine looks up: its routing table
+zh 机器查看的是：它的路由表
+
+§ Ce que la machine consulte : son cache ARP
+en What the machine looks up: its ARP cache
+zh 机器查看的是：它的 ARP 缓存
+
+§ Ce que le switch consulte : sa table des adresses MAC
+en What the switch looks up: its MAC address table
+zh 交换机查看的是：它的 MAC 地址表
+
+§ La table de traduction (NAT)
+en The translation table (NAT)
+zh 转换表（NAT）
+
+§ ▶ Lecture
+en ▶ Play
+zh ▶ 播放
+
+§ ⏸ Pause
+zh ⏸ 暂停
+
+§ Départ
+en Start
+zh 出发
+
+§ Étape ${k}
+en Step ${k}
+zh 第 ${k} 步
+
+§ ◀ Précédente
+en ◀ Previous
+zh ◀ 上一步
+
+§ Suivante ▶
+en Next ▶
+zh 下一步 ▶
+
+§ Voir la ligne dans le terminal ▶
+en See the line in the terminal ▶
+zh 在终端里查看这一行 ▶
+
+§ La sonde de TTL ${ex.ttl} s'arrête à ${(sim.noeuds.get(qui) || {}).nom}
+en The TTL ${ex.ttl} probe stops at ${(sim.noeuds.get(qui) || {}).nom}
+zh TTL 为 ${ex.ttl} 的探测包止步于 ${(sim.noeuds.get(qui) || {}).nom}
+
+§ part avec TTL ${ttl}
+en leaves with TTL ${ttl}
+zh 出发时 TTL 为 ${ttl}
+
+§ destination : répond
+en destination: answers
+zh 目的地：回应
+
+§ TTL 1 → 0 : répond
+en TTL 1 → 0: answers
+zh TTL 1 → 0：回应
+
+§ La sonde n° ${ex.ttl} a eu assez de TTL pour arriver au bout : c'est ${(sim.noeuds.get(qui) || {}).nom} qui répond, le voyage est fini.
+en Probe no. ${ex.ttl} had enough TTL to reach the end: it's ${(sim.noeuds.get(qui) || {}).nom} that answers, the journey is over.
+zh 第 ${ex.ttl} 号探测包的 TTL 足够到达终点：回应的是 ${(sim.noeuds.get(qui) || {}).nom}，旅程结束。
+
+§ Chaque routeur baisse le TTL de 1. Celui qui le fait tomber à 0 jette la sonde et prévient l'expéditeur : c'est sa réponse qui donne cette ligne.
+en Each router lowers the TTL by 1. The one that brings it down to 0 drops the probe and warns the sender: its answer is what gives this line.
+zh 每台路由器把 TTL 减 1。把它减到 0 的那台会丢弃探测包并通知发送方：正是它的回应产生了这一行。
+
+§ D'où vient cette ligne : le paquet que ${prog} a envoyé
+en Where this line comes from: the packet ${prog} sent
+zh 这一行的来源：${prog} 发出的数据包
+
+§ D'où vient cette ligne : le paquet que ${n ? n.nom : 'votre machine'} a reçu
+en Where this line comes from: the packet ${n ? n.nom : 'your machine'} received
+zh 这一行的来源：${n ? n.nom : '你的机器'} 收到的数据包
+
+§ Revoir ce moment du voyage
+en Replay this moment of the journey
+zh 重看旅程中的这一刻
+
+§ D'où vient cette ligne : ${RX.pourquoi.origine(x.src, sim, ex)}.
+en Where this line comes from: ${RX.pourquoi.origine(x.src, sim, ex)}.
+zh 这一行的来源：${RX.pourquoi.origine(x.src, sim, ex)}。
+
+§ D'où vient cette ligne : le fichier ${s.fichier}, sur le disque de ${n.nom}
+en Where this line comes from: the file ${s.fichier}, on ${n.nom}'s disk
+zh 这一行的来源：${n.nom} 磁盘上的文件 ${s.fichier}
+
+§ D'où vient cette ligne : la liste des cartes réseau que le système de ${n.nom} tient à jour
+en Where this line comes from: the list of network cards ${n.nom}'s system keeps up to date
+zh 这一行的来源：${n.nom} 的系统维护的网卡列表
+
+§ D'où vient cette ligne : la table de routage de ${n.nom}
+en Where this line comes from: ${n.nom}'s routing table
+zh 这一行的来源：${n.nom} 的路由表
+
+§ D'où vient cette ligne : le cache ARP de ${n.nom}
+en Where this line comes from: ${n.nom}'s ARP cache
+zh 这一行的来源：${n.nom} 的 ARP 缓存
+
+§ D'où vient cette ligne : le cache DNS de ${n.nom}
+en Where this line comes from: ${n.nom}'s DNS cache
+zh 这一行的来源：${n.nom} 的 DNS 缓存
+
+§ D'où vient cette ligne : les ports et connexions de ${n.nom}
+en Where this line comes from: ${n.nom}'s ports and connections
+zh 这一行的来源：${n.nom} 的端口和连接
+
+§ la liste des cartes réseau
+en the list of network cards
+zh 网卡列表
+
+§ la table de routage
+en the routing table
+zh 路由表
+
+§ le cache ARP
+en the ARP cache
+zh ARP 缓存
+
+§ la liste des ports et des connexions
+en the list of ports and connections
+zh 端口和连接列表
+
+§ un fichier sur le disque
+en a file on the disk
+zh 磁盘上的一个文件
+
+§ Vous
+en You
+zh 你
+
+§ tapez ${cmd} et Entrée
+en type ${cmd} and Enter
+zh 输入 ${cmd} 并回车
+
+§ Le programme ${prog}
+en The program ${prog}
+zh 程序 ${prog}
+
+§ démarre (couche 7)
+en starts (layer 7)
+zh 启动（第 7 层）
+
+§ Le disque
+en The disk
+zh 磁盘
+
+§ Le système Windows
+en The Windows system
+zh Windows 系统
+
+§ Le noyau Linux
+en The Linux kernel
+zh Linux 内核
+
+§ lui donne ${QUOI[kind]}
+en gives it ${QUOI[kind]}
+zh 把${QUOI[kind]}交给它
+
+§ lui répond
+en answers it
+zh 回应它
+
+§ Votre terminal
+en Your terminal
+zh 你的终端
+
+§ affiche ${nl} ligne${nl > 1 ? 's' : ''}
+en shows ${nl} line${nl > 1 ? 's' : ''}
+zh 显示 ${nl} 行
+
+§ Aucun paquet n'est sorti de ${n ? n.nom : 'la machine'} : tout ce que ${prog} affiche était déjà là, dans la mémoire du système${kind === 'fichier' ? ' ou sur son disque' : ''}. ${kind === 'fichier' ? `${prog} a simplement lu un fichier texte sur le disque : c'est là que le système range sa configuration.` : win ? `${prog} l'a demandé à Windows.` : `${prog} l'a demandé au noyau Linux par un canal interne (netlink, ou les fichiers de /proc).`} Cliquez sur une ligne pour voir d'où elle vient.
+en No packet left ${n ? n.nom : 'the machine'}: everything ${prog} shows was already there, in the system's memory${kind === 'fichier' ? ' or on its disk' : ''}. ${kind === 'fichier' ? `${prog} simply read a text file on the disk: that's where the system keeps its configuration.` : win ? `${prog} asked Windows for it.` : `${prog} asked the Linux kernel for it through an internal channel (netlink, or the files in /proc).`} Click a line to see where it comes from.
+zh 没有任何数据包离开 ${n ? n.nom : '这台机器'}：${prog} 显示的一切本来就在系统的内存里${kind === 'fichier' ? '或磁盘上' : ''}。${kind === 'fichier' ? `${prog} 只是读了磁盘上的一个文本文件：系统就把配置放在那里。` : win ? `${prog} 向 Windows 要来了这些信息。` : `${prog} 通过一个内部通道（netlink，或 /proc 下的文件）向 Linux 内核要来了这些信息。`}点击某一行，看看它从哪里来。
+
+§ Ligne ${i + 1}, morceau par morceau
+en Line ${i + 1}, piece by piece
+zh 第 ${i + 1} 行，逐段讲解
+
+§ … et ${L.length - 120} lignes de plus
+en … and ${L.length - 120} more lines
+zh ……还有 ${L.length - 120} 行
+
+§ La commande n\'a rien affiché.
+en The command didn't display anything.
+zh 这条命令什么也没显示。
+
+§ Le résultat de 
+en The result of 
+zh 结果：
+
+§ , ligne par ligne
+en , line by line
+zh ，逐行讲解
+
+§ Les lignes marquées 
+en Lines marked 
+zh 标有 
+
+§  sont expliquées : cliquez dessus.
+en  are explained: click them.
+zh  的行有讲解：点击即可。
+
+§ Le voyage qu\'il a fallu pour l\'obtenir
+en The journey it took to get it
+zh 得到它所经历的旅程
+
+§  ${n[k]} paquet${n[k] > 1 ? 's' : ''}
+en  ${n[k]} packet${n[k] > 1 ? 's' : ''}
+zh  ${n[k]} 个数据包
+
+§ Revoir
+en Replay
+zh 重看
+
+§ ${vus.length} appareil${vus.length > 1 ? 's ont' : ' a'} travaillé pour cette commande
+en ${vus.length} device${vus.length > 1 ? 's' : ''} worked for this command
+zh 有 ${vus.length} 台设备为这条命令工作
+
+§ Ont aussi reçu une copie, sans s'en servir : ${copies.join(', ')}. C'est le prix des messages « pour tout le monde » (ARP, DHCP).
+en Also got a copy, without using it: ${copies.join(', ')}. That's the price of messages "for everyone" (ARP, DHCP).
+zh 也收到了副本但没有用上的：${copies.join('、')}。这就是“发给所有人”的消息（ARP、DHCP）的代价。
+
+§ Le terminal n\'en montre que le résultat. Chaque appareil ci-dessus a pourtant lu, au moins, une enveloppe de chaque trame : la couche 2 pour un switch, jusqu\'à la couche 3 pour un routeur, toutes les couches pour les machines aux deux bouts.
+en The terminal only shows the result. Yet every device above read at least one envelope of each frame: layer 2 for a switch, up to layer 3 for a router, all the layers for the machines at both ends.
+zh 终端只显示结果。可是上面的每台设备至少都读了每个帧的一层信封：交换机读到第 2 层，路由器读到第 3 层，两端的机器读完所有各层。
+
+§ Revoir tout le voyage
+en Replay the whole journey
+zh 重看整个旅程
+
+§ Suivre en 3D, de l\'intérieur
+en Follow in 3D, from the inside
+zh 以 3D 方式从内部跟随
+
+§ Le paquet est arrivé : ${prog} écrit une ligne dans votre terminal
+en The packet has arrived: ${prog} writes a line in your terminal
+zh 数据包到了：${prog} 在你的终端里写下一行
+
+§ ◀ Revoir la dernière étape
+en ◀ Replay the last step
+zh ◀ 重看最后一步
+
+§ Revoir tout le voyage de ce paquet
+en Replay the whole journey of this packet
+zh 重看这个数据包的整个旅程

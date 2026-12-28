@@ -233,7 +233,7 @@ Le hasard est la clé : si tout le monde recommençait au même instant, il y au
 
 @anim csma
 
-ee [Aujourd'hui] Avec un switch, chaque machine a son câble pour elle seule, et parle et écoute en même temps (c'est le **full duplex**). Il n'y a plus de collisions, et le CSMA/CD ne sert plus en filaire. Le Wi-Fi, lui, partage toujours l'air : il en utilise une variante, le CSMA/CA, que vous avez rencontrée à la séance précédente.
+ee [Aujourd'hui] Avec un switch, chaque machine a son câble pour elle seule, et parle et écoute en même temps (c'est le **full duplex**). Il n'y a plus de collisions, et le CSMA/CD ne sert plus en filaire. Le Wi-Fi, lui, partage toujours l'air : il en utilise une variante, le CSMA/CA, que vous rencontrerez à la séance suivante.
 
 ## Ce qu'il faut retenir
 
