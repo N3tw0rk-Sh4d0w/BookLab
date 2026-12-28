@@ -10,21 +10,26 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/labo.css">
 <link rel="stylesheet" href="css/livre.css">
+<script>try { var p = JSON.parse(localStorage.getItem('rx-prefs')) || {}, R = window.RX || {}; if (R.LANGUE_PAGE === 'fr' && /^https?:$/.test(location.protocol) && (p.langue === 'en' || p.langue === 'zh')) location.replace(p.langue + '/' + location.hash); } catch (e) { }</script>
 <script>try { var t = (JSON.parse(localStorage.getItem('rx-prefs')) || {}).theme; document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair'); } catch (e) { }</script>
 </head>
 <body>
 <noscript><p style="padding:2rem">Ce livre est interactif : il a besoin de JavaScript pour faire vivre ses réseaux.</p></noscript>
 <header class="haut">
-  <button class="ib menu-b" id="menu" aria-label="Sommaire" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="marque" href="#/"><img class="logo" src="icons/icon.svg" alt="" width="38" height="38"><span>BookLab <small>Réseaux TCP/IP</small></span></a>
-  <nav aria-label="Principal"><a href="#/livre" data-n="livre">Cours</a><a href="#/labo" data-n="labo"><span class="nl">Salon de simulation</span><span class="nc">Simulation</span></a><a href="#/tp" data-n="tp">TP</a></nav>
+  <button class="ib menu-b" id="menu" aria-label="Sommaire" data-ta="aria-label" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="marque" href="#/"><img class="logo" src="icons/icon.svg" alt="" width="38" height="38"><span>BookLab <small data-t>Réseaux TCP/IP</small></span></a>
+  <nav aria-label="Principal" data-ta="aria-label"><a href="#/livre" data-n="livre" data-t>Cours</a><a href="#/labo" data-n="labo"><span class="nl" data-t>Salon de simulation</span><span class="nc" data-t>Simulation</span></a><a href="#/tp" data-n="tp" data-t>TP</a></nav>
   <span class="esp"></span>
-  <div class="rech" role="search"><input type="search" id="rech" placeholder="Chercher" aria-label="Chercher dans le livre" autocomplete="off"><ul id="res" hidden></ul></div>
-  <button class="ib txt" id="installer" hidden title="Installer BookLab sur cet appareil, pour l'utiliser même sans connexion"><svg class="ico" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span>Installer</span></button>
+  <div class="rech" role="search"><input type="search" id="rech" placeholder="Chercher" aria-label="Chercher dans le livre" data-ta="placeholder,aria-label" autocomplete="off"><ul id="res" hidden></ul></div>
+  <button class="ib txt" id="installer" hidden title="Installer BookLab sur cet appareil, pour l'utiliser même sans connexion" data-ta="title"><svg class="ico" viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg><span data-t>Installer</span></button>
+  <select class="lg" id="langue" aria-label="Langue" title="Langue" data-ta="aria-label,title"></select>
   <button class="ib" id="theme" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="ico ico-lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg><svg class="ico ico-soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
 </header>
 <main id="page" tabindex="-1"></main>
 <script src="js/livre/marque.js"></script>
+<script src="js/langues/en.js"></script>
+<script src="js/langues/zh.js"></script>
+<script src="js/livre/langue.js"></script>
 <script src="js/net/util.js"></script>
 <script src="js/net/codec.js"></script>
 <script src="js/net/sim.js"></script>

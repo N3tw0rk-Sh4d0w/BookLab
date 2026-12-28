@@ -39,6 +39,40 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
   dans `defis`), chaque @tp, le @projet. Pourcentage = (lecture + activités faites / activités) / 2 ; 100 % seulement si
   tout est fait. Remise à zéro : `RX.suivi.raz([ids])` (séance, niveau) et `RX.suivi.razTout()` ; tests/cas-suivi.js.
 
+## Les langues (français d'origine, anglais, chinois ; fon, yoruba, mina plus tard)
+- Le français est la langue d'origine et la clé de tout. `web/js/livre/langue.js` (chargé juste après marque.js et les
+  dictionnaires) fixe RX.LANGUE : une page publiée la porte (RX.LANGUE_PAGE, posé par construire.py) ; en travail,
+  `web/index.html?lang=en`, sinon la préférence `langue`, sinon `fr`. `RX.t('Séance {n}', { n })` rend le texte traduit
+  ou le français ; pluriel `{n:séance|séances}` (fr : singulier pour 0 et 1 ; en : pour 1 ; zh : jamais) ; `RX.date(d)`.
+  Dans les fichiers de l'application, `tr = RX.t`. Le texte fixe de index.html porte `data-t` (texte) ou
+  `data-ta="aria-label,title,placeholder"` ; `RX.traduirePage()` le traduit. marque.js reste en français : langue.js le traduit.
+- Interface : `web/js/langues/<code>.js` = `RX.TRAD.<code> = { "texte français": "traduction" }` (JSON pur, lu aussi par
+  construire.py). `python3 outils/langues.py` liste ce qui manque ; `--completer` ajoute les clés manquantes (vides = le
+  français s'affiche) ; `--nettoyer` retire les clés mortes. Les clés sont prises dans le code (littéraux passés à
+  `RX.t('…')` ou `tr('…')`), dans marque.js et dans index.html : écrire un nouveau texte = l'écrire dans `tr('…')`.
+- Cours : `contenu/<code>/programme.md`, `contenu/<code>/glossaire.md`, `contenu/<code>/chapitres/<id>.md`, même balisage
+  que le français. Règles vérifiées par construire.py et tests/cas-langues.js : mêmes séances dans le même ordre ; dans
+  une séance, autant de titres (##, ###, ####) que le français et dans le même ordre (ils reprennent ses ancres, donc les
+  liens #/livre/ID/SECTION et la progression valent dans toutes les langues) ; mêmes activités au même endroit (@labo,
+  @anim, @tp, @quiz, @projet), mêmes commandes dans les labos (seule l'explication après « => » se traduit), même nombre
+  de questions, mêmes photos ; le glossaire a les mêmes termes dans le même ordre (il reprend leurs ancres). Les repères du
+  format restent en français (« ## Niveau N · », « id: … · durée: … », « Pratique : », `résumé:`). La durée affichée se
+  traduit, le temps compté (`minutes`) vient du français. Le chinois compte deux caractères pour un mot (temps de lecture).
+- Une séance pas encore traduite garde le texte français, marquée `vo` : l'application l'annonce en tête (classe .vo) et met
+  lang="fr" sur le corps. construire.py dit à la fin combien de séances sont traduites par langue.
+- Construction : `web/js/livre/contenu.js` (fr), `contenu-en.js`, `contenu-zh.js` ; chacun appelle `RX.poserLivre(code, livre)`.
+  Une page tout-en-un par langue : `dist/booklab-reseaux-tcpip.html`, `…-en.html`, `…-zh.html` (seuls le contenu et le
+  dictionnaire de sa langue y sont). Le site : le français à la racine de `dist/site/`, l'anglais dans `en/`, le chinois dans
+  `zh/` (RX.RACINE = '../'), un seul manifeste, un seul service worker, une seule version (empreinte de toutes les pages).
+  Sur la page française du site, un petit script de l'en-tête renvoie vers en/ ou zh/ si c'est la langue choisie.
+- Le choix de langue (sélecteur #langue de l'en-tête) : `RX.changerLangue(code)` garde la préférence et va à la page de
+  cette langue en gardant l'adresse dans le livre (#…) ; le fichier téléchargé ouvre le site dans l'autre langue.
+- Service worker : chaque page de langue a sa place dans le cache (clé = son chemin). La page ouverte demande à être gardée
+  (`postMessage({ garder })`, depuis installer.js) ; à une mise à jour, les pages déjà gardées sont reprises. Les autres
+  langues ne sont jamais téléchargées d'office.
+- Pas encore traduits (le français s'affiche) : le simulateur (labo, Pas à pas, 3D, explications du terminal lignes.js et
+  pourquoi.js, aide des commandes), les consignes des TP (tp.js), les animations (anims-*.js), les noms des réseaux (topos.js).
+
 ## Principes
 - Scripts JS classiques (pas d'ES modules) sur l'espace `RX` : marche en file://, sans build ni Node.
 - Moteur à événements discrets, horloge virtuelle (ms), DÉTERMINISTE, synchrone. Les trames sont de VRAIS octets.
@@ -69,6 +103,9 @@ web/js/livre/app.js                                  pages, sommaire, recherche,
 web/js/livre/accueil.js                              page d'accueil (RX.pageAccueil) : concept, aperçu joué tout seul, parcours
 web/js/livre/projet.js                               fiche « Projet du chapitre » (voir plus bas)
 web/js/livre/marque.js                               nom, signature, sous-titre, adresse du site : SEULE source (lue aussi par construire.py)
+web/js/livre/langue.js, web/js/langues/*.js          langue de la page, RX.t, dictionnaires de l'interface (voir « Les langues »)
+outils/langues.py                                    textes de l'interface à traduire, langue par langue
+contenu/en/, contenu/zh/                             le cours traduit (programme, glossaire, chapitres)
 web/js/livre/qr.js                                   générateur de QR codes (RX.qr, RX.qrSVG), comparé à segno dans tests/cas-qr.js
 web/js/livre/suivi.js                                progression réelle : lecture au temps passé, activités, pourcentage, remises à zéro
 web/js/livre/progression.js                          RX.fenetre (dialogue), progression en fichier ou par QR code (#/reprise/CODE, fusion sans effacer)

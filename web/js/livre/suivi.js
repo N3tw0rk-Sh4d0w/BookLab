@@ -21,10 +21,10 @@
   const activites = c => {
     if (memo.has(c.id)) return memo.get(c.id);
     const A = [], titres = [...c.html.matchAll(/<div data-labo="[^"]*"([^>]*)>/g)].map(m => (m[1].match(/data-titre="([^"]*)"/) || [])[1]);
-    (c.labos || []).forEach(([, cmds], i) => A.push({ type: 'labo', k: c.id + '#' + i, n: i, cmds: cmds || [], t: titres[i] ? attr(titres[i]) : 'Laboratoire ' + (i + 1) }));
-    if (/data-quiz /.test(c.html)) A.push({ type: 'quiz', cle: c.id + ':quiz', t: 'Les questions de la séance' });
+    (c.labos || []).forEach(([, cmds], i) => A.push({ type: 'labo', k: c.id + '#' + i, n: i, cmds: cmds || [], t: titres[i] ? attr(titres[i]) : RX.t('Laboratoire {n}', { n: i + 1 }) }));
+    if (/data-quiz /.test(c.html)) A.push({ type: 'quiz', cle: c.id + ':quiz', t: RX.t('Les questions de la séance') });
     for (const id of new Set([...c.html.matchAll(/data-tp="([\w-]+)"/g)].map(m => m[1]))) A.push({ type: 'tp', id, t: RX.TP && RX.TP[id] ? RX.TP[id].titre : id });
-    if (c.projet) A.push({ type: 'projet', t: 'Le projet de la séance' });
+    if (c.projet) A.push({ type: 'projet', t: RX.t('Le projet de la séance') });
     memo.set(c.id, A); return A;
   };
   /* Les TP rattachés à une séance : ceux qu'elle contient et ceux que demande son projet. */
