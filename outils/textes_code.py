@@ -16,9 +16,11 @@ laisse le français. Une ligne qui commence par # est un commentaire.
 
 Un même littéral sert parfois à la fois de texte et de nom interne ('pilote' : un mot du lexique, et le nom d'un module).
 « §2 pilote » ne vise alors que sa deuxième apparition dans le fichier."""
-import re,os,json,glob
+import re,os,json,glob,tempfile
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIER=R+'/contenu/code'
+# La liste numérotée de --extraire, relue par --fusionner : un brouillon, rangé hors du dépôt.
+BROUILLON=lambda f: os.path.join(tempfile.gettempdir(),'booklab-textes-'+f.replace('/','_')+'.json')
 
 def litteraux(s):
     """Les littéraux d'un source JS : (début, fin, guillemet, contenu brut). Commentaires et expressions régulières sautés."""
@@ -155,8 +157,10 @@ def cles_interface():
 def a_traduire(f,tout=False):
     """Les textes français de web/<f> qui n'ont pas encore d'entrée, dans l'ordre du source."""
     src=open(R+'/web/'+f,encoding='utf-8').read();F=fichiers();T=lire(F[f]) if f in F else {};K=cles_interface();out=[]
-    for _,_,q,c in litteraux(src):
-        if (francais(q,c) or tout and re.search(r'[a-zà-ÿ]{2}',c,re.I)) and c not in T and not any(isinstance(k,tuple) and k[0]==c for k in T) and c not in out and c not in K and c.replace("\\'","'") not in K: out.append(c)
+    for d,_,q,c in litteraux(src):
+        # Un texte du dictionnaire de l'interface n'est déjà traduit que s'il passe par RX.t / tr ; écrit nu, il faut son entrée.
+        par_t=(c in K or c.replace("\\'","'") in K) and re.search(r'(\btr|RX\.t|\bT|\bt)\(\s*$',src[max(0,d-12):d])
+        if (francais(q,c) or tout and re.search(r'[a-zà-ÿ]{2}',c,re.I)) and c not in T and not any(isinstance(k,tuple) and k[0]==c for k in T) and c not in out and not par_t: out.append(c)
     return out
 
 if __name__=='__main__':
@@ -166,12 +170,12 @@ if __name__=='__main__':
     if a[:1]==['--extraire']:
         # --extraire js/labo/tp.js [début [nombre]] : les textes à traduire, numérotés ; la liste est gardée pour --fusionner
         tout='--tout' in a;a=[x for x in a if x!='--tout'];f=a[1];X=a_traduire(f,tout);d=int(a[2]) if len(a)>2 else 0;k=int(a[3]) if len(a)>3 else len(X)
-        json.dump(X,open(R+'/.textes-'+f.replace('/','_')+'.json','w'),ensure_ascii=False)
+        json.dump(X,open(BROUILLON(f),'w'),ensure_ascii=False)
         for i in range(d,min(len(X),d+k)): print(f'{i}: {X[i]}')
         print(f'({len(X)} textes)');raise SystemExit
     if a[:1]==['--fusionner']:
         # --fusionner js/labo/tp.js fichier : lignes « N en … », « N zh … », ou « N - » (texte à laisser tel quel)
-        f=a[1];X=json.load(open(R+'/.textes-'+f.replace('/','_')+'.json'));E={}
+        f=a[1];X=json.load(open(BROUILLON(f)));E={}
         for l in open(a[2],encoding='utf-8').read().split('\n'):
             if not l.strip(): continue
             m=re.match(r'(\d+) (en|zh|-) ?(.*)$',l)

@@ -16,13 +16,28 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
 ## Application installable (PWA)
 - Le site = le fichier unique + `manifest.webmanifest` + `sw.js` + `icons/`, produit par construire.py.
 - `web/sw.js` est le modèle du service worker : construire.py y met la VERSION (empreinte du contenu) et la liste des fichiers.
-  La page du livre : réseau d'abord (requête conditionnelle, 304 si rien n'a changé), la copie gardée si le réseau
-  ne répond pas en 3 s ou s'il est coupé. Le manifeste aussi : c'est lui que le navigateur relit pour mettre à jour
-  l'icône et le nom de l'app installée. Icônes : cache d'abord ; leur adresse porte l'empreinte de l'image (`?v=…`), donc
-  une icône redessinée change le manifeste. Une nouvelle version prend la main
-  dès son installation (skipWaiting) ; une page déjà ouverte affiche « Une nouvelle version de BookLab est prête. Recharger »
-  et n'est jamais rechargée d'office en pleine lecture ou en plein TP. Ce message s'appuie sur `version.json` (comparé à
-  RX.VERSION) et non sur le seul événement `updatefound`, qu'on rate quand la nouvelle version s'active d'elle-même.
+  Les pages du livre (une par langue, ~7 Mo) vivent dans un cache à part, `rx-pages`, que les versions successives du
+  service worker gardent tel quel : on ouvre toujours la copie gardée, connecté ou non, et le livre ne se télécharge
+  jamais de lui-même. Sans connexion, une page jamais lue (une autre langue) ouvre une page gardée plutôt qu'une erreur.
+  Le cache de la version (`rx-VERSION`) ne garde que le manifeste et les icônes. Le manifeste : réseau d'abord (3 s au
+  plus), parce que c'est lui que le navigateur relit pour mettre à jour l'icône et le nom de l'app installée. Icônes :
+  cache d'abord ; leur adresse porte l'empreinte de l'image (`?v=…`), donc une icône redessinée change le manifeste.
+  `version.json` n'est jamais intercepté.
+- Mises à jour (installer.js) : connecté, la page lit `version.json` (quelques centaines d'octets) au lancement, au
+  retour de connexion, quand on revient sur l'onglet et toutes les heures (pas plus d'une fois par quart d'heure). Si
+  le site a plus récent : l'avis « Une nouvelle version de BookLab est disponible (6,9 Mo) » → **Voir** ouvre une
+  fenêtre (dates, nouveautés dans la langue du lecteur, taille) avec **Mettre à jour** et **Plus tard**. Rien ne se
+  télécharge avant « Mettre à jour » : la page récupère alors la nouvelle page (`cache: 'reload'`), vérifie qu'elle
+  porte bien la nouvelle version, la range dans `rx-pages`, puis recharge. « Plus tard » (ou l'avis fermé) : la
+  préférence `maj-plus-tard` fait taire l'avis 20 h pour cette version. « Chercher une mise à jour », dans la fenêtre
+  des nouveautés, vérifie à la demande (RX.verifierMaj).
+  Le fichier téléchargé (file://) lit le `version.json` du site (GitHub Pages autorise la lecture depuis ailleurs) ; ne
+  pouvant se remplacer lui-même, il enregistre le nouveau fichier de sa langue dans les téléchargements.
+  `version.json` : `version`, `date`, `fichier`, `taille`, `tailles` (par langue), `nouveautes` (par langue, tirées de
+  marque.js et du dictionnaire).
+  Passage depuis l'ancien système (une copie de la page dans le cache de chaque version, réseau d'abord) : le nouveau
+  service worker reprend les pages gardées dans `rx-pages` ; une page trop ancienne pour connaître l'avis
+  « Mettre à jour » (elle ne contient pas « rx-pages ») est remplacée une seule fois par celle du site.
 - Après une mise à jour : la préférence `version-vue` garde la dernière version vue ; un lecteur qui revient (il a des
   préférences autres que le thème) voit « BookLab a été mis à jour » avec **Voir les nouveautés**, qui ouvre
   RX.nouveautes() (la liste `nouveautes` de marque.js, aussi derrière « Quoi de neuf ? » sur l'accueil).
@@ -67,8 +82,8 @@ Le livre s'adresse au lecteur en « vous », l'interface aussi.
   Sur la page française du site, un petit script de l'en-tête renvoie vers en/ ou zh/ si c'est la langue choisie.
 - Le choix de langue (sélecteur #langue de l'en-tête) : `RX.changerLangue(code)` garde la préférence et va à la page de
   cette langue en gardant l'adresse dans le livre (#…) ; le fichier téléchargé ouvre le site dans l'autre langue.
-- Service worker : chaque page de langue a sa place dans le cache (clé = son chemin). La page ouverte demande à être gardée
-  (`postMessage({ garder })`, depuis installer.js) ; à une mise à jour, les pages déjà gardées sont reprises. Les autres
+- Service worker : chaque page de langue a sa place dans `rx-pages` (clé = son chemin). La page ouverte demande à être gardée
+  (`postMessage({ garder })`, depuis installer.js) ; « Mettre à jour » ne remplace que la page de sa langue. Les autres
   langues ne sont jamais téléchargées d'office.
 - Textes écrits dans le code (simulateur, 3D, explications de lignes.js et pourquoi.js, aide des commandes, consignes des
   TP, animations, noms des réseaux, sorties des commandes) : `contenu/code/<dossier>/<fichier>.txt`, une entrée par texte :
@@ -125,8 +140,8 @@ web/js/livre/qr.js                                   générateur de QR codes (R
 web/js/livre/suivi.js                                progression réelle : lecture au temps passé, activités, pourcentage, remises à zéro
 web/js/livre/progression.js                          RX.fenetre (dialogue), progression en fichier ou par QR code (#/reprise/CODE, fusion sans effacer)
 .github/workflows/pages.yml                          à chaque envoi sur main : construire, tester, publier dist/site/ sur GitHub Pages
-version.json (dist/site/)                            empreinte + date de construction (aussi dans RX.VERSION de chaque fichier) : le fichier
-                                                     téléchargé, ouvert depuis le disque avec une connexion, la compare au site une fois par jour
+version.json (dist/site/)                            empreinte + date (aussi dans RX.VERSION), tailles et nouveautés par langue : lu par
+                                                     l'avis de mise à jour (site installé comme fichier téléchargé)
 contenu/programme.md                                 LE PLAN DU COURS : niveaux, séances (id, durée, objectifs, pratique), dans l'ordre
 contenu/chapitres/<id>.md                            le texte d'une séance (balisage décrit en tête de construire.py) ; absent = « à venir »
 contenu/photos.md                                    les photos du cours : id | File:nom sur Wikimedia Commons | recadrage facultatif

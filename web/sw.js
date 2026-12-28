@@ -1,26 +1,40 @@
-/* Le service worker du site publié : il garde le livre en cache pour qu'il marche sans connexion.
-   outils/construire.py remplace VERSION et FICHIERS ; une nouvelle VERSION = une nouvelle mise en cache.
-   Une page déjà ouverte n'est jamais rechargée d'office : elle propose « Recharger ». */
-const VERSION = '@VERSION@', CACHE = 'rx-' + VERSION, FICHIERS = @FICHIERS@;
+/* Le service worker du site publié : il garde le livre pour qu'il marche sans connexion.
+   outils/construire.py remplace VERSION et FICHIERS (le manifeste et les icônes, quelques ko).
+   Les pages du livre (une par langue lue, environ 7 Mo chacune) vivent dans un cache à part, PAGES, que les nouvelles
+   versions du service worker gardent tel quel : le livre ne se télécharge jamais de lui-même. On ouvre toujours la copie
+   gardée, connecté ou non ; c'est la page qui la remplace, quand la personne choisit « Mettre à jour » (installer.js). */
+const VERSION = '@VERSION@', CACHE = 'rx-' + VERSION, PAGES = 'rx-pages', FICHIERS = @FICHIERS@;
 
-/* La page contient tout le livre (une page par langue, gardée à sa première visite) : rien ne peut se mélanger entre deux versions, donc la nouvelle prend la main tout de suite. */
 const pageDuLivre = u => u.origin === location.origin && /\/(index\.html)?$/.test(u.pathname);
 /* Une page par langue (le français à la racine, en/, zh/…) : chacune sa place dans le cache. */
 const clePage = u => u.pathname.replace(/index\.html$/, '');
-/* Les pages du livre gardées par l'ancienne version (une par langue lue) sont reprises, fraîches, dans la nouvelle. */
-const pagesGardees = () => caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('rx-') && k !== CACHE).map(k => caches.open(k).then(c => c.keys())))).then(L => [...new Set(L.flat().map(r => new URL(r.url)).filter(pageDuLivre).map(clePage))]);
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.all([caches.open(CACHE), pagesGardees()]).then(([c, P]) => c.addAll([...new Set([...FICHIERS, ...P])].map(f => new Request(f, { cache: 'reload' }))))); });
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('rx-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+
+/* Venant d'une version d'avant (la page était gardée dans le cache de chaque version) : on reprend les pages déjà
+   gardées dans PAGES, sans rien télécharger. Seule exception, une seule fois : une page trop ancienne pour connaître
+   l'avis « Mettre à jour » (elle ne parle pas de PAGES) ne pourrait jamais se mettre à jour ; on la remplace par la
+   version du site (ce service worker vient d'arriver par le réseau : la connexion est là). */
+const reprendre = () => caches.open(PAGES).then(P => caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('rx-') && k !== PAGES && k !== CACHE).map(k => caches.open(k).then(c => c.keys().then(R => Promise.all(R.map(r => new URL(r.url)).filter(pageDuLivre).map(u => P.match(clePage(u)).then(x => x || c.match(u.href).then(y => y && y.clone().text().then(t => t.includes('rx-pages') ? P.put(clePage(u), y)
+  : fetch(new Request(clePage(u), { cache: 'reload' })).then(z => P.put(clePage(u), z.ok ? z : y)).catch(() => P.put(clePage(u), y)))))))))))));
+
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: 'reload' })))), reprendre()])); });
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('rx-') && k !== CACHE && k !== PAGES).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('message', e => {
-  if (e.data === 'maintenant') self.skipWaiting();
   /* La page ouverte demande à être gardée pour la lecture sans connexion (sa langue seulement, pas les autres). */
-  if (e.data && e.data.garder) { const u = new URL(e.data.garder, self.registration.scope); if (u.origin === location.origin && pageDuLivre(u)) e.waitUntil(caches.open(CACHE).then(c => c.match(clePage(u)).then(x => x || c.add(new Request(clePage(u), { cache: 'reload' }))))); }
+  if (e.data === 'maintenant') self.skipWaiting(); // (envoyé par les pages d'avant)
+  if (e.data && e.data.garder) { const u = new URL(e.data.garder, self.registration.scope); if (u.origin === location.origin && pageDuLivre(u)) e.waitUntil(caches.open(PAGES).then(c => c.match(clePage(u)).then(x => x || c.add(new Request(clePage(u), { cache: 'reload' }))))); }
 });
 
-/* La page du livre et le manifeste : le réseau d'abord, pour toujours lire la dernière version quand on est connecté.
-   Le manifeste aussi, parce que c'est lui que le navigateur relit pour savoir si l'icône ou le nom de l'app installée ont changé.
-   La requête est conditionnelle (« no-cache ») : si rien n'a changé, le serveur répond 304 et presque rien ne transite.
-   Sans réponse en 3 s, ou sans connexion, on sert la copie gardée ; le réseau la met à jour pour la visite suivante. */
+/* Sans connexion, une page jamais lue (une autre langue, par exemple) : plutôt que l'erreur du navigateur, une page
+   gardée, celle de la racine si elle y est, sinon la première venue. */
+const unePage = () => caches.open(PAGES).then(P => P.match(new URL('./', self.registration.scope).pathname).then(y => y || P.keys().then(K => K.length ? P.match(K[0]) : null))).then(y => y || Response.error());
+
+/* Une page du livre : la copie gardée d'abord. Sans copie (première visite), le réseau, et on la garde. */
+function pageGardee(r, u) {
+  return caches.open(PAGES).then(c => c.match(clePage(u)).then(x => x || fetch(r).then(y => { if (y.ok && !y.redirected) c.put(clePage(u), y.clone()); return y; }, unePage)));
+}
+
+/* Le manifeste : le réseau d'abord (quelques centaines d'octets), parce que c'est lui que le navigateur relit pour savoir
+   si l'icône ou le nom de l'app installée ont changé. Sans réponse en 3 s, ou sans connexion, la copie gardée. */
 function reseauDAbord(r, cle) {
   return caches.open(CACHE).then(c => {
     const frais = fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(x => { if (x.ok) c.put(cle, x.clone()); return x; });
@@ -31,10 +45,12 @@ function reseauDAbord(r, cle) {
   });
 }
 
-/* Le reste (les icônes, dont l'adresse change avec le dessin) : d'abord le cache, puis le réseau. Une page inconnue renvoie au livre. */
+/* Le reste (les icônes, dont l'adresse change avec le dessin ; version.json, jamais gardé) : d'abord le cache, puis le
+   réseau. Une page inconnue renvoie au livre. */
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin) return;
-  if (r.mode === 'navigate' && pageDuLivre(u)) { e.respondWith(reseauDAbord(r, clePage(u))); return; }
+  if (r.mode === 'navigate' && pageDuLivre(u)) { e.respondWith(pageGardee(r, u)); return; }
   if (u.pathname.endsWith('/manifest.webmanifest')) { e.respondWith(reseauDAbord(r, 'manifest.webmanifest')); return; }
-  e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: true }).then(x => x || fetch(r).catch(() => r.mode === 'navigate' ? c.match(new URL('./', self.registration.scope).pathname) : Response.error()))));
+  if (u.pathname.endsWith('/version.json')) return;
+  e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: true }).then(x => x || fetch(r).catch(() => r.mode === 'navigate' ? unePage() : Response.error()))));
 });

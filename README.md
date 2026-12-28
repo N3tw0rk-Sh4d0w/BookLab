@@ -16,6 +16,8 @@ et pourquoi chaque ligne s'affiche dans votre terminal.
 - **Pour qui ?** Les débutants (aucun prérequis), les étudiants (BTS, BUT, licence, certifications), les gens du métier
   (mode Expert : octets, en-têtes, tables) et les curieux.
 - **Sans rien installer.** Une page web qui fonctionne hors ligne, sur ordinateur comme sur téléphone, et s'installe comme une application.
+  Quand une nouvelle version sort, BookLab vous le dit dès que vous êtes connecté ; elle ne se télécharge que si vous
+  choisissez « Mettre à jour ».
 - **Rien ne sort de votre machine.** Les réseaux sont simulés dans la page.
 - **Trois langues.** Français, anglais (*English*) et chinois (*中文*) : les séances, le salon, les TP, la 3D et chaque
   explication. La langue se choisit au premier lancement, puis à tout moment en haut de la page.

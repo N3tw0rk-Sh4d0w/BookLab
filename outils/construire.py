@@ -266,7 +266,12 @@ def main():
     os.makedirs(R+'/dist',exist_ok=True)
     for L in LANGUES: open(R+'/dist/'+fichier(L),'w').write(poser(H[L],L,''))
     site({L:poser(H[L],L,'' if L=='fr' else '../') for L in LANGUES})
-    V.update(fichier=fichier('fr'),taille=len(H['fr'].encode()));open(R+'/dist/site/version.json','w').write(json.dumps(V))
+    # version.json : ce que l'application demande au site, connectée, pour savoir s'il existe plus récent qu'elle. Avec la
+    # taille de chaque page (annoncée avant de télécharger) et les nouveautés dans chaque langue (montrées dans l'avis).
+    NV=marque().get('nouveautes',[])
+    V.update(fichier=fichier('fr'),taille=len(H['fr'].encode()),tailles={L:len(H[L].encode()) for L in LANGUES},
+             nouveautes={L:[trad(L).get(t) or t for t in NV] for L in LANGUES})
+    open(R+'/dist/site/version.json','w').write(json.dumps(V,ensure_ascii=False))
     CH=FR['ch'];REF=FR['ref']
     print(f"{len(CH)} séances écrites sur {FR['k']} ({len(FR['livre']['parties'])} niveaux), {sum(len(c['html']) for c in CH.values())//1000} ko, {len(REF['labo'])} réseaux, {len(REF['tp'])} TP, animations : {', '.join(sorted(REF['anim']))} ; dist {len(H['fr'])//1000} ko")
     for L in LANGUES[1:]:
