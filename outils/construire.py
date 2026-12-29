@@ -276,12 +276,23 @@ def main():
     print(f"{len(CH)} séances écrites sur {FR['k']} ({len(FR['livre']['parties'])} niveaux), {sum(len(c['html']) for c in CH.values())//1000} ko, {len(REF['labo'])} réseaux, {len(REF['tp'])} TP, animations : {', '.join(sorted(REF['anim']))} ; dist {len(H['fr'])//1000} ko")
     for L in LANGUES[1:]:
         t=[c for c in P[L]['ch'].values() if not c.get('vo')];print(f"{L} : {len(t)} séances traduites sur {len(CH)}, glossaire {'traduit' if not P[L]['glossaire'].get('vo') else 'en français'}")
+def partage(L,MQ):
+    """Les balises og: d'une page du site : la carte (image, titre, phrase) que WhatsApp et les autres affichent sous un lien partagé.
+    Posées tout en haut de la page, car ces robots n'en lisent que le début, et avec des adresses complètes, qu'ils exigent.
+    L'adresse de l'image porte son empreinte : une image redessinée n'est pas confondue avec l'ancienne."""
+    D=trad(L);t=lambda x:D.get(x) or x;S=MQ['site'];f=f'apercu-{L}.png'
+    v=hashlib.sha256(open(R+'/web/partage/'+f,'rb').read()).hexdigest()[:10]
+    B={'og:type':'website','og:site_name':MQ['nom'],'og:locale':{'fr':'fr_FR','en':'en_US','zh':'zh_CN'}[L],'og:url':S+('' if L=='fr' else L+'/'),
+       'og:title':t(MQ['complet']),'og:description':('' if L=='zh' else ' ').join(map(t,MQ['accroche']+[MQ['sousTitre']])),
+       'og:image':f'{S}partage/{f}?v={v}','og:image:type':'image/png','og:image:width':'1200','og:image:height':'630','og:image:alt':t(MQ['complet'])}
+    return '\n'.join(f'<meta property="{k}" content="{html.escape(x)}">' for k,x in B.items())+'\n<meta name="twitter:card" content="summary_large_image">'
 def site(H):
     """dist/site/ : le même livre, prêt à publier sur un hébergement statique, installable et lisible sans connexion.
     Le français à la racine, les autres langues dans en/, zh/ ; un seul manifeste et un seul service worker pour tout le site."""
     D=R+'/dist/site/';shutil.rmtree(D,ignore_errors=True);os.makedirs(D+'icons')
     I=['icon.svg','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png']
     for f in I: shutil.copy(R+'/web/icons/'+f,D+'icons/'+f)
+    shutil.copytree(R+'/web/partage',D+'partage')  # les images de partage (outils/apercu.py)
     # Chaque adresse d'icône porte l'empreinte de son contenu : une icône redessinée change d'adresse, donc de manifeste,
     # et le navigateur qui compare le manifeste de l'app installée voit qu'il doit la remplacer.
     ic=lambda f:'icons/'+f+'?v='+hashlib.sha256(open(R+'/web/icons/'+f,'rb').read()).hexdigest()[:10]
@@ -294,6 +305,7 @@ def site(H):
     for L,h in H.items():
         r='' if L=='fr' else '../'
         h=h.replace('</title>','</title>\n<link rel="manifest" href="'+r+'manifest.webmanifest">\n<link rel="apple-touch-icon" href="'+r+ic('apple-touch-icon.png')+'">\n<meta name="theme-color" content="#fbfcfb">',1)
+        h=h.replace('</title>','</title>\n'+partage(L,MQ),1)
         os.makedirs(D+('' if L=='fr' else L+'/'),exist_ok=True);open(D+('' if L=='fr' else L+'/')+'index.html','w').write(h)
         shutil.copy(R+'/dist/'+fichier(L),D+fichier(L))  # le fichier unique, à télécharger depuis le site
     open(D+'manifest.webmanifest','w').write(m)
