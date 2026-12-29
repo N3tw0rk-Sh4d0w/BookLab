@@ -1,7 +1,7 @@
 /* Le Pas à pas : une commande racontée en images, étape par étape.
    En haut, le chemin avec les appareils dessinés et l'enveloppe qui voyage sur les câbles ;
    au milieu, l'intérieur de l'appareil (ses couches) et le paquet en poupées russes : chaque couche ajoute
-   (à l'envoi) ou retire (à l'arrivée) son enveloppe ; en bas, ce qui se passe, et les boutons pour avancer.
+   (à l'envoi) ou retire (à l'arrivée) son enveloppe ; en bas, ce qui se passe. Les boutons pour avancer restent en haut, immobiles.
    À la fin, la ligne qui s'affiche dans le terminal, reliée aux champs du paquet d'où elle vient. */
 (function () {
   'use strict';
@@ -67,8 +67,13 @@
   const bits = b => Array.from(b.slice(0, 14), x => x.toString(2).padStart(8, '0')).join(' ');
 
   RX.VueFilm = class {
-    constructor(lect, o = {}) { this.l = lect; this.o = o; this.phases = []; this.phJ = new Map(); this.phI = {}; this.vus = new Map(); this.ecrans = new Map(); this.e = el('div', { class: 'film' }); this.raz(); }
-    raz() { clearTimeout(this.minuteur); clearTimeout(this.minFin); this.ecrans = new Map(); this.recap = false; this.chemin = []; this.prec = null; this.cmd = null; this.e.replaceChildren(el('div', { class: 'fl-vide' }, el('p', {}, el('b', {}, 'Tapez une commande, puis Entrée.')), el('p', {}, 'Vous la verrez se dérouler ici, étape par étape : chaque appareil traversé, chaque enveloppe ajoutée ou ouverte, jusqu\'à la réponse qui s\'affiche dans votre terminal.'))); }
+    constructor(lect, o = {}) { this.l = lect; this.o = o; this.phases = []; this.phJ = new Map(); this.phI = {}; this.vus = new Map(); this.ecrans = new Map(); this.scene = el('div', { class: 'fl-scene' });
+      /* Les boutons sont posés une fois pour toutes, au-dessus de l'image : ils ne bougent pas et ne sont jamais recréés
+         quand l'étape change (un clic commencé sur « Pause » arrive toujours). Dans le labo, sa propre barre en tient lieu. */
+      const bt = (t, f, cl = '') => el('button', { type: 'button', class: 'btn ' + cl, onclick: () => { f(); this._majBoutons(); } }, t);
+      this.bJ = o.boutons === false ? null : bt('⏸ Pause', () => this.l.basculer(), 'fort fl-jouer');
+      this.e = el('div', { class: 'film' }, this.bJ ? el('div', { class: 'fl-nav fl-fixe', role: 'group', 'aria-label': 'Avancer dans les étapes' }, bt('◀ Précédente', () => this.l.reculer()), this.bJ, bt('Suivante ▶', () => this.l.avancer())) : null, this.scene); this.raz(); this._majBoutons(); }
+    raz() { clearTimeout(this.minuteur); clearTimeout(this.minFin); this.ecrans = new Map(); this.recap = false; this.chemin = []; this.prec = null; this.cmd = null; this.scene.replaceChildren(el('div', { class: 'fl-vide' }, el('p', {}, el('b', {}, 'Tapez une commande, puis Entrée.')), el('p', {}, 'Vous la verrez se dérouler ici, étape par étape : chaque appareil traversé, chaque enveloppe ajoutée ou ouverte, jusqu\'à la réponse qui s\'affiche dans votre terminal.'))); }
     nettoyer() { } placer() { }
 
     /* Le chemin à dessiner : le plus long trajet connu de la commande, en partant de la machine où on l'a tapée. */
@@ -139,10 +144,7 @@
     _legende(e) {
       const sim = this.l.sim, n = sim.noeuds.get(e.node), L = this.l, j = sim.journal, b = j.length ? j[0].i : 0; let k = 0;
       for (let i = Math.max(L.debut, b); i <= e.i; i++) { const x = j[i - b]; if (x && !SILENCE.has(x.k) && !(x.k === 'tx' && j[i - b - 1] && j[i - b - 1].k === 'tx' && j[i - b - 1].node === x.node && j[i - b - 1].t === x.t)) k++; }
-      const bt = (t, f, cl = '') => el('button', { type: 'button', class: 'btn ' + cl, onclick: () => { f(); this._majBoutons(); } }, t);
-      this.bJ = bt(L.pause ? '▶ Lecture' : '⏸ Pause', () => L.basculer(), 'fort');
-      return el('div', { class: 'fl-bas' }, el('div', { class: 'fl-lg' }, el('p', { class: 'fl-num' }, e.k === 'cmd' ? 'Départ' : `Étape ${k}`, n ? ` · ${n.nom}` : '', e.L ? el('span', { class: 'pastille', style: { '--c': `var(--c${e.L})` } }, `${e.L} · ${NOMS[e.L] || ''}`) : null), el('p', { class: 'fl-s' }, e.s || ''), this.o.expert && this.o.expert() && e.x ? el('p', { class: 'fl-x' }, e.x) : null),
-        el('div', { class: 'fl-nav' }, bt('◀ Précédente', () => L.reculer()), this.bJ, bt('Suivante ▶', () => L.avancer())));
+      return el('div', { class: 'fl-bas' }, el('div', { class: 'fl-lg' }, el('p', { class: 'fl-num' }, e.k === 'cmd' ? 'Départ' : `Étape ${k}`, n ? ` · ${n.nom}` : '', e.L ? el('span', { class: 'pastille', style: { '--c': `var(--c${e.L})` } }, `${e.L} · ${NOMS[e.L] || ''}`) : null), el('p', { class: 'fl-s' }, e.s || ''), this.o.expert && this.o.expert() && e.x ? el('p', { class: 'fl-x' }, e.x) : null));
     }
     _majBoutons() { if (this.bJ) this.bJ.textContent = this.l.pause ? '▶ Lecture' : '⏸ Pause'; }
 
@@ -156,10 +158,10 @@
       if (this.recap && this.minFin && e.k !== 'cmd') this._finDans(); if (e.k === 'cmd') { clearTimeout(this.minFin); this.minFin = null; }
       if (e.k === 'cmd') { this.cmd = e.node; this.term = e.term; this.chemin = []; const v = C.voisins(this.l.sim, e.node)[0]; this.chemin = v ? [e.node, v[0]] : [e.node]; }
       else this._chemin(e);
-      RX.mettre(this.e, this._frise(), this._bande(e, g, duree), el('div', { class: 'fl-corps' }, this._machine(e), this._paquet(e, g)), this._legende(e));
+      RX.mettre(this.scene, this._frise(), this._bande(e, g, duree), el('div', { class: 'fl-corps' }, this._machine(e), this._paquet(e, g)), this._legende(e)); this._majBoutons();
       this.prec = { node: e.node, L: e.L, jid: e.jid };
       /* La ligne du terminal attendait la fin du voyage : on la montre une fois cette étape vue, et on la laisse le temps d'être lue. */
-      if (att) { if (this.l.vitesse === 3) this._ecran(att); else if (duree > 0) { this.minuteur = setTimeout(() => this._ecran(att), duree); this.l.retenue = 5000; } else this.e.querySelector('.fl-nav').prepend(el('button', { type: 'button', class: 'btn fort', onclick: () => this._ecran(att) }, 'Voir la ligne dans le terminal ▶')); }
+      if (att) { if (this.l.vitesse === 3) this._ecran(att); else if (duree > 0) { this.minuteur = setTimeout(() => this._ecran(att), duree); this.l.retenue = 5000; } else this.scene.querySelector('.fl-bas').append(el('div', { class: 'fl-nav' }, el('button', { type: 'button', class: 'btn fort', onclick: () => this._ecran(att) }, 'Voir la ligne dans le terminal ▶'))); }
     }
 
     /* La ligne affichée dans le terminal, et d'où vient chacun de ses morceaux. */
@@ -258,7 +260,7 @@
       const ecran = el('div', { class: 'fl-ecran fl-tout' }, el('div', { class: 'fl-ecran-b' }, el('i'), el('i'), el('i')), el('div', { class: 'fl-out' }, el('div', { class: 'fl-l fl-cmd' }, el('span', {}, '$ '), c.cmd), L.slice(0, 120).map((l, i) => { const d = X[i] ? el('button', { type: 'button', class: 'fl-l x', 'aria-pressed': 'false', onclick: () => choisir(i) }, el('b', { class: 'fl-li' }, '?'), l.t || ' ') : el('div', { class: 'fl-l' }, l.t || ' '); if (X[i]) lignes[i] = d; return d; }), L.length > 120 ? el('div', { class: 'fl-l' }, `… et ${L.length - 120} lignes de plus`) : null));
       const kind = RX.lignes ? RX.lignes.source({ prog, cmd: c.cmd }) : null, local = !this.phases.length;
       const vide = !L.length ? (RX.lignes && RX.lignes.vide({ prog, cmd: c.cmd }, sim)) || 'La commande n\'a rien affiché.' : null;
-      RX.mettre(this.e, el('div', { class: 'fl-term' }, el('p', { class: 'fl-pt fl-gros' }, 'Le résultat de ', el('code', {}, c.cmd), L.length ? ', ligne par ligne' : ''),
+      RX.mettre(this.scene, el('div', { class: 'fl-term' }, el('p', { class: 'fl-pt fl-gros' }, 'Le résultat de ', el('code', {}, c.cmd), L.length ? ', ligne par ligne' : ''),
         local ? this._local(n, prog, c.cmd, kind, L.length) : null, ecran, vide ? el('p', { class: 'fl-pe' }, vide) : null,
         L.length && sel >= 0 ? el('p', { class: 'fl-pe' }, 'Les lignes marquées ', el('b', {}, '?'), ' sont expliquées : cliquez dessus.') : null, det,
         this.phases.length ? this._recapCorps() : null));
@@ -281,7 +283,7 @@
       const ex = d.ex, sim = this.l.sim, texte = d.txt.replace(/\x1b\[[\d;]*m/g, '').replace(/\n$/, ''), prog = /^trace/.test(ex.k) ? 'traceroute' : 'ping', S = (ex.sondes || []).filter(Boolean);
       const det = this._detail(texte, ex, prog); if (!det) return;
       const bt = (t, f) => el('button', { type: 'button', class: 'btn', onclick: f }, t);
-      RX.mettre(this.e, el('div', { class: 'fl-term' }, el('p', { class: 'fl-pt' }, `Le paquet est arrivé : ${prog} écrit une ligne dans votre terminal`), ex.k === 'trace' && S.length ? this._trace(ex, S[S.length - 1]) : null, det,
+      RX.mettre(this.scene, el('div', { class: 'fl-term' }, el('p', { class: 'fl-pt' }, `Le paquet est arrivé : ${prog} écrit une ligne dans votre terminal`), ex.k === 'trace' && S.length ? this._trace(ex, S[S.length - 1]) : null, det,
         el('div', { class: 'fl-nav' }, bt('◀ Revoir la dernière étape', () => this.l.reculer()), ex.jq ? bt('Revoir tout le voyage de ce paquet', () => { const f = sim.journal.find(z => z.jid === ex.jq); if (f) { this.l.aller(Math.max(this.l.debut, f.i)); if (this.l.pause) this.l.basculer(); } }) : null)));
       this.prec = null;
     }

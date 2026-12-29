@@ -255,7 +255,7 @@ archive/                                             ancien prototype, conservé
   vues valides, câbles existants, enveloppes nommées).
 
 ## Le « Pas à pas » (vue par défaut du laboratoire)
-- web/js/labo/film.js, RX.VueFilm : une commande racontée en images, du clavier jusqu'à la ligne du terminal.
+- web/js/labo/film.js, RX.VueFilm : une commande racontée en images, du clavier jusqu'à la ligne du terminal. Ses boutons (Précédente, Pause, Suivante) sont créés une fois et posés au-dessus de `.fl-scene`, dont la hauteur change à chaque étape : ils ne bougent jamais. Dans le labo (`boutons: false`), la barre `.lb-cmds`, au-dessus de la scène et collante, en tient lieu.
   De haut en bas : la frise des phases (ARP, DNS, TCP, HTTP, TLS, SSH, DHCP, ICMP… reconnues au contenu des paquets,
   `phase(octets)`), le chemin avec les appareils dessinés (DESSINS) et l'enveloppe qui roule sur le câble, l'appareil
   et ses couches (l'étage actif), le paquet en poupées russes (`poupees`) avec les champs modifiés, la table consultée,

@@ -507,3 +507,7 @@ zh ◀ 重看最后一步
 § Revoir tout le voyage de ce paquet
 en Replay the whole journey of this packet
 zh 重看这个数据包的整个旅程
+
+§ Avancer dans les étapes
+en Move through the steps
+zh 在各个步骤间前进

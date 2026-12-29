@@ -7,18 +7,22 @@
   /* L'aperçu : un vrai réseau, une vraie commande, racontée par le Pas à pas. Personne ne tape : la démonstration
      écrit la commande elle-même, puis recommence. Elle s'arrête quand elle sort de l'écran. */
   function apercu(boite) {
-    let sim, lect, film, term, fin = false, minuteur = null, visible = false, tour = 0;
+    let sim, lect, film, term, fin = false, minuteur = null, visible = false, tour = 0, fini = 0;
     const CMDS = ['ping -c 1 192.168.1.2', 'traceroute -n 192.168.1.2'];
     const zoneT = el('div', { class: 'ap-term' }), zoneF = el('div', { class: 'ap-film' });
     boite.append(el('div', { class: 'ap-cadre' }, zoneT, zoneF));
     const taper = (t, cmd, k = 0) => { if (fin) return; if (k <= cmd.length) { t.champ.value = cmd.slice(0, k); minuteur = setTimeout(() => taper(t, cmd, k + 1), 70); } else { t.champ.value = ''; t.lancer(cmd); } };
+    /* La démonstration recommence toute seule, sauf si on l'a mise en pause. */
+    const relancer = ms => { clearTimeout(minuteur); if (!lect.pause) minuteur = setTimeout(lancer, ms); };
     const lancer = () => {
-      if (fin) return; clearTimeout(minuteur); if (lect) lect.detruire();
+      if (fin) return; clearTimeout(minuteur); fini = 0; if (lect) lect.detruire();
       sim = RX.construire('simple'); lect = new RX.Lecteur(sim); lect.vitesse = 1; lect.lenteur = 1.6; lect.actif = visible;
       film = new RX.VueFilm(lect, { expert: () => false }); const n = sim.noeuds.get('a');
       term = new RX.Terminal(lect, n, {}); term.champ.readOnly = true; term.champ.tabIndex = -1; term.champ.setAttribute('aria-label', RX.t('Démonstration : la commande s\'écrit toute seule'));
       zoneT.replaceChildren(el('div', { class: 'ap-tt' }, el('span', {}, n.nom), el('small', {}, RX.t('démonstration'))), term.e); zoneF.replaceChildren(film.e);
-      lect.sur((t, d) => { if (t === 'tty') { term.recevoir(d); film.tty(d); } else if (t === 'groupe') film.montrer(d); else if (t === 'calme') { film.calme(); clearTimeout(minuteur); minuteur = setTimeout(lancer, 14000); } });
+      lect.sur((t, d) => { if (t === 'tty') { term.recevoir(d); film.tty(d); } else if (t === 'groupe') { if (fini) clearTimeout(minuteur); fini = 0; film.montrer(d); }
+        else if (t === 'calme') { film.calme(); fini = fini || performance.now(); relancer(14000); }
+        else if (t === 'etat') { film._majBoutons(); if (fini) relancer(performance.now() - fini < 200 ? 14000 : 400); } });
       const cmd = CMDS[tour++ % CMDS.length]; minuteur = setTimeout(() => taper(term, cmd), 900);
     };
     const io = new IntersectionObserver(L => { visible = L.some(x => x.isIntersecting); if (lect) { lect.actif = visible; if (visible) lect.reveiller(); } if (visible && !sim) lancer(); }, { threshold: .15 });
