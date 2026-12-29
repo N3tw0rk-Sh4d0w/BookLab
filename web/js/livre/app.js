@@ -156,8 +156,11 @@
     (d.querySelector('.chx-o.fort') || d.querySelector('.chx-o')).focus();
   };
   if (!P.get('langue-choisie')) choisirLangue(); RX.app = { get vivants() { return vivants; } };
-  /* Ouverte comme application installée, BookLab va droit au cours : la présentation reste derrière le logo. */
+  /* Lancée comme application installée, BookLab reprend le cours là où on l'avait laissé ; la présentation reste derrière
+     le logo. Seulement au lancement (une fois par fenêtre) : changer de langue ou mettre à jour recharge la page, et doit
+     laisser le lecteur où il est. Sans séance commencée, on ouvre l'accueil. */
   const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, dernier = P.get('dernier');
-  if (installee && (location.hash === '' || location.hash === '#/' || location.hash === '#') && CH.length) history.replaceState(null, '', '#/livre/' + (CH.some(x => x.id === dernier) ? dernier : CH[0].id));
+  let lancement = true; try { lancement = !sessionStorage.getItem('rx-ouvert'); sessionStorage.setItem('rx-ouvert', '1'); } catch (e) { /* stockage interdit */ }
+  if (installee && lancement && /^(#\/?)?$/.test(location.hash) && CH.some(x => x.id === dernier)) history.replaceState(null, '', '#/livre/' + dernier);
   S.synchro(); aller();
 })();
